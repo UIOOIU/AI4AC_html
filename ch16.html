@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 章 智能化学测量与仪器 · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第四部分：前沿篇</div>
+<nav class="toc"><ul>
+<li><a href="#第-16-章-智能化学测量与仪器" id="toc-第-16-章-智能化学测量与仪器">第 16 章 智能化学测量与仪器</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#ai-与仪器设备的深度融合" id="toc-ai-与仪器设备的深度融合">16.1 AI 与仪器设备的深度融合</a>
+<ul>
+<li><a href="#仪器硬件嵌入式-ai-芯片部署" id="toc-仪器硬件嵌入式-ai-芯片部署">16.1.1 仪器硬件嵌入式 AI 芯片部署</a>
+<ul>
+<li><a href="#量化为什么通常不毁掉线性模型" id="toc-量化为什么通常不毁掉线性模型">（1）量化为什么通常不毁掉线性模型</a></li>
+<li><a href="#延迟到底由什么决定" id="toc-延迟到底由什么决定">（2）延迟到底由什么决定</a></li>
+</ul></li>
+<li><a href="#仪器实时采集数据在线建模" id="toc-仪器实时采集数据在线建模">16.1.2 仪器实时采集数据在线建模</a></li>
+<li><a href="#软硬件一体化智能分析终端" id="toc-软硬件一体化智能分析终端">16.1.3 软硬件一体化智能分析终端</a>
+<ul>
+<li><a href="#五阶段流水线与两种实现" id="toc-五阶段流水线与两种实现">（1）五阶段流水线与两种实现</a></li>
+<li><a href="#一体化到底一体了什么" id="toc-一体化到底一体了什么">（2）「一体化」到底一体了什么</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#ai-赋能化学测量数据获取" id="toc-ai-赋能化学测量数据获取">16.2 AI 赋能化学测量数据获取</a>
+<ul>
+<li><a href="#ai-自动优化仪器采集参数" id="toc-ai-自动优化仪器采集参数">16.2.1 AI 自动优化仪器采集参数</a>
+<ul>
+<li><a href="#先把响应面算出来" id="toc-先把响应面算出来">（1）先把响应面算出来</a></li>
+<li><a href="#搜索算法值不值那点建模开销" id="toc-搜索算法值不值那点建模开销">（2）搜索算法值不值那点建模开销</a></li>
+</ul></li>
+<li><a href="#自适应扫描减少测量耗时" id="toc-自适应扫描减少测量耗时">16.2.2 自适应扫描减少测量耗时</a>
+<ul>
+<li><a href="#两种选点方式" id="toc-两种选点方式">（1）两种选点方式</a></li>
+<li><a href="#工作点怎么选" id="toc-工作点怎么选">（2）工作点怎么选</a></li>
+</ul></li>
+<li><a href="#微弱信号-ai-增强提升检出限" id="toc-微弱信号-ai-增强提升检出限">16.2.3 微弱信号 AI 增强提升检出限</a>
+<ul>
+<li><a href="#分子分母一起看" id="toc-分子分母一起看">（1）分子分母一起看</a></li>
+<li><a href="#峰位漂移又一个被推翻的直觉" id="toc-峰位漂移又一个被推翻的直觉">（2）峰位漂移：又一个被推翻的直觉</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#从离线到在线智能分析系统" id="toc-从离线到在线智能分析系统">16.3 从离线到在线：智能分析系统</a>
+<ul>
+<li><a href="#在线实时监测数据处理流水线" id="toc-在线实时监测数据处理流水线">16.3.1 在线实时监测数据处理流水线</a></li>
+<li><a href="#工业流程连续智能检测架构" id="toc-工业流程连续智能检测架构">16.3.2 工业流程连续智能检测架构</a>
+<ul>
+<li><a href="#一条没有生效的确认规则" id="toc-一条没有生效的确认规则">（1）一条没有生效的确认规则</a></li>
+<li><a href="#按工艺要求选架构" id="toc-按工艺要求选架构">（2）按工艺要求选架构</a></li>
+</ul></li>
+<li><a href="#异常数据实时预警模型搭建" id="toc-异常数据实时预警模型搭建">16.3.3 异常数据实时预警模型搭建</a>
+<ul>
+<li><a href="#四种检测器" id="toc-四种检测器">（1）四种检测器</a></li>
+<li><a href="#报警疲劳与检测责任" id="toc-报警疲劳与检测责任">（2）报警疲劳与检测责任</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#化学测量智能数据库与平台" id="toc-化学测量智能数据库与平台">16.4 化学测量智能数据库与平台</a>
+<ul>
+<li><a href="#标准化仪器数据云端存储架构" id="toc-标准化仪器数据云端存储架构">16.4.1 标准化仪器数据云端存储架构</a>
+<ul>
+<li><a href="#最小元数据字段" id="toc-最小元数据字段">（1）最小元数据字段</a></li>
+<li><a href="#能打开为什么不等于能复算" id="toc-能打开为什么不等于能复算">（2）「能打开」为什么不等于「能复算」</a></li>
+</ul></li>
+<li><a href="#数据库-ai-检索建模一体化平台" id="toc-数据库-ai-检索建模一体化平台">16.4.2 数据库 AI 检索、建模一体化平台</a></li>
+<li><a href="#多实验室数据共享安全方案" id="toc-多实验室数据共享安全方案">16.4.3 多实验室数据共享安全方案</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a>
+<ul>
+<li><a href="#一概念辨析" id="toc-一概念辨析">一、概念辨析</a></li>
+<li><a href="#二计算与推导" id="toc-二计算与推导">二、计算与推导</a></li>
+<li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
+<li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
+</ul></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第四部分：前沿篇 / 第 16 章 智能化学测量与仪器</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第-16-章-智能化学测量与仪器" class="level1">
+<h1>第 16 章 智能化学测量与仪器</h1>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<ol type="1">
+<li>说清把模型放进仪器时真正受约束的是什么，能用参数字节数、量化误差和推理耗时解释「算力不是瓶颈」。</li>
+<li>会用递推最小二乘与遗忘因子处理标定漂移，并能区分「全段误差」与「剔除异常段后的误差」这两个不同的评价对象。</li>
+<li>能拆解一条端到端测量流水线的五个阶段，指出延迟主要花在哪里，并说明边缘推理省下的是哪一段。</li>
+<li>会把仪器采集参数写成带约束的优化问题，比较网格、随机与贝叶斯搜索在不同评估预算下的遗憾值。</li>
+<li>能画出「采样点数—误差」曲线并选择工作点，说明自适应选点为什么在波长漂移时可能更脆弱。</li>
+<li>会按 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span> 同时核对分子与分母，判断一种降噪方法是否真的降低了检出限。</li>
+<li>能设计带水位线的在线流水线，说明迟到数据、窗口宽度与输出延迟各自影响哪个指标。</li>
+<li>会针对异常预警同时报告精确率、召回率、检出延迟与误报，理解「报警疲劳」的工程后果。</li>
+<li>能列出仪器数据记录的最小元数据字段，说明标准格式的价值在于可复算而不只是可打开。</li>
+<li>能解释共享粒度、模型效用与可反推性之间的权衡，并指出「加了噪声」不等于满足差分隐私。</li>
+</ol>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
+<p>本章代码位于配套仓库 <code>ch16/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch16</code>），12 个脚本全部可在 2 线程 CPU 上跑完，不需要 GPU，也不联网。每个脚本在 <code>main()</code> 开头固定随机种子，同一环境下数值可逐位复现；<strong>凡涉及时间的指标（推理微秒数、读写毫秒数、更新耗时）都是本机一次实测，会随机器负载波动，正文只引用留档输出并讨论相对趋势，不要求学生复现到同一位小数</strong>。</p>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p>建议学时 10 学时，其中理论 6 学时、上机 4 学时。本章属于前沿篇，先修内容为第 3 章的数据预处理、第 4 章的模型评估与第 5 章的训练循环；第 17 章的自驱动实验室会用到本章 16.2 的参数优化与 16.3 的闭环检测。</p>
+<p><strong>本章全部数据都是程序生成的模拟数据</strong>：一台虚构的在线紫外—可见流通池光谱仪，每 1 s 采集一条 128 点的吸收谱，共 1200 个时点。峰形、基线漂移、噪声、尖峰、断流、灯老化、浓度阶跃都按设定公式合成，<strong>不是任何真实仪器的实测值，不得当作实测数据或仪器性能参数引用</strong>。之所以全章用模拟数据，是因为本章要评价的对象是「测量系统本身」：采集参数、延迟、漂移、报警时刻、文件体积、共享时的可反推性。这些量都需要已知真值（真实浓度、异常段的起止时刻、各实验室的校准偏置），公开数据集无法提供。模拟数据的免责声明在 <code>ch16/common.py</code> 的 docstring、本章导语与 16.4 开头各出现一次。</p>
+<p>上机安排建议按「一节课两节内容」推进：16.1 的 3 个脚本合计约 1 min，适合现场跑；16.2 的 <code>acq_optim.py</code> 含 20 个随机种子的高斯过程拟合，建议教师课前预跑并把输出文本发给学生；16.3 与 16.4 的脚本都在数秒内结束，可现场对照表格逐格核对。</p>
+<p>考核建议以一份「智能测量系统设计说明」为主，要求包含：采样参数与预算、模型部署位置、流水线延迟分解、异常检测规则、数据记录格式与共享边界。<strong>报告中若只报某个方法的最好一次结果、不给评估口径（全段还是剔除异常段），按不合格处理</strong>——本章至少有三节的结论会因为口径不同而反向，这是本章最重要的思政落点：口径不是技术细节，是科研诚信。</p>
+<hr />
+</section>
+<section id="ai-与仪器设备的深度融合" class="level2">
+<h2>16.1 AI 与仪器设备的深度融合</h2>
+<p>前面十五章讨论的都是「拿到数据以后怎么做」。本章把视线往前移一格：数据是怎么被采集出来的，模型能不能住在仪器里，测量结果又是怎样被送出去、存下来、共享出去的。这一转向有个直接后果——<strong>评价对象从模型的泛化误差，变成了整个测量系统的时间、空间与责任边界</strong>。</p>
+<section id="仪器硬件嵌入式-ai-芯片部署" class="level3">
+<h3>16.1.1 仪器硬件嵌入式 AI 芯片部署</h3>
+<blockquote>
+<p>师：把训练好的模型塞进一台光谱仪，最难的是什么？ 生：算力吧，仪器里的芯片跑不动大模型。 师：先别急着答。我们这台仪器的模型只有 8 个系数，跑一次要 8 次乘法。你觉得瓶颈会在哪？</p>
+</blockquote>
+<p><strong>嵌入式机器学习（embedded machine learning）</strong> 指在微控制器、FPGA 或仪器内置计算单元上直接完成推理，不把原始数据送到云端。面向资源极度受限设备的这一支通常称为 <strong>TinyML（tiny machine learning）</strong>，其综述明确把「低功耗、本地推理、数据不出设备」列为核心动机[1]。对分析化学而言，这一点比「算得快」更要紧：谱图往往牵涉未公开的样品信息，本地推理同时解决了带宽与数据外传两个问题。近年的光谱智能解析综述也把「模型与测量链路结合」列为方向之一[2]。</p>
+<p>但「把模型放进仪器」并不等于换一个更小的芯片。工程上要同时回答三个问题：模型占多少字节、量化之后精度损失多少、单次推理能不能在采样间隔内确定性地完成。本节用一个只有 8 个输入特征的岭回归模型把这三笔账算清楚。</p>
+<section id="量化为什么通常不毁掉线性模型" class="level4">
+<h4>（1）量化为什么通常不毁掉线性模型</h4>
+<p><strong>量化（quantization）</strong> 是把浮点权重换成低位宽整数表示。设权重向量为 <span class="math inline">\(\mathbf{w}\)</span>，取一个缩放因子 <span class="math inline">\(s=\max_i|w_i|/127\)</span>，则整数量 <span class="math inline">\(q_i=\mathrm{round}(w_i/s)\in[-127,127]\)</span>，推理时用 <span class="math inline">\(s\,q_i\)</span> 代替 <span class="math inline">\(w_i\)</span>。误差最多是 <span class="math inline">\(s/2\)</span>，只要权重之间量级不悬殊，<span class="math inline">\(s\)</span> 就不会被某一个大系数拉坏。</p>
+<p>配套脚本 <code>deploy_edge.py</code> 里的实现原样如下（偏置仍保留 float64，这点在正文里必须写清，否则字节数对不上）：</p>
+<pre class="python"><code>def quantize_weights(w):
+    &quot;&quot;&quot;权重量化为 int8，偏置保留 float64；返回反量化后的权重。&quot;&quot;&quot;
+    coef, bias = w[:-1], w[-1]
+    scale = float(np.max(np.abs(coef))) / 127.0
+    if scale &lt;= 0:
+        scale = 1e-12
+    q = np.clip(np.round(coef / scale), -127, 127).astype(np.int8)
+    return np.r_[q.astype(float) * scale, bias], len(q), 8</code></pre>
+<p><strong>示例 16-1</strong> 模型规模、量化与推理代价。</p>
+<pre><code>python ch16/deploy_edge.py</code></pre>
+<p>脚本用模拟数据流的前 500 点训练、后 700 点测试（<strong>时序划分，不打乱</strong>），特征由 <code>feat8()</code> 从谱上直接算出：两个吸收带的均值、全谱最大值、两端基线、右左斜率、全谱标准差、全谱积分、两带之比。扫描特征数 <span class="math inline">\(k=2,4,6,8\)</span>，结果如下。</p>
+<p><strong>表 16-1 模型规模 × 精度 × 存储（float64 权重 vs int8 权重，偏置 float64）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">\(k\)</span></th>
+<th>fp64 字节</th>
+<th>int8 字节</th>
+<th>RMSE(fp)</th>
+<th>RMSE(int8)</th>
+<th>最大绝对误差(fp)</th>
+<th>最大绝对误差(int8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>24</td>
+<td>10</td>
+<td>0.0967</td>
+<td>0.0966</td>
+<td>0.4650</td>
+<td>0.4647</td>
+</tr>
+<tr>
+<td>4</td>
+<td>40</td>
+<td>12</td>
+<td>0.0854</td>
+<td>0.0855</td>
+<td>0.4351</td>
+<td>0.4353</td>
+</tr>
+<tr>
+<td>6</td>
+<td>56</td>
+<td>14</td>
+<td>0.0854</td>
+<td>0.0853</td>
+<td>0.4359</td>
+<td>0.4353</td>
+</tr>
+<tr>
+<td>8</td>
+<td>72</td>
+<td>16</td>
+<td>0.0850</td>
+<td>0.0852</td>
+<td>0.4388</td>
+<td>0.4400</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：<span class="math inline">\(k\)</span> 从 2 增到 4，RMSE 由 0.0967 降到 0.0854；再加到 6、8 只降到 0.0854、0.0850，几乎不动。也就是说前四个特征（两个峰带、最大值、基线）已经把浓度信息说完了，后面四个是冗余。<strong>横读</strong>：同一行里 int8 与 fp64 的 RMSE 相差不超过 0.0002，<span class="math inline">\(k=8\)</span> 时甚至只有 0.0002；但最大绝对误差从 0.4388 升到 0.4400。量化不毁掉平均表现，却会轻轻推坏尾部样本——这正是「只报 RMSE 就够了」在教学上的反例。</p>
+<p>字节数一笔账很直白：fp64 存 <span class="math inline">\(k\)</span> 个系数加 1 个偏置要 <span class="math inline">\(8(k+1)\)</span> 字节，int8 存 <span class="math inline">\(k\)</span> 个系数加 1 个 float64 偏置要 <span class="math inline">\(k+8\)</span> 字节，<span class="math inline">\(k=8\)</span> 时从 72 字节降到 16 字节。这个数字小到有点滑稽，却说明了一件事：<strong>在仪器端，模型本体几乎不占内存，真正占地方的是运行时缓冲、谱图数组和日志</strong>。</p>
+</section>
+<section id="延迟到底由什么决定" class="level4">
+<h4>（2）延迟到底由什么决定</h4>
+<p><strong>表 16-2 8 特征 fp64 单次推理耗时（本机实测，5 轮各 20000 次取中位数）</strong></p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次推理（µs）</td>
+<td>2.976</td>
+<td>2.644</td>
+<td>3.415</td>
+<td>2.772</td>
+<td>3.199</td>
+<td>2.976</td>
+</tr>
+</tbody>
+</table>
+<p>8 次乘加在现代处理器上是纳秒量级的事，实测 2.976 µs 里绝大部分是 Python 的解释与函数调用开销。因此「换更快的芯片」对这类模型没有意义，工程上该关心的是<strong>确定性</strong>：同一个输入每次是否给出同一结果、最坏情况会不会被日志写入或垃圾回收卡住。采样间隔 1 s 的情况下，2.976 µs 连百万分之三都不到。</p>
+<figure>
+<img src="插图/第16章/图16-1%20量化前后的误差与参数字节数.png" alt="图16-1 量化前后的误差与参数字节数" />
+<figcaption aria-hidden="true">图16-1 量化前后的误差与参数字节数</figcaption>
+</figure>
+<p><strong>图 16-1</strong> 把两笔账画在一起：(a) 横轴是特征数 <span class="math inline">\(k\)</span>，纵轴是测试 RMSE，蓝色实线为 float64 权重、红色虚线为 int8 权重，两条线几乎重合，且都在 <span class="math inline">\(k=4\)</span> 之后走平；(b) 横轴同为 <span class="math inline">\(k\)</span>，纵轴是参数字节数，蓝柱为 fp64、红柱为 int8，随 <span class="math inline">\(k\)</span> 线性增长但红柱始终只有蓝柱的约 1/4。</p>
+<p><strong>课堂练习 16-1</strong> 基础：把 <code>quantize_weights()</code> 的分母 127 改成 15（相当于 int4），重跑脚本，记录 <span class="math inline">\(k=8\)</span> 的 RMSE 与最大绝对误差，解释为什么先坏的是尾部而不是平均。提高：给 feat8 增加一个与浓度无关、但量级大 100 倍的特征，观察量化前后 RMSE 的差是否变大，并用 <span class="math inline">\(s=\max_i|w_i|/127\)</span> 解释。思考：如果改成「每个特征各用一个缩放因子」（逐通道量化），本题的结论会怎么变？</p>
+<p><strong>本节小结</strong> 嵌入式部署的约束不是乘加次数，而是内存、确定性与数据边界。int8 量化把 72 字节压到 16 字节、RMSE 只动 0.0002，代价体现在最大绝对误差上；特征数从 4 增到 8 几乎没有收益。下一节把模型留在这台仪器里继续跑，看它能不能自己跟上标定漂移。</p>
+</section>
+</section>
+<section id="仪器实时采集数据在线建模" class="level3">
+<h3>16.1.2 仪器实时采集数据在线建模</h3>
+<blockquote>
+<p>师：光源慢慢老化，灵敏度掉了 15%，模型该怎么办？ 生：重新标定，再训一次。 师：那两次标定之间的 600 个点怎么办？还有，重训要留着多少条历史谱？</p>
+</blockquote>
+<p><strong>在线学习（online learning）</strong> 指样本逐个到达、模型逐个更新，不保存完整训练集。它与第 4 章的批量训练不是「快慢之别」，而是评价对象变了：批量模型看测试集 RMSE，在线模型还要看<strong>跟上漂移的速度</strong>和<strong>常驻内存</strong>。数据分布随时间变化的现象称为 <strong>概念漂移（concept drift）</strong>，其综述给出的经典框架是「检测—理解—适应」三段式[3]，后续综述进一步归纳了漂移下的学习与再训练策略[4]。仪器场景里的漂移通常不是分布突然换了，而是光源老化、流通池污染、环境温度这类缓慢变化。</p>
+<p>本节用 <strong>递推最小二乘（recursive least squares, RLS）</strong> 做增量更新。设特征向量 <span class="math inline">\(\mathbf{x}_t\)</span>、标签 <span class="math inline">\(y_t\)</span>、权重 <span class="math inline">\(\mathbf{w}\)</span> 与协方差矩阵 <span class="math inline">\(P\)</span>，带遗忘因子 <span class="math inline">\(\lambda\in(0,1]\)</span> 的更新为：</p>
+<p><span class="math display">\[
+\mathbf{k}_t=\frac{P\mathbf{x}_t}{\lambda+\mathbf{x}_t^{\top}P\mathbf{x}_t},\quad
+\mathbf{w}\leftarrow\mathbf{w}+\mathbf{k}_t\left(y_t-\mathbf{w}^{\top}\mathbf{x}_t\right),\quad
+P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
+\]</span></p>
+<p><span class="math inline">\(\lambda\)</span> 越小，旧数据被忘得越快，跟得上漂移，也越容易被噪声牵着走。图 16-2 的滚动误差由脚本里这个函数算出，窗口取 50 个点：</p>
+<figure>
+<img src="插图/第16章/图16-2%20四种在线更新策略的滚动%20RMSE.png" alt="图16-2 四种在线更新策略的滚动 RMSE" />
+<figcaption aria-hidden="true">图16-2 四种在线更新策略的滚动 RMSE</figcaption>
+</figure>
+<pre class="python"><code>def rolling_rmse(y, p, win=50):
+    out = np.full(len(y), np.nan)
+    for i in range(win - 1, len(y)):
+        out[i] = np.sqrt(np.mean((y[i - win + 1:i + 1] - p[i - win + 1:i + 1]) ** 2))
+    return out</code></pre>
+<p><strong>示例 16-2</strong> 四种更新策略在同一条漂移流上的对照。</p>
+<pre><code>python ch16/online_learning.py</code></pre>
+<p>模拟器在 <span class="math inline">\(t\ge600\)</span> s 把灵敏度整体乘 0.85（人为设定，不是实测老化曲线）。四种策略并行跑同一条流：静态模型不更新、RLS(<span class="math inline">\(\lambda=0.99\)</span>)、RLS(<span class="math inline">\(\lambda=0.999\)</span>)、每 100 点用最近 200 点全量重训。所有策略都在<strong>预测之后才拿到当前标签</strong>，不存在用未来数据预测过去。</p>
+<p><strong>表 16-3 四种策略 · 全段 RMSE（漂移前 200–599 s / 漂移后 600–1199 s）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>漂移前</th>
+<th>漂移后</th>
+<th>全程</th>
+<th>最大绝对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static</td>
+<td>0.1276</td>
+<td>0.0996</td>
+<td>0.1117</td>
+<td>0.4965</td>
+</tr>
+<tr>
+<td>rls_0.99</td>
+<td>0.0626</td>
+<td>0.0338</td>
+<td>0.0475</td>
+<td>0.4161</td>
+</tr>
+<tr>
+<td>rls_0.999</td>
+<td>0.0772</td>
+<td>0.0601</td>
+<td>0.0675</td>
+<td>0.4191</td>
+</tr>
+<tr>
+<td>batch100</td>
+<td>0.1159</td>
+<td>0.0476</td>
+<td>0.0820</td>
+<td>0.4339</td>
+</tr>
+</tbody>
+</table>
+<p>这张表第一眼会让人写错结论：静态模型漂移<strong>前</strong> 0.1276 反而高于漂移<strong>后</strong> 0.0996，看上去「漂移让模型变好了」。这是把不同误差来源混进同一列里读的典型错误——<strong>几列数字并排时，先确认每一列在算什么</strong>。本章的数据流注入了 6 段仪器异常（尖峰、基线跳变、断流、灯老化、基线漂移），其中 3 段落在漂移前、3 段落在漂移后，且强度不同；尖峰与断流让读数整体偏离，误差被这些异常主导，掩盖了灵敏度变化。照着预期写「静态模型在漂移后崩溃」就是一句没有数据支撑的话。</p>
+<p>正确的做法是把口径写清楚：评价「模型能否跟上标定漂移」，应当在<strong>没有仪器故障的正常段</strong>上算。</p>
+<p><strong>表 16-4 四种策略 · 剔除 6 段注入异常后（保留两段正常工艺阶跃）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>漂移前</th>
+<th>漂移后</th>
+<th>全程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static</td>
+<td>0.0139</td>
+<td>0.0894</td>
+<td>0.0696</td>
+</tr>
+<tr>
+<td>rls_0.99</td>
+<td>0.0359</td>
+<td>0.0302</td>
+<td>0.0326</td>
+</tr>
+<tr>
+<td>rls_0.999</td>
+<td>0.0302</td>
+<td>0.0574</td>
+<td>0.0483</td>
+</tr>
+<tr>
+<td>batch100</td>
+<td>0.0100</td>
+<td>0.0443</td>
+<td>0.0347</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：静态模型从 0.0139 跳到 0.0894，约 6.4 倍，漂移的代价在这里才显形；RLS(<span class="math inline">\(\lambda=0.99\)</span>) 从 0.0359 到 0.0302，几乎不受影响。<strong>横读</strong>：漂移前最好的是周期重训 0.0100，最差的是 RLS(<span class="math inline">\(\lambda=0.99\)</span>) 0.0359；漂移后完全反过来，RLS(<span class="math inline">\(\lambda=0.99\)</span>) 0.0302 最好，静态 0.0894 最差。遗忘因子不是越大越好也不是越小越好——<span class="math inline">\(\lambda=0.99\)</span> 跟得快，却在平稳段被噪声带着走（0.0359 差于 <span class="math inline">\(\lambda=0.999\)</span> 的 0.0302）；<span class="math inline">\(\lambda=0.999\)</span> 平稳段稳，漂移后 0.0574 却跟不上。</p>
+<p><strong>表 16-5 常驻内存与更新耗时</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>常驻浮点数个数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static</td>
+<td>4</td>
+<td>只存权重</td>
+</tr>
+<tr>
+<td>rls_0.99 / 0.999</td>
+<td>20</td>
+<td>权重 4 + 协方差矩阵 4×4</td>
+</tr>
+<tr>
+<td>batch100</td>
+<td>804</td>
+<td>权重 4 + 最近 200 条 × 4 特征</td>
+</tr>
+</tbody>
+</table>
+<p>脚本留档里，1000 个点的全部更新（四种策略合计）共 48.63 ms，平均 48.63 µs/点，属于本机实测值。周期重训不常驻原始谱，但要留 200 条窗口，内存是 RLS 的 40 倍，且漂移发生后最多滞后 100 个点才重训一次。</p>
+<p><strong>图 16-2</strong> 画的是四种策略的滚动窗口 RMSE（窗口 50）：横轴时间点 200～1200（1 s 一点），纵轴 RMSE（上限 0.30），黑色竖虚线标在 600 s 的灵敏度下降处。多条曲线在虚线附近同时出现尖峰，其中蓝线（static）最高、触及纵轴上界；此后蓝线长期高于其余三条，红线（rls_0.99）与绿线（rls_0.999）回落到较低水平，紫线（batch100）呈周期性台阶。400 s 与 800 s 附近的突起对应注入的仪器异常与工艺阶跃。<strong>这张图画的是全段滚动误差（含异常段）</strong>，与表 16-4 剔除异常后的数值不是同一口径，不能直接对读。</p>
+<p><strong>课堂练习 16-2</strong> 基础：把 <code>drift_gain</code> 从 0.85 改成 1.0（不漂移），重跑，判断此时 RLS 是否还有优势，并解释原因。提高：把 <span class="math inline">\(\lambda\)</span> 扫到 0.95 与 0.9999，分别记下平稳段与漂移段 RMSE，画出「跟得快」与「跟得稳」的取舍曲线。思考：如果异常段不是仪器故障、而是工艺上真实存在的样品变化，把它们剔除再评估是否反而失真？这个口径该由谁定？</p>
+<p><strong>本节小结</strong> 在线建模的价值在于「两次标定之间也能用」。但它带来一个新的诚信问题：同一组数据，全段口径与剔除异常段口径会给出方向相反的结论。报告时必须写明在哪个集合上算、异常段如何定义。下一节把这条流接成完整终端，看看时间花在谁身上。</p>
+</section>
+<section id="软硬件一体化智能分析终端" class="level3">
+<h3>16.1.3 软硬件一体化智能分析终端</h3>
+<blockquote>
+<p>师：一条谱从被采集到给出结论，要经过五步。哪一步最慢？ 生：推理吧，模型最复杂。 师：这一节的模型只有 8 次乘法。我们实测一下。</p>
+</blockquote>
+<p><strong>软硬件一体化智能分析终端</strong> 指采集、预处理、推理、判决、上传都在同一台设备内协同完成，人只面对最终结论。把这条链路拆开计时，是过程分析技术（Process Analytical Technology, PAT）的基本功。FDA 在 2004 年的 PAT 指导文件里把 PAT 定义为「对关键质量与性能属性做及时测量，并据此设计、分析、控制制造过程」的系统[5]；请注意它强调的是 <em>timely</em>——<strong>及时</strong>，不是「尽可能快」。后续综述把从过程分析化学到 PAT 的在线多元分辨方法做了系统梳理[6]。若一个结果算得再准、但落在控制窗口之后，对工艺就没有意义。</p>
+<p>因此本节不问「模型多快」，而问「端到端延迟由谁贡献」。</p>
+<section id="五阶段流水线与两种实现" class="level4">
+<h4>（1）五阶段流水线与两种实现</h4>
+<p>脚本 <code>pipeline_latency.py</code> 定义五个阶段：采集读出（把 ADC 数据变成数组）、预处理（<code>feat8()</code> 算 8 个特征）、推理（8 次乘加）、判决（与阈值 0.75 比较）、上传（序列化并写出结果）。两种实现的差别只有一处：<strong>朴素实现把每个阶段的中间结果落盘再读回</strong>，内存流水线则让中间结果留在内存，只有最终结果写盘。计时函数原样如下，<code>memory_mode=False</code> 即朴素实现：</p>
+<pre class="python"><code>def run_once(specs, w, tmpdir, memory_mode):
+    &quot;&quot;&quot;返回本轮每个阶段的累计毫秒数。&quot;&quot;&quot;
+    acc = np.zeros(len(STAGES))
+    for i, spec in enumerate(specs):
+        t0 = time.perf_counter()
+        x = spec.copy()
+        acc[0] += (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        if not memory_mode:
+            np.save(os.path.join(tmpdir, &quot;s0.npy&quot;), x)
+            x = np.load(os.path.join(tmpdir, &quot;s0.npy&quot;))
+        f = C.feat8(x[None, :])[0]
+        acc[1] += (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        if not memory_mode:
+            np.save(os.path.join(tmpdir, &quot;s1.npy&quot;), f)
+            f = np.load(os.path.join(tmpdir, &quot;s1.npy&quot;))
+        v = float(np.dot(w[:-1], f) + w[-1])
+        acc[2] += (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        if not memory_mode:
+            with open(os.path.join(tmpdir, &quot;s2.json&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;) as fh:
+                json.dump({&quot;value&quot;: v}, fh)
+            with open(os.path.join(tmpdir, &quot;s2.json&quot;), encoding=&quot;utf-8&quot;) as fh:
+                v = json.load(fh)[&quot;value&quot;]
+        flag = bool(v &gt; 0.75)
+        acc[3] += (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        rec = {&quot;t&quot;: i, &quot;value&quot;: round(v, 6), &quot;alarm&quot;: flag,
+               &quot;instrument&quot;: &quot;SIM-UV-000&quot;}
+        payload = json.dumps(rec).encode(&quot;utf-8&quot;)
+        with open(os.path.join(tmpdir, &quot;out.json&quot;), &quot;wb&quot;) as fh:
+            fh.write(payload)
+        acc[4] += (time.perf_counter() - t0) * 1000
+    return acc / len(specs)</code></pre>
+<p><strong>示例 16-3</strong> 两种实现的逐阶段计时。</p>
+<pre><code>python ch16/pipeline_latency.py</code></pre>
+<p><strong>表 16-6 每阶段耗时（ms/条，200 条谱 × 3 轮取中位数）</strong></p>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>阶段</th>
+<th>耗时 (ms/条)</th>
+<th>占比 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐阶段落盘</td>
+<td>采集读出</td>
+<td>0.0112</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>逐阶段落盘</td>
+<td>预处理</td>
+<td>3.3823</td>
+<td>31.0</td>
+</tr>
+<tr>
+<td>逐阶段落盘</td>
+<td>推理</td>
+<td>3.0163</td>
+<td>27.6</td>
+</tr>
+<tr>
+<td>逐阶段落盘</td>
+<td>判决</td>
+<td>2.6457</td>
+<td>24.3</td>
+</tr>
+<tr>
+<td>逐阶段落盘</td>
+<td>上传</td>
+<td>1.8534</td>
+<td>17.0</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>采集读出</td>
+<td>0.0105</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>预处理</td>
+<td>0.4153</td>
+<td>15.5</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>推理</td>
+<td>0.0131</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>判决</td>
+<td>0.0013</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>上传</td>
+<td>2.2463</td>
+<td>83.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：同一实现里，朴素版的耗时被四个阶段的磁盘读写摊平了——预处理 3.3823 ms、推理 3.0163 ms、判决 2.6457 ms，三段几乎一样，因为每段真正的计算都微不足道，量级由一次 <code>np.save</code> + <code>np.load</code> 决定。内存版里，推理塌到 0.0131 ms（占 0.5%），判决 0.0013 ms，预处理 0.4153 ms，唯独上传还有 2.2463 ms，占了 83.6%。<strong>横读</strong>：把两行放到一起，推理从 3.0163 ms 降到 0.0131 ms，差 230 倍，但差的不是算力，是那次不必要的落盘。</p>
+<p><strong>表 16-7 端到端延迟与吞吐</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>实现</th>
+<th>总延迟 (ms)</th>
+<th>吞吐 (条/s)</th>
+<th>占 1 s 采样间隔 (%)</th>
+<th>加设定 RTT 40 ms 后 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐阶段落盘</td>
+<td>10.9089</td>
+<td>91.7</td>
+<td>1.09</td>
+<td>50.9089</td>
+</tr>
+<tr>
+<td>内存流水线</td>
+<td>2.6866</td>
+<td>372.2</td>
+<td>0.27</td>
+<td>42.6866</td>
+</tr>
+</tbody>
+</table>
+<p>表里最后一列的 40 ms 是本章<strong>设定的</strong>云端往返时延，用于估算，不是实测网络值。它比本地整条流水线（2.6866 ms）大一个数量级。这一列回答了开头的问题：把模型放进仪器，省下的主要不是算力，而是<strong>不必把每条谱送出去</strong>；上传那一步即使优化到极致，也仍然要把最终结果写出去。</p>
+<figure>
+<img src="插图/第16章/图16-3%20磁盘分级与内存流水线的耗时构成.png" alt="图16-3 磁盘分级与内存流水线的耗时构成" />
+<figcaption aria-hidden="true">图16-3 磁盘分级与内存流水线的耗时构成</figcaption>
+</figure>
+<p><strong>图 16-3</strong> 是一张图里的两根堆叠柱：横轴为 <code>stage-wise disk I/O</code> 与 <code>in-memory pipeline</code>，纵轴为 ms/样本，五段颜色分别代表 acquire、preprocess、infer、decide、upload。左柱五段几乎等厚、总高约 10.9；右柱是一根矮柱，顶部那一大块紫色（upload，2.25）占了大半，其余四段薄到只有标签可见。</p>
+</section>
+<section id="一体化到底一体了什么" class="level4">
+<h4>（2）「一体化」到底一体了什么</h4>
+<p>把上面三节的结论串起来：16.1.1 说明模型本体只占 16～72 字节、推理 2.976 µs；16.1.2 说明模型可以在线上更新而不必留历史谱；本节说明链路里真正贵的是 I/O 与上传。三件事合起来才构成「一体化」——<strong>不是把一台电脑塞进仪器，而是把状态、推理与判决收在同一个时钟域里</strong>，让输出延迟可预测。PAT 文件强调的及时性，本质上就是这种可预测性[5]。</p>
+<p>需要留一个边界条件：本节的上传只是把一条 96 字节量级的 JSON 写到本地临时目录，真实云端还要算认证、排队、重试与断网缓存；本章没有模拟这些，所以 40 ms 只能作为量级参照。同理，若把模型换成第 5 章的 CNN，推理阶段就不再免费，本节的结论需要重算。</p>
+<p><strong>课堂练习 16-3</strong> 基础：把 <code>memory_mode=True</code> 的分支改成「上传也不写盘」，重跑，记录总延迟与占比变化，说明为什么这个改动在真实系统里通常不允许。提高：把每阶段落盘改成用内存字典传递（不写文件），比较三种实现的延迟，判断「序列化」与「磁盘 I/O」各贡献多少。思考：若采样间隔从 1 s 缩到 10 ms，表 16-7 里哪一列最先报警？这时该优化哪一段？</p>
+<p><strong>本节小结</strong> 五阶段里最便宜的是推理，最贵的是中间结果落盘与最终上传。内存流水线把总延迟从 10.9089 ms 压到 2.6866 ms、吞吐从 91.7 提到 372.2 条/s；按设定的 40 ms RTT，云端链路本身就超过本地整条流水线。一体化省的是确定性，不是浮点运算。下一节从「数据怎么算」转到「数据怎么采」。</p>
+</section>
+</section>
+</section>
+<section id="ai-赋能化学测量数据获取" class="level2">
+<h2>16.2 AI 赋能化学测量数据获取</h2>
+<p>如果说 16.1 是在既有数据流上加智能，16.2 要改的是数据流本身：采多久、累加几次、扫哪些波长、低浓度信号怎么处理。这四个问题都属于<strong>测量设计</strong>，它们的共同点是「改一个参数，既改数据质量，也改测量代价」。</p>
+<section id="ai-自动优化仪器采集参数" class="level3">
+<h3>16.2.1 AI 自动优化仪器采集参数</h3>
+<blockquote>
+<p>师：想让谱更干净，把积分时间调长、多累加几次就行？ 生：对，反正平均能降噪。 师：那代价呢？噪声按平方根降，时间按几次方涨？</p>
+</blockquote>
+<p>设积分时间 <span class="math inline">\(t\)</span>（ms）、累加次数 <span class="math inline">\(n\)</span>，本章模拟器把单条谱噪声设为 <span class="math inline">\(\sigma=\sigma_0/\sqrt{(t/8)\,n}\)</span>（<span class="math inline">\(\sigma_0=0.020\)</span>），把单次采集耗时设为 <span class="math inline">\(n\,(t+1.5)\)</span> ms（1.5 ms 为读出开销，阵列检测器一次曝光读全 128 点）。于是有两条方向相反的曲线：<strong>噪声按 <span class="math inline">\(1/\sqrt{n}\)</span> 降，耗时按 <span class="math inline">\(n\)</span> 线性涨</strong>。任务可以写成带约束优化：在信噪比 <span class="math inline">\(\mathrm{SNR}\ge25\)</span> 的前提下最小化耗时。</p>
+<p>这类「每次评估都很贵、只能试几十次」的问题正是<strong>贝叶斯优化（Bayesian optimization）</strong> 的典型场景：用高斯过程给目标函数建代理模型，再用采集函数决定下一组参数[7]。自驱动实验室把这一思路推到极致——机器人按贝叶斯搜索的结果自主执行下一轮实验[8]。本节把尺度缩小到一台仪器的两个旋钮，让学生看清「优化算法有没有用」取决于什么。</p>
+<section id="先把响应面算出来" class="level4">
+<h4>（1）先把响应面算出来</h4>
+<p><strong>示例 16-4</strong> 40 组参数的响应面与三种搜索策略。</p>
+<pre><code>python ch16/acq_optim.py</code></pre>
+<p>脚本的 <code>evaluate()</code> 直接由模拟谱估计 SNR（残差用 11 点 Savitzky–Golay 平滑后相减得到），代码如下：</p>
+<pre class="python"><code>def evaluate(t_int, n_avg):
+    &quot;&quot;&quot;单组参数的一次测量：返回 (SNR, cost_ms)。&quot;&quot;&quot;
+    from scipy.signal import savgol_filter
+
+    s = C.make_stream(seed=7, n=80, t_int=t_int, n_avg=n_avg)
+    X = s[&quot;X&quot;]
+    wl = s[&quot;wl&quot;]
+    resid = X - savgol_filter(X, 11, 2, axis=1)
+    sigma_hat = float(resid.std())
+    band = (wl &gt;= 470) &amp; (wl &lt;= 502)
+    edge = (wl &lt;= 420) | (wl &gt;= 680)
+    signal = float(X[:, band].mean() - X[:, edge].mean())
+    return signal / sigma_hat, C.acquisition_cost_ms(t_int, n_avg)</code></pre>
+<p>40 组里满足 SNR≥25 的有 37 组。全枚举给出的参考最优是 <span class="math inline">\(t=6\)</span> ms、<span class="math inline">\(n=1\)</span>，耗时 7.500 ms，SNR 25.94。</p>
+<p><strong>表 16-8 可行组合（按耗时升序，前 8 组）</strong></p>
+<table>
+<thead>
+<tr>
+<th>积分时间 (ms)</th>
+<th>累加次数</th>
+<th>耗时 (ms)</th>
+<th>SNR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>7.5</td>
+<td>25.94</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>9.5</td>
+<td>29.91</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>11.0</td>
+<td>29.91</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>11.5</td>
+<td>33.40</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>13.5</td>
+<td>36.54</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>14.0</td>
+<td>29.91</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td>15.0</td>
+<td>36.54</td>
+</tr>
+<tr>
+<td>16</td>
+<td>1</td>
+<td>17.5</td>
+<td>42.09</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：SNR 随积分时间单调上升，但耗时也单调上升；最优点恰好贴在约束边界（25.94 只比 25 高一点）。<strong>横读</strong>：同样达到 SNR 29.91，<span class="math inline">\(t=8,n=1\)</span> 要 9.5 ms，<span class="math inline">\(t=4,n=2\)</span> 要 11.0 ms，<span class="math inline">\(t=2,n=4\)</span> 要 14.0 ms——同一个信噪比，多累加反而更慢。全表前 8 名里有 6 组是 <span class="math inline">\(n=1\)</span>。原因写在公式里：耗时对 <span class="math inline">\(n\)</span> 是线性的，噪声对 <span class="math inline">\(n\)</span> 只有平方根收益。这是<strong>本章设定下</strong>的结论，真实仪器存在读出噪声下限、强峰饱和、暗电流等约束时，<span class="math inline">\(n&gt;1\)</span> 可能变得必要，不能外推。</p>
+</section>
+<section id="搜索算法值不值那点建模开销" class="level4">
+<h4>（2）搜索算法值不值那点建模开销</h4>
+<p>脚本把「评估代价」模拟成查表次数：40 组响应预先算好，搜索算法每轮只准查看一组。随机搜索与 GP+期望改善（expected improvement, EI）各跑 20 个随机种子，记录预算 8/12/16 下找到的最优耗时相对参考最优的<strong>遗憾值（regret）</strong>。</p>
+<p><strong>表 16-9 搜索策略 × 评估预算（20 个随机种子）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>预算</th>
+<th>成功率</th>
+<th>平均最优耗时 (ms)</th>
+<th>平均遗憾 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random</td>
+<td>8</td>
+<td>1.00</td>
+<td>10.300</td>
+<td>2.800</td>
+</tr>
+<tr>
+<td>random</td>
+<td>12</td>
+<td>1.00</td>
+<td>9.525</td>
+<td>2.025</td>
+</tr>
+<tr>
+<td>random</td>
+<td>16</td>
+<td>1.00</td>
+<td>9.375</td>
+<td>1.875</td>
+</tr>
+<tr>
+<td>bayes_ei</td>
+<td>8</td>
+<td>1.00</td>
+<td>11.900</td>
+<td>4.400</td>
+</tr>
+<tr>
+<td>bayes_ei</td>
+<td>12</td>
+<td>1.00</td>
+<td>11.100</td>
+<td>3.600</td>
+</tr>
+<tr>
+<td>bayes_ei</td>
+<td>16</td>
+<td>1.00</td>
+<td>9.700</td>
+<td>2.200</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：两种策略的遗憾都随预算下降，说明「多试几组确实有用」。<strong>横读</strong>：三个预算下，EI 的遗憾值 4.4 / 3.6 / 2.2 ms 都高于随机的 2.8 / 2.025 / 1.875 ms；成功率一列恒为 1.00，完全没有区分度——因为 40 组里 37 组可行，随便抽 8 组几乎必然撞上一个可行解。这个结果值得写进教材，而不是换一组种子把它抹掉：<strong>在这么小、这么光滑、可行域占九成的响应面上，高斯过程建模的开销换不回收益</strong>。这不构成对贝叶斯优化的一般性否定；换到评估一次要几小时、可行域稀薄、参数维度更高的真实仪器上，结论会反过来。</p>
+<figure>
+<img src="插图/第16章/图16-4%20采集参数热力图与贝叶斯优化预算.png" alt="图16-4 采集参数热力图与贝叶斯优化预算" />
+<figcaption aria-hidden="true">图16-4 采集参数热力图与贝叶斯优化预算</figcaption>
+</figure>
+<p><strong>图 16-4</strong> 有两个面板：(a) 是 5 行（累加次数 1/2/4/8/16）× 8 列（积分时间 2…20 ms）的目标值热力图，颜色越亮表示「耗时 + 不可行惩罚」越大，红星落在横轴 6 ms、纵轴累加 1 次的那一格（最下一行第三列），白色小数字是 seed=0 那次贝叶斯优化前 16 次评估的先后顺序；(b) 横轴为预算 8/12/16、纵轴为 20 个种子的平均遗憾，蓝线（random）始终在红线（bayes_ei）下方，两线随预算增大缓慢靠拢。</p>
+<p><strong>课堂练习 16-4</strong> 基础：把 SNR 下限从 25 改成 40，重跑，看参考最优是否仍落在 <span class="math inline">\(n=1\)</span>，并数一数可行组合变成几组。提高：把 <code>T_INTS</code> 与 <code>N_AVGS</code> 各扩一倍，重跑 20 个种子，比较 EI 与随机的遗憾值是否反转，解释响应面变复杂后 GP 为什么可能占优。思考：本节把「评估代价」简化成查表次数；若真实仪器每评估一次还要冲洗流通池 2 min，实验设计要怎么改？</p>
+<p><strong>本节小结</strong> 采集参数优化的关键不是选哪个优化器，而是先把「质量—代价」写成可计算的约束式。本章设定下最优为 6 ms、累加 1 次、7.500 ms；贝叶斯优化在三个预算下都输给随机搜索，但这一结论严格依赖响应面的规模与可行域比例。报告搜索结果要给遗憾值与种子数，不能只展示运气最好的那一次。</p>
+</section>
+</section>
+<section id="自适应扫描减少测量耗时" class="level3">
+<h3>16.2.2 自适应扫描减少测量耗时</h3>
+<blockquote>
+<p>师：扫描式仪器每换一个波长都要等机械稳定。那一定要把 128 个点全扫一遍吗？ 生：少扫几个点，信息不就少了吗？ 师：信息少多少，是「点数」决定的，还是「选哪些点」决定的？这一节把两条曲线画出来。</p>
+</blockquote>
+<p><strong>压缩感知（compressed sensing）</strong> 说明：若信号在某个基下稀疏，可以用远少于奈奎斯特率的测量把它重建出来[9]。光谱往往满足这个前提——吸收带只有几个，且形状平滑。<strong>自适应采样（adaptive sampling）</strong> 则更进一步：不等测完再重建，而是让算法决定下一个测哪里。Ueno 等人用高斯过程建模 X 射线磁圆二色谱，按预测方差选下一个能量点，是这一思路在谱学里的直接案例[10]；同一组作者后续又给出「什么时候可以停止测量」的主动学习判据[11]。在拉曼成像里，压缩感知与空间稀疏采样已被用于单次采集的多焦点测量[12]。</p>
+<p>本节不重建整条谱，只问一个更朴素的问题：<strong>若最终目的是预测浓度，最少扫几个波长点够用？</strong> 扫描式单色仪的耗时按「每点积分 8 ms + 0.5 ms 机械切换」估算，因此扫 128 点要 1088 ms，扫 16 点只要 136 ms，与本模拟器 1 s 的采样间隔正好同量级。</p>
+<section id="两种选点方式" class="level4">
+<h4>（1）两种选点方式</h4>
+<p><code>adaptive_scan.py</code> 比较等间隔选点与信息量选点。后者在训练集上算每个波长与浓度的相关系数绝对值，取最大的 <span class="math inline">\(m\)</span> 个：</p>
+<pre class="python"><code>def select_indices(strategy, m, Xtr, ytr):
+    if strategy == &quot;uniform&quot;:
+        return np.linspace(0, Xtr.shape[1] - 1, m).astype(int)
+    corr = np.array([abs(np.corrcoef(Xtr[:, j], ytr)[0, 1])
+                     if np.std(Xtr[:, j]) &gt; 1e-12 else 0.0
+                     for j in range(Xtr.shape[1])])
+    return np.sort(np.argsort(-corr)[:m])</code></pre>
+<p>注意这段代码的教学含义：相关系数是<strong>在训练集上算的</strong>，测试集与漂移集都不参与选点，否则就是第 4 章讲过的选择泄漏。每种选点各训练一个岭回归，分别在正常测试集与「波长标定漂移 +6 nm」的测试集上评估。</p>
+<p><strong>示例 16-5</strong> 点数、选点策略与扫描耗时。</p>
+<pre><code>python ch16/adaptive_scan.py</code></pre>
+<p><strong>表 16-10 选点策略 × 点数（正常测试集 / 峰位漂移 +6 nm 测试集 RMSE）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>点数</th>
+<th>正常 RMSE</th>
+<th>漂移 RMSE</th>
+<th>扫描耗时 (ms)</th>
+<th>相对全谱加速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uniform</td>
+<td>8</td>
+<td>0.1496</td>
+<td>0.1625</td>
+<td>68.0</td>
+<td>16.0×</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td>16</td>
+<td>0.1054</td>
+<td>0.1266</td>
+<td>136.0</td>
+<td>8.0×</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td>32</td>
+<td>0.0930</td>
+<td>0.1045</td>
+<td>272.0</td>
+<td>4.0×</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td>64</td>
+<td>0.0851</td>
+<td>0.0949</td>
+<td>544.0</td>
+<td>2.0×</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td>128</td>
+<td>0.0849</td>
+<td>0.0927</td>
+<td>1088.0</td>
+<td>1.0×</td>
+</tr>
+<tr>
+<td>informative</td>
+<td>8</td>
+<td>0.1035</td>
+<td>0.1319</td>
+<td>68.0</td>
+<td>16.0×</td>
+</tr>
+<tr>
+<td>informative</td>
+<td>16</td>
+<td>0.1087</td>
+<td>0.1527</td>
+<td>136.0</td>
+<td>8.0×</td>
+</tr>
+<tr>
+<td>informative</td>
+<td>32</td>
+<td>0.1005</td>
+<td>0.1394</td>
+<td>272.0</td>
+<td>4.0×</td>
+</tr>
+<tr>
+<td>informative</td>
+<td>64</td>
+<td>0.0869</td>
+<td>0.0991</td>
+<td>544.0</td>
+<td>2.0×</td>
+</tr>
+<tr>
+<td>informative</td>
+<td>128</td>
+<td>0.0849</td>
+<td>0.0927</td>
+<td>1088.0</td>
+<td>1.0×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：等间隔选点的正常 RMSE 从 0.1496 一路降到 0.0849，但 64 点（0.0851）与 128 点（0.0849）只差 0.0002——<strong>一半的扫描时间几乎买不到精度</strong>。<strong>横读</strong>：<span class="math inline">\(m=8\)</span> 时信息量选点 0.1035 明显优于等间隔 0.1496；<span class="math inline">\(m=16\)</span> 时却反过来（0.1087 对 0.1054）。这不是随机波动：按相关度排序会把点挤在两个峰顶附近，相邻波长高度相关，加一个点未必加一分信息。</p>
+<p>再看漂移那一列。<span class="math inline">\(m=16\)</span> 时信息量选点从 0.1087 升到 0.1527（+0.0440），等间隔只从 0.1054 升到 0.1266（+0.0212）。<strong>选点越贴峰，越缺少冗余来吸收波长标定漂移</strong>——等间隔的点散布在全谱，峰移走之后仍有基线点与肩部点可用；全挤在峰顶的选点则一起失效。这与 16.2.3 会出现的另一个「先验依赖」直觉正好相反，两节可以对读。</p>
+</section>
+<section id="工作点怎么选" class="level4">
+<h4>（2）工作点怎么选</h4>
+<figure>
+<img src="插图/第16章/图16-5%20等间隔采样与信息量选点的误差.png" alt="图16-5 等间隔采样与信息量选点的误差" />
+<figcaption aria-hidden="true">图16-5 等间隔采样与信息量选点的误差</figcaption>
+</figure>
+<p><strong>图 16-5</strong> 有两面板：(a) 横轴为采样点数 8/16/32/64/128，纵轴为测试 RMSE，蓝色实线/淡蓝线是等间隔在正常/漂移集，红色虚线/淡红线是信息量选点在正常/漂移集；四条线在最右侧 128 点处汇合到 0.0849 与 0.0927；(b) 横轴为波长 400–700 nm、纵轴为吸光度，黑线是训练集平均谱（两个吸收峰在 486 nm 与 612 nm 附近），16 个蓝色散点均匀铺满横轴，16 个红色散点几乎全部堆在两个峰顶。</p>
+<p>如果工艺允许 544 ms 的扫描时间，等间隔 64 点是比信息量 16 点更稳的选择：前者正常 0.0851、漂移 0.0949；后者正常 0.1087、漂移 0.1527。如果只剩 68 ms，信息量 8 点（0.1035）则明显优于等间隔 8 点（0.1496）。<strong>结论不是一个「最优点数」，而是一条随预算与漂移风险变化的曲线</strong>；把曲线画出来再选工作点，比默认扫全谱合理得多。</p>
+<p><strong>课堂练习 16-5</strong> 基础：把峰位漂移从 +6 nm 改成 +2 nm 与 +12 nm，重跑，记录两种策略在 <span class="math inline">\(m=16\)</span> 的 RMSE 差如何变化。提高：把选点准则换成「相邻波长相关度惩罚」（先取相关度最高的点，再排除与已选点相关度 &gt;0.95 的波长），看能否同时拿到少点数与抗漂移。思考：本节用「能否预测浓度」评价选点，若任务换成「能否分辨两个重叠峰」，选点准则该改成什么？</p>
+<p><strong>本节小结</strong> 扫描耗时与点数成正比，精度却不是线性改善。本章数据下 64 点与全谱几乎等价而省一半时间；信息量选点在 8 点时占优、16 点时反而更差，且对波长漂移更敏感。选点准则必须与任务和仪器稳定性一起评估，不能只看训练集上的相关度。</p>
+</section>
+</section>
+<section id="微弱信号-ai-增强提升检出限" class="level3">
+<h3>16.2.3 微弱信号 AI 增强提升检出限</h3>
+<blockquote>
+<p>师：把谱平滑得干干净净，检出限是不是就低了？ 生：噪声小了，当然低。 师：别忘了检出限是个分式。分子小了，分母也可能跟着变。</p>
+</blockquote>
+<p><strong>检出限（limit of detection, LOD）</strong> 的权威定义来自 IUPAC 1995 年建议：在给定置信水平下能被检出的最小量或最小浓度，常用形式为 <span class="math inline">\(\mathrm{LOD}=k\sigma/S\)</span>，其中 <span class="math inline">\(\sigma\)</span> 是空白响应的标准差、<span class="math inline">\(S\)</span> 是校准直线斜率、<span class="math inline">\(k\)</span> 常取 3；定量限 <span class="math inline">\(\mathrm{LOQ}=10\sigma/S\)</span>[13]。药监领域的 ICH Q2(R2) 指导原则同样把检出限与定量限列为方法验证的基本指标，并扩展了对多变量/光谱类方法的考虑[14]。本节所有 LOD/LOQ 都按这一定义算，<strong>不采用「看起来比噪声高」这类目测判据</strong>。</p>
+<p>作为对照，还要引入两类常被称作「信号增强」的处理：<strong>Savitzky–Golay 平滑（SG 平滑）</strong>，用局部多项式最小二乘拟合实现平滑与求导，是 1964 年的经典方法[15]；以及<strong>匹配滤波（matched filter）</strong>，把整条谱投影到已知峰形上，在高斯白噪声假设下是最优线性估计。三者加上累加平均，凑成本节的五种处理。</p>
+<section id="分子分母一起看" class="level4">
+<h4>（1）分子分母一起看</h4>
+<p><strong>示例 16-6</strong> 五种信号处理的检出限。</p>
+<pre><code>python ch16/weak_signal.py</code></pre>
+<p>模拟器生成 16 个浓度 × 64 次重复的校准系列（浓度 0～0.30，单位任意，噪声标准差 0.020）。每种处理各自拟合校准直线、各自用空白样本算 <span class="math inline">\(\sigma_{\text{blank}}\)</span>。五种处理的响应量由同一个函数给出，原样如下（<code>matched</code> 分支即匹配滤波）：</p>
+<pre class="python"><code>def signal_of(spec, wl, shape, method):
+    &quot;&quot;&quot;单条谱（或已平均的谱）的响应量。&quot;&quot;&quot;
+    band = (wl &gt;= 470) &amp; (wl &lt;= 502)
+    edge = (wl &lt;= 420) | (wl &gt;= 680)
+    if method in (&quot;raw&quot;, &quot;avg4&quot;, &quot;avg16&quot;):
+        return float(spec[band].mean() - spec[edge].mean())
+    if method == &quot;savgol&quot;:
+        sm = savgol_filter(spec, 11, 2)
+        return float(sm[band].mean() - sm[edge].mean())
+    if method == &quot;matched&quot;:
+        base = np.linspace(spec[:8].mean(), spec[-8:].mean(), spec.size)
+        return float(np.dot(spec - base, shape) / np.dot(shape, shape))
+    raise ValueError(method)</code></pre>
+<p><strong>表 16-11 五种信号处理的检出限（LOD = 3σ/S，LOQ = 10σ/S）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>方法</th>
+<th><span class="math inline">\(\sigma_{\text{blank}}\)</span></th>
+<th>斜率 <span class="math inline">\(S\)</span></th>
+<th>LOD</th>
+<th>LOQ</th>
+<th>单次耗时 (ms)</th>
+<th>5 nm 漂移偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw（单次）</td>
+<td>0.00734</td>
+<td>0.7526</td>
+<td>0.0292</td>
+<td>0.0975</td>
+<td>9.5</td>
+<td>−0.0068</td>
+</tr>
+<tr>
+<td>avg4（累加 4 次）</td>
+<td>0.00363</td>
+<td>0.7526</td>
+<td>0.0145</td>
+<td>0.0482</td>
+<td>38.0</td>
+<td>−0.0068</td>
+</tr>
+<tr>
+<td>avg16（累加 16 次）</td>
+<td>0.00130</td>
+<td>0.7526</td>
+<td>0.0052</td>
+<td>0.0173</td>
+<td>152.0</td>
+<td>−0.0068</td>
+</tr>
+<tr>
+<td>savgol（SG 平滑）</td>
+<td>0.00747</td>
+<td>0.7507</td>
+<td>0.0299</td>
+<td>0.0995</td>
+<td>9.5</td>
+<td>−0.0067</td>
+</tr>
+<tr>
+<td>matched（匹配滤波）</td>
+<td>0.01089</td>
+<td>0.9930</td>
+<td>0.0329</td>
+<td>0.1096</td>
+<td>9.5</td>
+<td>−0.0061</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：只有累加平均让 LOD 稳定下降——4 次 0.0145（2.01 倍）、16 次 0.0052（5.62 倍），<span class="math inline">\(\sigma\)</span> 按 <span class="math inline">\(\sqrt{n}\)</span> 下降而斜率 <span class="math inline">\(S\)</span> 保持 0.7526 不变。<strong>横读</strong>：SG 平滑的 LOD 0.0299、匹配滤波 0.0329，<strong>都比单次测量 0.0292 更差</strong>。这一行最值得停下来讲：匹配滤波把斜率从 0.7526 抬到 0.9930（更接近「单位浓度产生单位响应」的真实设定），却因为用谱两端 8 个点估计基线，把这 8 个点的噪声也带进了估计，<span class="math inline">\(\sigma_{\text{blank}}\)</span> 从 0.00734 涨到 0.01089。分子涨得比分母快，LOD 反而恶化。</p>
+<p>换句话说，<strong>「AI 增强提升检出限」这个标题在本章实验里只被累加平均支持，而且它是拿测量时间换的</strong>：9.5 ms → 38 ms → 152 ms。平滑可以让谱图看起来更干净，但干净不等于能检出更低的浓度。把「视觉上噪声变小」当成 LOD 下降的证据，是实验报告里很常见、也很容易造成实际损失的一类错误。</p>
+</section>
+<section id="峰位漂移又一个被推翻的直觉" class="level4">
+<h4>（2）峰位漂移：又一个被推翻的直觉</h4>
+<p><strong>表 16-12 峰位漂移后的浓度估计平均偏差（负值表示低估，单位 a.u.）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>+5 nm</th>
+<th>+10 nm</th>
+<th>+20 nm</th>
+<th>+30 nm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw / avg4 / avg16</td>
+<td>−0.0068</td>
+<td>−0.0249</td>
+<td>−0.0810</td>
+<td>−0.1295</td>
+</tr>
+<tr>
+<td>savgol</td>
+<td>−0.0067</td>
+<td>−0.0247</td>
+<td>−0.0805</td>
+<td>−0.1290</td>
+</tr>
+<tr>
+<td>matched</td>
+<td>−0.0061</td>
+<td>−0.0204</td>
+<td>−0.0641</td>
+<td>−0.1066</td>
+</tr>
+</tbody>
+</table>
+<p>直觉上，匹配滤波依赖已知峰形先验，理应最怕峰位漂移；窄带积分只看 470–502 nm 一段，似乎也不遑多让。实测却相反：漂移 30 nm 时匹配滤波偏差 −0.1066，窄带积分 −0.1295，前者更稳。原因是<strong>匹配滤波用了全谱投影</strong>，峰平移之后仍有大部分重叠；窄带法把移出窗口的信号直接丢了。鲁棒性取决于「用了多少谱」，不是「用了多少先验」。表中 30 nm 是刻意放大的漂移，用来暴露方法差异，不代表真实仪器常见的波长漂移量。</p>
+<figure>
+<img src="插图/第16章/图16-6%20五种校准方式的检出限.png" alt="图16-6 五种校准方式的检出限" />
+<figcaption aria-hidden="true">图16-6 五种校准方式的检出限</figcaption>
+</figure>
+<p><strong>图 16-6</strong> 的 (a) 面板把五条校准直线画在一起：横轴浓度 0～0.30、纵轴响应，每种方法一条彩色直线配同色散点，各自的 LOD 用同色点线标出，avg16 的点线最靠左（0.0052）、matched 最靠右（0.0329）；(b) 面板是双轴图，左侧蓝柱为 <span class="math inline">\(\sigma_{\text{blank}}\)</span>、绿柱为斜率 <span class="math inline">\(S\)</span>，右侧红线为 LOD；<span class="math inline">\(\sigma_{\text{blank}}\)</span> 只有 10⁻² 量级，蓝柱在 0～1 的左轴下几乎贴着横轴，绿柱里 matched 的 0.993 明显最高，LOD 红线也在 matched 处达到最大。</p>
+<p><strong>课堂练习 16-6</strong> 基础：把 <code>matched</code> 的基线估计窗口从两端各 8 点改成各 24 点，重跑，记录 <span class="math inline">\(\sigma_{\text{blank}}\)</span> 与 LOD，验证「分子」是否能压下去。提高：给校准系列加入 5% 的随机尖峰，比较累加平均与中值滤波的 LOD，解释非高斯噪声下 <span class="math inline">\(\sqrt{n}\)</span> 规律是否还成立。思考：某厂商宣传「AI 去噪把检出限降低 10 倍」却只给出处理前后的谱图，你会要求对方补交哪三样东西才能核查？（提示：空白重复数、校准斜率、测量耗时。）</p>
+<p><strong>本节小结</strong> LOD 是分式，降噪必须同时交代 <span class="math inline">\(\sigma\)</span> 与 <span class="math inline">\(S\)</span>。本章只有累加平均稳定降低 LOD，代价是耗时线性增长；SG 平滑与匹配滤波的 LOD 分别为 0.0299、0.0329，都不如单次 0.0292。匹配滤波在峰位漂移下反而比窄带积分更稳，因为它用全谱而非一个窗口。这一节也是本章的思政落点：把「增强」当营销词、只展示好看的谱图而不报告空白重复数与校准斜率，会直接把检测责任转嫁给下游使用者。</p>
+</section>
+</section>
+</section>
+<section id="从离线到在线智能分析系统" class="level2">
+<h2>16.3 从离线到在线：智能分析系统</h2>
+<p>16.1 与 16.2 都在讨论「一条谱」。从本节起，讨论对象变成「一条不停流动的谱」：数据会迟到、会乱序，工艺会阶跃，异常会混在正常变化里，而系统必须在工艺允许的时间内给出判断。化学计量学里关于校正模型维护与模型传递的讨论，正是这一转向的理论前身[16]。</p>
+<section id="在线实时监测数据处理流水线" class="level3">
+<h3>16.3.1 在线实时监测数据处理流水线</h3>
+<blockquote>
+<p>师：数据一到就处理，有什么问题？ 生：网络偶尔抖动，晚几秒到，影响不大吧。 师：如果流程按「每 16 个点出一次报告」组织，一个迟到的旧样本会被算进哪一批？</p>
+</blockquote>
+<p><strong>事件时间（event time）</strong> 是样本被采集的时刻，<strong>处理时间（processing time）</strong> 是系统看到它的时刻。离线批处理里两者相等；在线系统里它们会分叉。若不区分，迟到的旧样本会被塞进当前窗口，形成一条并不存在的趋势。<strong>水位线（watermark）</strong> 是对「最晚还要等多久」的承诺：等到某一时刻，系统认定此前的数据已经齐了，才输出该窗口的结果。等待时间 <span class="math inline">\(L\)</span> 是延迟，换来的是窗口归属的正确性。</p>
+<p>本节用非重叠批次（tumbling window）把这件事量化。模拟流里有 5% 的样本被设定为迟到 1～5 个采样间隔；策略 A 按到达顺序每 <span class="math inline">\(w\)</span> 个事件切一批，策略 B 按逻辑批次收集、最多等 <span class="math inline">\(L=3\)</span> 个点。</p>
+<p><strong>示例 16-7</strong> 迟到数据、水位线与窗口宽度。</p>
+<pre><code>python ch16/stream_pipeline.py</code></pre>
+<p>脚本的 <code>evaluate()</code> 把两种策略并排算出来，原样如下：</p>
+<pre class="python"><code>def evaluate(s, w):
+    n = len(s[&quot;y&quot;])
+    g = C.rng(5)
+    delay = g.choice(LATENESS, size=n, p=P_LATE)
+    arrival = np.arange(n) + delay
+    resp, y = response(s), s[&quot;y&quot;]
+    B = n // w
+    truth = np.array([y[b * w:(b + 1) * w].mean() for b in range(B)])
+
+    # 策略 A：按到达顺序切块
+    order = np.argsort(arrival, kind=&quot;stable&quot;)[:B * w]
+    chunks = [order[i:i + w] for i in range(0, B * w, w)]
+    est_a = np.array([resp[idx].mean() for idx in chunks])
+    wrong = sum(int(i // w != b) for b, idx in enumerate(chunks) for i in idx)
+
+    # 策略 B：按逻辑批次 + 水位线
+    est_b, missing = [], 0
+    for b in range(B):
+        lo, hi = b * w, (b + 1) * w
+        ok = [i for i in range(lo, hi) if arrival[i] &lt;= hi - 1 + L]
+        est_b.append(float(resp[ok].mean()) if ok else float(truth[b]))
+        missing += w - len(ok)
+    est_b = np.array(est_b)
+    return {&quot;w&quot;: w, &quot;B&quot;: B, &quot;truth&quot;: truth, &quot;A&quot;: est_a, &quot;B&quot;: est_b,
+            &quot;wrong&quot;: wrong, &quot;missing&quot;: missing, &quot;arrival&quot;: arrival,
+            &quot;delay&quot;: delay, &quot;resp&quot;: resp}</code></pre>
+<p><strong>表 16-13 w = 16 的两种流水线（RMSE 对批次真值）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>RMSE</th>
+<th>错批样本数</th>
+<th>丢失样本数</th>
+<th>输出延迟 (点)</th>
+<th>相邻输出抖动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按到达顺序</td>
+<td>0.0575</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+<td>0.0966</td>
+</tr>
+<tr>
+<td>水位线 <span class="math inline">\(L=3\)</span></td>
+<td>0.0575</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>0.0972</td>
+</tr>
+</tbody>
+</table>
+<p><strong>横读</strong>这张表：两种策略的 RMSE 完全相同（0.0575），但错批样本一个是 20、一个是 0，代价是一个丢样本、一个不丢，输出延迟一个是 0、一个是 3 点。<strong>如果只看 RMSE，就会得出「水位线毫无必要」的错误结论</strong>。迟到的旧样本落进新批次，会把它原本所属批次的均值拉低一点、把新批次的均值拉高一点，在 75 个批次的平均里几乎抵消；但这在数据溯源、批次放行、工艺追责的场合是不可接受的——报告里的某个批次其实掺了上一个批次的样本，账对不上。这正是第 3 章「清洗质量要用真值算精确率/召回率」在流式场景的翻版。</p>
+<p><strong>表 16-14 窗口宽度扫描（输出延迟恒为 <span class="math inline">\(L=3\)</span> 点）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">\(w\)</span></th>
+<th>RMSE(到达顺序)</th>
+<th>RMSE(水位线)</th>
+<th>错批数</th>
+<th>丢失数</th>
+<th>抖动</th>
+<th>每点输出次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>0.0636</td>
+<td>0.0635</td>
+<td>30</td>
+<td>3</td>
+<td>0.0703</td>
+<td>0.1250</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0.0575</td>
+<td>0.0575</td>
+<td>20</td>
+<td>1</td>
+<td>0.0972</td>
+<td>0.0625</td>
+</tr>
+<tr>
+<td>32</td>
+<td>0.0539</td>
+<td>0.0539</td>
+<td>8</td>
+<td>1</td>
+<td>0.1398</td>
+<td>0.0312</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：<span class="math inline">\(w\)</span> 从 8 增到 32，水位线策略的 RMSE 从 0.0635 降到 0.0539，看起来「窗口越大越稳」；但相邻输出抖动从 0.0703 <strong>升到</strong> 0.1398。原因是大窗口覆盖了更长的工艺变化，每个批次均值本身更准，可批次之间跨越的浓度变化也更大，输出序列反而跳得更厉害。「更准」与「更平滑」是两件不同的事，报告里必须分开写。错批数则随 <span class="math inline">\(w\)</span> 增大而减少（30 → 20 → 8），因为大批次里少数迟到样本被稀释了。</p>
+<figure>
+<img src="插图/第16章/图16-7%20批次迟到与水位线估计.png" alt="图16-7 批次迟到与水位线估计" />
+<figcaption aria-hidden="true">图16-7 批次迟到与水位线估计</figcaption>
+</figure>
+<p><strong>图 16-7</strong> 的 (a) 面板放大了 360–440 点：黑线为浓度真值、灰线为单点读数、红色阶梯线为按到达顺序的批次估计、蓝色阶梯线为水位线估计，橙色叉号标出迟到样本；(b) 面板横轴为窗口宽度 8/16/32，蓝线是水位线 RMSE（下降）、红虚线是到达顺序 RMSE（几乎与蓝线重合），右侧绿色半透明柱是丢失样本数（3 / 1 / 1）。抖动一列只在表 16-14 中给出，图上没有画，不能从这张图读出「平滑度反向」。</p>
+<p>这里要强调 <span class="math inline">\(L\)</span> 与 <span class="math inline">\(w\)</span> 是两笔账：<strong><span class="math inline">\(L\)</span> 决定敢不敢输出（等多久），<span class="math inline">\(w\)</span> 决定多久输出一次、一次平均多少点</strong>。把两者混成一个「窗口大小」参数，是在线系统设计里最常见的接口错误之一。</p>
+<p><strong>课堂练习 16-7</strong> 基础：把 <span class="math inline">\(L\)</span> 从 3 改成 0 与 8，重跑，记录丢失样本数与输出延迟，画出「等待换正确性」的曲线。提高：把迟到比例从 8% 提到 20%（调整 <code>P_LATE</code>），看策略 A 的错批数如何变化、RMSE 是否仍然不变。思考：如果业务要求「每个批次都必须可追溯到原始样本编号」，表 16-13 里哪一列会变成一票否决项？</p>
+<p><strong>本节小结</strong> 在线流水线要同时报告正确性（错批、丢失）、及时性（延迟）与稳定性（RMSE、抖动），单看任何一个都会误判。水位线用 3 点等待把 20 个错批样本清零，代价是 1 个超时样本；窗口增大降低 RMSE 却抬高抖动。下一节把这条流水线放进三种系统架构里比较。</p>
+</section>
+<section id="工业流程连续智能检测架构" class="level3">
+<h3>16.3.2 工业流程连续智能检测架构</h3>
+<blockquote>
+<p>师：工艺浓度突然变了，多久必须报出来？ 生：越快越好。 师：那我们把每条谱都传上云，实时算。你算过带宽和误报吗？</p>
+</blockquote>
+<p>FDA 的 PAT 文件按测量与过程的关系区分 in-line（探头直接在物流中）、on-line（旁路自动取样）与 at-line（取样后就近测量）[5]；这一分类至今仍是选架构的第一问。近年关于 AI 在分析化学中应用的综述，也把「从离线建模走向实时流程优化」列为主要趋势[17]。本节把三种架构放在同一条模拟流上比较：<strong>离线批量</strong>（每 100 点集中处理）、<strong>云端流式</strong>（每点上传、云端 EWMA 判定）、<strong>边缘快判 + 云端复核</strong>（本地单点阈值快判，只把可疑点上传，云端用状态保持条件确认）。</p>
+<p>模拟流含两段正常工艺阶跃（<span class="math inline">\(t=400\)</span> 与 <span class="math inline">\(t=800\)</span>），每条上传记录按 96 字节估算，采样间隔 1 s——这两个都是本章设定值，不是实测带宽。</p>
+<p><strong>示例 16-8</strong> 三种架构的延迟、报警与上传量。</p>
+<pre><code>python ch16/process_arch.py</code></pre>
+<p>峰值带宽的计算函数原样如下（把每条上传按 10 点窗口分桶，取最大桶）：</p>
+<pre class="python"><code>def peak_bandwidth(uploads):
+    if len(uploads) == 0:
+        return 0.0
+    bins = uploads // BANDWIDTH_WINDOW
+    cnt = np.bincount(bins).max()
+    return float(cnt * RECORD_BYTES / BANDWIDTH_WINDOW)</code></pre>
+<p><strong>表 16-15 三种架构的检出延迟与报警（−1 表示未检出该阶跃）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>架构</th>
+<th>阶跃 400 延迟 (点)</th>
+<th>阶跃 800 延迟 (点)</th>
+<th>报警总数</th>
+<th>非目标窗口报警</th>
+<th>异常段触发报警</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离线批量</td>
+<td>99</td>
+<td>99</td>
+<td>6</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>云端流式</td>
+<td>4</td>
+<td>5</td>
+<td>56</td>
+<td>46</td>
+<td>21</td>
+</tr>
+<tr>
+<td>边缘快判</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>边缘 + 云端确认</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 16-16 三种架构的上传量</strong></p>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>上传记录数</th>
+<th>上传字节</th>
+<th>峰值带宽 (B/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离线批量</td>
+<td>12</td>
+<td>1152</td>
+<td>9.6</td>
+</tr>
+<tr>
+<td>云端流式</td>
+<td>1200</td>
+<td>115200</td>
+<td>96.0</td>
+</tr>
+<tr>
+<td>边缘快判</td>
+<td>7</td>
+<td>672</td>
+<td>9.6</td>
+</tr>
+<tr>
+<td>边缘 + 云端确认</td>
+<td>7</td>
+<td>672</td>
+<td>9.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>表 16-15：批量架构两个阶跃都晚 99 点才报——因为判定用的是批次均值，而批次结束时刻才出结果；云端流式晚 4/5 点（EWMA 要积累几步才越过阈值）；边缘快判 0 点。<strong>横读</strong>两张表：把「快」换成代价，云端流式要上传 1200 条记录、115200 字节、峰值 96.0 B/s，是边缘架构的 171 倍上传量；同时它的非目标窗口报警 46 次，是边缘架构 5 次的 9 倍多。最灵敏的系统也最吵。</p>
+<section id="一条没有生效的确认规则" class="level4">
+<h4>（1）一条没有生效的确认规则</h4>
+<p>本节最值得写进教材的不是「哪个架构赢」，而是<strong>第四行与第三行完全一样</strong>：边缘快判 7 次报警、5 次非目标报警，经云端确认后仍是 7 次、5 次。原因是 7 个快判点全部满足脚本里的状态保持条件，确认规则一个都没滤掉。写规则时的设想是「孤立尖峰会被确认挡掉」，但这条流里孤立的尖峰本来就没触发单点阈值。<strong>规则是否有效，必须拿真值核对过才能写进报告；「我加了一层复核」不等于「误报减少了」</strong>。这与 16.3.3 的融合规则是同一类问题，两节可以对照读。</p>
+<figure>
+<img src="插图/第16章/图16-8%20四种部署形态的报警时刻与上传量.png" alt="图16-8 四种部署形态的报警时刻与上传量" />
+<figcaption aria-hidden="true">图16-8 四种部署形态的报警时刻与上传量</figcaption>
+</figure>
+<p><strong>图 16-8</strong> 的 (a) 面板是 380–440 点的局部时间线：黑线为浓度读数，灰色竖虚线标出 <span class="math inline">\(t=400\)</span> 的阶跃，四行短竖线分别标出离线批量、云端流式、边缘快判、边缘确认的报警时刻，其中离线批量的报警发生在 499，落在这个 380–440 的显示窗口之外，因此图上看不到它的蓝线；(b) 面板是双轴图，左轴为对数刻度的上传记录数（12 / 1200 / 7 三根柱），右轴黑点为阶跃 400 的检出延迟（99 / 4 / 0），柱顶标注 delay 数值。</p>
+</section>
+<section id="按工艺要求选架构" class="level4">
+<h4>（2）按工艺要求选架构</h4>
+<p>若工艺允许 100 s 的反应窗口，批量架构用 1/100 的带宽就能满足要求，没必要上流式；若反应窗口只有 5 s，边缘快判是唯一可行的，但要配套处理那 5 次非目标报警。PAT 强调的「及时」，含义正是<strong>与工艺时间常数匹配的及时</strong>[5]，不是无条件的最小延迟。</p>
+<p><strong>课堂练习 16-8</strong> 基础：把批量大小从 100 改成 25，重跑，记录阶跃延迟与上传记录数，画出二者的乘积是否守恒。提高：把云端确认条件从「3 点均值相对前 10 点变化 &gt; 0.12」改严，看能否让第四行的报警数少于第三行，并解释为什么改严也可能把两个真实阶跃一起滤掉。思考：若网络按流量计费且每 10 s 只允许一次上行，三种架构里哪个必须改设计？改成什么？</p>
+<p><strong>本节小结</strong> 延迟、带宽、误报是同一笔交易的三面：本章数据下批量 99 点 / 12 条 / 6 次报警，云端流式 4–5 点 / 1200 条 / 56 次报警，边缘快判 0 点 / 7 条 / 7 次报警。云端确认这一层在本设定下没有减少任何报警，说明规则有效性必须实测。下一节专门处理「什么该报、什么不该报」。</p>
+</section>
+</section>
+<section id="异常数据实时预警模型搭建" class="level3">
+<h3>16.3.3 异常数据实时预警模型搭建</h3>
+<blockquote>
+<p>师：一个报警系统召回率 95%，好不好？ 生：漏报这么少，当然好。 师：如果它每天误报 50 次，一周之后操作员会怎么做？</p>
+</blockquote>
+<p><strong>异常检测（anomaly detection）</strong> 的经典综述把异常分为点异常、上下文异常与集体异常三类[18]。仪器场景里最容易混淆的是「上下文异常」：浓度突然阶跃，单看数值是异常，但它是<strong>工艺变化</strong>，不是仪器故障；把两者混为一谈，系统就会在每个正常批次切换时报警。概念漂移综述里关于「真实变化 vs 分布漂移」的区分在这里同样适用[3]。</p>
+<p>本章的模拟流注入了 6 段仪器异常（尖峰、基线跳变、断流、灯老化、基线漂移）与 2 段<strong>正常工艺阶跃</strong>，后者标为「不应触发仪器报警」。有了真值，就能同时对报警系统算精确率、召回率、检出延迟和工艺段误报。</p>
+<section id="四种检测器" class="level4">
+<h4>（1）四种检测器</h4>
+<p><strong>示例 16-9</strong> 阈值 / EWMA / 孤立森林 / 融合规则。</p>
+<pre><code>python ch16/anomaly_alert.py</code></pre>
+<p>从每条谱提取 5 个在线特征：浓度读数、基线段均值、平滑残差噪声、与单位峰形的相关系数、尖峰计数。EWMA 控制图这一支的实现原样如下：</p>
+<pre class="python"><code>def detector_ewma(F):
+    resp = F[:, 0]
+    out = np.zeros(len(resp), bool)
+    hist = []
+    ewma = float(resp[0])
+    for i in range(1, len(resp)):
+        r = float(resp[i] - ewma)
+        sd = float(np.std(hist[-50:])) if len(hist) &gt;= 10 else 0.01
+        if abs(r) &gt; 3 * sd:
+            out[i] = True
+        hist.append(r)
+        ewma = 0.2 * float(resp[i]) + 0.8 * ewma
+    return out</code></pre>
+<p>孤立森林只用前 300 点拟合、之后不更新；融合规则把「EWMA 或孤立森林报警」与「谱形被破坏或噪声超标」做与运算，设想是让正常工艺阶跃（谱形不变）被过滤掉。</p>
+<p><strong>表 16-17 四种检测器（逐点评估）</strong></p>
+<table>
+<thead>
+<tr>
+<th>检测器</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>精确率</th>
+<th>召回率</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>threshold</td>
+<td>34</td>
+<td>121</td>
+<td>121</td>
+<td>0.2194</td>
+<td>0.2194</td>
+<td>0.2194</td>
+</tr>
+<tr>
+<td>ewma</td>
+<td>8</td>
+<td>27</td>
+<td>147</td>
+<td>0.2286</td>
+<td>0.0516</td>
+<td>0.0842</td>
+</tr>
+<tr>
+<td>isolation_forest</td>
+<td>82</td>
+<td>28</td>
+<td>73</td>
+<td>0.7455</td>
+<td>0.5290</td>
+<td>0.6189</td>
+</tr>
+<tr>
+<td>fusion</td>
+<td>84</td>
+<td>53</td>
+<td>71</td>
+<td>0.6131</td>
+<td>0.5419</td>
+<td>0.5753</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 16-18 漏检、检出延迟与工艺阶跃误报</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>检测器</th>
+<th>漏检段数（共 6 段）</th>
+<th>平均检出延迟 (点)</th>
+<th>两段工艺阶跃上的误报点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>threshold</td>
+<td>3</td>
+<td>9.00</td>
+<td>50</td>
+</tr>
+<tr>
+<td>ewma</td>
+<td>3</td>
+<td>2.67</td>
+<td>6</td>
+</tr>
+<tr>
+<td>isolation_forest</td>
+<td>1</td>
+<td>7.00</td>
+<td>28</td>
+</tr>
+<tr>
+<td>fusion</td>
+<td>0</td>
+<td>6.67</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>表 16-17：孤立森林 F1 0.6189 最高（TP 82、FP 28），固定阈值只有 0.2194——它把 121 个正常点也报了，精确率与召回率都只有 0.2194。<strong>横读</strong>两张表：融合规则的 F1 从 0.6189 <strong>降到</strong> 0.5753，FP 从 28 升到 53，工艺阶跃误报 32 次反而比孤立森林的 28 次更多；它唯一的好处是漏检段数从 1 降到 0、召回率从 0.5290 升到 0.5419。</p>
+<p>原因不难查：融合条件里的「谱形相关 &lt; 0.95 或噪声 &gt; 1.5σ」太宽松，几乎全段都成立，于是「与」运算退化成了「或」。<strong>加一条规则不等于加一层保护</strong>；任何融合规则都要先单独验证每个子条件在真值上的区分度，再组合。</p>
+</section>
+<section id="报警疲劳与检测责任" class="level4">
+<h4>（2）报警疲劳与检测责任</h4>
+<figure>
+<img src="插图/第16章/图16-9%20异常报警规则的精确率与召回率.png" alt="图16-9 异常报警规则的精确率与召回率" />
+<figcaption aria-hidden="true">图16-9 异常报警规则的精确率与召回率</figcaption>
+</figure>
+<p><strong>图 16-9</strong> 的 (a) 面板：黑线为浓度读数全时序，橙色半透明底色标出 6 段仪器异常、绿色标出 2 段正常工艺阶跃，上方四行栅格分别画出 threshold、ewma、isolation_forest、fusion 的报警点；(b) 面板是四组柱状，蓝柱精确率、绿柱召回率、红柱 F1，孤立森林的蓝柱最高，fusion 的绿柱略高但红柱更低。</p>
+<p>这张图要引出的不是算法排名，而是工程后果：固定阈值在 1200 个点里报了 155 次（TP 34 + FP 121），其中 50 次落在正常工艺阶跃里。一个每天误报几十次的系统，最终会被操作员静音——那时它的召回率再高也等于零。<strong>检测责任在人，不在模型</strong>：报警规则必须写明「什么不报」，并且把误报率作为一等指标与召回率并列报告，而不是藏在附录里。这也是本书反复强调「不利结果照写」的原因：把误报数抹掉，等于把风险转嫁给使用仪器的人。</p>
+<p>需要留一个边界：孤立森林只用前 300 点拟合，本节没有再施加分布漂移，因此<strong>不能</strong>据此断言它在长期运行中会逐步失准；那需要另做 16.1.2 那样的漂移实验再用数据说话。</p>
+<p><strong>课堂练习 16-9</strong> 基础：把融合条件中的谱形相关阈值从 0.95 改成 0.99、噪声倍数从 1.5 改成 3.0，重跑，记录 F1 与工艺阶跃误报是否同时改善。提高：把两段工艺阶跃的幅度改成 +0.10 与 −0.08（更接近日常波动），看固定阈值的 FP 会怎样变化。思考：若某次真实仪器故障被漏报并导致一批样品报废，报告里应该同时交代哪些指标？只给 F1 够不够？</p>
+<p><strong>本节小结</strong> 异常预警的质量由四个量共同定义：精确率、召回率、检出延迟、工艺段误报。本章孤立森林 F1 0.6189 最好；融合规则把漏检段清零，却把 F1 拉低到 0.5753、误报升到 53 次。规则有效性必须逐条用真值核验，报警系统必须能区分「仪器坏了」与「工艺变了」。</p>
+</section>
+</section>
+</section>
+<section id="化学测量智能数据库与平台" class="level2">
+<h2>16.4 化学测量智能数据库与平台</h2>
+<p>前三节的成果都还留在单台仪器里。一旦要跨批次、跨仪器、跨实验室使用，问题就变成：这条谱离开采集它的机器之后，还能不能被别人正确理解、检索、复用，又不泄露不该泄露的东西。<strong>本章再次说明：以下所有存储体积、读写耗时与共享数据都是模拟或本机实测值，不是任何商业平台的性能参数，也不是真实实验室的数据。</strong></p>
+<section id="标准化仪器数据云端存储架构" class="level3">
+<h3>16.4.1 标准化仪器数据云端存储架构</h3>
+<blockquote>
+<p>师：把谱存成 CSV，谁都能打开，够不够？ 生：能打开不就能用了吗？ 师：给你一个 1200×128 的数字矩阵，但不知道横轴单位、积分时间、校准版本。你能算出浓度吗？</p>
+</blockquote>
+<p><strong>FAIR 原则</strong> 要求科学数据可发现（Findable）、可访问（Accessible）、可互操作（Interoperable）、可重用（Reusable）[19]。落到仪器数据上，「可互操作」与「可重用」靠的是格式标准与元数据，而不是文件扩展名。光谱领域最早的厂商无关交换格式是 <strong>JCAMP-DX</strong>，1988 年发表为红外谱的 ASCII 标准，后来扩展到 NMR、质谱等[20]；质谱领域则有 <strong>mzML</strong>，以开放格式加受控词表统一原始数据，并配套校验工具[21]。更通用的尝试是 <strong>AnIML</strong>（Analytical Information Markup Language），用 XML 统一封装样品、实验步骤、结果、审计追踪与数字签名；截至 2026-11-13，其 Core schema 最新为 v0.90 草案，ASTM E13.15 分委会的工作项目 WK6371 尚未发布正式标准号。<strong>网络上流传的「AnIML = ASTM E2874-12」是错误的</strong>：E2874 实为建筑幕墙外部火蔓延的火灾试验方法，与 AnIML 无关；引用时应写规范草案与官网，不写标准号[22]。另一条路线是 Allotrope Foundation 的 ADF / ASM / AFO 框架，以 HDF5、本体与简化模型实现全生命周期的语义化[23]。</p>
+<p>这些标准的共同点不是「格式更高级」，而是<strong>把上下文和谱一起存下来</strong>。</p>
+<section id="最小元数据字段" class="level4">
+<h4>（1）最小元数据字段</h4>
+<p><code>common.py</code> 用一份 8 字段清单定义了「一份可独立复算的记录」：</p>
+<pre class="python"><code>def validate_metadata(meta: dict) -&gt; list[str]:
+    &quot;&quot;&quot;返回缺失的必需字段；空列表表示这份记录可独立复算。&quot;&quot;&quot;
+    return [k for k in META_FIELDS if k not in meta]</code></pre>
+<p><strong>表 16-19 仪器数据记录的最小元数据字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+<th>缺失后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument_id</code></td>
+<td>标识采集设备</td>
+<td>无法追溯批次与仪器状态</td>
+</tr>
+<tr>
+<td><code>wavelength_nm</code></td>
+<td>波长轴定义</td>
+<td>谱只是一串无坐标的数字</td>
+</tr>
+<tr>
+<td><code>wavelength_unit</code></td>
+<td>单位（nm / cm⁻¹ 等）</td>
+<td>峰位解释可能整体错位</td>
+</tr>
+<tr>
+<td><code>t_integration_ms</code></td>
+<td>积分时间</td>
+<td>无法判断噪声水平与饱和风险</td>
+</tr>
+<tr>
+<td><code>n_average</code></td>
+<td>累加次数</td>
+<td>无法复算信噪比与检出限</td>
+</tr>
+<tr>
+<td><code>timestamp_utc</code></td>
+<td>采集时刻</td>
+<td>无法与工艺事件对齐</td>
+</tr>
+<tr>
+<td><code>calibration_version</code></td>
+<td>标定版本</td>
+<td>模型换了却不知道数据来自哪版</td>
+</tr>
+<tr>
+<td><code>concentration_unit</code></td>
+<td>浓度单位</td>
+<td>跨实验室合并时会量级错乱</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例 16-10</strong> 五种存储格式的体积、耗时、精度与元数据完整性。</p>
+<pre><code>python ch16/data_standard.py</code></pre>
+<p>脚本把同一批 1200×128 谱写成裸 CSV、CSV + JSON sidecar、float64 npy + sidecar、float32 npy + sidecar、内嵌元数据的压缩 npz，全部写在系统临时目录，体积含 sidecar。</p>
+<p><strong>表 16-20 五种存储格式（体积含 sidecar；误差为读回值与原始 float64 之差）</strong></p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>字节</th>
+<th>写 (ms)</th>
+<th>读 (ms)</th>
+<th>最大绝对误差</th>
+<th>缺失元数据字段数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>csv_bare</td>
+<td>1230647</td>
+<td>68.11</td>
+<td>25.57</td>
+<td>5.00×10⁻⁶</td>
+<td>8</td>
+</tr>
+<tr>
+<td>csv_sidecar</td>
+<td>1230887</td>
+<td>57.17</td>
+<td>25.03</td>
+<td>5.00×10⁻⁶</td>
+<td>0</td>
+</tr>
+<tr>
+<td>npy_f64</td>
+<td>1229166</td>
+<td>4.35</td>
+<td>1.19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>npy_f32</td>
+<td>614766</td>
+<td>4.58</td>
+<td>0.91</td>
+<td>5.95×10⁻⁸</td>
+<td>0</td>
+</tr>
+<tr>
+<td>npz_zip</td>
+<td>552423</td>
+<td>47.71</td>
+<td>6.71</td>
+<td>5.95×10⁻⁸</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>（写/读耗时为 3 轮中位数，本机一次实测，随机器负载波动。）</p>
+<p><strong>竖读</strong>：CSV 体积约 1.23 MB、写入 57–68 ms，二进制 npy 只要 4 ms 量级——差一个数量级；<code>%.5f</code> 的文本化还引入 5.00×10⁻⁶ 的量化误差，而 float64 npy 读回误差为 0。<strong>横读</strong>：float32 把体积减半到 614766 字节、读 0.91 ms，代价是 5.95×10⁻⁸ 的精度损失（本章任务里可以忽略）；压缩 npz 最省空间（552423 字节），但写 47.71 ms、读 6.71 ms，读明显慢于未压缩 npy 的 0.91 ms。<strong>省空间与省时间不是同一件事</strong>，冷归档适合压缩，在线回读适合未压缩二进制。</p>
+<p>最后一列才是标准格式的要害：裸 CSV 缺 8 个字段，其余四种都是 0。只多 240 字节的 sidecar，就把一串数字变成一份可复算的记录。</p>
+<figure>
+<img src="插图/第16章/图16-10%20五种数据格式的体积与读写耗时.png" alt="图16-10 五种数据格式的体积与读写耗时" />
+<figcaption aria-hidden="true">图16-10 五种数据格式的体积与读写耗时</figcaption>
+</figure>
+<p><strong>图 16-10</strong> 有两面板：(a) 横轴为五种格式名，纵轴为文件体积（KiB），前三根蓝柱都约 1200 KiB，<code>npy_f32</code> 约 600 KiB、<code>npz_zip</code> 约 540 KiB；(b) 横轴同为五种格式，纵轴为耗时（ms，3 轮中位数），绿柱为写、红柱为读，两根 CSV 柱的绿柱最高（约 57–68）、红柱约 25，<code>npz_zip</code> 绿柱约 48 而红柱约 7，两个 npy 柱都贴着横轴。</p>
+</section>
+<section id="能打开为什么不等于能复算" class="level4">
+<h4>（2）「能打开」为什么不等于「能复算」</h4>
+<p>假设把 <code>csv_bare</code> 发给另一间实验室，对方看到 1200 行、每行 128 个数。若波长轴单位被误当成 cm⁻¹，或不知道这批数据用的是哪一版标定，那么用第 4 章任何一个模型算出的浓度都无从核对。JCAMP-DX、mzML、AnIML 与 Allotrope 各自解决的范围不同（交换格式、质谱原始数据、通用实验语义、全生命周期语义），但都在做同一件事：<strong>把解释数据所必需的上下文变成机器可读的字段</strong>[20][21][22][23]。FAIR 里的「可重用」也正是这个意思[19]。</p>
+<p><strong>课堂练习 16-10</strong> 基础：给 <code>csv_bare</code> 补一份 8 字段 sidecar，重跑脚本，观察 <code>missing_meta_fields</code> 是否变 0、体积增加多少。提高：把 CSV 的 <code>fmt</code> 从 <code>%.5f</code> 改成 <code>%.3f</code>，记录最大绝对误差和体积的变化，讨论「文本精度 vs 体积」的取舍。思考：如果把 <code>wavelength_unit</code> 从 nm 改成 cm⁻¹ 而不改数值，下一节 16.4.2 的检索距离会怎样变化？这类错误能被程序自动发现吗？</p>
+<p><strong>本节小结</strong> 标准格式的价值在可复算，不在可打开。8 个必需字段只占 240 字节；CSV 体积与读写耗时比二进制大一个数量级且引入 5.00×10⁻⁶ 量化误差；压缩最省空间却拖慢回读。引用标准时要核实现状——AnIML 目前仍是草案，没有可引用的正式 ASTM 标准号。</p>
+</section>
+</section>
+<section id="数据库-ai-检索建模一体化平台" class="level3">
+<h3>16.4.2 数据库 AI 检索、建模一体化平台</h3>
+<blockquote>
+<p>师：库里存了 400 条带浓度标签的谱，来了一条新谱，怎么用这 400 条？ 生：拿全部 400 条训一个模型，预测一下。 师：那如果新谱来自另一台仪器、峰位偏了 12 nm 呢？模型该说「我不认识」吗？</p>
+</blockquote>
+<p><strong>检索—建模一体化</strong> 的思路是：先用相似度从库里找出最接近的若干条谱，再用这些邻居做局部建模。它把 FAIR 的「可发现」[19] 与 mzML 那类受控词表支撑的「可查询」[21] 变成了建模步骤的一部分；对分析化学家更实际的好处是<strong>可解释</strong>——预测之外还能给出「这条谱最像库里的哪几条」。</p>
+<p><strong>示例 16-11</strong> 全局模型、局部模型与分布外拒识。</p>
+<pre><code>python ch16/retrieval_model.py</code></pre>
+<p>谱库取模拟流的前 400 条，库内查询取后 400 条；库外查询由另一台「峰位平移 12 nm」的模拟仪器给出。检索用 <code>feat8()</code> 向量的余弦相似度，局部建模用 top-<span class="math inline">\(k\)</span> 邻居做加权岭回归：</p>
+<pre class="python"><code>def local_model(Fl, yl, Fq, sims, k):
+    &quot;&quot;&quot;对每个查询点用 top-k 邻居做加权岭回归。&quot;&quot;&quot;
+    out = np.empty(len(Fq))
+    for j, s in enumerate(sims):
+        idx = np.argsort(-s)[:k]
+        wgt = np.sqrt(np.clip(s[idx], 1e-6, None))
+        A = np.column_stack([Fl[idx], np.ones(k)])
+        Aw, yw = A * wgt[:, None], yl[idx] * wgt
+        beta = np.linalg.solve(Aw.T @ Aw + 1e-6 * np.eye(A.shape[1]), Aw.T @ yw)
+        out[j] = np.r_[Fq[j], 1.0] @ beta
+    return out</code></pre>
+<p><strong>表 16-21 全局模型 vs 检索 + 局部建模（RMSE）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th><span class="math inline">\(k\)</span></th>
+<th>库内 RMSE</th>
+<th>库外 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>global</td>
+<td>—</td>
+<td>0.1129</td>
+<td>0.2059</td>
+</tr>
+<tr>
+<td>local_topk</td>
+<td>5</td>
+<td>0.1774</td>
+<td>0.2649</td>
+</tr>
+<tr>
+<td>local_topk</td>
+<td>10</td>
+<td>0.2031</td>
+<td>0.3637</td>
+</tr>
+<tr>
+<td>local_topk</td>
+<td>20</td>
+<td>0.1541</td>
+<td>0.1663</td>
+</tr>
+<tr>
+<td>local_topk</td>
+<td>50</td>
+<td>0.1466</td>
+<td>0.1732</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>：局部模型的库内 RMSE 在 <span class="math inline">\(k=10\)</span> 处最差（0.2031），<span class="math inline">\(k=50\)</span> 时最好（0.1466），但<strong>四个 <span class="math inline">\(k\)</span> 值全部输给全局模型的 0.1129</strong>。<strong>横读</strong>：库外样本上，<span class="math inline">\(k=20/50\)</span> 的局部模型（0.1663 / 0.1732）反而优于全局（0.2059），<span class="math inline">\(k=5/10\)</span> 则更差。</p>
+<p>这一结果值得如实写下来：本章库里已有 400 条谱，足够全局模型把浓度—谱形关系拟合好；只取 5–50 个邻居等于主动丢掉信息，精度自然下降。<strong>检索的价值不在精度，而在证据与覆盖判断</strong>——它能回答「像谁」和「不像谁」。至于库外那一列出现的反转，它依赖本章设定的 12 nm 峰位平移幅度，不能外推成「局部模型天然更抗分布偏移」。</p>
+<p><strong>表 16-22 检索命中率与分布外拒识</strong></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>top-1 浓度档位命中率</td>
+<td>0.7375</td>
+</tr>
+<tr>
+<td>top-5 浓度档位命中率</td>
+<td>0.7425</td>
+</tr>
+<tr>
+<td>拒识阈值（库内距离 95 分位数）</td>
+<td>0.066472</td>
+</tr>
+<tr>
+<td>库外样本拒识率</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>库内样本误拒率</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>单次局部查询耗时 (µs，实测)</td>
+<td>134.54</td>
+</tr>
+</tbody>
+</table>
+<p>top-1 与 top-5 命中率只差 0.0050，说明在这个库里「多看几个邻居」几乎不改变档位判断——浓度是连续量，按四分位分档后相邻档的谱本来就相近。更关键的是拒识：用库内距离 95 分位数作阈值，只拒掉 67% 的库外样本，同时误拒 5% 的库内样本。<strong>检索系统必须能说「不知道」，并且要同时报告拒识率与误拒率</strong>；只报前者会让人以为系统很安全。</p>
+<figure>
+<img src="插图/第16章/图16-11%20局部模型的库内与库外检索.png" alt="图16-11 局部模型的库内与库外检索" />
+<figcaption aria-hidden="true">图16-11 局部模型的库内与库外检索</figcaption>
+</figure>
+<p><strong>图 16-11</strong> 的 (a) 面板：横轴为 <span class="math inline">\(1-\max\)</span> 余弦相似度（0～0.175）、纵轴为计数，蓝色直方是库内查询（集中在 0～0.05）、红色直方是库外查询（铺开到 0.15 附近），黑色竖虚线为 p95 阈值 0.066472；(b) 面板：横轴为 <span class="math inline">\(k=5/10/20/50\)</span>、纵轴为 RMSE，蓝实线是局部模型库内、红实线是局部模型库外（在 <span class="math inline">\(k=10\)</span> 处有一个明显的峰 0.3637），两条水平虚线分别是全局模型库内 0.1129 与库外 0.2059。</p>
+<p><strong>课堂练习 16-11</strong> 基础：把拒识阈值从 p95 改成 p90 与 p99，重跑，记录拒识率与误拒率如何此消彼长。提高：把库容量从 400 条减到 40 条，重跑，判断局部模型是否开始优于全局模型，并解释「库多大时检索才有意义」。思考：若库外样本不是峰位平移，而是出现了库里完全没有的新组分，用检索距离拒识还可靠吗？还该加什么证据？</p>
+<p><strong>本节小结</strong> 本章数据下，检索 + 局部建模在库内四个 <span class="math inline">\(k\)</span> 值上全部输给全局模型，但在库外 <span class="math inline">\(k=20/50\)</span> 时出现反转；p95 阈值只拒掉 67% 库外样本并误拒 5% 库内样本。检索平台的产出不只是预测值，还应包含「最像哪几条」与「是否落在库的覆盖范围内」。下一节讨论多个实验室想共建这个库时会遇到什么。</p>
+</section>
+<section id="多实验室数据共享安全方案" class="level3">
+<h3>16.4.3 多实验室数据共享安全方案</h3>
+<blockquote>
+<p>师：几家实验室想联合建模，但又不能把原始谱交出去。只共享模型参数，是不是就安全了？ 生：参数又不是谱，应该没问题。 师：如果每个实验室的校准偏置会留在参数的截距里呢？</p>
+</blockquote>
+<p><strong>联邦学习（federated learning）</strong> 让数据留在本地、只交换模型参数或梯度，由 McMahan 等人在 2017 年提出 FedAvg 并系统定义了这一范式[24]。<strong>差分隐私（differential privacy）</strong> 则给出可证明的隐私定义：通过随机化机制，使单条记录是否参与数据集对输出分布的影响有严格上界[25]。二者常被组合使用，但组合不等于自动满足：隐私—效用权衡、通信成本、非独立同分布数据都是开放问题[26]。</p>
+<p>本节把 4 个模拟实验室各自生成 80 条校准谱，每个站点有自己的基线偏置 <span class="math inline">\(b_i\)</span>（视为不愿公开的专有标定参数）。比较三种共享方式：集中共享原始谱、只共享模型参数（3 轮 FedAvg）、共享加高斯噪声的参数。</p>
+<p><strong>示例 16-12</strong> 共享粒度、模型效用与可反推性。</p>
+<pre><code>python ch16/sharing_safety.py</code></pre>
+<p>各站点的本地更新函数原样如下（FedAvg 循环里对它反复调用并取平均）：</p>
+<pre class="python"><code>def local_gd(A, y, w, steps=200, lr=0.05):
+    w = w.copy()
+    for _ in range(steps):
+        w -= lr * (A.T @ (A @ w - y)) / len(y)
+    return w</code></pre>
+<p>脚本额外模拟了一个「攻击者」：用一条已知的标定关系，从能看到的内容反推各站点的 <span class="math inline">\(b_i\)</span>，报告反演 RMSE（越小越容易被反推）。</p>
+<p><strong>表 16-23 共享粒度 → 模型效用 vs 偏置可反推性</strong></p>
+<table>
+<thead>
+<tr>
+<th>共享方案</th>
+<th>测试 RMSE</th>
+<th>偏置反演 RMSE</th>
+<th>攻击者能看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集中共享原始谱</td>
+<td>0.0234</td>
+<td>0.000594</td>
+<td>全部原始谱</td>
+</tr>
+<tr>
+<td>FedAvg（不加噪）</td>
+<td>0.0732</td>
+<td>0.021567</td>
+<td>各轮上传的模型参数</td>
+</tr>
+<tr>
+<td>FedAvg + 噪声 0.2</td>
+<td>0.2872</td>
+<td>0.131717</td>
+<td>加噪后的模型参数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 16-24 联邦平均加噪尺度扫描</strong></p>
+<table>
+<thead>
+<tr>
+<th>噪声 <span class="math inline">\(\sigma\)</span></th>
+<th>测试 RMSE</th>
+<th>偏置反演 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>0.0732</td>
+<td>0.021567</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>0.0751</td>
+<td>0.025392</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.1024</td>
+<td>0.045419</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>0.2872</td>
+<td>0.131717</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竖读</strong>表 16-24：<span class="math inline">\(\sigma\)</span> 从 0 增到 0.2，反演 RMSE 从 0.021567 涨到 0.131717（更难反推），测试 RMSE 却从 0.0732 涨到 0.2872（模型几乎不能用了）。<strong>横读</strong>表 16-23：集中共享的模型最好（0.0234），但偏置几乎可被直接读出（0.000594）；只共享参数把反演误差抬到 0.021567，约 36 倍，代价是测试 RMSE 升到 0.0732。</p>
+<p>要特别说清两点。第一，<strong>只共享参数不等于零风险</strong>：本地模型的截距里仍编码着站点偏置，用一条已知标定关系就能部分反推。共享粒度改变的是「反推有多容易」，不是「能不能反推」。第二，<strong>本节的高斯加噪不构成严格的差分隐私保证</strong>——脚本没有限定敏感度、没有核算隐私预算，只是演示噪声尺度与效用之间的权衡；把它写成「已满足差分隐私」是错误且可能带来合规风险的表述。真正的 DP 机制需要先定义相邻数据集、敏感度与 <span class="math inline">\((\varepsilon,\delta)\)</span> 预算[25]，再据此选噪声尺度。</p>
+<figure>
+<img src="插图/第16章/图16-12%20三种共享方案与偏置反演.png" alt="图16-12 三种共享方案与偏置反演" />
+<figcaption aria-hidden="true">图16-12 三种共享方案与偏置反演</figcaption>
+</figure>
+<p><strong>图 16-12</strong> 的 (a) 面板：横轴为三种共享方案，左轴蓝柱为测试 RMSE（0.0234 / 0.0732 / 0.2872），右轴红线为偏置反演 RMSE（0.000594 / 0.021567 / 0.131717），两根序列同向上升；(b) 面板：横轴为噪声 <span class="math inline">\(\sigma\)</span>（0～0.2），左轴蓝实线为测试 RMSE、右轴红虚线为反演 RMSE，两条曲线都随 <span class="math inline">\(\sigma\)</span> 单调上升，且蓝线在 <span class="math inline">\(\sigma&gt;0.05\)</span> 之后明显变陡。</p>
+<p>这一节是本章第二个思政落点：跨机构数据共享里，「技术上一个能做的操作」与「制度上允许的操作」不是一回事。把「加了噪声」包装成「已合规」、把「只传参数」说成「原始数据零风险」，都会让合作方在不知情的情况下承担风险。可核对的做法是：写清共享了什么、噪声机制与参数、评估口径，以及不能保证什么。</p>
+<p><strong>课堂练习 16-12</strong> 基础：把站点数从 4 改成 8（相应扩展 <code>BIAS</code>），重跑，看集中共享与 FedAvg 的反演误差是否变化。提高：把噪声只加在权重而不加在截距上，重跑，判断反演误差是否还随 <span class="math inline">\(\sigma\)</span> 上升，并用「截距编码偏置」解释。思考：若合作方要求给出 <span class="math inline">\((\varepsilon,\delta)\)</span> 的具体数值，本节脚本还缺哪三步才能回答？</p>
+<p><strong>本节小结</strong> 共享粒度决定效用与可反推性的平衡：集中共享测试 RMSE 0.0234 / 反演 0.000594，FedAvg 0.0732 / 0.021567，加噪 0.2 后 0.2872 / 0.131717。参数里仍编码着站点偏置；加噪声既压低可反推性也抬高误差。本节没有做敏感度与隐私预算核算，因此只能谈「相对权衡」，不能声称满足差分隐私。</p>
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p><strong>16.1 AI 与仪器设备的深度融合。</strong> 模型放进仪器的约束不是算力：8 特征岭回归 int8 量化后只占 16 字节，单次推理 2.976 µs，量化让 RMSE 只变 0.0002，代价主要体现在最大绝对误差（0.4388 → 0.4400）。在线更新能把灵敏度降到 0.85 的漂移吸收掉（剔除异常段后静态模型 0.0139 → 0.0894，RLS 全程 0.0326），但 <span class="math inline">\(\lambda\)</span> 越小越容易在平稳段被噪声带走。端到端延迟的瓶颈是中间结果落盘与最终上传，不是推理（内存流水线 2.6866 ms，其中上传占 83.6%）。<strong>边界条件</strong>：这些数字来自 8 特征的线性模型与本机 Python 实现；换成卷积网络或真实网络链路，须重算推理与上传两段。</p>
+<p><strong>16.2 AI 赋能化学测量数据获取。</strong> 采集参数要先写成「质量—代价」约束式：本章 40 组里 37 组可行，参考最优为 6 ms、累加 1 次、7.500 ms、SNR 25.94；贝叶斯优化在预算 8/12/16 下的遗憾值都高于随机搜索，这一结论依赖「响应面小、光滑、可行域占九成」。自适应扫描里 64 点与全谱几乎等价（0.0851 对 0.0849）却省一半时间，信息量选点在 8 点时占优、16 点时反而更差且更怕波长漂移。检出限是分式：只有累加平均稳定降低 LOD（4 次 2.01 倍、16 次 5.62 倍），SG 平滑 0.0299 与匹配滤波 0.0329 都不如单次 0.0292；匹配滤波在峰位漂移下反而比窄带积分更稳。<strong>边界条件</strong>：所有耗时按本章设定的阵列/扫描模型估算，LOD 按 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span> 由模拟校准系列算出，不是实测方法学验证结果。</p>
+<p><strong>16.3 从离线到在线：智能分析系统。</strong> 水位线用 3 点等待把 20 个错批样本清零，代价是 1 个超时样本；窗口从 8 增到 32 使 RMSE 从 0.0635 降到 0.0539，却让输出抖动从 0.0703 升到 0.1398。三种架构的交易是延迟 / 上传 / 误报：批量 99 点 / 12 条 / 6 次报警，云端流式 4–5 点 / 1200 条 / 56 次报警，边缘快判 0 点 / 7 条 / 7 次报警；「加一层云端确认」在本章设定下没有减少任何报警。异常预警必须四个量一起报：孤立森林 F1 0.6189 最高，融合规则虽把漏检段清零，却把 F1 拉到 0.5753、FP 升到 53。<strong>边界条件</strong>：迟到比例、阶跃幅度、注入异常段数与记录字节数都是本章设定；换工艺时间常数或异常类型，架构排序可能改变。</p>
+<p><strong>16.4 化学测量智能数据库与平台。</strong> 8 个元数据字段只占 240 字节，却决定一份记录能否被第三方独立复算；CSV 比二进制慢一个数量级且引入 5.00×10⁻⁶ 量化误差，压缩最省空间却拖慢回读。检索 + 局部建模在库内四个 <span class="math inline">\(k\)</span> 值全部输给全局模型，p95 阈值只拒掉 67% 库外样本并误拒 5% 库内样本。共享粒度决定效用与可反推性：集中共享 0.0234 / 0.000594，FedAvg 0.0732 / 0.021567，加噪 0.2 后 0.2872 / 0.131717。<strong>边界条件</strong>：本章的加噪没有限敏感度、没有隐私预算核算，不构成差分隐私保证；AnIML 截至 2026-11-13 仍是草案，没有可引用的正式 ASTM 标准号。</p>
+<p>贯穿全章的方法论只有一句：<strong>评价口径要先于评价结论</strong>。同一组数据，全段与剔除异常段、库内与库外、加噪前后，会给出方向相反的答案；把口径写清楚，比把数字调好看重要得多。</p>
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<section id="一概念辨析" class="level3">
+<h3>一、概念辨析</h3>
+<ol type="1">
+<li>「推理放进仪器是为了算得更快」错在哪里？用表 16-1、表 16-2 与表 16-6 的三组数字各给一条理由。</li>
+<li>概念漂移、仪器故障、正常工艺阶跃三者有何区别？为什么 16.3.3 要把工艺阶跃单独标为「不应报警」？</li>
+<li>「噪声小了，检出限就低了」为什么不一定成立？写出 <span class="math inline">\(\mathrm{LOD}=k\sigma/S\)</span> 并指出分子分母各受什么影响。</li>
+<li>「只共享模型参数，原始数据就不会泄露」与「加了噪声就满足差分隐私」分别错在哪里？</li>
+<li>事件时间与处理时间、水位线 <span class="math inline">\(L\)</span> 与窗口宽度 <span class="math inline">\(w\)</span>，各自决定哪个指标？</li>
+</ol>
+</section>
+<section id="二计算与推导" class="level3">
+<h3>二、计算与推导</h3>
+<ol type="1">
+<li>按 16.1.1 的字节数公式，计算 <span class="math inline">\(k=8\)</span> 时 fp64 与 int8 的参数字节，并求压缩比。（答案：72 与 16，4.5 倍。）</li>
+<li>由表 16-8 验证：同样达到 SNR 29.91，三种参数组合的耗时分别是 9.5、11.0、14.0 ms；用 <span class="math inline">\(\sigma=\sigma_0/\sqrt{(t/8)n}\)</span> 与 <span class="math inline">\(\mathrm{cost}=n(t+1.5)\)</span> 解释为什么 <span class="math inline">\(n\)</span> 越大越慢。</li>
+<li>用表 16-11 的数据手算匹配滤波的 LOD：<span class="math inline">\(3\times0.01089/0.9930\)</span>。（答案：约 0.0329，与脚本输出一致。）再算 SG 平滑的 LOD（约 0.0299），说明两者为何都高于单次的 0.0292。</li>
+<li>由表 16-14 计算窗口从 8 增到 32 时，RMSE 相对下降多少、抖动相对上升多少。（答案：约 15% 与约 99%。）</li>
+<li>由表 16-16 计算云端流式相对边缘快判的上传记录数与字节数之比。（答案：1200/7 ≈ 171 倍，115200/672 ≈ 171 倍。）</li>
+</ol>
+</section>
+<section id="三实验设计" class="level3">
+<h3>三、实验设计</h3>
+<ol type="1">
+<li>设计一组对照，检验「int8 量化是否伤害尾部样本」：说明要改哪个脚本参数、报告哪些指标（提示：不要只报 RMSE），以及怎样避免用测试集选缩放因子。</li>
+<li>设计实验判断贝叶斯优化在何种响应面上会胜过随机搜索：至少改变两个条件，并说明评价要用遗憾值还是成功率。</li>
+<li>设计实验区分「仪器故障」与「工艺阶跃」：需要哪些特征、怎样的真值标注、以及为什么必须单独报告工艺段误报。</li>
+<li>给一台扫描式仪器设计「点数—误差」曲线实验：写出自变量、因变量、控制变量（同划分、同预处理、同训练预算），以及如何加入波长漂移作为压力测试。</li>
+<li>设计多实验室共享方案评估表：至少包含共享内容、模型效用、可反推性、噪声机制与不能保证的事项五列。</li>
+</ol>
+</section>
+<section id="四综合与思辨" class="level3">
+<h3>四、综合与思辨</h3>
+<ol type="1">
+<li>某仪器厂商宣称「AI 去噪把检出限降低 10 倍」，只提供处理前后的谱图。列出你要求补交的证据，并说明若这些数据无法提供，报告里该怎样写才不算误导。</li>
+<li>一个在线预警系统每天误报数十次，操作员最终把它静音。讨论：模型指标（F1、召回率）与系统实际有效性之间的差距，责任应由谁承担？</li>
+<li>本章至少有三处「预期结论被实测推翻」（在线漂移的全段口径、云端确认规则、融合预警规则）。结合第 4 章的「不利结果照写」，讨论教材把这类失败写进正文的教学价值。</li>
+<li>若要把本章的模拟数据流换成真实仪器数据，哪些设定会最先失效？按「数据生成 / 评价指标 / 伦理与合规」三类各举一例。</li>
+<li>结合第 17 章的自驱动实验室，说明 16.2 的参数优化与 16.3 的闭环检测将如何被串成 DMTA-L 闭环，并指出本章哪一处结论在闭环里最危险（提示：评估口径被自动决策当成真值）。</li>
+</ol>
+</section>
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] Sánchez-Iborra R, Skarmeta A F. TinyML-Enabled Frugal Smart Objects: Challenges and Opportunities[J]. IEEE Circuits and Systems Magazine, 2020, 20(3): 4-18. DOI: 10.1109/MCAS.2020.3005467.</p></li>
+<li><p>[2] Xue X, Sun H, Yang M, et al. Advances in the Application of Artificial Intelligence-Based Spectral Data Interpretation: A Perspective[J]. Analytical Chemistry, 2023, 95(37): 13733-13745. DOI: 10.1021/acs.analchem.3c02540.</p></li>
+<li><p>[3] Gama J, Žliobaitė I, Bifet A, et al. A Survey on Concept Drift Adaptation[J]. ACM Computing Surveys, 2014, 46(4): Article 44. DOI: 10.1145/2523813.</p></li>
+<li><p>[4] Lu J, Liu A, Dong F, et al. Learning under Concept Drift: A Review[J]. IEEE Transactions on Knowledge and Data Engineering, 2019, 31(12): 2346-2363. DOI: 10.1109/TKDE.2018.2876857.</p></li>
+<li><p>[5] U.S. Food and Drug Administration. Guidance for Industry: PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance[S/OL]. September 2004. https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pat-framework-innovative-pharmaceutical-development-manufacturing-and-quality-assurance （访问 2026-11-13）.</p></li>
+<li><p>[6] Mazivila S J, Santos J L M. A review on multivariate curve resolution applied to spectroscopic and chromatographic data acquired during the real-time monitoring of evolving multi-component processes: From process analytical chemistry to process analytical technology[J]. TrAC Trends in Analytical Chemistry, 2022, 157: 116698. DOI: 10.1016/j.trac.2022.116698.</p></li>
+<li><p>[7] Shahriari B, Swersky K, Wang Z, et al. Taking the Human Out of the Loop: A Review of Bayesian Optimization[J]. Proceedings of the IEEE, 2016, 104(1): 148-175. DOI: 10.1109/JPROC.2015.2494218.</p></li>
+<li><p>[8] Burger B, Maffettone P M, Gusev V V, et al. A mobile robotic chemist[J]. Nature, 2020, 583(7815): 237-241. DOI: 10.1038/s41586-020-2442-2.</p></li>
+<li><p>[9] Donoho D L. Compressed sensing[J]. IEEE Transactions on Information Theory, 2006, 52(4): 1289-1306. DOI: 10.1109/TIT.2006.871582.</p></li>
+<li><p>[10] Ueno T, Hino H, Hashimoto A, et al. Adaptive design of an X-ray magnetic circular dichroism spectroscopy experiment with Gaussian process modelling[J]. npj Computational Materials, 2018, 4: 4. DOI: 10.1038/s41524-017-0057-4.</p></li>
+<li><p>[11] Ueno T, Ishibashi H, Hino H, Ono K. Automated stopping criterion for spectral measurements with active learning[J]. npj Computational Materials, 2021, 7: 139. DOI: 10.1038/s41524-021-00606-5.</p></li>
+<li><p>[12] Zhang P, Wang G, Zhang X, Li Y-q. Single-Acquisition 2-D Multifocal Raman Spectroscopy Using Compressive Sensing[J]. Analytical Chemistry, 2020, 92(1): 1326-1332. DOI: 10.1021/acs.analchem.9b04495.</p></li>
+<li><p>[13] Currie L A. Nomenclature in evaluation of analytical methods including detection and quantification capabilities (IUPAC Recommendations 1995)[J]. Pure and Applied Chemistry, 1995, 67(10): 1699-1723. DOI: 10.1351/pac199567101699.</p></li>
+<li><p>[14] International Council for Harmonisation. Validation of Analytical Procedures Q2(R2): ICH Harmonised Guideline[S/OL]. Step 4, 2023-11-01. https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130_ErrorCorrection_2025.pdf （访问 2026-11-13）.</p></li>
+<li><p>[15] Savitzky A, Golay M J E. Smoothing and Differentiation of Data by Simplified Least Squares Procedures[J]. Analytical Chemistry, 1964, 36(8): 1627-1639. DOI: 10.1021/ac60214a047.</p></li>
+<li><p>[16] Wang H-P, Chen P, Dai J-W, et al. Recent advances of chemometric calibration methods in modern spectroscopy: Algorithms, strategy, and related issues[J]. TrAC Trends in Analytical Chemistry, 2022, 153: 116648. DOI: 10.1016/j.trac.2022.116648.</p></li>
+<li><p>[17] Rial R C. AI in analytical chemistry: Advancements, challenges, and future directions[J]. Talanta, 2024, 274: 125949. DOI: 10.1016/j.talanta.2024.125949.</p></li>
+<li><p>[18] Chandola V, Banerjee A, Kumar V. Anomaly Detection: A Survey[J]. ACM Computing Surveys, 2009, 41(3): Article 15. DOI: 10.1145/1541880.1541882.</p></li>
+<li><p>[19] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018. DOI: 10.1038/sdata.2016.18.</p></li>
+<li><p>[20] McDonald R S, Wilks P A Jr. JCAMP-DX: A Standard Form for the Exchange of Infrared Spectra in Computer Readable Form[J]. Applied Spectroscopy, 1988, 42(1): 151-162. DOI: 10.1366/0003702884428734.</p></li>
+<li><p>[21] Martens L, Chambers M, Sturm M, et al. mzML — a Community Standard for Mass Spectrometry Data[J]. Molecular &amp; Cellular Proteomics, 2011, 10(1): R110.000133. DOI: 10.1074/mcp.R110.000133.</p></li>
+<li><p>[22] ASTM International Subcommittee E13.15 / AnIML Community. Analytical Information Markup Language (AnIML): Core schema v0.90 (Draft); ASTM Work Item WK6371[EB/OL]. https://www.animl.org ; https://github.com/AnIML/schemas （访问 2026-11-13）.</p></li>
+<li><p>[23] Allotrope Foundation. Allotrope Framework: ADF, ASM, ADM, AFO[EB/OL]. https://www.allotrope.org ; https://docs.allotrope.org （访问 2026-11-13）.</p></li>
+<li><p>[24] McMahan H B, Moore E, Ramage D, et al. Communication-Efficient Learning of Deep Networks from Decentralized Data[C]// Proceedings of AISTATS 2017. PMLR, 2017, 54: 1273-1282. https://proceedings.mlr.press/v54/mcmahan17a.html （访问 2026-11-13）.</p></li>
+<li><p>[25] Dwork C. Differential Privacy[C]// Automata, Languages and Programming (ICALP 2006). Lecture Notes in Computer Science 4052. Berlin: Springer, 2006: 1-12. DOI: 10.1007/11787006_1.</p></li>
+<li><p>[26] Kairouz P, McMahan H B, Avent B, et al. Advances and Open Problems in Federated Learning[J]. Foundations and Trends in Machine Learning, 2021, 14(1-2): 1-210. DOI: 10.1561/2200000083.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch15.html">← 第15章 AI在微流控芯片中的应用</a>
+<a href="ch17.html">第 17 章 机器人化学家与自驱动（self-driving）实验室 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>

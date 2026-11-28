@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 生成式 AI 与数据增强 · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第二部分：核心方法篇</div>
+<nav class="toc"><ul>
+<li><a href="#第-7-章-生成式-ai-与数据增强" id="toc-第-7-章-生成式-ai-与数据增强">第 7 章 生成式 AI 与数据增强</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#生成式模型概述" id="toc-生成式模型概述">7.1 生成式模型概述</a>
+<ul>
+<li><a href="#判别式与生成式模型核心区别" id="toc-判别式与生成式模型核心区别">7.1.1 判别式与生成式模型核心区别</a></li>
+<li><a href="#生成模型在化学领域核心用途" id="toc-生成模型在化学领域核心用途">7.1.2 生成模型在化学领域核心用途</a></li>
+<li><a href="#生成模型训练稳定化技巧" id="toc-生成模型训练稳定化技巧">7.1.3 生成模型训练稳定化技巧</a></li>
+</ul></li>
+<li><a href="#自编码器" id="toc-自编码器">7.2 自编码器</a>
+<ul>
+<li><a href="#编码器压缩谱图特征原理" id="toc-编码器压缩谱图特征原理">7.2.1 编码器压缩谱图特征原理</a></li>
+<li><a href="#解码器重构原始光谱信号" id="toc-解码器重构原始光谱信号">7.2.2 解码器重构原始光谱信号</a></li>
+<li><a href="#自编码器光谱降噪压缩应用" id="toc-自编码器光谱降噪压缩应用">7.2.3 自编码器光谱降噪压缩应用</a></li>
+</ul></li>
+<li><a href="#变分自编码器" id="toc-变分自编码器">7.3 变分自编码器</a>
+<ul>
+<li><a href="#vae-隐变量分布建模逻辑" id="toc-vae-隐变量分布建模逻辑">7.3.1 VAE 隐变量分布建模逻辑</a></li>
+<li><a href="#新分子新谱图样本生成" id="toc-新分子新谱图样本生成">7.3.2 新分子、新谱图样本生成</a></li>
+<li><a href="#小样本数据集扩充方案" id="toc-小样本数据集扩充方案">7.3.3 小样本数据集扩充方案</a></li>
+</ul></li>
+<li><a href="#扩散模型" id="toc-扩散模型">7.4 扩散模型</a>
+<ul>
+<li><a href="#扩散加噪去噪完整流程" id="toc-扩散加噪去噪完整流程">7.4.1 扩散加噪、去噪完整流程</a></li>
+<li><a href="#高保真模拟质谱拉曼谱图" id="toc-高保真模拟质谱拉曼谱图">7.4.2 高保真模拟质谱、拉曼谱图</a></li>
+<li><a href="#稀缺标准样本自动生成" id="toc-稀缺标准样本自动生成">7.4.3 稀缺标准样本自动生成</a></li>
+</ul></li>
+<li><a href="#生成式-ai从分子生成到数据增强" id="toc-生成式-ai从分子生成到数据增强">7.5 生成式 AI：从分子生成到数据增强</a>
+<ul>
+<li><a href="#全新结构分子自动生成框架" id="toc-全新结构分子自动生成框架">7.5.1 全新结构分子自动生成框架</a></li>
+<li><a href="#光谱数据增强扩充训练集" id="toc-光谱数据增强扩充训练集">7.5.2 光谱数据增强扩充训练集</a></li>
+<li><a href="#生成样本真实性校验方法" id="toc-生成样本真实性校验方法">7.5.3 生成样本真实性校验方法</a></li>
+</ul></li>
+<li><a href="#生成式-ai-在分析化学中的应用" id="toc-生成式-ai-在分析化学中的应用">7.6 生成式 AI 在分析化学中的应用</a>
+<ul>
+<li><a href="#缺失标准谱图模拟补全" id="toc-缺失标准谱图模拟补全">7.6.1 缺失标准谱图模拟补全</a></li>
+<li><a href="#复杂基质干扰样本模拟生成" id="toc-复杂基质干扰样本模拟生成">7.6.2 复杂基质干扰样本模拟生成</a></li>
+<li><a href="#低浓度微量样本数据扩增" id="toc-低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第二部分：核心方法篇 / 第 7 章 生成式 AI 与数据增强</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第-7-章-生成式-ai-与数据增强" class="level1">
+<h1>第 7 章 生成式 AI 与数据增强</h1>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<ol type="1">
+<li>理解判别式模型与生成式模型在建模目标上的本质差异，能判断一个分析化学任务应当采用哪一类模型。</li>
+<li>掌握自编码器（autoencoder, AE）、变分自编码器（variational autoencoder, VAE）与扩散模型（diffusion model）三种主生成模型的结构、损失函数与训练流程。</li>
+<li>理解隐空间（latent space）与”加噪—去噪”两条核心直觉，能解释生成模型为什么可以产生训练集中不存在的新样本。</li>
+<li>能针对样本稀缺的分析化学场景，设计”真实数据 + 合成数据”的混合训练与数据增强方案。</li>
+<li>掌握合成数据真实性校验的”三查法”，能对一份合成数据集作出可用性判断，并说明其适用边界。</li>
+<li>树立”合成数据不得冒充实测数据”的科研诚信底线，理解生成式 AI 在分析化学中的能力边界。</li>
+</ol>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章代码以 PyTorch 为核心，配套 NumPy、scikit-learn、Matplotlib 与 RDKit；各库版本下限汇总于书末附录《运行环境》，PyTorch[1]、NumPy[2]、scikit-learn[3]、Matplotlib[4] 与 RDKit[5] 的软件文献见本章参考文献表。</p>
+<p>配套代码位于本书代码仓库 <code>ch07/</code> 目录，各脚本均可独立运行，数据由脚本自动生成或从公开数据集读取，无需额外配置。</p>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p>建议学时为 8 学时，其中理论 5 学时、实践 3 学时。教学重点是 VAE 的隐变量建模逻辑（7.3.1）、扩散模型的前向与反向过程（7.4.1），以及合成数据的校验方法（7.5.3）；教学难点是重参数化技巧与变分下界的直觉建立，建议采用”先画图、再写公式、最后看代码”的三步顺序，公式推导只作选学要求。</p>
+<p>本章先修内容为第 3 章数据预处理、第 4 章机器学习基础、第 5 章深度学习基础与第 6 章图模型。若学生在第 5 章已掌握反向传播与损失函数，本章可直接进入结构讲解；否则应先复习梯度下降与卷积网络的基本概念。</p>
+<p>实践环节建议以 7.5.3 的校验任务为考核载体：给出真实的少量谱图与一份合成谱图数据集，要求学生完成建模、评估并撰写校验报告。评分重点不在模型指标的高低，而在学生能否识别出合成数据的失效边界。</p>
+<p>本章的主线案例是一条贯穿全章的线索：某实验室仅有 40 条某类污染物的拉曼谱图，需要建立定性筛查模型。随着各节推进，这条线索依次经历”判别建模遇阻—用 AE 降噪—用 VAE 扩充—用扩散模型提升保真度—用三查法验收”的完整过程。<strong>本章所有谱图数据均为教学构造或公开数据集的节选，不对应任何一次具体实验测量，读者不应将其作为实测数据引用。</strong></p>
+<hr />
+</section>
+<section id="生成式模型概述" class="level2">
+<h2>7.1 生成式模型概述</h2>
+<p>前面六章建立的模型，无论是偏最小二乘回归、支持向量机，还是卷积神经网络与图神经网络，做的都是同一件事：给定输入，输出一个判断或一个数值。本章要换一个方向——让模型学会”数据本身长什么样”，然后由它把数据造出来。</p>
+<p>这个转向不是学术趣味，而是被现实逼出来的。分析化学中最常见的困境不是”模型不够好”，而是”样本不够多”：某种标准品买不到，某类故障样本要跑几个月的加速老化实验，某种罕见病的临床样本全院只有几十例。在这些场景下，判别式模型再精巧，也会因为数据不足而过拟合。生成式模型提供的正是另一条路径。</p>
+<section id="判别式与生成式模型核心区别" class="level3">
+<h3>7.1.1 判别式与生成式模型核心区别</h3>
+<p>设想同一批拉曼谱图摆在面前。第一个问题：“这条谱是不是违禁添加物？”第二个问题：“这类违禁添加物的谱，本来应该长什么样？”</p>
+<p>第一个问题只需要一条界线。模型看完大量样本后，在特征空间里划出一条边界，新样本落在哪一侧就判为哪一类。它学的是条件概率 <span class="math inline">\(p(y\mid x)\)</span>——给定谱图 <span class="math inline">\(x\)</span>，标签 <span class="math inline">\(y\)</span> 的概率。这类模型称为<strong>判别式模型（discriminative model）</strong>。第二个问题不同，它要回答的是”数据本身如何分布”，即 <span class="math inline">\(p(x)\)</span>，或者在需要区分类别时学习联合分布 <span class="math inline">\(p(x,y)\)</span>。学会分布之后，模型就能从这个分布中抽样，造出训练集中从未出现、但”看起来属于同一族”的新谱图。这类模型称为<strong>生成式模型（generative model）</strong>。</p>
+<p>两者的差别可以概括为三点。</p>
+<p><strong>第一，目标不同。</strong> 判别式模型优化的是”分对”，生成式模型优化的是”像真”。前者可以把注意力全放在类别边界附近那些难分的样本上，对边界之外的区域可以一无所知；后者必须覆盖整个数据分布，包括那些与分类任务无关的细节。这解释了为什么一个在分类上表现优异的模型，往往画不出一条”像样的谱”。</p>
+<p><strong>第二，能力不同。</strong> 生成式模型具备三项判别式模型不具备的能力：一是<strong>采样</strong>，能从分布中生成新样本；二是<strong>似然估计</strong>，能给出某个样本出现的概率，因而可以做无监督的异常检测；三是<strong>缺失补全</strong>，能对不完整的数据推断其合理取值。判别式模型只有一项能力——对给定输入作出判断。</p>
+<p><strong>第三，评价不同。</strong> 判别式模型看准确率、召回率、均方根误差；生成式模型的评价要复杂得多，既要看生成样本像不像（保真度），又要看它们彼此像不像（多样性），还要看它们对下游任务有没有帮助（实用性）。7.5.3 将专门讨论这套评价体系。</p>
+<p>表 7-1 从五个维度对两类模型作了对照。</p>
+<p><strong>表 7-1 判别式模型与生成式模型的对照</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>维度</th>
+<th>判别式模型</th>
+<th>生成式模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学习目标</td>
+<td>条件分布 <span class="math inline">\(p(y\mid x)\)</span></td>
+<td>数据分布 <span class="math inline">\(p(x)\)</span> 或联合分布 <span class="math inline">\(p(x,y)\)</span></td>
+</tr>
+<tr>
+<td>决策方式</td>
+<td>在特征空间划分边界</td>
+<td>估计分布后采样或计算似然</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>类别标签或连续数值</td>
+<td>与输入同维的新样本</td>
+</tr>
+<tr>
+<td>数据需求</td>
+<td>需要足量带标签样本</td>
+<td>可无监督训练，但需覆盖分布</td>
+</tr>
+<tr>
+<td>典型分析化学任务</td>
+<td>物质定性、浓度定量、异常判别</td>
+<td>谱图模拟、样本扩充、分子设计、缺失补全</td>
+</tr>
+</tbody>
+</table>
+<p>需要强调的是，两类模型并非替代关系。实际工作中最常见的组合是”生成模型造数据、判别式模型做判断”——本章后面所有的应用案例，最终都要落回到一个判别式模型上，用它的性能变化来证明合成数据确实有用。这也意味着，<strong>生成模型的价值不能由它自己证明，必须由下游任务证明</strong>。</p>
+<p><strong>示例 7-1</strong> 同一批 40 条拉曼谱，分别用偏最小二乘判别分析（PLS-DA）与自编码器处理。</p>
+<p>PLS-DA 关心的是”两类样本在潜变量空间中能否分开”，训练完成后可以直接给出判别结果；自编码器关心的是”能否用少量隐变量重建出原谱”，训练完成后它并不回答分类问题，但它输出的重构谱与重构误差，揭示了数据本身的流形结构——这正是降噪（7.2.3）与异常检测的基础。两者的代码见仓库 <code>ch07/ae_denoise.py</code> 与 <code>ch07/plsda_baseline.py</code>。</p>
+<p><strong>练习 7-1</strong> 判断下列任务属于哪一类，并说明理由： （1）根据近红外光谱预测汽油辛烷值； （2）为某缺失标准品的农药生成一条候选质谱图； （3）判断一批原料药是否存在批次异常； （4）设计一个尚未合成的荧光探针分子。 提示：其中有一个任务看似判别，实则需要生成能力——如果只学过判别模型，你会怎么绕过去？绕过去之后又会失去什么？</p>
+<p><strong>导入小结</strong> 判别式回答”是不是”，生成式回答”该长什么样”。检验自己是否理解，只需回答一个问题：<span class="math inline">\(p(x)\)</span> 的含义是什么？如果只能说成”x 的概率”，说明还没抓住要点；正确答案是”在这批数据所代表的分布中，出现这样一个样本的可能性有多大”。</p>
+</section>
+<section id="生成模型在化学领域核心用途" class="level3">
+<h3>7.1.2 生成模型在化学领域核心用途</h3>
+<p>生成式模型进入化学领域，最初并不是为了造数据，而是为了”反向设计”：传统做法是先合成、再测性质，能否先指定性质、再倒推出结构？这个问题在 2018 年前后被系统化提出，Sanchez-Lengeling 与 Aspuru-Guzik 在《Science》上的综述把这类任务统称为<strong>逆向分子设计（inverse molecular design）</strong>[6]，并明确了生成模型在其中的位置：它不是替代化学家，而是把”在近乎无限的化学空间中搜索”变成”在一个学到的、有化学意义的低维空间中搜索”。</p>
+<p>沿这条线索，生成模型在化学与分析化学中的用途可以归纳为五类。</p>
+<p><strong>一是分子与材料的结构生成。</strong> 给定目标性质（如特定的发射波长、结合亲和力、logP 区间），生成满足条件的候选结构。这类任务的关键不在于”生成得出来”，而在于”生成得有用”——绝大部分生成出来的分子要么无法合成，要么不稳定，要么毒性不可接受，因此必须配合强大的筛选环节（7.5.1 详述）。</p>
+<p><strong>二是谱图的正向预测与结构反推。</strong> 正向预测指由结构算谱图，属于”模拟”；结构反推指由谱图猜结构，属于”反问题”。前者在质谱领域已有较成熟的深度学习方法，例如 MassFormer 用图 Transformer 建模分子中原子间的长程关系来预测串联质谱[7]，SCARF 则把质谱视为一组子式的集合、用前缀树解码来保证碎片的物理可行性[8]。这些工作说明一个道理：<strong>谱图生成的质量上限，往往由是否嵌入了化学约束决定</strong>，而不是由网络有多深决定。</p>
+<p><strong>三是数据增强。</strong> 这是本章的主线。当真实样本不足以训练一个稳健模型时，用生成模型补充样本。它与前两类用途的区别在于：增强的目标不是”发现新东西”，而是”让下游模型见过更多变异”。</p>
+<p><strong>四是去噪与信号修复。</strong> 低信噪比谱图的修复，本质上是”用学到的分布约束重建信号”。自编码器与扩散模型都可以承担这个任务，前者快、后者准，取舍见 7.2.3 与 7.4.2。</p>
+<p><strong>五是缺失数据填补。</strong> 谱库中某些条目缺失、某些峰段被溶剂峰遮挡、某些样本只测了部分模态，都属于缺失。生成模型可以依据同族样本的条件分布给出合理推断，但推断结果必须标注来源与可信度（7.6.1 详述）。</p>
+<p>按建模思路，生成模型可分为三大流派：<strong>显式密度模型</strong>（变分自编码器、自回归模型、标准化流），直接写出 <span class="math inline">\(p(x)\)</span> 的表达式；<strong>隐式密度模型</strong>（生成对抗网络，generative adversarial network, GAN），不写表达式，只学”如何造得像”；<strong>基于分数与扩散的模型</strong>，学的是数据分布的梯度场或去噪过程。三者的对比如表 7-2。</p>
+<p><strong>表 7-2 三类生成模型的对照</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>流派</th>
+<th>代表方法</th>
+<th>训练稳定性</th>
+<th>采样质量</th>
+<th>采样速度</th>
+<th>本章处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显式密度</td>
+<td>VAE、自回归、标准化流</td>
+<td>较稳定</td>
+<td>中等，易偏模糊</td>
+<td>快（一次前向）</td>
+<td>7.3 详解 VAE</td>
+</tr>
+<tr>
+<td>隐式密度</td>
+<td>GAN</td>
+<td>不稳定，易模式坍塌</td>
+<td>高</td>
+<td>快</td>
+<td>仅作对照，不单独设节</td>
+</tr>
+<tr>
+<td>分数/扩散</td>
+<td>DDPM、分数匹配</td>
+<td>稳定</td>
+<td>高</td>
+<td>慢（多步迭代）</td>
+<td>7.4 详解扩散模型</td>
+</tr>
+</tbody>
+</table>
+<p>GAN 未在本章单独设节，原因是它在小样本条件下训练困难、模式坍塌风险高，与本章”小样本”的核心场景并不契合。但读者需要知道它的存在与基本思想：用一个生成器造样本、一个判别器辨真伪，二者对抗博弈，最终生成器学会骗过判别器[9]。这一思想在 7.1.3 讨论模式坍塌时还会出现。</p>
+<p><strong>示例 7-2</strong> 表 7-3 给出六个真实科研需求与对应的技术路线，可作为选型的第一版参照。</p>
+<p><strong>表 7-3 化学任务与生成模型的选型对照</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入</th>
+<th>期望输出</th>
+<th>推荐路线</th>
+<th>不宜采用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低信噪比拉曼谱降噪</td>
+<td>含噪谱</td>
+<td>干净谱</td>
+<td>去噪自编码器</td>
+<td>无条件 GAN</td>
+</tr>
+<tr>
+<td>某类样本仅 40 条，需扩至 400 条</td>
+<td>少量真实谱</td>
+<td>同分布合成谱</td>
+<td>VAE 或条件扩散</td>
+<td>简单加高斯噪声</td>
+</tr>
+<tr>
+<td>谱库缺失某物质的标准谱</td>
+<td>同族化合物谱</td>
+<td>候选谱 + 可信度</td>
+<td>条件扩散</td>
+<td>直接插值</td>
+</tr>
+<tr>
+<td>设计高选择性离子探针</td>
+<td>目标性质</td>
+<td>候选分子</td>
+<td>VAE/自回归 + 筛选</td>
+<td>纯随机枚举</td>
+</tr>
+<tr>
+<td>复杂基质下的干扰谱模拟</td>
+<td>干净谱 + 基质描述</td>
+<td>模拟基质谱</td>
+<td>机理模型 + 生成模型</td>
+<td>纯数据驱动</td>
+</tr>
+<tr>
+<td>检出限附近样本扩增</td>
+<td>极低信噪比谱</td>
+<td>更多样本</td>
+<td>优先增加重复测量</td>
+<td>生成模型</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行值得特别注意：它列出的”推荐路线”不是生成模型。这提醒读者，<strong>生成式 AI 不是万能钥匙，遇到物理测量极限时，增加测量比增加模型更有效</strong>。这一点将在 7.6.3 展开。</p>
+<p><strong>练习 7-2</strong> 某课题组需要为三种罕见代谢物建立质谱筛查方法，每种仅有 15 张二级质谱图。请为他们设计一条技术路线，并说明你在哪一步会劝他们”不要用生成模型”。</p>
+<p><strong>导入小结</strong> 五类用途、三大流派、一张选型表。真正需要记住的不是名词，而是选型的三步判断：有没有标签？要不要采样？保真度要求有多高？</p>
+</section>
+<section id="生成模型训练稳定化技巧" class="level3">
+<h3>7.1.3 生成模型训练稳定化技巧</h3>
+<p>同一份代码，两个学生跑出完全不同的结果：一个训出了能用的模型，一个训出来全是噪声。差别往往不在模型结构，而在训练过程。这一节不讲结构，只讲”训练会怎么坏、坏了怎么看出来、看出来怎么修”。</p>
+<p>需要先说明：本节出现在这里，是因为它属于”概述”；但此时读者尚未接触任何具体生成模型，因此这里只建立<strong>症状与直觉</strong>，具体手段将在 7.3、7.4 节末各回扣一次。读者第一遍阅读时不必强记，学完 VAE 与扩散模型后再回来重读，会有”原来如此”的感觉。</p>
+<p>生成模型的训练失败，可以归为四类典型症状。</p>
+<p><strong>症状一：损失不降，或下降极慢。</strong> 常见病因有三：学习率过大导致震荡、过小导致停滞；参数初始化不当；数据未归一化——谱图强度动辄上万个计数，直接输入网络会让梯度尺度失控。处置办法是按”先查数据、再查学习率、最后查模型”的顺序排查，其中数据归一化一项能解决约半数问题。</p>
+<p><strong>症状二：损失降了，但生成样本毫无意义。</strong> 这通常意味着模型过拟合了训练集，或模型容量与数据量严重不匹配。在只有 40 条谱图的场景下，一个上千万参数的模型必然记住训练集而非学到分布。处置办法是缩小模型、增加正则、或引入更强的先验约束。</p>
+<p><strong>症状三：训练震荡或发散。</strong> 生成模型的损失由多项构成（如 VAE 的重构项与 KL 项），各项量级差异极大，容易出现某一项主导训练的情况。表现为损失曲线剧烈抖动，或 KL 项突然塌到零。处置办法包括梯度裁剪、学习率预热（warmup）、以及为各项损失设置动态权重。</p>
+<p><strong>症状四：生成样本高度雷同。</strong> 采样 100 次，得到的样本几乎一模一样。这类现象在 GAN 中称为<strong>模式坍塌（mode collapse）</strong>，指生成器只学会少数几个模式，放弃了分布的其余部分[10]；在 VAE 中则称为<strong>后验坍塌（posterior collapse）</strong>，指解码器干脆忽略隐变量、直接从数据边缘分布生成，KL 项趋近于零[11]。两者的表现相似，病因不同：前者是对抗训练的博弈失衡，后者是 KL 项权重过大或解码器过强。</p>
+<p>针对上述症状，五个通用手段值得记住，它们在本章后续代码中都会出现。</p>
+<p><strong>学习率预热与余弦退火。</strong> 训练初期用小学习率逐步升高，避免一开始就把参数带到坏区域；后期余弦下降，帮助收敛到更平坦的极小值。</p>
+<p><strong>梯度裁剪。</strong> 当梯度的范数超过阈值时按比例缩放，防止个别 batch 把参数带飞。生成模型的损失面通常比判别模型更崎岖，这一手段几乎是标配。</p>
+<p><strong>指数滑动平均（exponential moving average, EMA）。</strong> 维护一份参数的滑动平均副本用于采样，能显著平滑生成结果。扩散模型中尤其常用。</p>
+<p><strong>KL 项权重退火。</strong> 训练初期让 KL 项权重接近零，先让模型学会重构；随后逐步升高权重，逐步把隐空间”推”向先验分布。这一手段直接对应 7.3.1 的 <span class="math inline">\(\beta\)</span> 参数。</p>
+<p><strong>监控指标的设计。</strong> 只看总损失是不够的，必须把损失拆开看——重构误差与 KL 项分别怎么变，往往比总和更有信息量。</p>
+<p>此外，谱图数据还有三个特有陷阱，需要单独提醒。</p>
+<p><strong>强度标度。</strong> 拉曼与红外的强度跨越数个数量级，弱峰在均方误差中被强峰完全淹没。实践中常先做范数归一化或对数变换，再输入模型。</p>
+<p><strong>峰位对齐。</strong> 不同次测量之间峰位可能漂移几个波数，若不对齐，模型会把漂移学成”样本间的差异”，生成出峰位模糊的谱。对齐方法见第 3 章。</p>
+<p><strong>变量数远大于样本数。</strong> 一条谱常有上千个数据点，而样本只有几十条。此时直接训练生成模型几乎必然过拟合，通常先用主成分分析降到十几到几十维，再在低维空间中建模。</p>
+<p><strong>示例 7-3</strong> 读图训练：给出一条正常收敛的损失曲线与三条异常曲线，判断各自的病因。</p>
+<p>正常曲线：训练损失与验证损失同步下降，后期趋于平缓，二者间距稳定。异常曲线 A：训练损失持续下降，验证损失在第 30 轮后回升，二者迅速拉开——过拟合。异常曲线 B：总损失在第 5 轮后突然垂直下落并贴地，同时 KL 项归零——后验坍塌。异常曲线 C：损失在高低之间大幅振荡，无下降趋势——学习率过大或梯度爆炸。</p>
+<p><strong>练习 7-3</strong> 某同学训练 VAE 时发现，重构谱非常清晰，但从先验采样得到的谱全部是平均谱（所有峰都被抹平）。请判断这属于哪一类症状，给出两种可能的原因与对应的验证方法。</p>
+<p><strong>导入小结</strong> 症状表比公式表更有用。遇到训练问题时，按”数据—学习率—模型—损失权重”的顺序排查，绝大多数问题在前两步就能解决。</p>
+<hr />
+</section>
+</section>
+<section id="自编码器" class="level2">
+<h2>7.2 自编码器</h2>
+<p>自编码器是理解生成模型最平缓的入口。它的结构简单到可以用一句话说完：把数据压小，再还原回去。但正是这个”压小再还原”的过程，逼着网络去发现数据中真正重要的结构。</p>
+<p>严格地说，自编码器并不是生成模型——它没有定义数据的概率分布，也无法从任意随机点采样出有意义的样本。把它放在本章开头，原因有二：一是它建立的核心直觉（隐空间、流形、重构）是后面所有模型的基础；二是它的局限恰好构成了 VAE 的动机，这条”从失败到改进”的线索，比直接讲 VAE 更容易被接受。</p>
+<section id="编码器压缩谱图特征原理" class="level3">
+<h3>7.2.1 编码器压缩谱图特征原理</h3>
+<p>一条拉曼谱通常包含上千个数据点。但从化学角度看，真正决定”这是什么物质”的信息，可能只有几个数字：几个特征峰的位置、相对强度、峰宽。剩下的上千个点，大部分是冗余。</p>
+<p><strong>自编码器（autoencoder, AE）</strong> 正是把这一观察变成算法的尝试。它由两部分组成：<strong>编码器（encoder）</strong> 把高维输入 <span class="math inline">\(x\)</span> 映射为低维表示 <span class="math inline">\(z\)</span>，<strong>解码器（decoder）</strong> 把 <span class="math inline">\(z\)</span> 映射回与原输入同维的 <span class="math inline">\(\hat{x}\)</span>。中间那一层维度远小于输入的表示，称为<strong>隐空间（latent space）</strong>，<span class="math inline">\(z\)</span> 称为<strong>隐变量（latent variable）</strong>。</p>
+<p><span class="math display">\[
+z = f_\theta(x), \qquad \hat{x} = g_\phi(z)
+\]</span></p>
+<p>网络被要求”让 <span class="math inline">\(\hat{x}\)</span> 尽量接近 <span class="math inline">\(x\)</span>“。这个要求看似平凡，却隐含一个强约束：既然 <span class="math inline">\(z\)</span> 的维度远小于 <span class="math inline">\(x\)</span>，那么能通过瓶颈的信息必然是经过筛选的。网络必须自己决定”什么该保留、什么可以丢”。它保留的，就是重构所必需的信息；它丢掉的，通常包含噪声与冗余。</p>
+<p>这一机制与主成分分析（principal component analysis, PCA）有相似的动机，但能力不同。PCA 寻找的是线性投影，即一组正交方向，使投影后的方差最大；自编码器的编码器是非线性映射，能捕捉弯曲的流形结构。对于峰位随浓度非线性移动、峰形随基质变化的光谱数据，线性方法往往不够用。二者的关系可以理解为：PCA 是自编码器在”编码器为线性、损失为均方误差”时的特例。</p>
+<p><strong>但”能力更强”是有前提的</strong>：非线性要学得出来，样本得够、隐空间得够宽。样本只有几十条时，这个优势很可能翻不过来——下一节的示例 7-4 就是一个反例。</p>
+<p>隐空间维数的选择是一个实践中的关键问题，通常用”重构误差—维数”曲线来确定：横轴是隐空间维数，纵轴是验证集上的重构误差；曲线往往先快速下降，随后进入平台区，平台区的起点即为合理维数。低于这个点，模型欠拟合、丢掉真实信息；高于这个点，模型有余力去记忆噪声。</p>
+<p><strong>示例 7-4</strong> 把 40 条教学用拉曼谱分别用 PCA 与 AE 压到二维，观察两类样本能否分开。</p>
+<p>PCA 的二维投影中，两类样本分得相当开：A 类集中在右上方，B 类聚在左下方。而自编码器的二维投影<strong>反而更混杂</strong>，两类交错在一起，看不出清晰边界（图 7-1，<code>figs/pca_vs_ae.png</code>）。</p>
+<figure>
+<img src="插图/第07章/图7-1%20PCA%20与自编码器二维投影的对照.png" alt="图7-1 PCA 与自编码器二维投影的对照" />
+<figcaption aria-hidden="true">图7-1 PCA 与自编码器二维投影的对照</figcaption>
+</figure>
+<p>这个结果和”非线性编码器更强”的直觉相反，但原因并不神秘。<strong>自编码器的隐空间优化的是”能否重构”，不是”能否分开”。</strong> 40 条样本压到 2 维，重构目标几乎不奖励”把两类拉开”——网络只要记住每条谱的主要峰形就够了；而 PCA 找的恰好是方差最大的方向，两类之间的差异又正好是这批数据方差的主要来源，于是它”免费”把两类分开了。</p>
+<p>这给出一条选型原则：<strong>降维方法选哪个，取决于你拿它干什么。</strong> 要看分类结构，用 PCA 或直接上有监督的降维（LDA、t-SNE）；要做重构与压缩，用自编码器。拿重构目标训出来的隐空间去做分类可视化，属于用错工具。</p>
+<p>代码见 <code>ch07/ae_denoise.py</code> 中的 <code>compare_pca_ae()</code>。</p>
+<p>顺带一个读文献的提醒：看到”我们的自编码器隐空间分得很开”这类图，要追问一句——是自编码器本身分得开，还是训练时另外加了分类损失？两者的结论完全不同。</p>
+<p><strong>练习 7-4</strong> 逐步把隐空间维数从 2 增到 64，记录验证集重构误差，画出曲线并标出你判断的”拐点”。思考：如果训练样本从 40 条增加到 400 条，拐点会往哪个方向移动？为什么？</p>
+<p><strong>导入小结</strong> 编码是有损压缩，损失掉的是”对重构无用”的信息。检验理解的问题：为什么隐空间维数不能等于输入维数？答案不是”那就没压缩了”，而是”等于输入维数时，网络可以学成恒等映射，隐空间失去约束，任何结构都不会涌现”。</p>
+</section>
+<section id="解码器重构原始光谱信号" class="level3">
+<h3>7.2.2 解码器重构原始光谱信号</h3>
+<p>如果只给你 32 个数字，能还原出原来的谱吗？答案是：能还原出”像”的，但不会”一样”。这个差别，是理解自编码器的关键，也是后面评价生成质量时反复出现的主题。</p>
+<p>解码器做的是 <span class="math inline">\(g_\phi: z \rightarrow \hat{x}\)</span>。训练的目标函数称为<strong>重构损失（reconstruction loss）</strong>，最常见的形式是均方误差：</p>
+<p><span class="math display">\[
+\mathcal{L}_{\text{rec}} = \frac{1}{N}\sum_{i=1}^{N}\left\| x_i - g_\phi(f_\theta(x_i)) \right\|^2
+\]</span></p>
+<p>均方误差有一个已知的脾气：它对大幅值样本更敏感。谱图中强峰占据的数值远大于弱峰，因此用均方误差训练时，模型会优先保证强峰准确，弱峰则被系统性地低估或抹平。这在光谱分析中是致命的——痕量组分的定性依据往往正是弱峰。</p>
+<p>替代方案有二。一是改用平均绝对误差，它对离群点更宽容、对弱峰更公平；二是改用与化学意义更贴近的相似度度量，如余弦相似度或相关系数，它们关注峰形的整体走向而非绝对强度。</p>
+<p>评价”重构得好不好”，需要区分三种含义，而它们经常互相冲突。</p>
+<p><strong>逐点接近</strong>：<span class="math inline">\(\hat{x}\)</span> 与 <span class="math inline">\(x\)</span> 在每个数据点上的差异都小。这是均方误差直接优化的目标。</p>
+<p><strong>峰位准确</strong>：重构谱的特征峰出现在正确的位置。逐点接近通常能保证峰位准确，但反过来不成立——峰位对、强度错的情况很常见，尤其在弱峰上。</p>
+<p><strong>峰形保真</strong>：峰的宽度、对称性、肩峰结构被保留。这是最难的一项，因为峰形信息往往藏在细节里，而细节正是瓶颈层最容易丢掉的东西。</p>
+<p>三者的冲突在实践中表现为一种典型现象：重构误差很小的模型，其重构谱在视觉上”太平滑”，肩峰消失、弱峰不见。这在定量分析中也许可以接受，在定性筛查中则不可接受。</p>
+<p>另一个值得注意的性质是：训练完成后，模型对”训练分布内”的样本重构误差小，对”分布外”的样本重构误差大。这一性质本身就是一个异常检测器——把重构误差当作异常分数，阈值以上的样本判为异常。7.6 节讨论的基质干扰识别，思路就来源于此。</p>
+<p><strong>示例 7-5</strong> 同一条谱，分别用均方误差与平均绝对误差训练两个自编码器，比较重构结果。</p>
+<p>图 7-2（<code>figs/ae_recon.png</code>）把四样东西画在一起：黑线是干净谱，灰色是加了噪声的输入，蓝色与红色分别是 MSE 与 MAE 训练出的重构。<strong>两者都把噪声压掉了，三个峰位一个不差</strong>，而且两条重构曲线几乎完全重合——在这批数据上，两种损失的差别小到看不出来。唯一显眼的区别在边界：MAE 那条在 1800 cm⁻¹ 的右端甩出一个向下的尖刺，这是卷积补零带来的边界效应，与损失函数无关。</p>
+<figure>
+<img src="插图/第07章/图7-2%20MSE%20与%20MAE%20训练的自编码器重构对照.png" alt="图7-2 MSE 与 MAE 训练的自编码器重构对照" />
+<figcaption aria-hidden="true">图7-2 MSE 与 MAE 训练的自编码器重构对照</figcaption>
+</figure>
+<p>所以这一例给出的结论要打个折扣：<strong>“损失函数的选择是一种化学判断”这句话是有条件的</strong>——只有当数据里存在明显的离群点、或强峰旁边有需要保住的弱峰时，MSE 与 MAE 的分歧才会显现出来（MSE 会被大偏差主导）。本章这条教学谱的三个峰都很干净，正好没触发这个条件。代码见 <code>ch07/ae_denoise.py</code> 中的 <code>compare_losses()</code>。</p>
+<p><strong>练习 7-5</strong> 取一条训练集中没有的谱（例如另一类物质的谱）输入训练好的自编码器，观察重构误差与重构谱。回答两个问题：（1）重构误差比训练样本高多少？（2）重构出来的谱”像”原谱还是”像”训练集的平均谱？第二问的答案揭示了自编码器的一个根本性质。</p>
+<p><strong>导入小结</strong> 重构不是复制，而是”投影到学到的流形上，再投回来”。这句话记住了，7.2.3 的降噪原理就不需要再解释了——噪声之所以被去掉，正是因为它不在流形上。</p>
+</section>
+<section id="自编码器光谱降噪压缩应用" class="level3">
+<h3>7.2.3 自编码器光谱降噪压缩应用</h3>
+<p>低浓度样本的谱，噪声常常比信号还大。传统办法是平滑：移动平均、Savitzky-Golay 卷积、小波阈值。这些方法有效、快速、可解释，但有一个共同的代价——它们在压制噪声的同时也会削平峰形。平滑窗口越宽，噪声越干净，峰也越矮。</p>
+<p><strong>去噪自编码器（denoising autoencoder, DAE）</strong> 提供了另一条思路。它的训练方式有一个关键设计：<strong>输入加噪，目标干净</strong>。也就是说，喂给编码器的是含噪谱，但计算损失时比较的是干净谱[12]。</p>
+<p><span class="math display">\[
+\mathcal{L}_{\text{DAE}} = \left\| x_{\text{clean}} - g_\phi\left(f_\theta(\tilde{x})\right) \right\|^2, \qquad \tilde{x} = x_{\text{clean}} + \varepsilon
+\]</span></p>
+<p>这一设计把任务从”压缩—还原”变成了”去噪—还原”。网络要完成它，就必须学会区分”哪些结构在含噪谱中稳定出现”（信号）与”哪些结构每次都不一样”（噪声）。它学到的不是某个固定的平滑算子，而是”这类谱应该长什么样”的全局知识。</p>
+<p>与平滑滤波的差异可以这样理解：平滑滤波是<strong>局部算子</strong>，它只看邻域内的几个点，依据的是”信号连续、噪声跳变”这一先验；去噪自编码器是<strong>全局模型</strong>，它看整条谱，依据的是”这类谱的峰应该出现在哪里、峰形应该是什么样”。前者不需要训练数据，后者需要；前者对未见过的峰形一视同仁地削平，后者能保住符合规律的峰、去掉不符合规律的峰。</p>
+<p>代价也随之而来。去噪自编码器的性能高度依赖训练数据的代表性：如果训练集中从未出现过某种峰形，模型在遇到它时可能把它当作噪声抹掉。这在筛查未知物时是危险的——<strong>去噪模型有可能把”异常”当作”噪声”处理掉</strong>。因此，降噪结果必须与原始谱对照查看，不能只看降噪后的谱。</p>
+<p>自编码器的另一个用途是压缩存储。谱库动辄数十万条，若能把每条谱从上千个点压到几十维，存储与检索成本都会显著下降。但要注意：压缩后的表示是为”重构”优化的，不一定适合”检索”。实践中常见的做法是压缩与检索分开训练——压缩用自编码器，检索用专门的度量学习模型。</p>
+<p><strong>示例 7-6</strong> 完整的去噪流程。</p>
+<p>第一步，构造数据。取干净谱 <span class="math inline">\(x\)</span>，按仪器噪声模型加入高斯噪声与基线漂移，得到含噪谱 <span class="math inline">\(\tilde{x}\)</span>。噪声强度应按仪器的实际重复性设定，不能随意取值。</p>
+<p>第二步，训练。编码器为三层一维卷积加全连接，解码器为其镜像；损失用均方误差；优化器用 Adam，学习率 <span class="math inline">\(10^{-3}\)</span>，批大小 16。</p>
+<p>第三步，评价。不能只看重构误差，要看两个化学指标：信噪比（signal-to-noise ratio, SNR）的提升，以及特征峰峰高的保留率。前者衡量噪声压得干不干净，后者衡量信号有没有被误伤。两个指标必须同时报告，只报其一是耍流氓。</p>
+<p>完整代码见 <code>ch07/ae_denoise.py</code>，运行 <code>python ae_denoise.py</code> 即可复现全部结果。</p>
+<p>图 7-3（<code>figs/ae_tradeoff.png</code>）把”训练噪声该设多大”这个问题扫了一遍：测试噪声固定 0.05，横轴是训练噪声，左轴 SNR，右轴峰高保留率。</p>
+<figure>
+<img src="插图/第07章/图7-3%20训练噪声对信噪比与峰高保留率的影响.png" alt="图7-3 训练噪声对信噪比与峰高保留率的影响" />
+<figcaption aria-hidden="true">图7-3 训练噪声对信噪比与峰高保留率的影响</figcaption>
+</figure>
+<p>曲线是明显的 V 形，而且<strong>谷底恰好落在 0.05</strong>——也就是”训练噪声与测试噪声完全一致”这一档，SNR 只有 57.1。往两边都更好：不加噪 90.0，训练噪声 0.10 是 92.6，0.20 是 95.2。峰高保留率与 SNR 同向（谷底 0.993，两端 1.00 上下），说明高 SNR 不是靠削峰换来的。</p>
+<p><strong>“训练噪声设成与测试一致”这个看似最稳妥的直觉，在这里是最差的选择。</strong> 一种解释是：训练与测试的噪声水平完全相同时，模型只要学会”减掉这一种强度的噪声”就够了，它没见过更强或更弱的扰动，遇到真实数据的抖动反而吃亏；把训练噪声抬高，等于逼它学一个更稳健的去噪算子。</p>
+<p>也要如实说明另一头：本章只扫到 0.20，且 0.20 是本轮最好的点，所以”宁大勿小”在这批数据上成立；但噪声再往上（接近信号幅度本身）必然开始破坏峰形，本章没有扫到那个区间，<strong>不要把这个趋势无限外推</strong>。</p>
+<p><strong>练习 7-6</strong> 把测试时的噪声强度提高到训练时的两倍，观察性能变化。回答：性能下降是缓慢的还是突然的？这个拐点与训练时的噪声设置有什么关系？如果把训练噪声设得更宽，拐点会移动吗？代价是什么？</p>
+<p><strong>本节小结</strong> 自编码器能降噪，是因为它学到了”谱该长什么样”；但它不能凭空生成新样本——隐空间没有任何约束，随便取一个 <span class="math inline">\(z\)</span> 解码出来可能是垃圾。这正是下一节的起点。</p>
+<p>自检三问：（1）去噪自编码器为什么要”输入加噪、目标干净”，而不是”输入干净、目标干净”？（2）降噪效果为什么必须同时看 SNR 与峰高保留率？（3）什么情况下自编码器会把真实信号误判为噪声？</p>
+<hr />
+</section>
+</section>
+<section id="变分自编码器" class="level2">
+<h2>7.3 变分自编码器</h2>
+<p>上一节的结尾留下一个问题：自编码器的隐空间是一盘散沙。你随便取一个点 <span class="math inline">\(z\)</span>，解码器都会忠实地给你一个结果，但这个结果很可能毫无意义——因为训练时从来没有人规定过”隐空间应该长成什么样”。</p>
+<p><strong>变分自编码器（variational autoencoder, VAE）</strong> 的全部创新，就是给隐空间加一个形状。它要求隐空间服从一个指定的分布，通常选标准正态分布 <span class="math inline">\(\mathcal{N}(0, I)\)</span>。这个要求一旦加上，“随便取一个点”就变成了”从先验采样”，而采样得到的点解码出来，大概率是有意义的样本[13][14]。</p>
+<p>这是本章最关键的思维跳跃：<strong>生成能力不是来自网络更深，而是来自对隐空间施加的约束。</strong></p>
+<section id="vae-隐变量分布建模逻辑" class="level3">
+<h3>7.3.1 VAE 隐变量分布建模逻辑</h3>
+<p>设想隐空间是一个国家的地图。自编码器只保证”每个城市都有一个坐标”，但不保证地图的形状——城市可能散布成一条细长的曲线，中间大片空白。你在空白处取一个点，那里没有城市，解码器只能给你一个勉强拼凑的结果。</p>
+<p>VAE 要做的是把这张地图改造成一个规整的圆形广场：城市密集地分布在中心，向外逐渐稀疏，整体服从正态分布。这样一来，“在广场上随机取一个点”与”找到一个真实的城市”就高度重合了。</p>
+<p>实现这一目标的手段，是让编码器不再输出一个确定的点，而是输出一个<strong>分布</strong>。具体地说，编码器对每个输入 <span class="math inline">\(x\)</span> 输出两个向量：均值 <span class="math inline">\(\mu\)</span> 与对数方差 <span class="math inline">\(\log\sigma^2\)</span>。隐变量从这个分布中采样：</p>
+<p><span class="math display">\[
+z \sim \mathcal{N}\left(\mu(x), \sigma^2(x)\right)
+\]</span></p>
+<p>这里立刻出现一个技术障碍：<strong>采样这个操作不可导</strong>。反向传播需要一条从损失到参数的连续路径，而”随机采样”这一步是断的。VAE 的解决办法是<strong>重参数化技巧（reparameterization trick）</strong>：把采样改写成”确定性变换 + 独立噪声”。</p>
+<p><span class="math display">\[
+z = \mu(x) + \sigma(x) \odot \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)
+\]</span></p>
+<p>这样一来，随机性被完全转移到 <span class="math inline">\(\varepsilon\)</span> 上，而 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(\sigma\)</span> 都是网络输出的确定性量，梯度可以顺畅地流过它们[13]。这个技巧看似只是一个数学变形，实则是 VAE 能够训练的前提——不理解它，就无法理解 VAE 的代码为什么那样写。</p>
+<p>损失函数由两项构成：</p>
+<p><span class="math display">\[
+\mathcal{L}_{\text{VAE}} = \underbrace{\left\| x - \hat{x} \right\|^2}_{\text{重构项}} + \beta \cdot \underbrace{D_{\mathrm{KL}}\left(\mathcal{N}(\mu,\sigma^2) \,\|\, \mathcal{N}(0,I)\right)}_{\text{KL 项}}
+\]</span></p>
+<p><strong>重构项</strong>要求生成结果像原样本，管”像不像”；<strong>KL 项</strong>是<strong>KL 散度（Kullback–Leibler divergence）</strong>，衡量编码器输出的分布与标准正态分布之间的差异，管”规不规整”。两项在互相拉扯：只优化重构项，模型会退化成普通自编码器，隐空间重新变成散沙；只优化 KL 项，编码器会把所有输入都映射到同一个点，重构项失效。</p>
+<p><span class="math inline">\(\beta\)</span> 是平衡系数。<span class="math inline">\(\beta\)</span> 太小时隐空间不够规整，采样质量差；<span class="math inline">\(\beta\)</span> 太大时重构变模糊，出现后验坍塌。实践中常用的做法是<strong>KL 退火</strong>：训练初期 <span class="math inline">\(\beta \approx 0\)</span>，先让模型学会重构；随后线性升高到目标值，逐步收紧约束。这与 7.1.3 提到的”KL 权重退火”是同一件事。</p>
+<p><span class="math inline">\(\beta\)</span> 还有一个副产品。Higgins 等人发现，当 <span class="math inline">\(\beta\)</span> 大于 1 时，隐空间的各个维度会趋向于对应数据中相互独立的因素，这一现象称为<strong>解耦（disentanglement）</strong>，相应模型称为 <span class="math inline">\(\beta\)</span>-VAE[15]。对光谱数据而言，解耦意味着某个隐变量可能专门编码”峰位漂移”、另一个专门编码”基线强度”——这在化学上极有价值，因为它让隐空间变得可解释。</p>
+<p><strong>关于变分下界。</strong> 上面这个损失并不是从天上掉下来的。严格的推导要从对数似然 <span class="math inline">\(\log p(x)\)</span> 出发，引入一个近似后验 <span class="math inline">\(q(z\mid x)\)</span>，通过 Jensen 不等式得到一个下界，称为<strong>证据下界（evidence lower bound, ELBO）</strong>，最大化 ELBO 等价于最小化上面的损失。完整推导见【进阶推导 7-1】，属选学内容，不影响后续阅读。</p>
+<p>图 7-4（<code>figs/vae_beta.png</code>）把这条路扫了一遍，<span class="math inline">\(\beta\)</span> 取 0.1、1、5 三档（对数横轴）：蓝线是验证集重构 MSE（越低越好），红线是”从先验采 64 个点、解码后与最相似真实谱的相关系数均值”（越高越好）。</p>
+<figure>
+<img src="插图/第07章/图7-4%20β%20对重构误差与生成质量的影响.png" alt="图7-4 β 对重构误差与生成质量的影响" />
+<figcaption aria-hidden="true">图7-4 β 对重构误差与生成质量的影响</figcaption>
+</figure>
+<p><strong>红线单调上升</strong>（0.57 → 0.75 → 0.81），与理论一致：约束越紧，隐空间越接近标准正态，随手一采就越”像谱”。</p>
+<p><strong>蓝线却不单调</strong>：<span class="math inline">\(\beta=1\)</span> 时重构误差最高（<span class="math inline">\(1.35\times10^{-3}\)</span>），<span class="math inline">\(\beta=5\)</span> 反而最低（<span class="math inline">\(1.05\times10^{-3}\)</span>）。也就是说，教科书上那条”<span class="math inline">\(\beta\)</span> 越大、重构越糊”的交换曲线，在这批 40 条样本上没有干净地显现出来。原因不难猜：三档之间的差异只有 <span class="math inline">\(3\times10^{-4}\)</span> 量级，而单次训练的随机波动就可能有这个量级。<strong>要下”<span class="math inline">\(\beta\)</span> 越大重构越差”的结论，得跑多种子取均值；只看一条线，看到的是噪声。</strong> 该扫的是自己数据上的曲线，不是别人的图。</p>
+<blockquote>
+<p><strong>【进阶推导 7-1】ELBO 的来源</strong></p>
+<p>对任意分布 <span class="math inline">\(q(z\mid x)\)</span>，有 <span class="math display">\[\log p(x) = \log \int p(x\mid z)p(z)\,dz = \log \mathbb{E}_{q}\left[\frac{p(x,z)}{q(z\mid x)}\right] \geq \mathbb{E}_{q}\left[\log \frac{p(x,z)}{q(z\mid x)}\right]\]</span> 右侧即 ELBO，可拆为两项： <span class="math display">\[\text{ELBO} = \underbrace{\mathbb{E}_{q}\left[\log p(x\mid z)\right]}_{\text{重构}}\; - \;\underbrace{D_{\mathrm{KL}}\left(q(z\mid x)\,\|\,p(z)\right)}_{\text{正则}}\]</span> 第一项鼓励重构准确，第二项鼓励近似后验靠近先验。取 <span class="math inline">\(q\)</span> 为对角高斯、<span class="math inline">\(p(z)\)</span> 为标准正态，KL 项有解析解，即上式中的 KL 项。VAE 训练时最大化 ELBO，等价于最小化 7.3.1 中的损失。</p>
+</blockquote>
+<p><strong>示例 7-7</strong> 观察隐空间的形状。</p>
+<p>训练一个 VAE，把 40 条谱编码到隐空间并画出散点，再在平面上均匀取点、逐点解码，观察生成结果。图 7-5（<code>figs/vae_latent.png</code>）左图是真实样本在二维隐空间的位置，右图是网格采样解码得到的谱图矩阵——横轴为波数，纵向对应隐空间网格的另一个方向，颜色深浅表示强度。</p>
+<figure>
+<img src="插图/第07章/图7-5%20VAE%20隐空间分布与网格解码.png" alt="图7-5 VAE 隐空间分布与网格解码" />
+<figcaption aria-hidden="true">图7-5 VAE 隐空间分布与网格解码</figcaption>
+</figure>
+<p>左图有两点值得注意。<strong>其一，两类样本混在一起</strong>，没有因为类别而分开——这与示例 7-4 的结论一致：VAE 的隐空间按”能否重构”组织，不按类别组织。<strong>其二，坐标范围只有 0.01 量级</strong>：横轴大致在 <span class="math inline">\(-0.010 \sim 0\)</span>，纵轴大致在 <span class="math inline">\(-0.022 \sim -0.004\)</span>，整体还偏向负值一侧。先验是标准正态（量级为 1），隐变量却被压到比它小两个数量级、且明显偏心，说明 KL 项把后验拉向先验拉得很紧，编码器输出的方差很小。这是 β 偏大或训练不充分时的典型表现——练习 7-7 之所以要从 0.1 扫到 10，就是为了看清这个”挤”与重构质量之间怎么互换。</p>
+<p>右图说明解码器本身是好的：亮带（约 780 与 1040 cm⁻¹ 的两个峰）随隐变量平滑移动，没有突跳，说明它学到了连续的谱形变化。<strong>隐空间”挤”与解码器”好”可以同时成立</strong>——判断 VAE 训没训好，这两件事必须分开看。代码见 <code>ch07/vae_spectra.py</code> 中的 <code>plot_latent()</code>。</p>
+<p><strong>练习 7-7</strong> 把 <span class="math inline">\(\beta\)</span> 从 0.1 逐步调到 10，记录三个量：验证集重构误差、隐空间分布与标准正态的 KL 距离、从先验采样的样本与真实样本的相似度。画出三条曲线，找出你认为最合适的 <span class="math inline">\(\beta\)</span>，并说明判断依据。</p>
+<p><strong>导入小结</strong> VAE = AE + 隐空间约束。一句话记住：<strong>重构项管”像”，KL 项管”能采”</strong>。检验理解的问题：为什么编码器输出的是方差而不是一个确定的点？答案不是为了”更灵活”，而是为了在隐空间上定义一个可以采样的分布。</p>
+</section>
+<section id="新分子新谱图样本生成" class="level3">
+<h3>7.3.2 新分子、新谱图样本生成</h3>
+<p>训练完成后，生成一个样本只需要三步：从标准正态分布取一个 <span class="math inline">\(z\)</span>，送入解码器，得到 <span class="math inline">\(\hat{x}\)</span>。整个过程不需要任何输入样本，这是 VAE 与自编码器最本质的区别。</p>
+<p>图 7-6（<code>figs/vae_samples.png</code>）是三条采样结果与一条真实谱的对比。先说对的部分：<strong>三条的峰位都对</strong>——500 cm⁻¹ 的主峰、780 cm⁻¹ 的次峰、1040 cm⁻¹ 的第三个峰，一个没挪。错的部分则不是同一种错，恰好演示了两种典型失败方式：</p>
+<figure>
+<img src="插图/第07章/图7-6%20VAE%20生成谱与真实谱的对照.png" alt="图7-6 VAE 生成谱与真实谱的对照" />
+<figcaption aria-hidden="true">图7-6 VAE 生成谱与真实谱的对照</figcaption>
+</figure>
+<ul>
+<li><strong>样本 2（橙）</strong>：峰强最接近真实谱，但<strong>基线被整体抬到 0.03～0.04</strong>，峰间还长出一层密密的起伏，像是把噪声也一起生成了出来。</li>
+<li><strong>样本 1、3（蓝、绿）</strong>：基线老老实实压在零附近，可<strong>峰强集体缩水</strong>——780 cm⁻¹ 处只有真实谱的三分之一到二分之一，越弱的峰缩得越狠。</li>
+</ul>
+<p>两条路都走不到”既有对的高度、又有干净的基线”。共性可以概括成一句话：<strong>大结构对、细节松</strong>。一种解释是：在重构损失与 KL 项的双重压力下，输出”处处有一点强度”的平均形态，比”要么有峰、要么是零”的风险更低；而平均化的代价，正好落在峰高与基线上。</p>
+<p>但”能生成”与”生成得有用”是两件事。这里有三个必须掌握的实践要点。</p>
+<p><strong>第一，采样位置决定样本性质。</strong> 从先验分布中心附近采样，得到的往往是”最典型”的样本——在谱图上表现为峰形规整、强度居中；从分布边缘采样，得到的是”极端但合理”的样本——某个峰特别强或特别弱。实践中的一个技巧是<strong>沿隐空间的某一维插值</strong>：固定其余维度，只让某一维从 <span class="math inline">\(-2\sigma\)</span> 变到 <span class="math inline">\(+2\sigma\)</span>，观察生成谱如何连续变化。如果某一维对应”某峰强度”，你就能看到该峰的连续消长；如果变化毫无规律，说明隐空间还没有解耦好。</p>
+<p><strong>第二，采样温度需要调节。</strong> 严格按先验采样时，偶尔会落到低概率区域，生成出不太合理的样本。解决办法是把采样的标准差乘以一个小于 1 的系数（称为温度），收缩到分布中心附近。温度过低，样本千篇一律；温度过高，样本奇异。这个参数没有普适最优值，需要在”多样性”与”合理性”之间手工权衡。</p>
+<p><strong>第三，分子生成需要合适的表示。</strong> 谱图是数值向量，天然适合作为网络的输入输出；分子则不是。要让 VAE 生成分子，首先要决定”用什么表示分子”。</p>
+<p>主流路线有两条。一条是<strong>序列式</strong>：把分子写成 <strong>SMILES（Simplified Molecular Input Line Entry System）</strong> 字符串，用字符级或词元级的循环网络或 Transformer 做编码与解码。Gómez-Bombarelli 等人在 2018 年的工作中系统展示了这条路线的可行性：他们把数十万个分子的 SMILES 编码到连续的隐空间，并在该空间中做性质优化，从而实现了”指定性质、搜索结构”[16]。另一条是<strong>图式</strong>：把分子直接表示为图，用图神经网络编码、用图生成模型解码，与第 6 章的内容直接衔接。</p>
+<p>序列式路线有一个明显的缺陷：SMILES 字符串并不”语法封闭”，解码时很容易产生不合法的字符串——括号不匹配、价键超限、环闭合错误。<strong>SELFIES</strong> 表示法正是为解决这一问题而提出：它的设计保证任意字符串都能对应一个合法的分子[17]。这一改进看似只是编码技巧，实则大幅降低了生成后的筛选成本。</p>
+<p>谱图生成则没有这个问题，因为解码器的输出天然是同维向量，不存在”语法不合法”。取而代之的是<strong>物理合理性</strong>问题：生成的谱可能出现负强度、峰位与化学规律不符、同位素分布异常。这些问题无法靠表示法解决，只能靠生成后的校验（7.5.3）。</p>
+<p><strong>示例 7-8</strong> 一个最小的 SMILES-VAE 流程。</p>
+<p>第一步，准备字符表：把训练集中出现过的所有字符（C、N、O、括号、数字、#、= 等）收集为词表，并加入起始符与结束符。</p>
+<p>第二步，编码：把 SMILES 转为整数序列，经嵌入层与 GRU 编码，输出 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(\log\sigma^2\)</span>。</p>
+<p>第三步，采样与解码：按重参数化技巧取 <span class="math inline">\(z\)</span>，送入 GRU 解码器，逐字符生成。</p>
+<p>第四步，校验：用 RDKit 解析生成的字符串，统计解析成功率；对解析成功的分子，计算分子量、logP、可合成性评分等描述符，检查是否落在合理区间。</p>
+<p>代码见 <code>ch07/vae_molecules.py</code>。运行后脚本会打印三项统计：合法率、去重率、以及合法分子的样例。<strong>这三个数比任何损失曲线都更能说明模型学到了什么。</strong></p>
+<p>需要提醒的是，脚本内置的训练集只有 25 条 SMILES，这是一个刻意做小的教学语料。运行后你会发现合法率很高（接近 100%），但<strong>去重率很低</strong>——采样 200 个分子，去重后往往只剩几种。这不是代码错误，而是小语料下的典型现象：解码器学会了”常见字符组合”，却几乎没有利用隐变量，因而无论从哪个 <span class="math inline">\(z\)</span> 出发，贪心解码都收敛到同一串字符。这一现象与 7.1.3 讲的后验坍塌是同一件事。改进方向有三：扩大语料、改用带温度的采样、在解码器每个时间步注入 <span class="math inline">\(z\)</span>（脚本已采用第三种）。读者可逐一试验，观察去重率如何变化。</p>
+<p><strong>练习 7-8</strong> 连续采样 200 个分子，统计合法率与去重率。然后做一件事：把采样温度从 1.0 降到 0.5，重新统计。你会发现合法率上升、去重率下降（即多样性变差）。请解释这个权衡的成因。</p>
+<p><strong>导入小结</strong> 采样三步：取 <span class="math inline">\(z\)</span>、解码、校验。合法性不等于可用性——一个分子合法，只说明它符合价键规则，不说明它能合成、稳定、有用。</p>
+</section>
+<section id="小样本数据集扩充方案" class="level3">
+<h3>7.3.3 小样本数据集扩充方案</h3>
+<p>这是全章最贴近实际需求的一节：手上有 40 条真实谱，VAE 生成了 400 条，接下来怎么用？</p>
+<p>先给结论：<strong>合成样本能不能用，不由生成模型自己说了算，只能由下游任务说了算。</strong> 这句话是本节所有方法的前提。</p>
+<p><strong>配比策略。</strong> 真实样本与合成样本的比例，是第一个要定的参数。常见做法有四种。</p>
+<p><em>固定比例</em>：按 1:1、1:3、1:10 等固定比例混合，简单直接，适合作为基线。</p>
+<p><em>课程式</em>：训练初期多用合成样本，让模型先见过足够的变异；后期逐步提高真实样本的比重，让模型收敛到真实分布。这一策略的直觉是”先广后精”。</p>
+<p><em>按类分层</em>：对样本量特别少的类别多补，对样本量已经足够的类别少补或不补。多数情况下这是最合理的做法，因为稀缺往往是”类间不均衡”而非”整体不足”。</p>
+<p><em>按难度加权</em>：用一个小型验证集评估每条合成样本对损失的贡献，保留”有信息量”的，丢弃”冗余”的。实现较复杂，但对高噪声场景效果明显。</p>
+<p><strong>防泄漏红线。</strong> 这是必须反复强调的一条：<strong>合成样本绝不能进入测试集。</strong> 测试集必须全部由真实样本构成，且与训练集在样本层面严格分离。如果违反这一条，得到的性能提升是虚假的——模型实际上是在”用自己造的数据考自己”。</p>
+<p>更进一步，如果真实样本本身来自同一个批次、同一次实验，甚至连训练集与测试集的划分都会产生乐观偏差。此时应当按<strong>批次</strong>或<strong>样本来源</strong>划分，而不是随机划分。这一点在第 4 章已讨论过，在合成数据场景下更加重要。</p>
+<p><strong>分布偏移的量化。</strong> 合成样本与真实样本的分布差异，可以用最大均值差异（maximum mean discrepancy, MMD）或 Wasserstein 距离来度量[18]。这些指标不能直接告诉你”能不能用”，但能告诉你”偏得有多远”。实践中建议在扩充前后各算一次：如果合成样本的加入让混合分布的 MMD 显著上升，说明合成样本把分布拉偏了，需要调整生成模型或降低配比。</p>
+<p><strong>何时无效。</strong> 有三种情况，生成再多样本也没用。</p>
+<p>其一，真实样本覆盖不足。如果 40 条谱只覆盖了 2 个品种，而实际有 5 个品种，那么生成模型只会在那 2 个品种的分布内打转。它无法创造训练集中从未出现过的模式——这是 VAE 与扩散模型的共同局限。</p>
+<p>其二，稀缺的是”标签”而不是”样本”。如果有大量无标签谱图但缺少标注，正确的做法是半监督学习或主动学习，而不是生成新样本。</p>
+<p>其三，稀缺的是”物理条件”而不是”数据量”。例如某种极端 pH 下的谱图，实验室根本无法测量，生成模型也无法凭空推断出该条件下的谱——它没有见过任何该条件下的数据。</p>
+<p><strong>示例 7-9</strong> 一个可复现的对照实验设计。</p>
+<p>设置四组：（A）仅真实样本；（B）真实 + 合成（1:1）；（C）真实 + 合成（1:3）；（D）真实 + 合成（1:9）。统一用逻辑回归或一维 CNN 作为下游分类器，五折交叉验证，<strong>测试集始终为真实样本的独立留出集</strong>。</p>
+<p>评价指标除准确率外，还应报告：合成样本比例与准确率的关系曲线、不同随机种子下的方差、以及模型在”最难的类别”上的召回率。完整脚本见 <code>ch07/augment_eval.py</code>，运行 <code>python augment_eval.py --mode ratio</code> 即可复现四组对照。</p>
+<p><strong>重要提醒</strong>：本书不预设任何”提升百分比”，因为结果高度依赖数据集与任务。读者的任务是运行代码、观察自己数据上的规律，而不是记住一个数字。</p>
+<p><strong>练习 7-9</strong> 设计一个能<strong>证伪</strong>”合成数据有用”的实验。要求：如果合成数据实际无用，你的实验能显示出来。提示：关键在于测试集的构成，以及你是否设置了”仅用合成数据训练”的对照组——如果仅用合成数据训练也能得到好成绩，说明测试集被污染了。</p>
+<p><strong>本节小结</strong> 扩增三问：扩什么、扩多少、怎么验。三问之中，“怎么验”最重要，也最容易被跳过。</p>
+<p>与 7.5.2 的分工需要说明：本节讲的是<strong>配比与流程</strong>，即”合成样本怎么和真实样本混合”；7.5.2 讲的是<strong>策略选型</strong>，即”该用物理增强还是生成增强、增强什么”。两节不重复。</p>
+<hr />
+</section>
+</section>
+<section id="扩散模型" class="level2">
+<h2>7.4 扩散模型</h2>
+<p>如果说 VAE 是”把数据压到一个规整的空间里再采样”，那么扩散模型走的是完全相反的路：<strong>不压缩，直接在原始空间里一点点地把噪声去掉</strong>。</p>
+<p>这条路线的直觉极其朴素：把一条清晰的谱逐步加噪，直到它变成纯噪声；然后训练一个网络，学会把这个过程倒着走。学会之后，从纯噪声出发倒着走一遍，就得到一条新谱。</p>
+<p>扩散模型是目前保真度最高的生成范式，也是近五年生成式 AI 领域最重要的进展。它的代价是采样慢——要迭代几十到上千步。理解这个代价的来源，是理解扩散模型的关键。</p>
+<section id="扩散加噪去噪完整流程" class="level3">
+<h3>7.4.1 扩散加噪、去噪完整流程</h3>
+<p>整个框架由两条链构成。</p>
+<p><strong>前向过程（forward process）</strong> 是一条固定的马尔可夫链：每一步都往数据里加一点点高斯噪声，共 <span class="math inline">\(T\)</span> 步（通常取 1000）。设第 <span class="math inline">\(t\)</span> 步的数据为 <span class="math inline">\(x_t\)</span>，则</p>
+<p><span class="math display">\[
+q(x_t \mid x_{t-1}) = \mathcal{N}\left(x_t;\ \sqrt{1-\beta_t}\,x_{t-1},\ \beta_t I\right)
+\]</span></p>
+<p>其中 <span class="math inline">\(\beta_t\)</span> 是第 <span class="math inline">\(t\)</span> 步的噪声强度，由<strong>噪声调度（noise schedule）</strong> 预先给定，从一个小值（如 <span class="math inline">\(10^{-4}\)</span>）逐渐增大到一个接近 1 的值。这一过程没有任何可学习的参数，是人为设定的。</p>
+<p>前向过程有一个极好的性质：可以<strong>一步到位</strong>。定义 <span class="math inline">\(\alpha_t = 1-\beta_t\)</span>，<span class="math inline">\(\bar{\alpha}_t = \prod_{s=1}^{t}\alpha_s\)</span>，则</p>
+<p><span class="math display">\[
+x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)
+\]</span></p>
+<p>也就是说，想得到第 <span class="math inline">\(t\)</span> 步的加噪结果，不需要真的迭代 <span class="math inline">\(t\)</span> 次，一次采样就够了。这个性质让训练变得高效——每次训练只需随机取一个 <span class="math inline">\(t\)</span>，直接算出 <span class="math inline">\(x_t\)</span>。</p>
+<p><strong>反向过程（reverse process）</strong> 是可学习的部分。给定 <span class="math inline">\(x_t\)</span>，网络要预测”这一步加进去的噪声 <span class="math inline">\(\varepsilon\)</span> 是什么”，然后减掉它，得到 <span class="math inline">\(x_{t-1}\)</span>。训练目标因此异常简洁：</p>
+<p><span class="math display">\[
+\mathcal{L}_{\text{diff}} = \mathbb{E}_{t,\,x_0,\,\varepsilon}\left\| \varepsilon - \varepsilon_\theta\left(x_t, t\right) \right\|^2
+\]</span></p>
+<p><strong>这就是扩散模型最核心的洞察：网络学的不是谱，是噪声。</strong> 它不直接输出”一条谱应该长什么样”，只回答”这一步的噪声是什么”。谱的结构信息，是通过”反复减去噪声”这一过程间接涌现出来的。这一设计的好处是训练极其稳定——目标就是一个回归问题，没有对抗、没有变分下界，这也正是扩散模型取代 GAN 成为主流的直接原因[19]。</p>
+<p><span class="math inline">\(t\)</span> 需要作为条件输入网络，否则网络无法判断”当前加噪到什么程度”。常用的做法是<strong>正弦位置编码</strong>：把整数 <span class="math inline">\(t\)</span> 映射为一个高维向量，使相近的 <span class="math inline">\(t\)</span> 得到相近的编码，便于网络平滑地处理不同噪声水平。</p>
+<p>采样时，从 <span class="math inline">\(x_T \sim \mathcal{N}(0,I)\)</span> 出发，逐步执行 <span class="math inline">\(T\)</span> 次去噪，最终得到 <span class="math inline">\(x_0\)</span>。这就是采样慢的原因：<strong>一次生成需要上千次网络前向</strong>。加速的思路有三类：减少步数（如 DDIM 等确定性采样方法）、蒸馏（用少步模型模仿多步模型）、以及在低维隐空间中做扩散（先压缩、再扩散，即潜在扩散）。</p>
+<p><strong>条件生成</strong>是扩散模型真正有用的关键。无条件扩散只能生成”像这类数据的样本”，条件扩散才能生成”我想要的那一类样本”。条件注入的方式有三种：类别标签（把标签编码后与 <span class="math inline">\(t\)</span> 一起输入）、数值条件（如浓度、pH，直接拼接）、以及交叉注意力（把分子指纹或结构图作为键值，与谱图特征做注意力）。7.4.2 将看到具体应用。</p>
+<p>扩散模型的思想源头可以追溯到 2015 年 Sohl-Dickstein 等人把非平衡热力学引入生成建模的工作[20]，2020 年 Ho 等人的 DDPM 让它真正可用[19]，此后基于分数的解释框架[21]又把它与随机微分方程统一起来。这三篇文献构成了理解扩散模型的主干。</p>
+<p><strong>示例 7-10</strong> 一维谱图的加噪演化。</p>
+<p>取一条干净的拉曼谱，按 <span class="math inline">\(t = 0,\,50,\,100,\,149,\,199\)</span> 五个时刻分别计算 <span class="math inline">\(x_t\)</span> 并画出（本章 <span class="math inline">\(T=200\)</span>，脚本按 0、25%、50%、75%、100% 等间隔取点）。结果见图 7-7（<code>figs/diff_forward.png</code>）：<span class="math inline">\(t=0\)</span> 是干净的三峰谱；到 <span class="math inline">\(t=50\)</span>，峰位已经很难辨认，只剩主峰附近一点略高的起伏；<span class="math inline">\(t=100\)</span> 之后，整条曲线与纯噪声无法区分。</p>
+<figure>
+<img src="插图/第07章/图7-7%20扩散前向过程五个时刻的谱.png" alt="图7-7 扩散前向过程五个时刻的谱" />
+<figcaption aria-hidden="true">图7-7 扩散前向过程五个时刻的谱</figcaption>
+</figure>
+<p><strong>这个衰减比很多教科书示意图快得多</strong>，原因在噪声调度的末端值。本章取 <span class="math inline">\(T=200\)</span>、<span class="math inline">\(\beta\)</span> 从 <span class="math inline">\(10^{-4}\)</span> 线性升到 <span class="math inline">\(\beta_{\max}=12/T-10^{-4}\approx0.06\)</span>，累积 <span class="math inline">\(\bar\alpha_t\)</span> 掉得很快，走完四分之一的步数就几乎把信号洗掉了。真实图像的扩散模型取 <span class="math inline">\(T=1000\)</span> 且 <span class="math inline">\(\beta\)</span> 上升更缓，图上那种”先起毛刺、再只剩轮廓、最后成噪声”的渐进过程才看得清楚。<strong>要记的不是步数的绝对值，而是 <span class="math inline">\(\bar\alpha_t\)</span> 的形状。</strong> 代码见 <code>ch07/diffusion_1d.py</code> 中的 <code>visualize_forward()</code>。</p>
+<p><strong>练习 7-10</strong> 用上面的一步公式，手工推导 <span class="math inline">\(x_2\)</span> 关于 <span class="math inline">\(x_0\)</span> 的表达式（提示：先把 <span class="math inline">\(x_1\)</span> 代入 <span class="math inline">\(x_2\)</span> 的式子，利用两个独立高斯噪声之和仍是高斯的性质）。做完之后你会明白，为什么训练时可以跳过前面所有步。</p>
+<p><strong>导入小结</strong> 加噪是固定的，去噪是学出来的。检验理解的问题：为什么不能一步去噪到位？答案是：从纯噪声到数据是一个高度非线性的映射，一步到位等于要求网络直接学会整个分布的逆映射，这在数值上极不稳定；分成上千小步，每步只学”减掉一点点噪声”，问题就变成了一个容易的回归任务。</p>
+</section>
+<section id="高保真模拟质谱拉曼谱图" class="level3">
+<h3>7.4.2 高保真模拟质谱、拉曼谱图</h3>
+<p>谱图作为扩散模型的输入，与图像有明显不同，需要专门处理。</p>
+<p><strong>数据组织。</strong> 一条谱本质上是一维序列，但不同样本的波数范围与采样点可能不一致。常见做法是先重采样到统一的波数网格（如 400–1800 cm⁻¹，间隔 1 cm⁻¹），再做强度归一化。归一化的方式需要谨慎选择：除以最大值会放大噪声，除以总面积会压低强峰，实践中常用向量范数归一化或分位数归一化。</p>
+<p><strong>稀疏峰与稠密峰的差异。</strong> 质谱的峰尖锐稀疏，大量 m/z 位置上强度为零；拉曼与红外的峰宽而稠密，几乎没有真正的零点。这两类数据的建模难度不同：稀疏数据的信息集中在少数位置，模型容易学到”哪几个位置有峰”，但容易漏掉低丰度碎片；稠密数据的每一个点都携带信息，模型需要考虑整体形状。实践中，质谱常先转为”峰表”再建模，拉曼则直接处理连续曲线。</p>
+<p><strong>条件注入。</strong> 要让模型”给定分子生成谱”，需要把结构信息作为条件输入。分子指纹（如 Morgan 指纹）适合作为全局条件；分子图则适合通过图神经网络编码后作为交叉注意力的键值。MassFormer 用图 Transformer 建模原子间的长程关系来预测串联质谱[7]，SCARF 则把质谱表示为一组分子子式的集合、用前缀树解码来保证每个碎片都由母体分子式约束[8]，两者都说明：<strong>把化学约束嵌入生成过程，比单纯加深网络更有效</strong>。</p>
+<p><strong>保真度的四个评价角度。</strong> 评价一条生成谱像不像，需要分四个层次看：</p>
+<p><em>峰位</em>：特征峰是否在正确位置。这是最基础的要求，峰位错了，后面的都没意义。</p>
+<p><em>峰形</em>：峰宽、对称性、肩峰是否合理。这一步决定生成谱能否用于峰分解等精细分析。</p>
+<p><em>峰强比</em>：同一谱内各峰的相对强度是否合理。这是最容易出问题的一项——很多模型能摆对峰位，但强度比失真。</p>
+<p><em>整体分布</em>：把大量生成谱与真实谱放在一起，用降维或分布距离检验是否可分。如果t-SNE上一眼就能分开，说明生成谱的系统性偏差尚未消除。</p>
+<p>已有研究提供了可参照的实践。拉曼谱究竟能不能承载菌种信息，这一步早有明确证据：Ho 等人用卷积网络直接从病原菌拉曼谱鉴定菌种，把”能不能分”这道关走通了[22]；于是难点就转到”每个菌种只有几十条谱，怎么扩”。Chen 等人在 2026 年的工作中，用引入时间编码与类别条件的扩散模型生成红外与拉曼谱，用于疾病诊断数据的增强；报告显示生成谱与真实谱在红外数据集上的 Pearson 相关系数达到 0.977 与 0.991，在拉曼数据集上的相似度达到 0.953 与 0.975，并且在使用增强数据后，下游分类模型在若干任务上的准确率有明显提升[23]。Yao 等人提出的 DiffRaman 则把扩散过程放在 VQ-VAE 的离散隐空间中执行，以降低显存开销，专门面向小样本条件下的细菌拉曼谱生成[24]。这两项工作共同指向一个结论：<strong>在谱图这类结构化强、样本量小的数据上，“先用自编码器压缩、再在隐空间扩散”是一条实用的工程路线</strong>。</p>
+<p>需要提醒的是，上述数值来自特定数据集与特定任务，不能直接外推到其他场景。教材引用这些数字，是为了让读者建立”什么样的指标算好”的量感，而不是提供一个可以照抄的目标。</p>
+<p><strong>示例 7-11</strong> 一个完整的拉曼谱扩散流程。</p>
+<p>第一步，数据准备：把 40 条谱重采样到统一网格，做范数归一化，按 8:1:1 划分训练、验证、测试。</p>
+<p>第二步，模型：噪声预测网络。生产环境中常用一维 U-Net（下采样 3 次，通道数 32/64/128），时间步用正弦编码注入每个残差块；教学代码为降低算力门槛，改用四层全连接残差式 MLP（隐藏维 512），原理完全相同。</p>
+<p>第三步，训练：线性噪声调度，批大小 8，学习率 <span class="math inline">\(10^{-3}\)</span>（余弦退火），训练 3000 轮，用 EMA 保存参数。生产环境 <span class="math inline">\(T\)</span> 常取 1000；教学代码默认 <span class="math inline">\(T=200\)</span>，以缩短采样时间。<strong>噪声调度的末端取值必须保证 <span class="math inline">\(\bar{\alpha}_T\)</span> 接近 0</strong>——这一点在脚本中以 <code>beta_end = 12/T</code> 自动满足，若照抄其他任务的超参，很容易在这里出错：<span class="math inline">\(\bar{\alpha}_T\)</span> 若仍有 0.3，意味着”末步”远未接近纯噪声，采样必然发散。</p>
+<p>第四步，采样：从纯噪声出发，用训练好的模型迭代 1000 步（或改用 50 步的 DDIM 采样）。</p>
+<p>第五步，评价：计算生成谱与真实谱的相关系数、峰位偏差、峰强比误差，并做 t-SNE 可视化。</p>
+<p>完整实现见 <code>ch07/diffusion_1d.py</code>，运行 <code>python diffusion_1d.py</code> 即可复现（默认 3000 轮，普通笔记本约 4–5 分钟）。在只有 40 条样本的教学数据上，参数量应控制在百万量级以内；实测该配置下生成谱与最近邻真实谱的相关系数约为 0.90。</p>
+<p>图 7-8（<code>figs/diff_samples.png</code>）给出三条生成谱与一条真实谱。把它和图 7-6 的 VAE 结果并排看，差别就很直观了：扩散模型这三条<strong>三个峰的位置、高度都对得上，基线回到零附近，噪声水平也与真实谱相当</strong>；而 VAE 那三条把基线整体抬高、峰间糊成一片。两者用的样本量、归一化方式完全相同，差别来自生成机制——<strong>这也正是 7.5.3 要把”看指标”换成”三查法”的原因：同样是”生成谱”，能不能用，差异在细节里。读者应把注意力放在”曲线形态是否合理”上，而不是记住这个数字</strong>——换一批数据、换一个随机种子，数值都会变。</p>
+<figure>
+<img src="插图/第07章/图7-8%20扩散模型生成谱与真实谱的对照.png" alt="图7-8 扩散模型生成谱与真实谱的对照" />
+<figcaption aria-hidden="true">图7-8 扩散模型生成谱与真实谱的对照</figcaption>
+</figure>
+<p><strong>练习 7-11</strong> 把训练样本从 40 条减到 15 条，重新训练。观察生成谱在哪一层次最先失效——是峰位、峰形，还是峰强比？这个顺序说明了什么？</p>
+<p><strong>导入小结</strong> 保真度的瓶颈往往不在模型，而在数据表示。同一批数据，归一化方式换一下，生成质量可能天差地别。</p>
+</section>
+<section id="稀缺标准样本自动生成" class="level3">
+<h3>7.4.3 稀缺标准样本自动生成</h3>
+<p>有些标准品买不到：可能是管控物质，可能是定制合成的中间体，可能是稳定性极差、配好就必须立刻用完的化合物。没有标准谱，谱库检索就缺了一条参照，定性筛查只能靠”最像的那个”，而”最像”往往错得很自信。</p>
+<p>生成模型能否补上这个缺口？答案是：<strong>能补一部分，但必须严格限定用途。</strong></p>
+<p><strong>适用条件。</strong> 同时满足三条时，可以考虑生成：其一，同族化合物已有足够样本，目标物在结构上属于该族；其二，目标物的谱图特征可由同族样本合理外推，例如主要骨架相同、只是取代基不同；其三，使用目的是<strong>定性筛查的方法开发</strong>，而非定量校准或法定检测。</p>
+<p><strong>不适用条件。</strong> 以下情形不应使用生成谱替代标准品：全新骨架，同族样本不足；基质特殊，目标物的谱在真实基质中可能显著变形；需要计量溯源，例如出具检测报告、参与能力验证；以及任何涉及定量校准曲线的场合。</p>
+<p><strong>为什么定量绝对不能用。</strong> 定量依赖的是”浓度—响应”的确定关系，这条关系由仪器、进样方式、基质效应共同决定，必须由实测标准品建立。生成谱只学到”这类谱的统计特征”，它对绝对强度没有任何可靠的约束。用生成谱做定量校准，等于用猜测替代测量。</p>
+<p><strong>入库标注规范。</strong> 生成谱一旦入库，必须可以被追溯和区分。建议每条记录至少包含八个字段：物质名称与标识符、谱图来源（实测/生成/文献）、生成模型与版本号、训练数据范围、生成日期、校验结论、可信度等级、允许用途。这一规范并非形式主义——当几年后有人调用这条谱时，他必须能判断”这条数据能不能支撑我的结论”。</p>
+<p><strong>可信度分级。</strong> 建议分三档。高：同族样本充足、三查全部通过、下游检索验证有效；中：同族样本较少，或三查中有一项偏弱，仅可作提示；低：仅结构外推得到，未经任何验证，不得用于自动判定。</p>
+<p><strong>示例 7-12</strong> 一张”合成谱入库卡片”的字段设计。</p>
+<pre><code>物质名称：某农药代谢物 M-3
+分子式：C8H9ClN2O2      分子量：216.62
+谱图来源：生成（非实测）
+生成模型：条件一维扩散模型 v1.2
+训练数据：同族 6 种化合物共 132 条实测拉曼谱
+生成日期：2026-03-11
+校验结论：峰位合理（与同族偏差 &lt; 6 cm⁻¹）；峰强比存在系统偏差；
+          与真实谱的 t-SNE 可分（不通过分布相似性检查）
+可信度：中
+允许用途：谱库初筛提示；不得用于定量与出具报告</code></pre>
+<p><strong>练习 7-12</strong> 给出三个场景，判断”能否用生成谱替代标准品”并说明理由：（1）某抗生素的降解产物，同族已有 8 个化合物的实测谱，需要建立筛查方法；（2）某新型精神活性物质，无同族数据，需要做定量检测；（3）某标准品已过期，急需完成一批样品的定性确认。</p>
+<p><strong>本节小结</strong> 能定性筛查 ≠ 能定量校准。这是本章最重要的一条红线，也是 7.6 节全部应用的前提。</p>
+<hr />
+</section>
+</section>
+<section id="生成式-ai从分子生成到数据增强" class="level2">
+<h2>7.5 生成式 AI：从分子生成到数据增强</h2>
+<p>前三节讲的是”模型怎么造”。这一节讲”流程怎么设计、结果怎么验收”。</p>
+<p>这个转向很重要。在真实科研中，失败很少发生在”模型不够先进”，而更多发生在”流程设计有漏洞”——筛选环节用了不可信的打分模型、增强强度拍了脑袋、验收时用了被污染的测试集。本节把这些问题摊开来讲。</p>
+<section id="全新结构分子自动生成框架" class="level3">
+<h3>7.5.1 全新结构分子自动生成框架</h3>
+<p>要设计一个能识别某金属离子的荧光探针，人是”画”出来的还是”搜”出来的？答案是：过去靠经验画，现在越来越多地靠”生成 + 筛选”搜出来。</p>
+<p>一个完整的分子生成流程，可以拆成四段。<strong>这个四段式框架值得记住，因为它同时是流程设计与失败排查的检查表。</strong></p>
+<p><strong>第一段：表示。</strong> 分子必须先变成机器能处理的形式。可选方案有四类：SMILES 字符串（紧凑、通用，但不保证语法封闭）、SELFIES（任意字符串都对应合法分子[17]）、分子图（与第 6 章直接衔接，保留拓扑结构）、三维构象（包含几何信息，但生成成本高）。表示的选择决定了后续所有环节的上限：用 SMILES，就要承担解析失败的成本；用图，就要承担生成复杂度的成本。</p>
+<p><strong>第二段：生成。</strong> 这是模型发挥作用的地方。可选路线包括：VAE（连续隐空间，适合做性质优化[16]）、自回归模型（逐字符或逐原子生成，适合长序列）、扩散模型（在图或三维结构上做去噪）、以及强化学习导向的生成（把”满足目标性质”直接写进奖励函数）。不同路线的差别不在”能不能生成”，而在”能不能朝指定方向生成”。</p>
+<p><strong>第三段：筛选。</strong> 这是最容易被低估的一段。生成出来的分子动辄成千上万，必须用一系列过滤器快速淘汰。典型的多级筛选是：语法/价键检查 → 基本理化性质范围（分子量、logP、氢键供受体数）→ 可合成性评分 → 毒性预测 → 目标性质预测打分 → 多样性去重。每一级都在淘汰，每一级都可能误杀。</p>
+<p><strong>第四段：验证。</strong> 这是最容易被跳过的一段。经过筛选的候选分子，必须回到实验或高精度计算中验证。<strong>生成模型只负责”提议”，化学家负责”否决”。</strong></p>
+<p><strong>失败模式逐段列出</strong>，这是本节最有价值的部分：</p>
+<p><em>表示层失败</em>：SMILES 生成出无法解析的字符串；图生成出价键不匹配的分子；三维构象生成出原子重叠的结构。</p>
+<p><em>生成层失败</em>：模型只学会训练集的少数骨架（模式坍塌）；生成分布偏离目标（例如总是生成过大的分子）；条件控制失效（指定 logP 区间，生成结果却集中在区间外）。</p>
+<p><em>筛选层失败</em>：打分模型本身不可信。这是最隐蔽的失败——用一个在 500 个样本上训练的模型去筛选 10 万个候选，等于用一把没校准的尺子量东西。更糟的是，生成模型会主动寻找打分模型的漏洞，产生”分数很高但实际无用”的分子，这一现象称为<strong>对抗性优化（adversarial optimization）</strong>。</p>
+<p><em>验证层失败</em>：合成不出来、稳定性差、在真实体系中失效。前三个失败都可以在计算机上发现，只有这一个必须回到实验。</p>
+<p><strong>示例 7-13</strong> 一个有目标性质的生成流程。</p>
+<p>假设目标是”logP 在 1–3 之间、分子量小于 350、对某离子有配位能力的分子”。流程如下：用训练好的 VAE 生成 10000 个候选；用 RDKit 过滤掉无法解析的；用描述符计算过滤掉超出范围的；用可合成性评分保留前 2000 个；用性质预测模型打分排序，取前 200 个；人工检查结构合理性，保留 20 个；最后进入合成与测试。代码框架见 <code>ch07/molecule_pipeline.py</code>（需 RDKit）。</p>
+<p><strong>练习 7-13</strong> 为”高选择性锂离子荧光探针”列出你的筛选指标清单（至少 5 项），并按”淘汰成本从低到高”排序。思考：如果把最贵的筛选放在第一步，会发生什么？</p>
+<p><strong>导入小结</strong> 四段式：表示、生成、筛选、验证。段落之间任何一处松动，整个流程的输出就不可信。警惕”生成即发现”的叙事——生成只是把候选空间缩小了，发现仍然要靠验证。</p>
+</section>
+<section id="光谱数据增强扩充训练集" class="level3">
+<h3>7.5.2 光谱数据增强扩充训练集</h3>
+<p>除了让模型生成，还有一个更朴素的办法：把现有的谱”抖一抖”。这两种办法各有适用面，混用会出问题。</p>
+<p><strong>物理增强</strong>，指依据仪器的实际变异规律，对谱图施加可控的扰动。常见手段包括：</p>
+<p><em>加噪声</em>：按仪器重复测量的噪声水平加入高斯或泊松噪声。</p>
+<p><em>基线漂移</em>：叠加低频曲线，模拟荧光背景或光源波动。</p>
+<p><em>峰位微移</em>：整体或局部平移若干波数，模拟仪器校准偏差与样品环境差异。</p>
+<p><em>峰宽变化</em>：对峰做轻微展宽或收窄，模拟分辨率波动与基质导致的峰形变化。</p>
+<p><em>乘性散射校正</em>：整体缩放强度，模拟样品表面粗糙度、装样量差异。</p>
+<p><em>强度缩放与偏置</em>：模拟激光功率波动、探测器增益变化。</p>
+<p>这些手段的共同点是：<strong>每一个参数都有物理含义，可以从仪器的重复性实验中标定。</strong> 例如，若某台拉曼仪的峰位重复性为 ±2 cm⁻¹、强度相对标准偏差为 5%，那么峰位微移的幅度就应设在 ±2 cm⁻¹、强度缩放应设在 5% 左右，而不是随意取 ±10 cm⁻¹。</p>
+<p><strong>生成增强</strong>，指用 VAE 或扩散模型生成新样本。它的优势是能生成”物理变换覆盖不到”的变异——例如同族化合物之间的结构差异导致的谱形变化；劣势是成本高、不可控、且可能引入系统性偏差。</p>
+<p>表 7-4 给出两者的对照。</p>
+<p><strong>表 7-4 物理增强与生成增强的对照</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>物理增强</th>
+<th>生成增强</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实现成本</td>
+<td>低，几行代码</td>
+<td>高，需训练生成模型</td>
+</tr>
+<tr>
+<td>参数可控性</td>
+<td>高，每个参数有物理含义</td>
+<td>低，隐空间方向难以精确指定</td>
+</tr>
+<tr>
+<td>保真度</td>
+<td>受限于变换假设</td>
+<td>取决于训练数据与模型</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>强</td>
+<td>弱</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>仪器变异、测量条件波动</td>
+<td>结构多样性不足、样本总量极少</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>变换不符合真实物理过程</td>
+<td>分布偏移、生成伪影</td>
+</tr>
+</tbody>
+</table>
+<p><strong>增强强度的确定</strong>，是本节最容易出错的地方。一个可操作的流程是：</p>
+<p>第一步，做仪器的重复性实验：同一样品连续测 30 次，统计峰位漂移、强度变异、基线波动。</p>
+<p>第二步，把统计量作为增强参数的先验：峰位扰动幅度取 1 倍标准差，强度缩放取 ±1 倍相对标准差。</p>
+<p>第三步，在验证集上做敏感性分析：把增强强度从 0 倍逐步加到 3 倍，观察下游性能。通常会看到一个先升后降的曲线——升是因为模型见过更多变异，降是因为增强已经超出了真实变异的范围，模型学到的是”假变异”。</p>
+<p>第四步，取曲线峰值对应的强度，不要取更大的值。“增强得越多越好”是一个常见的错误直觉。</p>
+<p><strong>增强的顺序与组合</strong>也需要讲究。合理的顺序是：先做几何变换（峰位、峰宽），再做强度变换（缩放、基线），最后加噪声。原因是几何变换会改变峰的位置，若先加噪声再平移，噪声也会被平移，与真实情况不符。</p>
+<p><strong>mixup 一类插值方法</strong>在谱图上也可用：取两条同类样本按比例线性组合，得到一条新样本。它的直觉是”两类之间是连续的”，对谱图而言这个假设在同类样本内部通常成立，在跨类样本之间则往往不成立——把”苯”和”甲苯”的谱对半混合，得到的不是任何一种物质的谱。因此 mixup 应只在同类样本内部使用。</p>
+<p><strong>示例 7-14</strong> 三组对照实验。</p>
+<p>设置：（A）无增强；（B）物理增强；（C）生成增强。三组使用相同的下游分类器、相同的训练/测试划分。观察重点不是哪组最好，而是”最好的一组比最差的一组高多少”以及”三组之间的差距是否显著”。如果差距在随机种子波动范围内，说明增强没有实际作用。代码见 <code>ch07/augment_eval.py --mode strategy</code>。</p>
+<p><strong>练习 7-14</strong> 已知某台近红外光谱仪的重复性为：峰位漂移 ±1.5 nm、吸光度相对标准偏差 3%、基线漂移幅度约为最大吸光度的 2%。请据此设计物理增强的参数，并说明你为什么把某个参数设得比标定值更保守。</p>
+<p><strong>导入小结</strong> 增强的本质是”把已知的变异告诉模型”，不是”制造新信息”。这句话决定了增强的上限：你只能增强你理解的变异。</p>
+</section>
+<section id="生成样本真实性校验方法" class="level3">
+<h3>7.5.3 生成样本真实性校验方法</h3>
+<p>一份 500 条的合成谱数据集摆在面前，你怎么在半小时内判断它能不能用？</p>
+<p>这一节给出一个可操作的<strong>三查法</strong>。它是全章的评估中枢，也是本章唯一一个建议学生必须掌握到”能独立执行”程度的方法。</p>
+<p><strong>一查：化学有效性。</strong> 这一查回答”这条数据在化学上说不说得通”。</p>
+<p>对分子，检查三件事：能否被 RDKit 解析（语法有效性）；价键、芳香性、电荷是否合理（结构有效性）；分子量、元素组成是否落在合理范围。</p>
+<p>对谱图，检查四件事：峰位是否与已知官能团的特征频率自洽（例如羰基应在 1650–1750 cm⁻¹ 有强吸收）；同位素分布是否符合天然丰度；峰强比是否违反基本规律（例如某峰的强度不应超过其母峰）；是否出现负强度或异常尖锐的单点峰（常见的生成伪影）。</p>
+<p>这一查的价值在于<strong>它能抓住大部分低级错误</strong>。前文提到的 SCARF 工作指出，传统的分箱式神经网络预测质谱时，约有 5% 的峰在物理上是不可能出现的——碎片所含原子数超过了母体分子式[8]。这个数字很有说服力：连专门做谱图预测的模型都会有 5% 的物理错误，通用的生成模型只会更多。</p>
+<p><strong>二查：分布相似性。</strong> 这一查回答”合成数据和真实数据是不是同一族”。</p>
+<p>常用的量化指标有三个：<strong>最大均值差异（MMD）</strong>，衡量两个分布在再生核希尔伯特空间中的距离[18]；<strong>Wasserstein 距离</strong>，衡量把一堆概率质量搬到另一堆的最小代价；<strong>KS 检验</strong>，逐维比较两个分布的累积分布函数。三者各有适用面：MMD 对整体差异敏感，Wasserstein 有明确的几何意义，KS 适合逐特征检查。</p>
+<p>定性检查同样重要：把真实样本与合成样本一起做 t-SNE 或 UMAP 降维[25][26]，观察是否可分。<strong>如果两类样本在降维图上一眼就能分开，说明系统性偏差尚未消除，无论量化指标多好看都不能用。</strong> 反过来，如果完全混在一起，也要警惕——可能是合成样本过于”安全”，只学到了分布的中心，丢掉了边缘。</p>
+<p><strong>三查：下游增益。</strong> 这一查回答”加了合成数据，任务有没有真的变好”。</p>
+<p>这一步的设计有两个必须遵守的规则。第一，<strong>测试集必须全部是真实样本</strong>，且与训练集严格分离。第二，<strong>必须设置”仅用真实数据”的对照组</strong>，并且用相同的模型、相同的超参搜索预算、相同的随机种子集合。</p>
+<p>如果合成数据真的有用，应当看到：混合训练在独立测试集上的性能稳定优于对照组，且这一优势在不同随机种子下都成立。如果只在某一个种子上成立，那多半是噪声。</p>
+<p>还有一个隐蔽的陷阱需要特别提醒：<strong>不要用合成数据做验证集</strong>。有些研究会把合成数据分成训练与验证两部分，然后在合成验证集上挑选超参数——这样选出的超参数是为”合成分布”优化的，迁移到真实数据上会失效。验证集也必须是真实的。</p>
+<p><strong>补充一查：物理可行性。</strong> 严格说这是第一查的延伸，但由于它最容易被忽略，值得单列。检查内容包括：能量守恒（生成的谱不能凭空多出能量）、电荷守恒（质谱中碎片电荷之和不应超过母离子）、检出限约束（生成的峰强度不能低于仪器噪声底，否则这条谱在现实中根本测不出来）。</p>
+<p><strong>三查的判定规则</strong>可以总结为一张表：</p>
+<p><strong>表 7-5 合成数据三查判定表</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>检查项</th>
+<th>通过标准</th>
+<th>不通过时的处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>化学有效性</td>
+<td>解析成功率 &gt; 95%，无物理不可能峰</td>
+<td>回到生成模型，加入化学约束</td>
+</tr>
+<tr>
+<td>分布相似性</td>
+<td>降维图上不可分，MMD 与真实数据内部差异同量级</td>
+<td>调整生成模型或降低合成比例</td>
+</tr>
+<tr>
+<td>下游增益</td>
+<td>独立真实测试集上稳定提升，多种子成立</td>
+<td>放弃使用，或改用物理增强</td>
+</tr>
+<tr>
+<td>物理可行性</td>
+<td>无违反守恒与检出限的样本</td>
+<td>逐条剔除，并检查生成模型的训练数据</td>
+</tr>
+</tbody>
+</table>
+<p>四项全过，可用；任一项不过，标注为”部分可用”并限定用途；两项以上不过，不可用。</p>
+<p><strong>示例 7-15</strong> 一份校验报告的模板与实例。</p>
+<p>报告应包含：数据集基本信息（样本量、来源、生成模型与版本）；四项检查的逐项结果与证据（图表、指标数值）；总体判定（可用/部分可用/不可用）；限定用途说明；以及<strong>已知缺陷清单</strong>。</p>
+<p>一份真实的校验结论通常长这样（下列数值仅用于示范报告的写法与详略程度，不是某次实测的记录）：</p>
+<blockquote>
+<p>该数据集共 500 条合成拉曼谱。化学有效性：解析成功率 100%，但检出 12 条样本的峰强比违反规律（某峰强度超过母峰），已剔除。分布相似性：MMD 为 0.0031，与真实数据内部批间差异（0.0028）同量级，t-SNE 图上不可分，通过。下游增益：三分类任务上，混合训练较对照组平均提升 2.1 个百分点，5 个随机种子中 4 个为正，边缘显著。物理可行性：无负强度，但 3 条样本的弱峰低于仪器噪声底，已剔除。<strong>判定：部分可用。限定用途：仅用于扩充训练集，不得用于验证与测试；不得用于定量任务。</strong></p>
+</blockquote>
+<p>注意这份报告的措辞：它没有说”效果好”，而是给出了具体条件与限制。<strong>这才是合格的校验报告应有的样子。</strong></p>
+<p><strong>练习 7-15</strong> 用三查法审一份给定的合成数据集，写出三条不通过的理由。如果三条都通过，请再写出一条”虽然没有不通过，但仍需警惕”的风险。</p>
+<p><strong>本节小结</strong> 三查缺一不可。一句必须记住的话：<strong>通不过三查的合成数据，进了训练集就是污染。</strong></p>
+<p>从课程思政的角度看，这一节也是本章最重要的落点。合成数据本身没有对错，把它标清楚、用对地方，是技术；把它混进实测数据里发表，是学术不端。7.6.3 还会回到这个问题。</p>
+<hr />
+</section>
+</section>
+<section id="生成式-ai-在分析化学中的应用" class="level2">
+<h2>7.6 生成式 AI 在分析化学中的应用</h2>
+<p>前五节建立的是能力，这一节讨论的是边界。三个场景，各自暴露一类”生成模型做不到的事”。</p>
+<p>三节呈递进关系：<strong>缺数据（7.6.1）→ 有干扰（7.6.2）→ 近极限（7.6.3）</strong>。越往后，物理约束越强，生成模型的腾挪空间越小。</p>
+<section id="缺失标准谱图模拟补全" class="level3">
+<h3>7.6.1 缺失标准谱图模拟补全</h3>
+<p>谱库检索有一个尴尬的现实：目标物不在库里，检索结果必然是”最像的那个”，而算法不会告诉你”其实一个都不像”。</p>
+<p>缺失有三种情形，处理方式不同。<strong>其一，库里根本没有这个物质</strong>——只能用同族样本外推。<strong>其二，库里有，但测量条件不符</strong>——例如库里的谱是在 KBr 压片上测的红外，而你的样品在水溶液中，此时应当做条件迁移而非重新生成。<strong>其三，库里有，但质量差</strong>——信噪比低、基线歪、峰位未校准，此时应当先修复再入库，而不是重新生成。</p>
+<p>补全的流程可以概括为五步：</p>
+<p>第一步，界定同族范围。找出结构上最接近的若干化合物，确认它们的实测谱覆盖了目标物的主要结构特征。</p>
+<p>第二步，条件生成。把分子指纹或结构图作为条件，生成候选谱。建议一次生成多条，观察它们之间的一致性——如果同一个条件下生成的谱彼此差异很大，说明模型对该区域不自信。</p>
+<p>第三步，三查。按 7.5.3 的流程逐项检查。此时”化学有效性”这一查尤其重要，因为外推最容易在峰位上出错。</p>
+<p>第四步，入库标注。按 7.4.3 的字段规范记录，可信度分级。</p>
+<p>第五步，检索时如何使用。这是最容易被忽略的一步。低可信度的条目在检索结果中应当<strong>只作提示，不作判定</strong>——可以显示”库中有一条生成的候选谱，相似度 0.82，仅供参考”，但不能让系统自动给出”检出一某某物质”的结论。</p>
+<p><strong>可信度三级的判定依据</strong>，可以这样把握：</p>
+<p><em>高</em>：同族实测样本 ≥ 8 条，结构差异仅限取代基，三查全部通过，且在已知物质的留出测试中验证过检索有效性。</p>
+<p><em>中</em>：同族样本 3–8 条，或三查中分布相似性偏弱，或未做留出验证。</p>
+<p><em>低</em>：同族样本 &lt; 3 条，或仅靠结构规则外推，未经任何验证。</p>
+<p><strong>示例 7-16</strong> “某新型农药代谢物”的补全方案。</p>
+<p>该代谢物无标准品、无实测谱。其母体农药有实测谱，同族另有 5 个结构类似物有实测谱。方案：以母体与 5 个类似物的谱为训练集，以代谢物的分子指纹为条件，训练条件扩散模型；生成 20 条候选谱；三查；入库标注为”中”可信度。最可能失败的一步是<strong>峰位外推</strong>——代谢反应引入的羟基会带来新的 O–H 伸缩振动，而训练集中没有含该基团的样本，模型无法学到这个峰。因此在校验时应当专门检查 3200–3600 cm⁻¹ 区域是否出现了合理的宽峰；若没有，说明模型漏掉了关键信息。</p>
+<p><strong>练习 7-16</strong> 为”某抗生素的降解产物”设计补全方案，指出你认为最可能失败的一步，并设计一个能验证该失败是否发生的检查方法。</p>
+<p><strong>导入小结</strong> 补全的目的是”缩小搜索空间”，不是”给出结论”。这条界线一旦模糊，生成谱就会变成”看起来很科学的猜测”。</p>
+</section>
+<section id="复杂基质干扰样本模拟生成" class="level3">
+<h3>7.6.2 复杂基质干扰样本模拟生成</h3>
+<p>同一个物质，在纯水里和在土壤提取液里，谱能一样吗？不一样。差在哪？</p>
+<p>这个问题看似简单，实则触及生成模型的能力边界。基质效应有明确的物理化学来源，理解这些来源，才能判断哪些可以仿真、哪些不能。</p>
+<p><strong>基质效应的五个来源：</strong></p>
+<p><em>背景荧光</em>：土壤有机质、生物样品中的蛋白与辅酶在激光激发下产生宽背景，叠加在拉曼谱上。这是叠加型干扰，最容易仿真。</p>
+<p><em>离子抑制</em>：在电喷雾质谱中，基质中的其他组分竞争电荷，导致目标物离子化效率下降。这是乘性干扰，且与浓度非线性相关。</p>
+<p><em>共流出</em>：色谱中基质组分与目标物保留时间接近，一同进入检测器，产生叠加峰。</p>
+<p><em>散射与折射率变化</em>：样品浑浊度、颗粒度改变光路，导致整体强度变化与基线倾斜。</p>
+<p><em>pH 与溶剂效应</em>：改变分子构象与质子化状态，导致峰位移动与峰形变化。</p>
+<p><strong>哪些可仿真，哪些难仿真。</strong> 一张粗略的分级表：</p>
+<table>
+<thead>
+<tr>
+<th>干扰类型</th>
+<th>可仿真程度</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宽背景荧光</td>
+<td>高</td>
+<td>纯叠加，形态简单，可用低频曲线模拟</td>
+</tr>
+<tr>
+<td>整体强度缩放</td>
+<td>高</td>
+<td>乘性因子，不改变峰形</td>
+</tr>
+<tr>
+<td>基线倾斜</td>
+<td>高</td>
+<td>线性叠加</td>
+</tr>
+<tr>
+<td>共流出峰叠加</td>
+<td>中</td>
+<td>需知道共流出物的谱，且叠加后峰形重叠</td>
+</tr>
+<tr>
+<td>峰位偏移（pH 效应）</td>
+<td>中</td>
+<td>需要该物质在不同条件下的实测数据支撑</td>
+</tr>
+<tr>
+<td>离子抑制（非线性）</td>
+<td>低</td>
+<td>依赖基质组成与浓度的复杂非线性关系</td>
+</tr>
+<tr>
+<td>未知组分协同效应</td>
+<td>很低</td>
+<td>无法枚举，也无法验证</td>
+</tr>
+</tbody>
+</table>
+<p>原则很清楚：<strong>叠加型的、线性的、形态简单的干扰可以仿真；乘性的、非线性的、依赖未知组分的干扰难以仿真。</strong></p>
+<p><strong>生成式模型与机理模型如何配合。</strong> 一个实用的思路是”机理给骨架，生成补细节”：先用简化的物理模型生成基质背景的基本形态（例如用指数衰减曲线模拟荧光背景、用多项式模拟基线漂移），再用生成模型学习”真实基质谱相对于这个骨架的残差”。这样做的好处是，生成模型只需要学一个较小的修正量，不必从零学起，分布偏移的风险大大降低。</p>
+<p><strong>最大的陷阱：模拟得越像，越可能骗过自己。</strong> 如果用一个生成模型去模拟基质干扰，再用这个生成模型造出的数据去训练分类器，最后用同样的生成数据去测试——结果一定很好，但毫无意义。这就是 7.5.3 强调”测试集必须是真实样本”的原因。</p>
+<p>更进一步的风险是：生成模型学到的”基质效应”，可能只是训练集中某几个批次的偶然特征，而不是真正的物理规律。用这样的数据训练出的模型，换一个批次的真实样品就会失效。</p>
+<p><strong>示例 7-17</strong> “干净谱 + 基质背景 = 模拟基质谱”的流程。</p>
+<p>第一步，测量真实基质空白（不含目标物的基质提取液），得到背景谱。</p>
+<p>第二步，把背景谱按不同比例叠加到干净谱上，得到一组”半合成”样本。这一步是机理驱动的，参数（叠加比例）有物理含义。</p>
+<p>第三步，用生成模型学习”半合成样本 → 真实基质样本”的残差映射。训练数据需要真实的基质加标样本，数量不必多。</p>
+<p>第四步，三查。此时”分布相似性”这一查最容易不通过，因为真实基质样本的批次差异往往很大。</p>
+<p><strong>练习 7-17</strong> 列出五种基质干扰，判断各自的可仿真程度并说明理由。然后回答：如果要模拟”未知组分的协同效应”，你会怎么做？如果做不到，你会如何向合作者解释这个局限？</p>
+<p><strong>导入小结</strong> 能仿真的是”看起来像”，不能仿真的是”机理对”。在基质干扰这个问题上，这两者的差距可能就是”方法能用”与”方法不能用”的差距。</p>
+</section>
+<section id="低浓度微量样本数据扩增" class="level3">
+<h3>7.6.3 低浓度微量样本数据扩增</h3>
+<p>接近检出限时，谱里 90% 是噪声。把这个区间的样本”扩”到 1000 条，模型学到的是信号还是噪声？</p>
+<p>这是本章最后一个问题，也是最难回答的一个。</p>
+<p><strong>低浓度区的三个特殊性。</strong></p>
+<p><em>信噪比主导</em>。信号强度与噪声同量级，特征峰时隐时现。同一个样品测 30 次，得到的 30 条谱可能看起来像 30 个不同的样品。</p>
+<p><em>峰位不确定度大</em>。弱峰的位置估计误差远大于强峰，因为峰顶被噪声淹没，寻峰算法只能在噪声中猜测。</p>
+<p><em>空白与样品的界限模糊</em>。浓度接近检出限时，“有”与”没有”的判定依赖于统计假设，而非确定的事实。</p>
+<p><strong>扩增的可行边界。</strong> 判断能不能扩，先看一个锚点：仪器给出的检出限（limit of detection, LOD）与定量限（limit of quantification, LOQ）。这两个值代表了”仪器能可靠区分信号与噪声”的边界。在 LOD 以下的区域，数据本身不携带可靠信息，扩增只会放大噪声。</p>
+<p>因此，<strong>扩增应当只在与实测数据相同的浓度区间内进行</strong>，不能外推到更低浓度。有些研究试图用生成模型”生成更低浓度的谱”，这在物理上是不成立的：模型没有见过该浓度下的真实信号形态，它生成的只是”把已有谱按比例缩小”，而真实的低浓度谱并不是简单缩小——噪声不随浓度等比缩放。</p>
+<p><strong>“扩增不产生信息”的形式化说明。</strong> 从信息论的角度看，一批数据的互信息由真实测量过程决定。对数据做确定性变换（如缩放、平移），不增加信息；用模型生成新样本，最多只能把已有分布中的信息”重新表达”一遍，不能创造新的独立观测。这意味着：<strong>如果 40 条真实谱不足以支撑一个判断，那么 400 条由这 40 条生成的谱同样不足以支撑。</strong></p>
+<p>这个结论听上去悲观，但它有一个重要的例外：当稀缺的不是”信息”而是”表达形式”时，扩增是有用的。例如，40 条谱覆盖了足够的化学多样性，但每条谱只测了一次，没有体现测量噪声的变异；此时通过合理的噪声增强（而非生成全新样本），可以让模型学会对这种变异保持稳健。这是扩增唯一正当的信息来源——<strong>真实测量中的重复变异</strong>。</p>
+<p><strong>可行的替代路径。</strong> 当低浓度扩增不可行时，有四条路可以走：</p>
+<p><em>增加重复测量</em>。同一批样品多测几次，得到的是真正的独立观测，信息量真实增加。这是最笨也最可靠的办法。</p>
+<p><em>改进富集与分离</em>。把目标物富集到可检测浓度，比在数据上做文章有效得多。固相萃取、衍生化、表面增强基底，都是这个思路。</p>
+<p><em>迁移学习</em>。用高浓度样本训练一个模型，再用少量低浓度样本微调。高浓度样本提供了”什么是这个物质的谱”的知识，低浓度样本只需要教会模型”噪声长什么样”。</p>
+<p><em>半监督学习</em>。大量无标签的低浓度谱图本身携带分布信息，可以用自监督或伪标签方法利用起来，不必生成新样本。</p>
+<p><strong>示例 7-18</strong> 同一条谱的 30 次重复测量。</p>
+<p>把 30 次重复测量的谱叠加在一张图上，可以看到一个关键现象：峰的位置基本固定，但强度和局部形态每次都在变；噪声的分布则在两次测量之间快速变化。这正是”重复测量”提供的真实变异，也是增强唯一有信息量可学的部分。</p>
+<p>反过来看，如果生成模型生成的 30 条”新样本”在噪声结构上与真实重复测量不同——例如噪声过于平滑、或者各条样本的噪声高度相关——那么用它训练出的模型在真实数据上一定表现不佳。这个检验方法简单有效，值得在每次扩增前做一遍。</p>
+<p><strong>练习 7-18</strong> 给定某方法的 LOD 为 0.05 mg/L、LOQ 为 0.15 mg/L，现有样本浓度分布为 0.2–2.0 mg/L，共 60 条。请写一份判断说明，回答：能否扩增到 0.05–0.2 mg/L 区间？扩增到多少条合适？如果不能，你建议采取什么替代方案？</p>
+<p><strong>本节小结</strong> 低浓度扩增的天花板是仪器，不是模型。</p>
+<p>本章的收口句可以这样表述：<strong>生成式 AI 能扩展我们”已有知识的表现形式”，但不能替我们”测量未知”。</strong> 这句话既是技术判断，也是科研伦理的底线——当我们用合成数据填补空白时，必须始终清楚哪些是测出来的，哪些是算出来的。</p>
+<hr />
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p>本章完成了从判别式建模到生成式建模的范式转换，并围绕”样本稀缺”这一分析化学的真实痛点，建立了从原理到应用的完整链条。</p>
+<p>在原理层面，判别式模型学习 <span class="math inline">\(p(y\mid x)\)</span>，生成式模型学习 <span class="math inline">\(p(x)\)</span> 或 <span class="math inline">\(p(x,y)\)</span>；前者回答”是不是”，后者回答”该长什么样”。生成模型的三种能力——采样、似然估计、缺失补全——是判别式模型不具备的，但其价值必须由下游任务证明。</p>
+<p>在方法层面，三条路线依次递进。自编码器用瓶颈层逼出主要信息，建立隐空间直觉，但隐空间无约束、不能采样；变分自编码器通过输出均值与方差、借助重参数化技巧，给隐空间加上正态约束，从而具备生成能力，其损失由重构项与 KL 项构成，两项通过 <span class="math inline">\(\beta\)</span> 平衡；扩散模型放弃压缩，直接在原始空间学习”每步加了什么噪声”，训练稳定、保真度高，代价是采样慢。三者共同的技术难点是训练稳定性，表现为损失不降、过拟合、震荡与模式坍塌四类症状，对应五类通用处置手段。</p>
+<p>在应用层面，生成模型可用于分子生成、谱图模拟、数据增强、去噪修复与缺失补全。分子生成需要”表示—生成—筛选—验证”四段式流程，任何一段松动都会导致输出不可信；数据增强需要在物理增强与生成增强之间选择，增强强度应由仪器重复性实验标定而非拍脑袋；缺失谱图补全必须标注来源与可信度，低可信度条目只能作提示。</p>
+<p>在评估层面，本章给出三查法：化学有效性、分布相似性、下游增益，并补充物理可行性检查。四项全过方为可用；任一项不过须限定用途。最关键的一条规则是：<strong>测试集必须全部由真实样本构成。</strong></p>
+<p>在素养层面，本章划出了三条红线：合成数据不得进入测试集，不得用于定量校准，不得冒充实测数据。这三条既是技术要求，也是科研诚信的底线。</p>
+<hr />
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<p><strong>一、概念辨析</strong></p>
+<ol type="1">
+<li><p>用自己的话说明 <span class="math inline">\(p(y\mid x)\)</span> 与 <span class="math inline">\(p(x)\)</span> 的区别，并各举一个分析化学中的例子。为什么说”生成模型的价值必须由下游任务证明”？</p></li>
+<li><p>自编码器为什么不能算作生成模型？变分自编码器做了哪一处关键修改，使它具备了生成能力？</p></li>
+<li><p>重参数化技巧解决了什么问题？如果不使用它，VAE 的训练会遇到什么困难？</p></li>
+<li><p>扩散模型为什么”学的是噪声”而不是”学的是谱”？这一设计带来了什么好处？</p></li>
+</ol>
+<p><strong>二、流程设计</strong></p>
+<ol start="5" type="1">
+<li><p>某实验室有 50 条某类污染物的拉曼谱，希望扩充到 500 条用于训练分类模型。请设计完整方案，包括：数据划分方式、生成模型选择、增强配比、评价指标、以及你认为最可能失败的环节。</p></li>
+<li><p>设计一份”合成谱入库卡片”的字段，并说明每个字段的作用。如果一个字段缺失，会导致什么后果？</p></li>
+<li><p>某台质谱仪的重复性指标为：峰位漂移 ±0.02 m/z、强度相对标准偏差 8%。请据此设计物理增强的参数，并说明哪些参数不能仅凭这两个指标确定。</p></li>
+</ol>
+<p><strong>三、编程实践</strong></p>
+<ol start="8" type="1">
+<li><p>运行 <code>ch07/ae_denoise.py</code>，把训练噪声水平分别设为 0.02、0.05、0.10，比较降噪后的 SNR 与峰高保留率，画出两者的权衡曲线，并解释曲线的形状。</p></li>
+<li><p>运行 <code>ch07/vae_spectra.py</code>，把 <span class="math inline">\(\beta\)</span> 设为 0.1、1、5，观察隐空间分布与重构质量的变化。用三张图说明你的结论。</p></li>
+<li><p>运行 <code>ch07/augment_eval.py</code>，完成四组配比对照。回答：在你的数据上，合成样本比例与下游准确率是什么关系？这个关系在不同随机种子下稳定吗？</p></li>
+</ol>
+<p><strong>四、开放批判</strong></p>
+<ol start="11" type="1">
+<li><p>某研究使用扩散模型生成了 2000 条拉曼谱，与 200 条真实谱混合训练分类器，并在”真实谱 + 生成谱”的混合测试集上报告准确率提升了 12%。请指出这项研究在实验设计上的至少三处问题，并给出改进建议。</p></li>
+<li><p>某研究生为了凑够样本量，把生成的谱图与实测谱图混在一起投稿，未做任何标注。请从科研诚信角度分析这一行为的性质，并说明如果他是你的同学，你会如何劝他。</p></li>
+<li><p>有人认为”既然生成模型能造数据，那么实验测量就不再重要了”。请从信息论与物理测量的角度反驳这一观点，至少给出三条理由。</p></li>
+</ol>
+<hr />
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p></li>
+<li><p>[2] Harris, C.R., et al., Array Programming with NumPy. Nature, 2020. 585(7825): p. 357–362.</p></li>
+<li><p>[3] Pedregosa, F., et al., Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 2011. 12: p. 2825–2830.</p></li>
+<li><p>[4] Hunter, J.D., Matplotlib: A 2D Graphics Environment. Computing in Science &amp; Engineering, 2007. 9(3): p. 90–95.</p></li>
+<li><p>[5] RDKit: Open-Source Cheminformatics Software. https://www.rdkit.org （访问日期：2026-11-12）</p></li>
+<li><p>[6] Sanchez-Lengeling, B. and A. Aspuru-Guzik, Inverse Molecular Design Using Machine Learning: Generative Models for Matter Engineering. Science, 2018. 361(6400): p. 360–365.</p></li>
+<li><p>[7] Young, A., B. Wang and H. Röst, MassFormer: Tandem Mass Spectrum Prediction for Small Molecules using Graph Transformers. arXiv preprint arXiv:2111.04824, 2021.</p></li>
+<li><p>[8] Goldman, S., et al., Prefix-Tree Decoding for Predicting Mass Spectra from Molecules. Advances in Neural Information Processing Systems, 2023.</p></li>
+<li><p>[9] Goodfellow, I., et al., Generative Adversarial Nets. Advances in Neural Information Processing Systems, 2014. 27: p. 2672–2680.</p></li>
+<li><p>[10] Arjovsky, M. and L. Bottou, Towards Principled Methods for Training Generative Adversarial Networks. International Conference on Learning Representations, 2017.</p></li>
+<li><p>[11] Bowman, S.R., et al., Generating Sentences from a Continuous Space. Proceedings of the 20th SIGNLL Conference on Computational Natural Language Learning, 2016: p. 10–21.</p></li>
+<li><p>[12] Vincent, P., et al., Extracting and Composing Robust Features with Denoising Autoencoders. Proceedings of the 25th International Conference on Machine Learning, 2008: p. 1096–1103.</p></li>
+<li><p>[13] Kingma, D.P. and M. Welling, Auto-Encoding Variational Bayes. arXiv preprint arXiv:1312.6114, 2013.</p></li>
+<li><p>[14] Rezende, D.J., S. Mohamed and D. Wierstra, Stochastic Backpropagation and Approximate Inference in Deep Generative Models. Proceedings of the 31st International Conference on Machine Learning, 2014: p. 1278–1286.</p></li>
+<li><p>[15] Higgins, I., et al., beta-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework. International Conference on Learning Representations, 2017.</p></li>
+<li><p>[16] Gómez-Bombarelli, R., et al., Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules. ACS Central Science, 2018. 4(2): p. 268–276.</p></li>
+<li><p>[17] Krenn, M., et al., Self-Referencing Embedded Strings (SELFIES): A 100% Robust Molecular String Representation. Machine Learning: Science and Technology, 2020. 1(4): p. 045024.</p></li>
+<li><p>[18] Gretton, A., et al., A Kernel Two-Sample Test. Journal of Machine Learning Research, 2012. 13: p. 723–773.</p></li>
+<li><p>[19] Ho, J., A. Jain and P. Abbeel, Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems, 2020. 33: p. 6840–6851.</p></li>
+<li><p>[20] Sohl-Dickstein, J., et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 2256–2265.</p></li>
+<li><p>[21] Song, Y., et al., Score-Based Generative Modeling through Stochastic Differential Equations. International Conference on Learning Representations, 2021.</p></li>
+<li><p>[22] Ho, C.-S., et al., Rapid Identification of Pathogenic Bacteria Using Raman Spectroscopy and Deep Learning. Nature Communications, 2019. 10(1): p. 4927.</p></li>
+<li><p>[23] Chen, X., et al., A Research on Applying the Diffusion Model Algorithm for Infrared and Raman Spectroscopy Data Augmentation to Improve the Accuracy of Diseases. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 2026. 351: p. 127466.</p></li>
+<li><p>[24] Yao, H., et al., DiffRaman: A Conditional Latent Denoising Diffusion Probabilistic Model for Enhancing Bacterial Identification via Raman Spectra Generation under Limited Data. Analytica Chimica Acta, 2025. （卷期页码待核实）</p></li>
+<li><p>[25] van der Maaten, L. and G. Hinton, Visualizing Data using t-SNE. Journal of Machine Learning Research, 2008. 9: p. 2579–2605.</p></li>
+<li><p>[26] McInnes, L., J. Healy and J. Melville, UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv preprint arXiv:1802.03426, 2018.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch06.html">← 第 6 章 图模型（图神经网络）</a>
+<a href="ch08.html">第 8 章 大语言模型 (LLM) 与化学 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>

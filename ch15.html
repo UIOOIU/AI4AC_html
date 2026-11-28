@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第15章 AI在微流控芯片中的应用 · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第三部分：应用篇</div>
+<nav class="toc"><ul>
+<li><a href="#第15章-ai在微流控芯片中的应用" id="toc-第15章-ai在微流控芯片中的应用">第15章 AI在微流控芯片中的应用</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#微流控芯片技术概述" id="toc-微流控芯片技术概述">15.1 微流控芯片技术概述</a>
+<ul>
+<li><a href="#微流控液滴通道检测原理" id="toc-微流控液滴通道检测原理">15.1.1 微流控液滴、通道检测原理</a></li>
+<li><a href="#芯片成像与电信号采集方式" id="toc-芯片成像与电信号采集方式">15.1.2 芯片成像与电信号采集方式</a></li>
+<li><a href="#微流控高通量检测数据特点" id="toc-微流控高通量检测数据特点">15.1.3 微流控高通量检测数据特点</a></li>
+</ul></li>
+<li><a href="#ai-在微流控芯片设计中的应用" id="toc-ai-在微流控芯片设计中的应用">15.2 AI 在微流控芯片设计中的应用</a>
+<ul>
+<li><a href="#微通道流体仿真-ai-优化结构" id="toc-微通道流体仿真-ai-优化结构">15.2.1 微通道流体仿真 AI 优化结构</a></li>
+<li><a href="#液滴生成参数智能仿真预测" id="toc-液滴生成参数智能仿真预测">15.2.2 液滴生成参数智能仿真预测</a></li>
+<li><a href="#芯片高通量检测布局自动设计" id="toc-芯片高通量检测布局自动设计">15.2.3 芯片高通量检测布局自动设计</a></li>
+</ul></li>
+<li><a href="#深度学习在微流控芯片的信号与图像分析中的应用" id="toc-深度学习在微流控芯片的信号与图像分析中的应用">15.3 深度学习在微流控芯片的信号与图像分析中的应用</a>
+<ul>
+<li><a href="#液滴图像分割计数深度学习" id="toc-液滴图像分割计数深度学习">15.3.1 液滴图像分割、计数深度学习</a></li>
+<li><a href="#微通道荧光信号自动定量读取" id="toc-微通道荧光信号自动定量读取">15.3.2 微通道荧光信号自动定量读取</a></li>
+<li><a href="#多液滴样本并行自动分类识别" id="toc-多液滴样本并行自动分类识别">15.3.3 多液滴样本并行自动分类识别</a></li>
+</ul></li>
+<li><a href="#实战微流控液滴图像分类" id="toc-实战微流控液滴图像分类">15.4 实战：微流控液滴图像分类</a>
+<ul>
+<li><a href="#液滴图像数据集标注与扩增" id="toc-液滴图像数据集标注与扩增">15.4.1 液滴图像数据集标注与扩增</a></li>
+<li><a href="#轻量化-cnn-液滴样本分类训练" id="toc-轻量化-cnn-液滴样本分类训练">15.4.2 轻量化 CNN 液滴样本分类训练</a></li>
+<li><a href="#高通量液滴检测结果批量导出" id="toc-高通量液滴检测结果批量导出">15.4.3 高通量液滴检测结果批量导出</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a>
+<ul>
+<li><a href="#一概念辨析" id="toc-一概念辨析">一、概念辨析</a></li>
+<li><a href="#二计算与推导" id="toc-二计算与推导">二、计算与推导</a></li>
+<li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
+<li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
+</ul></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第三部分：应用篇 / 第15章 AI在微流控芯片中的应用</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第15章-ai在微流控芯片中的应用" class="level1">
+<h1>第15章 AI在微流控芯片中的应用</h1>
+<p>微流控芯片把化学反应安排到微米尺度的通道与液滴中：每一颗液滴是一只独立的反应器，每一个检测点是一次独立的观测。高通量由此而来，误差也由此而来——液滴会粘连，通道会漂移，帧率不够会整颗漏掉，荧光强度会随批次改变。AI 在这一章的作用，是把“芯片上发生了什么”变成可统计、可追溯、可复核的数字。</p>
+<p>本章按“物理生成—采集边界—设计优化—图像与信号分析—实战导出”推进。15.1 建立液滴尺度、采集方式与数据特征的量级感；15.2 讨论怎样用代理模型替代反复仿真与试错；15.3 把图像和荧光时序转成计数、浓度与类别；15.4 用一条完整的液滴分类流水线收束。全章的主线是：<strong>先确定真值与口径，再选择模型；先报告失效边界，再报告精度。</strong></p>
+<p>本章全部曲线、图像、荧光时序、通道流场与检测记录都是<strong>固定种子现场生成的教学构造数据</strong>，由 <code>AI4AC/ch15/common.py</code> 产生。物理上合理的部分按已知标度关系计算（液滴尺寸随流量比与毛细数变化、频率由体积守恒给出、脉冲宽度由窗口宽度与流速决定、压力场用有限差分求解、荧光强度叠加散粒噪声与读出噪声）；教学设定的部分（标度系数、缺陷比例、批次漂移、饱和阈值）只用于把失效边界变成可计算的量。这些数据不对应任何一台真实装置的一次实验，不是公开数据集的节选，<strong>不得作为实测粒径、检出限、回收率、分类精度或器件性能引用</strong>。</p>
+<p>本章有两张文献原图合成图，分别展示“设计自动化闭环”和“标注—单帧识别—视频计数”两条完整证据链，其余 13 张图由 <code>ch15/</code> 脚本生成。文献原图只承担方法与流程的直观说明，页内数字不进入本章正文；本章凡涉及数字，均可由脚本原样跑出。教学代码位于 <code>AI4AC/ch15/</code>，运行环境见章末“本章代码与运行环境”。</p>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<p>学完本章，应当能够：</p>
+<ol type="1">
+<li>写出流动聚焦液滴直径的经验标度式，说明流量比、毛细数与通道宽度各影响直径还是频率。</li>
+<li>由液滴速度、视野长度与脉冲半高宽推算帧率、曝光与采样率的合适区间，解释三项采集参数各自造成的失效。</li>
+<li>区分连通域计数偏差、批次增益漂移与标注噪声，说明为什么总数误差会掩盖分类型误差。</li>
+<li>建立“几何/操作参数 → 性能指标”的代理模型，并说明区间内精度与区间外失效要同时报告。</li>
+<li>用反向设计与带约束搜索完成液滴参数和检测点布局设计，说明为什么约束判定必须回到仿真器复核。</li>
+<li>比较阈值法、分水岭与小型 U-Net 的像素 IoU 和实例计数，解释两者给出不同排序的原因。</li>
+<li>比较峰高、固定窗积分、自适应窗积分与高斯拟合四种荧光读取方式，说明基线处理与信噪比对误差的贡献。</li>
+<li>设计多液滴并行识别流程，解释整图直投的准确率为何随帧内液滴数迅速下降。</li>
+<li>判断扩增策略是否与特征相容，区分“参数少”“体积小”与“延迟低”三种轻量化指标。</li>
+<li>为高通量检测记录定义导出字段与校验规则，说明分批写盘与断点续跑需要用哈希而非目测验收。</li>
+</ol>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p><strong>学时安排。</strong> 建议 12 学时：15.1 三学时，15.2 三学时，15.3 三学时，15.4 三学时。课时紧张时，15.2.3 的穷举对照与 15.4.3 的写盘吞吐可改为课后阅读，两节的结论以边界条件为主。</p>
+<p><strong>讲课顺序。</strong> 15.1 用液滴标度式与采集极限建立共同语言；15.2 先讲仿真与代理模型，再讲正向预测与反解，最后讲组合布局；15.3 按“像素—实例—逐滴读数—并行分类”展开；15.4 把标注、训练与导出串成一条流水线。若希望先看到完整链路，可先讲 15.4.3 的导出校验，再回头看每一步误差如何进入表格。</p>
+<p><strong>演示与动手的比例。</strong> 15.1 以演示为主，重点是把“帧率低于多少就整颗漏掉”“曝光多长会把直径放大一倍”变成可观察的量；15.2、15.3 适合让学生改训练样本数、粘连比例与基线处理方式，观察指标如何变化；15.4 建议整节上机，亲手把翻转扩增换成亮度抖动，再比较跨条件准确率。</p>
+<p><strong>关于模拟数据。</strong> 本章所有数据均由 <code>ch15/common.py</code> 现场生成，固定种子保证可复现。可复现只说明计算过程可核查，不说明结果对应真实器件；讲课与作业中必须同时给出“这是教学构造数据”的前提，不得把本章各表的数字当作实测性能指标。</p>
+<p><strong>易错点提示。</strong> 往届作业反复出现四处错误：把像素 IoU 高误读为实例计数正确；把帧级全对率误写成逐滴准确率的实测值；把代理模型区间内的低误差当成全域精度；把固定强度上限当成通用异常阈值。四处分别对应 15.3.1、15.3.3、15.2.2 与 15.4.3。</p>
+<p><strong>学伴用法。</strong> 本章题库 <code>学伴/第15章_学伴问答库.json</code> 覆盖 15.1—15.4，建议在讲完 15.1.2 后发 15-002，讲完 15.3.1 后发 15-009，实战课后发 15-016。题目按“节号 + 知识点标签”锚定，判分给出严格与宽松两档；两档均无法命中的回答只输出「待人工判定」，不得返回题库首条或命中任一条即给分。</p>
+<hr />
+</section>
+<section id="微流控芯片技术概述" class="level2">
+<h2>15.1 微流控芯片技术概述</h2>
+<section id="微流控液滴通道检测原理" class="level3">
+<h3>15.1.1 微流控液滴、通道检测原理</h3>
+<p>一个流动聚焦芯片能在毫秒内生成一颗液滴，问题的起点是：这颗液滴有多大、每秒生成多少颗？尺寸决定反应体积与检测亮度，频率决定通量与后续采集压力。连续流芯片上“边合成边测发射谱”的做法早已证明，把在线表征接在反应器后面可以直接用谱峰反推粒径[1]；当通道结构、流量与检测方式都进入设计空间后，机器学习才开始承担预测与反解任务[2]。</p>
+<p>液滴直径的经验标度式写成：</p>
+<p><span class="math display">\[ \frac{d}{w}=A\left(\frac{Q_d}{Q_c}\right)^{p}Ca^{q},\qquad Ca=\frac{\mu U}{\gamma} \]</span></p>
+<p>其中 <span class="math inline">\(d\)</span> 为液滴直径，<span class="math inline">\(w\)</span> 为通道宽度，<span class="math inline">\(Q_d\)</span> 与 <span class="math inline">\(Q_c\)</span> 分别为分散相与连续相流量，<span class="math inline">\(Ca\)</span> 为毛细数，<span class="math inline">\(\mu\)</span> 为黏度，<span class="math inline">\(U\)</span> 为平均流速，<span class="math inline">\(\gamma\)</span> 为界面张力。脚本把 <span class="math inline">\(A=0.85\)</span>、<span class="math inline">\(p=0.35\)</span>、<span class="math inline">\(q=-0.12\)</span> 作为教学设定值，再叠 2% 测量噪声做回归；六个输入参数由固定种子现场抽取，结果列在下列四张表中。</p>
+<p><strong>表 15-1 流量比对液滴直径与生成频率的影响（w = 100 µm，Qc = 30 µL/min，Ca = 1.0×10⁻²）</strong></p>
+<table>
+<thead>
+<tr>
+<th>Qd/Qc</th>
+<th>d/µm</th>
+<th>d/w</th>
+<th>V/pL</th>
+<th>f/Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td>51.8</td>
+<td>0.52</td>
+<td>73</td>
+<td>344</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>66.0</td>
+<td>0.66</td>
+<td>150</td>
+<td>332</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>84.1</td>
+<td>0.84</td>
+<td>311</td>
+<td>321</td>
+</tr>
+<tr>
+<td>0.35</td>
+<td>102.3</td>
+<td>1.02</td>
+<td>560</td>
+<td>312</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>115.9</td>
+<td>1.16</td>
+<td>815</td>
+<td>307</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>133.6</td>
+<td>1.34</td>
+<td>1248</td>
+<td>301</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td>147.7</td>
+<td>1.48</td>
+<td>1688</td>
+<td>296</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-2 固定流量比 Qd/Qc = 0.20 时毛细数的影响</strong></p>
+<table>
+<thead>
+<tr>
+<th>Qc/(µL/min)</th>
+<th>Ca</th>
+<th>d/µm</th>
+<th>d/w</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>3.33×10⁻³</td>
+<td>95.9</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>20</td>
+<td>6.67×10⁻³</td>
+<td>88.3</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1.00×10⁻²</td>
+<td>84.1</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>45</td>
+<td>1.50×10⁻²</td>
+<td>80.1</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>60</td>
+<td>2.00×10⁻²</td>
+<td>77.4</td>
+<td>0.77</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-3 通道宽度对液滴直径与生成频率的影响（Qd = 5 µL/min，Qc = 30 µL/min）</strong></p>
+<table>
+<thead>
+<tr>
+<th>w/µm</th>
+<th>d/µm</th>
+<th>d/w</th>
+<th>V/pL</th>
+<th>f/Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>36.3</td>
+<td>0.73</td>
+<td>25</td>
+<td>3327</td>
+</tr>
+<tr>
+<td>100</td>
+<td>78.9</td>
+<td>0.79</td>
+<td>257</td>
+<td>324</td>
+</tr>
+<tr>
+<td>150</td>
+<td>124.2</td>
+<td>0.83</td>
+<td>1004</td>
+<td>83</td>
+</tr>
+<tr>
+<td>200</td>
+<td>171.5</td>
+<td>0.86</td>
+<td>2640</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-4 检测窗口的脉冲宽度与占空比（w_det = 20 µm，Qtot = 35 µL/min）</strong></p>
+<table>
+<thead>
+<tr>
+<th>f/Hz</th>
+<th>U/(mm/s)</th>
+<th>FWHM/µs</th>
+<th>间隔/ms</th>
+<th>占空比/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>116.7</td>
+<td>171.4</td>
+<td>20.00</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>500</td>
+<td>116.7</td>
+<td>171.4</td>
+<td>2.00</td>
+<td>8.6</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>116.7</td>
+<td>171.4</td>
+<td>0.50</td>
+<td>34.3</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>116.7</td>
+<td>171.4</td>
+<td>0.20</td>
+<td>85.7</td>
+</tr>
+</tbody>
+</table>
+<p>竖着读表 15-1，流量比由 0.05 增到 1.00，直径涨到 2.85 倍、体积涨到 23 倍，频率只从 344 Hz 降到 296 Hz；横着读表 15-3，通道由 200 µm 收到 50 µm，体积缩到约百分之一，频率从 32 Hz 升到 3327 Hz。两组对照说明：在分散相流量固定时，通量主要由液滴体积决定，单纯加大流量比只会把液滴做大。表 15-4 则给出检测端的代价——脉冲宽度由窗口宽度与流速决定，频率越高占空比越大，5000 Hz 时脉冲几乎首尾相接，逐滴找基线已无空白区间。</p>
+<figure>
+<img src="插图/第15章/图15-1%20流量比毛细数与通道宽度对液滴尺度的影响.png" alt="图15-1 流量比毛细数与通道宽度对液滴尺度的影响" />
+<figcaption aria-hidden="true">图15-1 流量比毛细数与通道宽度对液滴尺度的影响</figcaption>
+</figure>
+<p><strong>图 15-1 液滴标度关系的三个视角。（a）无量纲直径 d/w 随流量比 Qd/Qc 上升，三条曲线按毛细数分层且近似平行；（b）频率随分散相流量变化很小，随通道宽度由 50 µm 增至 200 µm 下降约两个数量级；（c）固定 20 µm 检测窗口下，50—5000 Hz 的脉冲由稀疏变为首尾相接。</strong></p>
+<p><strong>示例 15-1。</strong> <code>15_1_droplet.py</code> 在 60 组随机参数上回归三个标度指数，核心计算从仓库原样复制如下：</p>
+<pre class="python"><code>X = np.column_stack([np.ones(60), np.log(qrs), np.log(cas)])
+y = np.log(dws)
+beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+pred = X @ beta
+r2 = 1 - np.sum((y - pred) ** 2) / np.sum((y - y.mean()) ** 2)</code></pre>
+<p>拟合得到 A = 0.8566、p = +0.3500、q = −0.1185，R² = 0.9948。三个参数与设定值 0.85、+0.35、−0.12 接近；R² 未达 1 的部分来自测量噪声，模型再合适也无法消除这一项。</p>
+<p><strong>练习 15-1。</strong> 保持 Qc = 30 µL/min、w = 100 µm 不变，把流量比从 0.20 提到 0.40，估算液滴体积与频率各变化多少。再把通道宽度改为 50 µm，回答频率上升的主因是流量增加还是体积减小，并说明表 15-4 的占空比会如何变化。</p>
+<p><strong>小结。</strong> 液滴直径由流量比、毛细数与通道宽度共同决定；频率在给定分散相流量下主要由体积决定。检测窗口把“每秒多少滴”转换成“脉冲间隔多少”，标度式必须与采集条件一起报告。</p>
+</section>
+<section id="芯片成像与电信号采集方式" class="level3">
+<h3>15.1.2 芯片成像与电信号采集方式</h3>
+<p>芯片上生成的液滴要经过成像或电化学换能才能成为数据。采集链的第一道门槛是时间分辨：视野里一颗液滴停留多久、相机每帧曝光多久、电信号每秒采几个点，三者共同决定“有没有测到”。光流控成像把高速显微与深度学习并列讨论，指出成像方式可分为独立显微镜与芯片集成两类，任务覆盖去噪、去模糊、去畸变与后续分析[3]；机器视觉路线则把检测、分类与统计接到同一条链路上[4]。</p>
+<p>以 w = 50 µm 的通道为例，工况为 Qd = 5 µL/min、Qc = 30 µL/min：液滴直径 36.3 µm、频率 3327 Hz、平均流速 233.3 mm/s、液滴间距 70.1 µm，间距与直径之比为 1.93。300 µm 视野内停留时间只有 1.29 ms，临界帧率为 778 fps。下列三张表分别给出帧率、曝光与采样率的边界。</p>
+<p><strong>表 15-5 相机帧率与液滴检出率（曝光固定 5 µs）</strong></p>
+<table>
+<thead>
+<tr>
+<th>fps</th>
+<th>帧间隔/µs</th>
+<th>每滴帧数</th>
+<th>检出率/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>10000</td>
+<td>0.13</td>
+<td>12.9</td>
+</tr>
+<tr>
+<td>200</td>
+<td>5000</td>
+<td>0.26</td>
+<td>25.7</td>
+</tr>
+<tr>
+<td>500</td>
+<td>2000</td>
+<td>0.64</td>
+<td>64.3</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>1000</td>
+<td>1.29</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>500</td>
+<td>2.57</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>200</td>
+<td>6.43</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>10000</td>
+<td>100</td>
+<td>12.86</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>20000</td>
+<td>50</td>
+<td>25.71</td>
+<td>100.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-6 曝光时间与运动拖影（U = 233.3 mm/s，d = 36.3 µm）</strong></p>
+<table>
+<thead>
+<tr>
+<th>t_exp/µs</th>
+<th>拖影/µm</th>
+<th>表观 d/µm</th>
+<th>直径偏差/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.2</td>
+<td>36.5</td>
+<td>+0.6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.2</td>
+<td>37.5</td>
+<td>+3.2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>4.7</td>
+<td>41.0</td>
+<td>+12.9</td>
+</tr>
+<tr>
+<td>50</td>
+<td>11.7</td>
+<td>48.0</td>
+<td>+32.1</td>
+</tr>
+<tr>
+<td>100</td>
+<td>23.3</td>
+<td>59.6</td>
+<td>+64.3</td>
+</tr>
+<tr>
+<td>200</td>
+<td>46.7</td>
+<td>83.0</td>
+<td>+128.6</td>
+</tr>
+<tr>
+<td>500</td>
+<td>116.7</td>
+<td>153.0</td>
+<td>+321.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-7 采样率对峰高与半高宽测量的影响（FWHM = 86 µs，24 个相位平均）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>fs/kHz</th>
+<th>点/FWHM</th>
+<th>峰高误差/%</th>
+<th>误差范围/%</th>
+<th>FWHM 可测/%</th>
+<th>FWHM 误差/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.86</td>
+<td>−24.3</td>
+<td>−58 ~ −1</td>
+<td>29</td>
+<td>+20.2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1.71</td>
+<td>−7.6</td>
+<td>−21 ~ −0</td>
+<td>100</td>
+<td>+10.0</td>
+</tr>
+<tr>
+<td>50</td>
+<td>4.29</td>
+<td>−1.6</td>
+<td>−4 ~ −0</td>
+<td>100</td>
+<td>+1.9</td>
+</tr>
+<tr>
+<td>100</td>
+<td>8.57</td>
+<td>−0.7</td>
+<td>−1 ~ −0</td>
+<td>100</td>
+<td>+0.8</td>
+</tr>
+<tr>
+<td>200</td>
+<td>17.14</td>
+<td>−0.4</td>
+<td>−1 ~ −0</td>
+<td>100</td>
+<td>+0.4</td>
+</tr>
+<tr>
+<td>500</td>
+<td>42.86</td>
+<td>−0.1</td>
+<td>−0 ~ −0</td>
+<td>100</td>
+<td>+0.2</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>85.71</td>
+<td>−0.1</td>
+<td>−0 ~ −0</td>
+<td>100</td>
+<td>+0.2</td>
+</tr>
+</tbody>
+</table>
+<p>表 15-5 的分界线来自停留时间而非图像清晰度：帧率低于 778 fps 时液滴可能整颗落在两帧之间，算法再好也无法补出未采集的信号。表 15-6 显示曝光与粒径测量相互冲突：5 µs 曝光带来 3.2% 的虚高，200 µs 已达 128.6%，荧光定量需要长曝光而粒径测量需要短曝光。表 15-7 把电信号的采样率折算到“每半高宽几个点”：10 kHz 时平均削掉 24.3% 峰高，且仅 29% 的相位还能测出半高宽；50 kHz 起两项误差回到 2% 以内。</p>
+<figure>
+<img src="插图/第15章/图15-2%20帧率曝光与采样率对检测的影响.png" alt="图15-2 帧率曝光与采样率对检测的影响" />
+<figcaption aria-hidden="true">图15-2 帧率曝光与采样率对检测的影响</figcaption>
+</figure>
+<p><strong>图 15-2 采集参数的三条极限。（a）检出率随帧率上升，在约 778 fps 处达到 100%；（b）表观直径偏差随曝光线性增大，200 µs 时超过 120%；（c）采样不足时荧光脉冲只剩少数采样点，峰高被削低。横轴分别为帧率、曝光时间与相对时间。</strong></p>
+<p><strong>示例 15-2。</strong> <code>15_1_acq.py</code> 用停留时间直接给出临界帧率，并按 <code>min(1, fps*tau)</code> 计算检出率：</p>
+<pre class="python"><code>l_view_um = 300.0
+tau = l_view_um * 1e-6 / u
+for fps in fps_list:
+    p = min(1.0, fps * tau)
+    nframe = fps * tau</code></pre>
+<p>代入 L_view = 300 µm、U = 233.3 mm/s 得 778 fps。该值只对本工况成立；通道变窄或流速上升时，停留时间缩短，临界帧率同步抬高。</p>
+<p><strong>练习 15-2。</strong> 把通道宽度改为 100 µm 并保持 Qd、Qc 不变，重跑 <code>15_1_acq.py</code>，记录新的液滴直径、频率与临界帧率。解释为何曝光时间对粒径的虚高幅度几乎不变，而帧率门槛却随工况改变。</p>
+<p><strong>小结。</strong> 成像与电信号采集各有时间分辨极限：帧率决定能否看见液滴，曝光决定尺寸是否失真，采样率决定峰形是否可测。三者须按具体工况分别计算，不能用一个“够快”的笼统判断代替。</p>
+</section>
+<section id="微流控高通量检测数据特点" class="level3">
+<h3>15.1.3 微流控高通量检测数据特点</h3>
+<p>高通量芯片一次实验就能生成成千上万张图像或事件记录，数据的难点随之从“采不到”变成“采到了却数不准、标不起、存不下”。AI 与液滴微流控的结合点覆盖液滴生成、材料合成与生物分析三大方向[5]；编码液滴库与公开数据库正在把这套方法推向设计—表征—建模—反馈的闭环[6][7]。本节用脚本把四类典型问题变成可算的量。</p>
+<p><strong>表 15-8 连通域计数的分类型偏差（阈值 0.35，1 像素高斯平滑）</strong></p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>图像数</th>
+<th>占比/%</th>
+<th>真值滴数</th>
+<th>连通域数</th>
+<th>偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洁净单滴</td>
+<td>360</td>
+<td>60</td>
+<td>360</td>
+<td>360</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>粘连双滴</td>
+<td>120</td>
+<td>20</td>
+<td>240</td>
+<td>134</td>
+<td>−44</td>
+</tr>
+<tr>
+<td>带卫星滴</td>
+<td>72</td>
+<td>12</td>
+<td>144</td>
+<td>134</td>
+<td>−7</td>
+</tr>
+<tr>
+<td>碎片</td>
+<td>48</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>全是假阳</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>600</td>
+<td>100</td>
+<td>744</td>
+<td>628</td>
+<td>−15.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-9 增益变化对液滴峰值与计数的影响（每档 600 张）</strong></p>
+<table>
+<thead>
+<tr>
+<th>增益</th>
+<th>峰值中位数</th>
+<th>峰值偏差/%</th>
+<th>连通域数</th>
+<th>计数偏差/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.00</td>
+<td>0.666</td>
+<td>+0</td>
+<td>642</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>0.70</td>
+<td>0.503</td>
+<td>−24</td>
+<td>594</td>
+<td>−7</td>
+</tr>
+<tr>
+<td>0.55</td>
+<td>0.411</td>
+<td>−38</td>
+<td>470</td>
+<td>−27</td>
+</tr>
+<tr>
+<td>0.45</td>
+<td>0.354</td>
+<td>−47</td>
+<td>199</td>
+<td>−69</td>
+</tr>
+<tr>
+<td>1.30</td>
+<td>0.855</td>
+<td>+28</td>
+<td>619</td>
+<td>−4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-10 训练集错标率对测试准确率的影响（测试集干净，n_train = 400）</strong></p>
+<table>
+<thead>
+<tr>
+<th>错标率/%</th>
+<th>错标张数</th>
+<th>逻辑回归</th>
+<th>随机森林</th>
+<th>1-近邻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>99.5</td>
+<td>99.0</td>
+<td>98.5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>32</td>
+<td>98.0</td>
+<td>98.5</td>
+<td>94.5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>60</td>
+<td>97.0</td>
+<td>98.5</td>
+<td>89.5</td>
+</tr>
+<tr>
+<td>25</td>
+<td>100</td>
+<td>95.5</td>
+<td>96.5</td>
+<td>82.5</td>
+</tr>
+<tr>
+<td>40</td>
+<td>160</td>
+<td>95.0</td>
+<td>88.5</td>
+<td>73.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-11 图像数据的体积估算（单帧 64×96）</strong></p>
+<table>
+<thead>
+<tr>
+<th>位深</th>
+<th>字节/像素</th>
+<th>600 帧/MB</th>
+<th>1.15×10⁷ 帧/GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uint8</td>
+<td>1</td>
+<td>3.7</td>
+<td>70.8</td>
+</tr>
+<tr>
+<td>uint16</td>
+<td>2</td>
+<td>7.4</td>
+<td>141.6</td>
+</tr>
+<tr>
+<td>float32</td>
+<td>4</td>
+<td>14.7</td>
+<td>283.1</td>
+</tr>
+</tbody>
+</table>
+<p>表 15-8 的总偏差只有 −15.6%，但粘连双滴一类就少算 106 滴，占全部误差的 91%；只报总数会把结构性问题误读成普遍漏检。表 15-9 显示亮度漂移的两种方向：增益升到 1.30 时计数只差 −4%，峰值却高 28%，定量结果整体偏移；增益降到 0.45 时峰值中位数仅比阈值高 0.006，计数塌到 199（−69%），呈断崖式失效。表 15-10 说明标注噪声的危害依赖模型容量：40% 错标使 1-近邻下降 25.5 个百分点，逻辑回归只下降 4.5 个百分点。表 15-11 给出一天连续采集的体积量级：400 fps 采 8 小时，64×96 的 uint8 图像也要 70.8 GB。</p>
+<figure>
+<img src="插图/第15章/图15-3%20计数偏差增益漂移与标注噪声.png" alt="图15-3 计数偏差增益漂移与标注噪声" />
+<figcaption aria-hidden="true">图15-3 计数偏差增益漂移与标注噪声</figcaption>
+</figure>
+<p><strong>图 15-3 高通量数据的三类失效。（a）四类液滴形态示例，洁净单滴与粘连双滴在形态上可直接区分；（b）增益下移时液滴峰值分布逼近阈值，计数开始断崖式塌陷；（c）同一批错标下三种模型的测试准确率随错标率下降，1-近邻最敏感。</strong></p>
+<p><strong>示例 15-3。</strong> <code>15_1_data.py</code> 用固定乱序表与固定替代标签表控制错标比例，保证曲线单调：</p>
+<pre class="python"><code>order = rg.permutation(len(tr))
+repl = rg.integers(0, 4, len(tr))
+for frac in fracs:
+    y = labels[tr].copy()
+    nbad = int(round(frac * len(y)))
+    if nbad:
+        y[order[:nbad]] = repl[:nbad]</code></pre>
+<p>每档独立抽签会使曲线非单调；共用一张乱序表、按错标率取前 n 条，才能把“错标率”作为单一变量。</p>
+<p><strong>练习 15-3。</strong> 若把卫星滴半径调回贴近计数门限，表 15-8 中三种方法的差异会被什么现象掩盖？再从表 15-11 出发，估算把单帧改为 256×256、位深改为 uint16 后一天的原始数据体积。</p>
+<p><strong>小结。</strong> 高通量数据的四个特点是量大、标注贵、类别不均与批次漂移强。评价必须分类型、分批次、分模型容量报告；总误差一个数字无法支撑方法比较。</p>
+<hr />
+</section>
+</section>
+<section id="ai-在微流控芯片设计中的应用" class="level2">
+<h2>15.2 AI 在微流控芯片设计中的应用</h2>
+<section id="微通道流体仿真-ai-优化结构" class="level3">
+<h3>15.2.1 微通道流体仿真 AI 优化结构</h3>
+<p>芯片设计先要把几何与操作条件写成参数向量，再给每个向量配上明确的性能指标；随后才谈用仿真还是用实验取得数据。机器学习用于微流控设计与控制时，通常区分两条路线：一条用逆向模型从目标性能直接反解设计，另一条用正向模型在参数空间内迭代搜索[8]。数值模拟与实验条件的偏差还须单独建模，器件加工公差与流量波动会改变实际性能[6]。本节的实验把“仿真—代理—约束复核”三步串起来。</p>
+<p><strong>表 15-12 四种代理模型对压降与剪切暴露量的拟合（240 训练 / 60 测试）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>模型</th>
+<th>R²(ln dp)</th>
+<th>R²(剪切)</th>
+<th>压降 MAPE/%</th>
+<th>训练/s</th>
+<th>推理/µs</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性回归</td>
+<td>0.9333</td>
+<td>0.7647</td>
+<td>33.34</td>
+<td>0.10</td>
+<td>19</td>
+<td>1356</td>
+</tr>
+<tr>
+<td>二阶多项式</td>
+<td>0.9938</td>
+<td>0.9664</td>
+<td>8.88</td>
+<td>0.01</td>
+<td>26</td>
+<td>968</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>0.6921</td>
+<td>0.9806</td>
+<td>85.43</td>
+<td>1.48</td>
+<td>1482</td>
+<td>17</td>
+</tr>
+<tr>
+<td>高斯过程</td>
+<td>0.9987</td>
+<td>0.9996</td>
+<td>3.80</td>
+<td>1.06</td>
+<td>44</td>
+<td>577</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-13 θ 超出训练区间（55°—90°）后各模型的误差</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>压降 MAPE/%</th>
+<th>剪切 MAPE/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性回归</td>
+<td>42.6</td>
+<td>15.4</td>
+</tr>
+<tr>
+<td>二阶多项式</td>
+<td>40.4</td>
+<td>24.3</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>88.6</td>
+<td>13.9</td>
+</tr>
+<tr>
+<td>高斯过程</td>
+<td>30.7</td>
+<td>5.7</td>
+</tr>
+</tbody>
+</table>
+<p>在章末所列环境下，单次二维仿真平均 25.54 ms；压降跨 0.9—2350.1 Pa 三个数量级，取对数后高斯过程的 R² 为 0.9987，单样本推理 44 µs，相当于加速 577 倍。计时与加速比随机器和库版本变化，指标本身（R²、MAPE）在同一数据上稳定。随机森林在压降上只有 0.6921，对剪切暴露量却有 0.9806——同一模型换一个目标就换一个排序，评价指标必须与目标一起写。表 15-13 更关键：θ 越过训练上界 90° 后，四种模型的压降 MAPE 落在 30.7%—88.6%；区间内的 3.80% 只在训练分布附近成立。已有工作用数值模拟与实验照片对照来验证仿真可信度，这类对照是设定代理模型有效范围的前提[9]。</p>
+<p><strong>表 15-14 同预算下的结构搜索（约束：停留 8—40 ms、压降 ≤ 8 kPa）</strong></p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>仿真次数</th>
+<th>最优剪切暴露量</th>
+<th>停留/ms</th>
+<th>压降/Pa</th>
+<th>墙钟耗时/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 随机搜索（预算 60）</td>
+<td>60</td>
+<td>146.8708</td>
+<td>38.5</td>
+<td>234</td>
+<td>1.52</td>
+</tr>
+<tr>
+<td>A 随机搜索（预算 240）</td>
+<td>240</td>
+<td>143.2856</td>
+<td>37.8</td>
+<td>183</td>
+<td>6.08</td>
+</tr>
+<tr>
+<td>B 代理训练 60 + 复核 10</td>
+<td>70</td>
+<td>124.1652</td>
+<td>39.9</td>
+<td>131</td>
+<td>2.42</td>
+</tr>
+</tbody>
+</table>
+<p>240 组随机设计里仅 41 组满足约束，可行域占 17%。同预算 60 次时，代理方案（60 次训练 + 10 次复核）得到 124.1652，比随机搜索的 146.8708 好 15.5%；代理用 70 次仿真也超过了随机搜索 240 次的结果。其机制是代理在 20000 组候选上做一次全局筛选，随机搜索只能逐个盲试。代价在复核环节：代理判为可行的 10 组里只有 5 组经仿真确认可行，尽管剪切暴露量预测偏差中位数仅 0.08%。回归排序准确与约束判定准确是两件事，最终数字必须回到仿真器[8]。几何反设计还有另一条路径：用卷积网络从目标流型直接预测柱序列，这类方法把“结构”也纳入输出[2]。</p>
+<figure>
+<img src="插图/第15章/图15-4%20四种代理模型对压降和剪切暴露量的拟合.png" alt="图15-4 四种代理模型对压降和剪切暴露量的拟合" />
+<figcaption aria-hidden="true">图15-4 四种代理模型对压降和剪切暴露量的拟合</figcaption>
+</figure>
+<p><strong>图 15-4 代理模型的区间内表现与外推失效。（a）最优模型在区间内的预测压降与仿真压降贴合；（b）θ 超出训练范围后，纵轴预测与真值之比明显偏离 1；（c）单样本耗时对比显示代理的加速来自避免逐次调用仿真器。</strong></p>
+<figure>
+<img src="插图/第15章/图15-5%20同预算下代理辅助结构搜索与纯仿真搜索.png" alt="图15-5 同预算下代理辅助结构搜索与纯仿真搜索" />
+<figcaption aria-hidden="true">图15-5 同预算下代理辅助结构搜索与纯仿真搜索</figcaption>
+</figure>
+<p><strong>图 15-5 结构搜索的三面板对照。（a）设计空间中满足停留与压降约束的区域及两个最优解；（b）当前最优剪切暴露量随已评估仿真次数的变化，代理方案用三成预算达到更低值；（c）入围 10 组的代理预测与仿真复核并不全部一致。</strong></p>
+<p><strong>示例 15-4。</strong> <code>15_2_opt.py</code> 把约束写成可判定的布尔量，再看代理挑选的候选是否真的满足约束：</p>
+<pre class="python"><code>ok = (RES_LO &lt;= r[&quot;residence_ms&quot;] &lt;= RES_HI) and (r[&quot;dp_Pa&quot;] &lt;= DP_MAX)
+return {&quot;shear&quot;: r[&quot;shear_exposure&quot;], &quot;res&quot;: r[&quot;residence_ms&quot;],
+        &quot;dp&quot;: r[&quot;dp_Pa&quot;], &quot;ok&quot;: bool(ok)}</code></pre>
+<p>这段函数同时用于随机搜索与代理复核，保证两条路线的可行性口径一致。</p>
+<p><strong>练习 15-4。</strong> 把压降上限从 8 kPa 改为 4 kPa，重跑 <code>15_2_opt.py</code>，报告可行方案占比与最优剪切暴露量的变化。再解释为什么“回归 MAPE 0.08%”不能替代“约束复核 5/10”。</p>
+<p><strong>小结。</strong> 代理模型把仿真成本从每次十几毫秒降到微秒级，代价是有效范围受限。结构优化须同时报告回归精度、区间边界与约束复核通过率。</p>
+</section>
+<section id="液滴生成参数智能仿真预测" class="level3">
+<h3>15.2.2 液滴生成参数智能仿真预测</h3>
+<p>设计者往往从目标性能出发：要 100 µm 的液滴、500 Hz 的生成频率，应该选什么几何、什么流量？这类反解问题把正向模型反过来用，先解决“预测准不准”，再解决“能不能做到”。设计自动化工具已经给出完整闭环：输入目标直径与频率，输出器件几何与流量，并用实测结果反馈数据库[6]；单/双乳液数据集进一步把流体组合扩展到 8 种分散相与 6 种连续相[10]。</p>
+<p><strong>表 15-15 四种模型对直径与频率的正向预测（500 训练 / 150 测试）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>模型</th>
+<th>R²(ln d)</th>
+<th>R²(ln f)</th>
+<th>直径 MAPE/%</th>
+<th>频率 MAPE/%</th>
+<th>直径 90 分位/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幂律回归</td>
+<td>0.9351</td>
+<td>0.9629</td>
+<td>9.41</td>
+<td>22.39</td>
+<td>18.6</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>0.9491</td>
+<td>0.9692</td>
+<td>7.90</td>
+<td>22.04</td>
+<td>15.5</td>
+</tr>
+<tr>
+<td>高斯过程</td>
+<td>0.9963</td>
+<td>0.9991</td>
+<td>2.15</td>
+<td>3.67</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>多层感知机</td>
+<td>0.9186</td>
+<td>0.9798</td>
+<td>10.59</td>
+<td>16.19</td>
+<td>20.8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-16 反向设计：给定目标直径反求 Qd（w = 100 µm，Qc = 30 µL/min）</strong></p>
+<table>
+<thead>
+<tr>
+<th>目标 d/µm</th>
+<th>求得 Qd/(µL/min)</th>
+<th>实际 d/µm</th>
+<th>偏差/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td>3.03</td>
+<td>70.0</td>
+<td>+0.03</td>
+</tr>
+<tr>
+<td>85</td>
+<td>5.10</td>
+<td>86.2</td>
+<td>+1.41</td>
+</tr>
+<tr>
+<td>100</td>
+<td>7.66</td>
+<td>100.8</td>
+<td>+0.77</td>
+</tr>
+<tr>
+<td>120</td>
+<td>21.63</td>
+<td>119.5</td>
+<td>−0.39</td>
+</tr>
+<tr>
+<td>140</td>
+<td>28.93</td>
+<td>138.9</td>
+<td>−0.78</td>
+</tr>
+<tr>
+<td>155</td>
+<td>31.62</td>
+<td>151.0</td>
+<td>−2.55</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-17 流量比超出训练区间（Qd/Qc &gt; 1）后的直径误差</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>直径 MAPE/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幂律回归</td>
+<td>20.4</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>26.5</td>
+</tr>
+<tr>
+<td>高斯过程</td>
+<td>26.2</td>
+</tr>
+<tr>
+<td>多层感知机</td>
+<td>19.9</td>
+</tr>
+</tbody>
+</table>
+<p>高斯过程的直径 MAPE 为 2.15%、频率 MAPE 为 3.67%，明显优于其余三种；多层感知机在 500 个样本上反而最差（10.59%）。90 分位误差一列更值得关注：高斯过程平均 2.15%，仍有一成样本超过 5.4%。反向设计在 70—155 µm 区间内最大偏差 2.55%；目标改为 55 µm 时，求得 Qd = 1.11 µL/min，对应 Qd/Qc ≈ 0.037，低于训练下限 0.05，实际直径 47.7 µm，偏差 −13.4%。表 15-17 进一步显示：越过 Qd/Qc = 1 后，四种模型都退化到 20% 上下，区间内的领先优势消失。</p>
+<figure>
+<img src="插图/第15章/图15-6%20设计自动化从目标规格到实测液滴的闭环.png" alt="图15-6 设计自动化从目标规格到实测液滴的闭环" />
+<figcaption aria-hidden="true">图15-6 设计自动化从目标规格到实测液滴的闭环</figcaption>
+</figure>
+<p><strong>图 15-6 设计自动化的完整证据链，原图见文献[6] 的 Fig. 1、Fig. 4 与 Fig. 6，本图由三幅原图局部拼接，面板字母与英文小标题为编者所加。（a）用户生成数据与社区数据分别经迁移学习进入设计自动化工具，工具输出所需几何与流量；（b）决定系数随训练集规模上升并在约 300 点后趋缓，四条曲线对应直径与生成率、滴流与射流两种流型；（c）左图给出 25—200 µm 指定直径与实测直径的对照，右图给出 50—500 Hz 指定频率与实测生成率的对照。</strong></p>
+<figure>
+<img src="插图/第15章/图15-7%20正向预测反向设计与越界外推.png" alt="图15-7 正向预测反向设计与越界外推" />
+<figcaption aria-hidden="true">图15-7 正向预测反向设计与越界外推</figcaption>
+</figure>
+<p><strong>图 15-7 正向预测与反向设计。（a）四种模型的预测直径与真实直径对照；（b）反向设计偏差随目标直径变化，越出可达区间后偏差跳到两位数；（c）四种模型的测试集直径 MAPE 柱状对照。</strong></p>
+<p><strong>示例 15-5。</strong> <code>15_2_predict.py</code> 在代理模型上对分散相流量做二分搜索，把目标直径转成可执行的流量设定：</p>
+<pre class="python"><code>target_d = np.array([70.0, 85.0, 100.0, 120.0, 140.0, 155.0])
+w0, mu0, ga0, qc0 = 100.0, 2.0, 20.0, 30.0</code></pre>
+<p>搜索只能落在模型见过的区间内；目标不可达时算法仍会给出一个流量值，这个值属于外推结果，须按表 15-17 的口径标注。</p>
+<p><strong>练习 15-5。</strong> 把目标直径设为 55 µm 与 180 µm，分别报告求得流量、回代直径与偏差，并判断两种越界（低于训练下限、高于训练上限）是否给出相同方向的误差。</p>
+<p><strong>小结。</strong> 正向预测为反解提供模型，反解把模型误差直接变成设计误差。区间内误差、90 分位误差与适用范围必须一起报告；目标是否可达要先于模型选择。</p>
+</section>
+<section id="芯片高通量检测布局自动设计" class="level3">
+<h3>15.2.3 芯片高通量检测布局自动设计</h3>
+<p>当芯片上有多条并行通道、每条通道又有多个候选检测位时，“在哪里放检测点”成为带约束的组合优化问题。贝叶斯优化用“采集—表征—决策—下一批参数”的反馈环在少量实验内收敛[11]；响应面法用二次多项式近似工艺参数与产物尺寸的关系，并用独立实验检验[12]；液滴阵列平台则展示了把多种材料的抗菌性能安排到同一批液滴中并行筛选的思路[13]。本节把问题简化为可穷举的小规模算例，用真优标定启发式方法的代价。</p>
+<p>设定为 8 条通道 × 每条 3 个候选位，共 24 个候选点，从中选 4 个；芯片 60 mm × 40 mm，光路汇聚点为 (30, 20) mm，相邻窗口最小间距 8 mm。组合数 C(24, 4) = 10626，其中 5670 种满足约束，穷举耗时 0.572 s，真优总光程 32.00 mm。</p>
+<p><strong>表 15-18 四种策略在 N = 8、K = 4 上的表现（代价 = 总光程，单位 mm）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>评估次数</th>
+<th>最优总光程（均值）</th>
+<th>与真优差/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>穷举</td>
+<td>5670</td>
+<td>32.00</td>
+<td>+0.00</td>
+</tr>
+<tr>
+<td>贪心</td>
+<td>96</td>
+<td>32.00</td>
+<td>+0.00</td>
+</tr>
+<tr>
+<td>随机搜索</td>
+<td>150×10</td>
+<td>37.79</td>
+<td>+18.11</td>
+</tr>
+<tr>
+<td>遗传算法</td>
+<td>150×10</td>
+<td>36.12</td>
+<td>+12.88</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-19 通道数扩大后的组合数与穷举耗时估算（K = 4，单方案约 0.6 µs）</strong></p>
+<table>
+<thead>
+<tr>
+<th>通道数</th>
+<th>候选数</th>
+<th>组合数</th>
+<th>穷举耗时/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>24</td>
+<td>1.06×10⁴</td>
+<td>6.4×10⁻³</td>
+</tr>
+<tr>
+<td>16</td>
+<td>48</td>
+<td>1.95×10⁵</td>
+<td>1.2×10⁻¹</td>
+</tr>
+<tr>
+<td>32</td>
+<td>96</td>
+<td>3.32×10⁶</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>64</td>
+<td>192</td>
+<td>5.49×10⁷</td>
+<td>33</td>
+</tr>
+<tr>
+<td>96</td>
+<td>288</td>
+<td>2.81×10⁸</td>
+<td>170</td>
+</tr>
+</tbody>
+</table>
+<p>贪心只用 96 次评估就追平真优，因为本算例的代价对窗口可加，逐条通道选最近窗口本来就接近最优；随机搜索十轮平均 37.79 mm，遗传算法平均 36.12 mm。真优在 5670 个可行方案中只有 2 个，占 0.035%，盲目采样极难命中。代价分布的中位数为 68.37 mm、最大 1269.83 mm，说明随机方案与真优之间并非小差距。表 15-19 显示规模效应：96 条通道时组合数达 2.81×10⁸，按每方案 0.6 µs 计需 170 s；继续增加候选位后穷举彻底不可行。贝叶斯优化在小样本场景能把全流程压到 2.3 h、每样本 138.7 s，其中 97.3% 的时间花在硬件标定与合成上，算法本身不是瓶颈[11]。</p>
+<figure>
+<img src="插图/第15章/图15-8%20检测点布局的组合爆炸与搜索策略.png" alt="图15-8 检测点布局的组合爆炸与搜索策略" />
+<figcaption aria-hidden="true">图15-8 检测点布局的组合爆炸与搜索策略</figcaption>
+</figure>
+<p><strong>图 15-8 布局优化的三个视角。（a）24 个候选点与最优四窗口布局；（b）全部可行方案的总光程分布，真优位于左尾；（c）贪心与遗传算法的当前最优随评估次数收敛，贪心在本算例上先到位。</strong></p>
+<p><strong>示例 15-6。</strong> <code>15_2_layout.py</code> 枚举组合后用 <code>feasible</code> 检查约束，再以 <code>cost</code> 排序：</p>
+<pre class="python"><code>for sel in combinations(range(n_cand), k):
+    if not feasible(sel, n_ch):
+        continue
+    n_feasible += 1
+    c = cost(sel, pts)
+    all_costs.append(c)
+    if c &lt; best_all:
+        best_all, arg_all = c, sel</code></pre>
+<p>小规模穷举的价值在于给启发式方法提供可核查的真优；规模扩大后，真优不可得，启发式结果只能用小规模上的偏差来间接标定。</p>
+<p><strong>练习 15-6。</strong> 把最小窗口间距从 8 mm 改为 12 mm，重跑 <code>15_2_layout.py</code>，比较可行方案数、真优光程与贪心的收敛次数；说明约束收紧后“贪心追平真优”是否仍然成立。</p>
+<p><strong>小结。</strong> 布局设计的难点在组合规模与约束边界。小规模穷举提供标定基准，启发式方法提供可扩展性；两者结合才能给出有边界条件的结论。</p>
+<hr />
+</section>
+</section>
+<section id="深度学习在微流控芯片的信号与图像分析中的应用" class="level2">
+<h2>15.3 深度学习在微流控芯片的信号与图像分析中的应用</h2>
+<section id="液滴图像分割计数深度学习" class="level3">
+<h3>15.3.1 液滴图像分割、计数深度学习</h3>
+<p>图像分析的第一问是“哪些像素属于液滴”，第二问是“这里有几颗液滴”。两问常写成一条流水线，评价时须分开报数。光流控图像分析把任务分为轮廓与轨迹分析、分类与回归、分割与计数三类[3]；机器视觉研究则指出，标注质量本身就决定识别上限，并给出人工框与机器框重合度的分档评价[4]。本节先比较三种分割路线，再用一张文献合成图说明“标注—单帧—视频”的完整链路。</p>
+<p><strong>表 15-20 三种分割方法在 240 张测试图上的表现</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>平均 IoU</th>
+<th>双滴 IoU</th>
+<th>计数偏差/%</th>
+<th>逐图全对/%</th>
+<th>单张耗时/ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Otsu 阈值</td>
+<td>0.947</td>
+<td>0.973</td>
+<td>−5.7</td>
+<td>68</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>分水岭</td>
+<td>0.814</td>
+<td>0.750</td>
+<td>−12.5</td>
+<td>65</td>
+<td>3.80</td>
+</tr>
+<tr>
+<td>小型 U-Net</td>
+<td>0.978</td>
+<td>0.978</td>
+<td>−15.8</td>
+<td>65</td>
+<td>1.88</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-21 分类型计数：检出数/应得数（碎片一行是假阳数）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>洁净</th>
+<th>双滴</th>
+<th>卫星</th>
+<th>碎片假阳</th>
+<th>漏检数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Otsu 阈值</td>
+<td>145/145</td>
+<td>48/96</td>
+<td>47/56</td>
+<td>40</td>
+<td>57</td>
+</tr>
+<tr>
+<td>分水岭</td>
+<td>145/145</td>
+<td>48/96</td>
+<td>38/56</td>
+<td>29</td>
+<td>66</td>
+</tr>
+<tr>
+<td>小型 U-Net</td>
+<td>145/145</td>
+<td>48/96</td>
+<td>38/56</td>
+<td>19</td>
+<td>66</td>
+</tr>
+</tbody>
+</table>
+<p>竖着读表 15-20，平均 IoU 的排序是 U-Net 0.978 &gt; Otsu 0.947 &gt; 分水岭 0.814；横着读计数偏差，排序变成 Otsu 5.7% &lt; 分水岭 12.5% &lt; U-Net 15.8%。表 15-21 给出原因：三种方法对粘连双滴都只数出 48 颗，应得 96 颗；像素掩膜几乎完全重合，实例却少了一半。语义分割回答“这块是不是液滴”，不回答“这里有几颗”。净偏差还掩盖了错误构成：Otsu 有 40 个碎片假阳，U-Net 只有 19 个，漏检被假阳抵掉一部分。分水岭在本数据上拆不开双滴，中心距仅半径和的 0.55—0.85 倍，距离图融成单峰，剔除分水线反而把平均 IoU 拉低。</p>
+<figure>
+<img src="插图/第15章/图15-9%20三种分割方法的掩膜质量与计数偏差.png" alt="图15-9 三种分割方法的掩膜质量与计数偏差" />
+<figcaption aria-hidden="true">图15-9 三种分割方法的掩膜质量与计数偏差</figcaption>
+</figure>
+<p><strong>图 15-9 分割与计量的四个视角。（a）—（d）为四类形态的原图与三种方法的掩膜对照；（e）比较三种方法的测试集平均 IoU。洁净单滴三法全部正确，差异集中在粘连双滴与卫星滴。</strong></p>
+<figure>
+<img src="插图/第15章/图15-10%20液滴标注质量单帧识别与视频计数.png" alt="图15-10 液滴标注质量单帧识别与视频计数" />
+<figcaption aria-hidden="true">图15-10 液滴标注质量单帧识别与视频计数</figcaption>
+</figure>
+<p><strong>图 15-10 从标注到统计的完整故事，原图见文献[4] 的 Fig. 2、Fig. 3 与 Fig. 5，本图由三幅原图局部拼接，面板字母与英文小标题为编者所加。（a）红色实框为人工标注、绿色虚框为机器识别，下方三个实例的交并比依次为 0.4929、0.7916、0.9320，说明标注质量需要单独分档；（b）单帧图像在通道内识别出三颗液滴，紫色框为检测框，比例尺 380 µm；（c）视频统计界面给出 258 个单乳液滴与 268 个双乳液滴的计数，并同时报告内外径与占比。该文献自报的检测相对误差小于 4%、精度大于 94%，与本章模拟数据口径不同，不参与表 15-20 的比较。</strong></p>
+<p><strong>示例 15-7。</strong> <code>15_3_segment.py</code> 的 Otsu 路线不依赖 scikit-image，阈值由 256 bin 类间方差穷举得到，掩膜计算如下：</p>
+<pre class="python"><code>def otsu_mask(img):
+    v = ndi.gaussian_filter(img.astype(np.float32), 1.0)
+    return v &gt; otsu_thr(v)</code></pre>
+<p>小型 U-Net 有 9953 个参数、训练 15 轮耗时 70.5 s、单张推理 1.88 ms；速度量级足以在采集端运行，但要得到正确颗数，后面仍需接实例拆分步骤。文献报告的单细胞图像训练规模可达每供体 2 万至 7 万张[14]，与本章 500 张训练图不在同一量级，不能把两者的精度直接并列。</p>
+<p><strong>练习 15-7。</strong> 把粘连双滴的中心距改成半径和的 1.2 倍，重跑 <code>15_3_segment.py</code>，记录 IoU 与计数偏差各变化多少。解释为何此时分水岭的 IoU 会回升，而 U-Net 的掩膜质量几乎不变。</p>
+<p><strong>小结。</strong> 分割质量与计数正确性属于两个评价层：IoU 高不能替代实例数正确，净偏差也不能替代分类型错误构成。报告时必须同时给出像素级与实例级指标。</p>
+</section>
+<section id="微通道荧光信号自动定量读取" class="level3">
+<h3>15.3.2 微通道荧光信号自动定量读取</h3>
+<p>液滴在哪里解决之后，还要回答“每颗有多亮、对应多少浓度”。读出链把荧光时序切成脉冲：先扣基线，再寻峰，最后把峰形换算成浓度。一体化微流控分子诊断系统已经把预处理、增强、训练与部署放在同一台设备上[15]，数字核酸扩增的综述则把“从液滴到诊断”拆成成像、判读与系统集成三段[16]；双通道 CRISPR 芯片展示了用机器学习把图像转成食品真实性判定的路线[17]。本节用四种读取方法做同源比较。</p>
+<p><strong>表 15-22 四种定量读取方法（600 个液滴，滑动中位数基线）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>MAPE/%</th>
+<th>R²</th>
+<th>粘连滴 MAPE/%</th>
+<th>逐滴耗时/µs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>峰高法</td>
+<td>8.55</td>
+<td>0.9804</td>
+<td>8.3</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>固定窗积分</td>
+<td>30.93</td>
+<td>0.5275</td>
+<td>105.4</td>
+<td>47.12</td>
+</tr>
+<tr>
+<td>高斯拟合</td>
+<td>6.68</td>
+<td>0.9936</td>
+<td>6.0</td>
+<td>351.97</td>
+</tr>
+<tr>
+<td>自适应窗积分</td>
+<td>11.50</td>
+<td>0.9684</td>
+<td>21.0</td>
+<td>189.13</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-23 基线处理方式对自适应窗积分的影响</strong></p>
+<table>
+<thead>
+<tr>
+<th>基线处理</th>
+<th>MAPE/%</th>
+<th>平均偏差/%</th>
+<th>与真值基线的偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不做校正</td>
+<td>17.27</td>
+<td>+2.7</td>
+<td>101.9</td>
+</tr>
+<tr>
+<td>滑动中位数</td>
+<td>11.50</td>
+<td>+3.6</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>6 阶多项式</td>
+<td>41.16</td>
+<td>−13.0</td>
+<td>628.6</td>
+</tr>
+<tr>
+<td>真值基线</td>
+<td>11.16</td>
+<td>+3.4</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-24 高浓度段（&gt; 0.80）与其余段的读数偏差对比</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>高浓段 MAPE/%</th>
+<th>高浓段平均偏差/%</th>
+<th>其余段 MAPE/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>峰高法</td>
+<td>6.2</td>
+<td>−4.7</td>
+<td>9.29</td>
+</tr>
+<tr>
+<td>自适应窗积分</td>
+<td>5.6</td>
+<td>+3.8</td>
+<td>13.33</td>
+</tr>
+<tr>
+<td>高斯拟合</td>
+<td>2.6</td>
+<td>−1.1</td>
+<td>7.95</td>
+</tr>
+</tbody>
+</table>
+<p>数据为 599 滴、100 kHz、总时长 1229.2 ms、粘连比例 8%，脉冲占空比约 12%。寻峰检出 594 个峰，漏检 5 滴且全在粘连对中。表 15-22 中高斯拟合的 MAPE 最低（6.68%），峰高法 8.55%，自适应窗积分 11.50%，固定窗积分 30.93%；固定窗在粘连滴上的误差达 105.4%，因为窗宽不随峰间距变化，相邻两滴的面积被算进同一个窗。表 15-23 说明基线处理的重要性：不校正时 MAPE 17.27%，滑动中位数降到 11.50%，与真值基线的理论下限 11.16% 只差 0.34 个百分点；6 阶多项式把密集脉冲拟成高基线，MAPE 反而升到 41.16%。表 15-24 还有一个反直觉点：浓度高于 0.80 的 141 个液滴，峰高法平均偏低 4.7%，其 MAPE 却小于低浓段——低浓段信噪比差才是误差主因，饱和只影响高浓段的一部分读数。</p>
+<figure>
+<img src="插图/第15章/图15-11%20四种荧光读取方法与基线处理.png" alt="图15-11 四种荧光读取方法与基线处理" />
+<figcaption aria-hidden="true">图15-11 四种荧光读取方法与基线处理</figcaption>
+</figure>
+<p><strong>图 15-11 荧光定量的三个视角。（a）时序片段显示脉冲、饱和平顶与缓慢漂移的基线，横轴为时间（ms）、纵轴为相对荧光强度；（b）四种方法的逐滴读数与真值对照；（c）误差随真值浓度变化，低浓段的散度明显大于高浓段。</strong></p>
+<p><strong>示例 15-8。</strong> <code>15_3_signal.py</code> 把最简单的峰高法写成两行，作为其余方法的基线：</p>
+<pre class="python"><code>def read_peak_height(y: np.ndarray, idx: np.ndarray, base: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;峰高法：峰顶减基线。最简单，也最容易被饱和与串滴带偏。&quot;&quot;&quot;
+    return y[idx] - base[idx]</code></pre>
+<p>峰高法逐滴耗时 0.07 µs，比高斯拟合快约五千倍；当需要在线判读且峰形稳定时，它是合理首选。基线窗宽若按秒设定，须先乘采样率换成点数，否则窗宽取整为 0 会让中值滤波报错。</p>
+<p><strong>练习 15-8。</strong> 把基线处理从滑动中位数改为 6 阶多项式，重跑 <code>15_3_signal.py</code>，解释 MAPE 从 11.50% 升到 41.16% 的机制。再比较峰高法与高斯拟合的逐滴耗时，说明在什么通量下“更准”会让位于“更快”。</p>
+<p><strong>小结。</strong> 荧光定量的误差来自寻峰、基线与峰形读取三段。基线必须落在脉冲间隙，窗宽必须跟随峰间距；方法选择要同时看 MAPE、粘连滴误差与单滴耗时。</p>
+</section>
+<section id="多液滴样本并行自动分类识别" class="level3">
+<h3>15.3.3 多液滴样本并行自动分类识别</h3>
+<p>一帧里有多颗液滴时，分类任务从“这张图是什么”变成“每颗是什么”。红细胞变形能力的工作表明，按供体划分训练与测试、用微流控分选结果作真值，可以得到可复核的分类分数，并用显著图检查模型依据[14]；编码液滴库给每滴赋予可识别的身份，使“分类”同时包含身份与结果两层含义[7]。本节把一帧 k 颗液滴的两种做法放在同一数据上比较。</p>
+<p><strong>表 15-25 每帧液滴数 k 对两种做法的影响（每组 40 帧）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>k</th>
+<th>整图直投/%</th>
+<th>分割后逐滴/%</th>
+<th>逐滴全对/%</th>
+<th>检测召回/%</th>
+<th>每帧耗时/ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100.0</td>
+<td>100.0</td>
+<td>100</td>
+<td>100.0</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27.0</td>
+<td>94.6</td>
+<td>90</td>
+<td>100.0</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>21.6</td>
+<td>95.3</td>
+<td>82</td>
+<td>100.0</td>
+<td>15.8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>21.7</td>
+<td>93.6</td>
+<td>57</td>
+<td>100.0</td>
+<td>29.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 15-26 帧级全对率与独立假设的偏离（p 为该 k 下的逐滴准确率）</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>逐滴准确率 p/%</th>
+<th>独立假设 pᵏ/%</th>
+<th>实测全对/%</th>
+<th>差值/%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100.0</td>
+<td>100.0</td>
+<td>100</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>94.6</td>
+<td>89.5</td>
+<td>90</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>95.3</td>
+<td>82.4</td>
+<td>82</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>93.6</td>
+<td>58.7</td>
+<td>57</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table>
+<p>单滴分类器在 600 张留出图上准确率为 98.3%，构成整条链路的上限。整图直投在 k = 1 时 100.0%，k = 8 时只剩 21.7%：一张图被判成单一类别，而帧内本就有四类，这是评价口径造成的结果。分割后逐滴在 k = 8 仍有 93.6%，比单滴上限低 4.8 个百分点。表 15-26 中实测帧级全对率与 pᵏ 的差都在 1 个百分点以内，原因是拼接的子图由固定种子独立生成、误差互不相关；真实通道共用光照与增益，错会一起错，全对率会低于 pᵏ。</p>
+<figure>
+<img src="插图/第15章/图15-12%20多液滴并行分类的整图直投与逐滴识别.png" alt="图15-12 多液滴并行分类的整图直投与逐滴识别" />
+<figcaption aria-hidden="true">图15-12 多液滴并行分类的整图直投与逐滴识别</figcaption>
+</figure>
+<p><strong>图 15-12 并行识别的三面板对照。（a）k = 4 的一帧，蓝字为真值类别、绿框为判对实例；（b）逐滴准确率随帧内液滴数 k 的增加而下降，整图直投降幅远大于分割后逐滴；（c）k = 4 时的逐滴混淆矩阵，横轴为预测类别、纵轴为真值类别。</strong></p>
+<p><strong>示例 15-9。</strong> <code>15_3_parallel.py</code> 强调训练与推理必须共用同一条预处理链路：</p>
+<pre class="python"><code>for img in images:
+    m = segment(img)
+    if m.sum() &lt; 10:
+        out.append(np.zeros(7, dtype=np.float32))
+        continue
+    ys, xs = np.nonzero(m)
+    patch = crop_pad(img, (ys.min(), ys.max(), xs.min(), xs.max()))
+    out.append(C.hand_features(patch))</code></pre>
+<p>训练时若在整幅 64×96 图上算面积与实心度、推理时改在裁剪补丁上算，分布随之改变，k = 1 的准确率会从 100% 掉到 80.5%。这项差异与模型结构无关，完全来自预处理口径不一致。</p>
+<p><strong>练习 15-9。</strong> 在 k = 4 条件下，把各子图改为共用同一增益漂移，重跑 <code>15_3_parallel.py</code>，比较实测帧级全对率与 pᵏ 的差。解释误差相关性如何改变这一差值。</p>
+<p><strong>小结。</strong> 并行分类须先定义评价单位：逐滴准确率与帧级全对率回答不同问题。整图直投在混合类别帧上天然失效；分割后逐滴保留精度，但其帧级指标受误差相关性支配。</p>
+<hr />
+</section>
+</section>
+<section id="实战微流控液滴图像分类" class="level2">
+<h2>15.4 实战：微流控液滴图像分类</h2>
+<section id="液滴图像数据集标注与扩增" class="level3">
+<h3>15.4.1 液滴图像数据集标注与扩增</h3>
+<p>实战从数据卡开始：采集条件、标注规则与划分方式必须先写死，模型才有可判分的验收口径。机器视觉研究把人工框与机器框按交并比分档，说明“标注完成”并不等于“标注一致”[4]；计算机视觉辅助的液滴表征可用圆度与产率判据自动给出初筛标签，再交人工抽检[11]；成像方式之间的迁移（明场到荧光、低分辨率到高分辨率）也属于扩增，几何变换之外还有成像模态的扩充[3]。本节把这些要求落到一张可复现的数据卡上。</p>
+<p><strong>表 15-27 五种扩增策略在四种测试条件下的准确率（训练量均为 640 张）</strong></p>
+<table>
+<thead>
+<tr>
+<th>扩增策略</th>
+<th>训练量</th>
+<th>原始分布</th>
+<th>整体偏暗</th>
+<th>纵向拉伸</th>
+<th>噪声加倍</th>
+<th>平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不扩增</td>
+<td>640</td>
+<td>99.0</td>
+<td>64.8</td>
+<td>90.2</td>
+<td>96.2</td>
+<td>87.5</td>
+</tr>
+<tr>
+<td>翻转</td>
+<td>640</td>
+<td>99.0</td>
+<td>64.8</td>
+<td>90.2</td>
+<td>96.2</td>
+<td>87.5</td>
+</tr>
+<tr>
+<td>亮度抖动</td>
+<td>640</td>
+<td>99.5</td>
+<td>79.7</td>
+<td>93.3</td>
+<td>95.2</td>
+<td>91.9</td>
+</tr>
+<tr>
+<td>噪声</td>
+<td>640</td>
+<td>98.0</td>
+<td>40.5</td>
+<td>97.8</td>
+<td>97.2</td>
+<td>83.4</td>
+</tr>
+<tr>
+<td>三者全上</td>
+<td>640</td>
+<td>98.2</td>
+<td>76.0</td>
+<td>94.0</td>
+<td>98.2</td>
+<td>91.6</td>
+</tr>
+</tbody>
+</table>
+<p>训练集为每类 40 张、共 160 张 64×96 图像；测试集为四种条件各 600 张。表 15-27 中翻转扩增在四种条件下与不扩增逐项相同，因为所用特征是面积、长宽比与实心度，翻转不改变其中任何一个，属于恒等变换。不扩增模型在原始分布上 99.0%，换到整体偏暗只剩 64.8%，落差 34.2 个百分点；亮度抖动把偏暗条件抬到 79.7%（+14.8），噪声扩增却把它压到 40.5%（−24.3），表现为负迁移。三者全上的平均准确率 91.6%，低于单用亮度抖动的 91.9%；跨条件落差最小的也是亮度抖动（19.8 个百分点）。扩增方向须与特征相容，叠加更多种类并不自动更好。</p>
+<figure>
+<img src="插图/第15章/图15-13%20扩增策略在四种测试条件下的准确率.png" alt="图15-13 扩增策略在四种测试条件下的准确率" />
+<figcaption aria-hidden="true">图15-13 扩增策略在四种测试条件下的准确率</figcaption>
+</figure>
+<p><strong>图 15-13 扩增评价的三面板。（a）同一批模型在四种测试条件下的准确率；（b）扩增策略与测试条件的准确率矩阵；（c）各策略最好与最差条件之差，数值越小表示跨条件越稳。</strong></p>
+<p><strong>示例 15-10。</strong> <code>15_4_augment.py</code> 把亮度与噪声两类强度变换分开实现，便于单独判断负迁移：</p>
+<pre class="python"><code>def bright_aug(img: np.ndarray, rg) -&gt; np.ndarray:
+    return np.clip(img * rg.uniform(0.65, 1.35), 0, 1)
+
+
+def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
+    return np.clip(img + rg.normal(0, rg.uniform(0.01, 0.05), img.shape), 0, 1)</code></pre>
+<p>数据卡三条必写字段为：采集条件（物镜、帧率、曝光）、标注规则（什么算一颗液滴、边界如何确定）与划分方式（按批或按芯片划分）。扩增前后还要复核直径与频率统计是否漂移；几何变换不改变物理量，强度变换会改变亮度分布。</p>
+<p><strong>练习 15-10。</strong> 把亮度抖动范围从 0.65—1.35 收窄到 0.85—1.15，重跑 <code>15_4_augment.py</code>，记录偏暗条件准确率与跨条件落差的变化；据此判断扩增强度是否存在最优区间。</p>
+<p><strong>小结。</strong> 标注质量需要分档评价，扩增需要按特征与测试条件选。翻转在本特征集上是恒等变换，噪声在偏暗条件下是负迁移；数据卡是判断这些结论能否复用的前提。</p>
+</section>
+<section id="轻量化-cnn-液滴样本分类训练" class="level3">
+<h3>15.4.2 轻量化 CNN 液滴样本分类训练</h3>
+<p>模型选型的起点是“非深度学习的对手”：若面积、长宽比与实心度已能分开四类，卷积网络的容量未必带来收益。微流控高通量系统的模型清单给出了常用经典机器学习与深度网络[18]；一体化诊断设备则展示了把预处理、增强、训练与部署压进树莓派级硬件的工程约束[15]。本节把四种模型放在同一训练/测试划分上比较，并把“参数量—准确率—延迟”分列报告。</p>
+<p><strong>表 15-28 四个模型在 600 张测试图上的准确率与开销（CPU 单线程）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数量</th>
+<th>体积/KB</th>
+<th>准确率/%</th>
+<th>单张推理/µs</th>
+<th>训练耗时/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手工特征 + 逻辑回归</td>
+<td>32</td>
+<td>0</td>
+<td>99.2</td>
+<td>1207.9</td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>三层卷积</td>
+<td>416836</td>
+<td>1628</td>
+<td>99.0</td>
+<td>1877.8</td>
+<td>81.17</td>
+</tr>
+<tr>
+<td>深度可分离卷积</td>
+<td>9188</td>
+<td>36</td>
+<td>92.7</td>
+<td>5757.4</td>
+<td>189.72</td>
+</tr>
+<tr>
+<td>三层卷积（半分辨率）</td>
+<td>201732</td>
+<td>788</td>
+<td>91.0</td>
+<td>408.4</td>
+<td>24.18</td>
+</tr>
+</tbody>
+</table>
+<p>手工特征加逻辑回归只有 32 个参数，准确率 99.2%，为其余模型设定了基线；三层卷积 99.0%，未超过基线。深度可分离卷积参数最少（9188，体积 36 KB，三层卷积为 1628 KB），准确率 92.7%，但单张推理 5757.4 µs，比三层卷积的 1877.8 µs 慢 3.1 倍——在通用 CPU 上逐通道卷积受内存访问限制，参数少并不等于延迟低。半分辨率三层卷积参数 201732、准确率 91.0%、单张 408.4 µs，是四者中最快的网络。手工特征方案 1207.9 µs 慢于半分辨率网络，主要开销在逐图 Python 循环；同一套特征若整批向量化，常数项可显著下降。</p>
+<p>四项指标给出不同排序：按准确率，手工特征最高；按体积，深度可分离最小；按延迟，半分辨率卷积最低；按训练耗时，手工特征最短。轻量化设计必须先确认瓶颈是存储、算力还是标注成本，再选优化方向。剪枝、量化与知识蒸馏在库内文献中缺少可核查的定量对照，本章只给定性结论，不给“精度损失若干百分点”的数字。</p>
+<figure>
+<img src="插图/第15章/图15-14%20四种模型的参数量准确率与推理延迟.png" alt="图15-14 四种模型的参数量准确率与推理延迟" />
+<figcaption aria-hidden="true">图15-14 四种模型的参数量准确率与推理延迟</figcaption>
+</figure>
+<p><strong>图 15-14 轻量化的三个视角。（a）三个网络的训练损失随轮次下降；（b）测试准确率与参数量的散点关系，参数少的模型并未取得最高准确率；（c）四类样本的预测—真值对照，标签为简写类别名。</strong></p>
+<p><strong>示例 15-11。</strong> <code>15_4_cnn.py</code> 用深度可分离卷积替代普通卷积以降低参数量，核心模块如下：</p>
+<pre class="python"><code>class DWBlock(nn.Module):
+    &quot;&quot;&quot;深度可分离卷积：逐通道卷积 + 1x1 点卷积。&quot;&quot;&quot;
+
+    def __init__(self, cin, cout, stride=1):
+        super().__init__()
+        self.dw = nn.Conv2d(cin, cin, 3, stride=stride, padding=1, groups=cin)
+        self.pw = nn.Conv2d(cin, cout, 1)
+        self.act = nn.ReLU()
+
+    def forward(self, x):
+        return self.act(self.pw(self.dw(x)))</code></pre>
+<p>该模块把普通卷积拆成逐通道空间卷积与 1×1 点卷积，参数量从 416836 降到 9188；延迟却上升，说明“体积”和“速度”在通用 CPU 上并非同一目标。训练/测试划分与 15.4.1 完全相同，四种模型共用同一批标注与扩增设置。</p>
+<p><strong>练习 15-11。</strong> 把深度可分离网络的通道宽度 w 从 32 改为 20，重跑 <code>15_4_cnn.py</code>，报告参数量、准确率与单张延迟的变化；讨论当容量不足时，最先受损的是哪一类液滴。</p>
+<p><strong>小结。</strong> 轻量化有三个独立指标：参数量决定存储，推理延迟决定能否在线，准确率决定能否交付。基线模型先立起来，再判断网络容量是否用得上；不同库的运行结果可能有末位差异，比较须在同一环境内完成。</p>
+</section>
+<section id="高通量液滴检测结果批量导出" class="level3">
+<h3>15.4.3 高通量液滴检测结果批量导出</h3>
+<p>最后一步是把模型输出落到可审计的表格。导出要同时满足三件事：一图一行便于回溯，概率与判定分开存储便于改阈值重判，原始图像不删便于复核。数字核酸扩增的工作流把实测与期望浓度、Ct 与循环数同时拟合并报告 R²，说明导出不是“把结果写出去”，而是把可核查关系一并留下[16]；网页版识别分析工具则把上传、模型选择、分析与报告串成完整界面[4]。</p>
+<p>脚本生成 2256 条记录、396 帧（采集时丢失 4 帧）、漂移 0.25、标注噪声 3%，并注入 13 处已知缺陷。六条校验规则共命中 263 处。</p>
+<p><strong>表 15-29 导出前的六条校验规则与命中情况</strong></p>
+<table>
+<thead>
+<tr>
+<th>校验规则</th>
+<th>命中数</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浓度/强度为空</td>
+<td>3</td>
+<td>整条记录剔除，不计入统计</td>
+</tr>
+<tr>
+<td>强度越界</td>
+<td>244</td>
+<td>打异常标记，保留但单列</td>
+</tr>
+<tr>
+<td>类别编码非法</td>
+<td>2</td>
+<td>置为未知类，不参与分类统计</td>
+</tr>
+<tr>
+<td>帧号跳号</td>
+<td>4</td>
+<td>记录在采集日志，按缺失帧计</td>
+</tr>
+<tr>
+<td>记录号重复</td>
+<td>5</td>
+<td>保留先出现的一条</td>
+</tr>
+<tr>
+<td>记录号非递增</td>
+<td>5</td>
+<td>按记录号重排后再导出</td>
+</tr>
+</tbody>
+</table>
+<p>命中数 263 远多于注入的 13 处，多出的几乎全在“强度越界”一行：注入只有 3 条，固定上限 4000 却把 244 条正常记录判为异常，因为批次漂移把整体强度抬高了 25%。阈值应在批次归一化后再设，写死一个全局上限会把漂移误判成异常。清洗后保留 2008/2256 条（89.0%），其中洁净 1189 条、双滴 396 条、卫星 252 条、碎片 171 条。一次性写盘耗时 0.093 s；在 902 行处中断后凭 checkpoint 续写，最终 md5 与一次写完逐字节一致。批量为 50、200、500、2000 行时，吞吐依次为 4144、14233、29489、26086 行/s：前两档随批量上升，2000 行档反而低于 500 行档，说明本机吞吐还受缓存与系统负载影响，验收应取多次运行的中位值，不能把单次峰值写进规范。</p>
+<figure>
+<img src="插图/第15章/图15-15%20导出校验命中与批量写盘吞吐.png" alt="图15-15 导出校验命中与批量写盘吞吐" />
+<figcaption aria-hidden="true">图15-15 导出校验命中与批量写盘吞吐</figcaption>
+</figure>
+<p><strong>图 15-15 导出的三个视角。（a）逐帧计数及丢帧缺口；（b）荧光强度随帧号漂移，越界点被单独标出；（c）批量大小与写盘吞吐的关系，最大批量档并未给出最高吞吐。</strong></p>
+<p><strong>示例 15-12。</strong> <code>15_4_export.py</code> 为每条规则配上处理方式，校验报告才能成为交付依据：</p>
+<pre class="python"><code>miss = int(np.isnan(tab[&quot;conc&quot;]).sum() + np.isnan(tab[&quot;inten&quot;]).sum())
+out.append([&quot;浓度/强度为空&quot;, miss, &quot;整条记录剔除，不计入统计&quot;])
+
+big = int((tab[&quot;inten&quot;] &gt; INTEN_MAX).sum() + (tab[&quot;inten&quot;] &lt; 0).sum())
+out.append([&quot;强度越界&quot;, big, &quot;打异常标记，保留但单列&quot;])</code></pre>
+<p>导出字段最小集为：图像 ID、采集条件、分割个数/面积/圆度、分类概率、判定阈值、模型版本与时间戳。表 15-29 的六条规则与这一组字段一起写入 <code>编务/清单/第15章_文献源码数据清单.md</code>，保证正文每个数字可指回脚本。</p>
+<p><strong>练习 15-12。</strong> 把批次漂移从 0.25 改为 0.05，重跑 <code>15_4_export.py</code>，记录“强度越界”命中数、清洗保留率与吞吐的变化；说明在漂移很小的条件下固定上限是否仍会造成大量误判。</p>
+<p><strong>小结。</strong> 导出规范的价值在可审计：规则要给出处理方式，续跑要用哈希验收，阈值要随批次归一化。校验命中数异常升高时，先怀疑阈值口径，再怀疑样本质量。</p>
+<hr />
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p><strong>15.1 微流控芯片技术概述。</strong> 液滴直径由流量比、毛细数与通道宽度共同决定，通量主要随液滴体积变化；采集端存在帧率、曝光与采样率三条独立极限；高通量数据的总误差会掩盖分类型错误与批次漂移。评价必须分类型、分批次、分模型容量报告。</p>
+<p><strong>15.2 AI 在微流控芯片设计中的应用。</strong> 代理模型在训练区间内可把仿真成本降低多个数量级，跨出区间后误差跃升到两位数百分比；结构搜索用代理可省仿真次数，但约束判定必须回到仿真器；检测点布局在小规模上可由穷举给出真优，规模扩大后需靠启发式并用小规模真优标定。</p>
+<p><strong>15.3 深度学习在微流控芯片的信号与图像分析中的应用。</strong> 像素 IoU 与实例计数属于两个评价层，高 IoU 可以伴随一半双滴漏数；荧光定量的误差来自寻峰、基线与峰形读取三段，基线须落在脉冲间隙；并行分类须先定义评价单位，帧级全对率还受帧内误差相关性支配。</p>
+<p><strong>15.4 实战：微流控液滴图像分类。</strong> 标注质量需分档评价，扩增方向须与特征相容；轻量化要分开报参数量、准确率与延迟，三者给出不同排序；导出规则须配处理方式，阈值须按批次归一化，断点续写须以哈希验收。全章的边界条件只有一个：所有数字来自教学构造数据，不得当作实测性能引用。</p>
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<section id="一概念辨析" class="level3">
+<h3>一、概念辨析</h3>
+<ol type="1">
+<li>液滴直径的标度式中，流量比与毛细数分别影响哪个量？为什么只调流量比难以提高通量？</li>
+<li>帧率不足、曝光过长、采样率过低各造成什么失效？三者能否用“提高采样率”一并解决？</li>
+<li>连通域计数的总偏差与分类型偏差为何会给出不同结论？碎片假阳在净偏差中起什么作用？</li>
+<li>代理模型的回归 MAPE 与约束判定通过率分别回答什么问题？为什么前者低不能替代后者？</li>
+<li>像素 IoU、实例计数偏差与逐滴准确率分别属于哪一层评价？举出一个 IoU 高而计数错的例子。</li>
+<li>峰高法与积分法在粘连滴上表现不同的机制是什么？基线窗宽为什么要按采样率换算成点数？</li>
+<li>逐滴准确率与帧级全对率之间何时可用 pᵏ 近似？什么条件下该近似会失效？</li>
+<li>参数量、模型体积与推理延迟之间是否存在固定排序？用表 15-28 的四种模型说明。</li>
+</ol>
+</section>
+<section id="二计算与推导" class="level3">
+<h3>二、计算与推导</h3>
+<ol start="9" type="1">
+<li>由表 15-1 估算 Qd/Qc 从 0.05 增至 1.00 时直径与体积的倍率，并验证体积倍率约为直径倍率的三次方。</li>
+<li>已知液滴间距 70.1 µm、平均流速 233.3 mm/s，计算液滴生成频率与 300 µm 视野内的停留时间，再求临界帧率。</li>
+<li>曝光 200 µs 时拖影 46.7 µm，表观直径为 83.0 µm。复核直径虚高百分比，并说明若不缩短曝光，粒径测量需要怎样修正。</li>
+<li>表 15-8 中粘连双滴少算 106 滴、卫星滴少算 10 滴、碎片假阳 40 个，总真值 744 滴。复核净偏差 −15.6%，并计算剔除碎片后的偏差。</li>
+<li>高斯过程在训练区间内的压降 MAPE 为 3.80%，θ 越界后为 30.7%。求误差放大倍数，并说明这一倍数能否外推到其他几何。</li>
+<li>反向设计目标 55 µm 时求得 Qd = 1.11 µL/min，实际直径 47.7 µm。计算相对偏差，并判断目标是否落在训练区间内。</li>
+<li>组合数 C(24,4) = 10626，可行 5670 种，真优方案 2 个。计算真优在全部组合与可行组合中的占比。</li>
+<li>表 15-26 中 k = 8 时 p = 93.6%，求 pᵏ；与实测 57% 比较，说明差值 1 个百分点的来源。</li>
+<li>表 15-29 中六条规则命中 263 处，已知注入 13 处。计算误报比例，并解释为何主要来自“强度越界”一行。</li>
+</ol>
+</section>
+<section id="三实验设计" class="level3">
+<h3>三、实验设计</h3>
+<ol start="18" type="1">
+<li>设计一个对照实验，区分“帧率不足导致的整颗漏检”与“阈值过高导致的暗滴漏检”。要求给出至少两组参数与各自的判据。</li>
+<li>若要判断批次增益漂移伤的是计数还是定量，应如何设计两类指标？说明为什么只报准确率不够。</li>
+<li>为代理模型设定有效范围时，除了训练区间，还应登记哪些元信息？设计一个能暴露区间外失效的测试集。</li>
+<li>在 24 个候选检测位上比较贪心、随机搜索与遗传算法时，如何保证预算同源？说明为什么小规模真优是必要的。</li>
+<li>设计一个实验判断“翻转扩增是否为恒等变换”，要求同时给出特征层面的证据与准确率层面的证据。</li>
+<li>给定一批带批次漂移的检测记录，设计一个阈值归一化方案，并说明如何验证规则命中数回到注入缺陷的量级。</li>
+</ol>
+</section>
+<section id="四综合与思辨" class="level3">
+<h3>四、综合与思辨</h3>
+<ol start="24" type="1">
+<li>本章两张文献合成图展示的是完整流程，而其余图来自教学构造数据。请讨论两类图在教材中的证据强度：它们各自能支撑什么结论，又不能支撑什么结论？</li>
+<li>有观点认为“像素级 IoU 达到 0.978 就说明分割已经解决”。请结合表 15-20、表 15-21 与图 15-10 写一段反驳，要求给出可检验的判据。</li>
+<li>深度可分离卷积参数更少却在 CPU 上更慢。请从“参数量—内存访问—部署硬件”三个层面讨论，轻量化模型的评价指标应当由什么决定？</li>
+<li>高通量芯片一次实验可产生数十 GB 数据。请结合 15.1.3 的体积估算与 15.4.3 的写盘吞吐，讨论“在采集端筛选”与“先全存后处理”两种策略的适用条件。</li>
+<li>本章所有结果均可复现，却明确声明不得作为实测性能引用。请讨论：可复现性与真实性之间是什么关系？教材为什么需要同时保留这两句话？</li>
+</ol>
+</section>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章代码位于 <code>AI4AC/ch15/</code>，共 14 个 <code>.py</code> 文件：<code>common.py</code> 提供五条数据线、评价指标与绘图样式，13 个 <code>15_*.py</code> 对应本书 15.1—15.4 的实验。运行环境为 Python 3.12（Miniconda），numpy[19] 2.2.4、scipy[20] 1.15.1、scikit-learn[21] 1.6.1、PyTorch[22] 2.3.1、matplotlib[23] 3.10.1。全部脚本在 CPU 上运行，不依赖 GPU，也不联网；13 个脚本均实测退出码 0，完整输出留档在 <code>ch15/results/_out_all_2026-11-21.txt</code>。</p>
+<p>五条数据线由 <code>common.py</code> 现场生成：液滴标度与检测脉冲、64×96 四类液滴图像、单通道荧光时序、变截面通道压力场与高通量检测记录。生成规则写在文件头 docstring，随机种子固定为 0 或各脚本指定值。正文展示的代码均从仓库原样复制，未做简化；计时与加速比随机器和库版本变化，教材数字取自上述环境。不同 PyTorch 版本下 15.4.2 的卷积网络准确率可能有末位差异，比较须在同一环境内完成。</p>
+<p>每个脚本配有同名 notebook，由 <code>python tools/py2nb.py --chapter 15</code> 从 <code>.py</code> 生成，逐格讲解写在 <code>ch15/nb_notes.md</code>。notebook 是阅读入口，<code>.py</code> 是唯一权威；notebook 的逐格执行结果尚未与脚本输出逐项对账，因此正文不引用“在 notebook 里跑出”的数字。</p>
+<p>图 15-6 与图 15-10 的原图分别来自文献 [6] 与文献 [4]，由原图局部拼接并加面板字母；其余 13 张图由 <code>ch15/</code> 脚本生成，交付副本在 <code>插图/第15章/</code>。讲义 P12 的逐页文字稿与图片登记见 <code>编务/讲义/PPT匹配清单.md</code> 与 <code>编务/讲义/图与原始出处清单.md</code>；本章未从讲义插图，故该章人工检验栏记为“未采用”。</p>
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] Krishnadasan S, et al. On-line analysis of CdSe nanoparticle formation in a continuous flow chip-based microreactor[J]. Journal of Materials Chemistry, 2004, 14(17): 2655. DOI: 10.1039/b401559b.</p></li>
+<li><p>[2] Galan E A, et al. Intelligent Microfluidics: The Convergence of Machine Learning and Microfluidics in Materials Science and Biomedicine[J]. Matter, 2020, 3(6): 1893-1922. DOI: 10.1016/j.matt.2020.08.034.</p></li>
+<li><p>[3] Siu D M D, et al. Optofluidic imaging meets deep learning: from merging to emerging[J]. Lab on a Chip, 2023, 23(5): 1011-1033. DOI: 10.1039/d2lc00813k.</p></li>
+<li><p>[4] Wang J X, et al. A Machine Vision Perspective on Droplet-Based Microfluidics[J]. Advanced Science, 2025, 12(8): 2413146. DOI: 10.1002/advs.202413146.</p></li>
+<li><p>[5] Liu H, et al. Functions and applications of artificial intelligence in droplet microfluidics[J]. Lab on a Chip, 2023, 23(11): 2497-2513. DOI: 10.1039/d3lc00224a.</p></li>
+<li><p>[6] Lashkaripour A, et al. Machine learning enables design automation of microfluidic flow-focusing droplet generation[J]. Nature Communications, 2021, 12(1): 25. DOI: 10.1038/s41467-020-20284-z.</p></li>
+<li><p>[7] Zhang J Q, et al. High diversity droplet microfluidic libraries generated with a commercial liquid spotter[J]. Scientific Reports, 2021, 11(1): 4351. DOI: 10.1038/s41598-021-83865-y.</p></li>
+<li><p>[8] McIntyre D, et al. Machine learning for microfluidic design and control[J]. Lab on a Chip, 2022, 22(16): 2925-2937. DOI: 10.1039/d2lc00254j.</p></li>
+<li><p>[9] Kuleshova A, et al. Continuous fabrication of MOF-based memory elements via droplet microfluidic synthesis[J]. Journal of Materials Chemistry A, 2024, 12(43): 29776-29784. DOI: 10.1039/d4ta03126a.</p></li>
+<li><p>[10] Lashkaripour A, et al. Design automation of microfluidic single and double emulsion droplets with machine learning[J]. Nature Communications, 2024, 15(1): 83. DOI: 10.1038/s41467-023-44068-3.</p></li>
+<li><p>[11] Siemenn A E, et al. A Machine Learning and Computer Vision Approach to Rapidly Optimize Multiscale Droplet Generation[J]. ACS Applied Materials &amp; Interfaces, 2022, 14(3): 4668-4679. DOI: 10.1021/acsami.1c19276.</p></li>
+<li><p>[12] Nathanael K, et al. Development of a predictive response surface model for size of silver nanoparticles synthesized in a T-junction microfluidic device[J]. Chemical Engineering Science, 2023, 279: 118907. DOI: 10.1016/j.ces.2023.118907.</p></li>
+<li><p>[13] Fan C, et al. Cost-Effective Screening of Antimicrobial Performance of Multiple Metal–Organic Frameworks via a Droplet-Based Batch Synthesis Platform[J]. ACS Sustainable Chemistry &amp; Engineering, 2022, 10(19): 6476-6482. DOI: 10.1021/acssuschemeng.2c01725.</p></li>
+<li><p>[14] Lamoureux E S, et al. Assessing red blood cell deformability from microscopy images using deep learning[J]. Lab on a Chip, 2022, 22(1): 26-39. DOI: 10.1039/d1lc01006a.</p></li>
+<li><p>[15] Zhang L, et al. High-Throughput and Integrated CRISPR/Cas12a-Based Molecular Diagnosis Using a Deep Learning Enabled Microfluidic System[J]. ACS Nano, 2024, 18(35): 24236-24251. DOI: 10.1021/acsnano.4c05734.</p></li>
+<li><p>[16] Wei Y, et al. From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing[J]. Biosensors and Bioelectronics, 2025, 288: 117741. DOI: 10.1016/j.bios.2025.117741.</p></li>
+<li><p>[17] Zhao Z, et al. Machine Learning-Assisted, Dual-Channel CRISPR/Cas12a Biosensor-In-Microdroplet for Amplification-Free Nucleic Acid Detection for Food Authenticity Testing[J]. ACS Nano, 2024, 18(49): 33505-33519. DOI: 10.1021/acsnano.4c10823.</p></li>
+<li><p>[18] Zhou J, et al. High-throughput microfluidic systems accelerated by artificial intelligence for biomedical applications[J]. Lab on a Chip, 2024, 24(5): 1307-1326. DOI: 10.1039/d3lc01012k.</p></li>
+<li><p>[19] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
+<li><p>[20] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p></li>
+<li><p>[21] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine Learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p></li>
+<li><p>[22] Paszke A, Gross S, Massa F, et al. PyTorch: An imperative style, high-performance deep learning library[C]//Advances in Neural Information Systems 32 (NeurIPS 2019). 2019: 8024-8035.</p></li>
+<li><p>[23] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch14.html">← 第14章 AI在生物与化学传感器中的应用</a>
+<a href="ch16.html">第 16 章 智能化学测量与仪器 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>

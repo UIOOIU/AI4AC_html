@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 图模型（图神经网络） · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第二部分：核心方法篇</div>
+<nav class="toc"><ul>
+<li><a href="#第-6-章-图模型图神经网络" id="toc-第-6-章-图模型图神经网络">第 6 章 图模型（图神经网络）</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#图模型概述" id="toc-图模型概述">6.1 图模型概述</a>
+<ul>
+<li><a href="#分子图结构与图数据定义" id="toc-分子图结构与图数据定义">6.1.1 分子图结构与图数据定义</a></li>
+<li><a href="#图神经网络适配化学任务优势" id="toc-图神经网络适配化学任务优势">6.1.2 图神经网络适配化学任务优势</a></li>
+<li><a href="#分子建模图模型整体工作流程" id="toc-分子建模图模型整体工作流程">6.1.3 分子建模图模型整体工作流程</a></li>
+</ul></li>
+<li><a href="#图模型分类" id="toc-图模型分类">6.2 图模型分类</a>
+<ul>
+<li><a href="#图卷积网络" id="toc-图卷积网络">6.2.1 图卷积网络</a>
+<ul>
+<li><a href="#gcn-节点特征聚合传递规则" id="toc-gcn-节点特征聚合传递规则">（1）GCN 节点特征聚合传递规则</a></li>
+<li><a href="#小分子性质预测-gcn-搭建" id="toc-小分子性质预测-gcn-搭建">（2）小分子性质预测 GCN 搭建</a></li>
+<li><a href="#分子图卷积层可视化分析" id="toc-分子图卷积层可视化分析">（3）分子图卷积层可视化分析</a></li>
+</ul></li>
+<li><a href="#图同构网络gin" id="toc-图同构网络gin">6.2.2 图同构网络（GIN）</a>
+<ul>
+<li><a href="#gin-区分不同分子拓扑结构原理" id="toc-gin-区分不同分子拓扑结构原理">（1）GIN 区分不同分子拓扑结构原理</a></li>
+<li><a href="#同分异构体精准识别建模" id="toc-同分异构体精准识别建模">（2）同分异构体精准识别建模</a></li>
+<li><a href="#gin-超参数调优实操方法" id="toc-gin-超参数调优实操方法">（3）GIN 超参数调优实操方法</a></li>
+</ul></li>
+<li><a href="#消息传递神经网络mpnn" id="toc-消息传递神经网络mpnn">6.2.3 消息传递神经网络（MPNN）</a>
+<ul>
+<li><a href="#原子间消息传递更新机制" id="toc-原子间消息传递更新机制">（1）原子间消息传递更新机制</a></li>
+<li><a href="#分子能量谱峰正向预测" id="toc-分子能量谱峰正向预测">（2）分子能量、谱峰正向预测</a></li>
+<li><a href="#mpnn-批量分子数据集训练" id="toc-mpnn-批量分子数据集训练">（3）MPNN 批量分子数据集训练</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#预训练的图模型" id="toc-预训练的图模型">6.3 预训练的图模型</a>
+<ul>
+<li><a href="#大规模分子库预训练逻辑" id="toc-大规模分子库预训练逻辑">6.3.1 大规模分子库预训练逻辑</a></li>
+<li><a href="#预训练模型迁移学习微调方案" id="toc-预训练模型迁移学习微调方案">6.3.2 预训练模型迁移学习微调方案</a></li>
+<li><a href="#小样本分子任务预训练优势" id="toc-小样本分子任务预训练优势">6.3.3 小样本分子任务预训练优势</a></li>
+</ul></li>
+<li><a href="#图模型应用" id="toc-图模型应用">6.4 图模型应用</a>
+<ul>
+<li><a href="#分子光谱信号正向预测" id="toc-分子光谱信号正向预测">6.4.1 分子光谱信号正向预测</a></li>
+<li><a href="#药物分子构效关系分析" id="toc-药物分子构效关系分析">6.4.2 药物分子构效关系分析</a></li>
+<li><a href="#未知分子理化性质批量预测" id="toc-未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第二部分：核心方法篇 / 第 6 章 图模型（图神经网络）</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第-6-章-图模型图神经网络" class="level1">
+<h1>第 6 章 图模型（图神经网络）</h1>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<ol type="1">
+<li>理解分子为什么天然是一张图，能说出节点、边、节点特征、边特征在分子语境下各对应什么。</li>
+<li>掌握图神经网络”消息传递—聚合—更新”的基本范式，能用自己的话解释一层图卷积在做什么。</li>
+<li>掌握 GCN、GIN、MPNN 三种典型结构的差别，能针对具体任务说明为什么选它而不是另一个。</li>
+<li>理解读出（readout）方式对结果的影响，能解释为什么”求平均”会丢掉分子大小信息。</li>
+<li>了解图模型的自监督预训练与微调流程，能判断什么条件下预训练值得做。</li>
+<li>能完成一个完整的分子图建模流程：建图、批处理、训练、评估、可视化，并说明每一步的化学含义。</li>
+<li>认识”结构决定性质”这一化学信念与图模型之间的呼应关系，同时清醒地知道模型的适用边界。</li>
+</ol>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
+<p>本章全部模型用 PyTorch 手写实现[1]，不依赖 PyTorch Geometric。原因不是它不好用——恰恰相反，它是目前最常用的图神经网络库[2]，真实项目中应当使用——而是因为它把”消息如何聚合”封装进了 <code>MessagePassing</code> 基类，初学者容易只记住调用方式，却说不清一层传播到底做了什么。本章用约 150 行代码把这件事展开，读者看懂之后再迁移到 PyG，会顺畅得多。</p>
+<p>本章代码位于仓库 <code>ch06/</code> 目录[待核实：仓库地址与访问二维码]，全部可在 CPU 上运行，单个脚本一般在 1～3 分钟内完成。正文引用的数值均为脚本的实测输出。所有脚本在 <code>main()</code> 开头调用 <code>set_seed(0)</code>，因此在<strong>同一环境的同一版本</strong>下，数值应当可以逐位复现；换机器、换 PyTorch 版本后，浮点累加顺序改变，末位仍可能不同。这属于正常现象，报告里说明版本即可。</p>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p>建议学时 8 学时，其中理论 5 学时、上机 3 学时。教学重点是 6.1.1 的”图数据如何定义”与 6.2.1 的聚合规则，教学难点是 6.2.2 中”为什么 GIN 比 GCN 更会区分结构”以及 6.3 中”预训练到底学到了什么”。</p>
+<p>本章先修内容为第 4 章机器学习基础、第 5 章深度学习基础（反向传播、损失函数、批处理），以及第 2 章 2.4 节的分子表示。若学生在第 5 章已能独立写出一个小型 CNN 的训练循环，本章可直接进入结构讲解；否则建议先复习”张量形状”与”批处理”两件事——图模型的形状比图像更不规则，这是初学者最主要的障碍。</p>
+<p>上机建议与理论同步推进，每讲完一种结构就运行对应脚本，让学生先看结果、再回头读代码。三组对照务必亲手跑一遍：（1）GCN 与无图结构基线的对比（6.1.2、6.2.1）；（2）均值读出与求和读出的对比（6.2.2）；（3）预训练与从零训练的对比（6.3.3）。这三组对照构成本章的”证据链”，比任何讲解都更有说服力。</p>
+<p>考核建议以一份小型实验报告为主，要求包含：任务定义、数据来源与标签性质说明、模型结构图、对照组设置、结果表格、以及对”模型学到的是化学还是数据巧合”的讨论。<strong>报告中若把代理标签写成实验测量值，按不合格处理</strong>——这是本章的思政落点之一。</p>
+<p>本章所有标签均为代理标签：logP 由 RDKit 的 Crippen 方法计算，分子量由平均原子量计算，谱图由简化碎裂规则生成。它们确定、可复现，但<strong>不是实验测量值</strong>。读者不应把本章的任何数值当作某种物质的实测性质引用。</p>
+<hr />
+</section>
+<section id="图模型概述" class="level2">
+<h2>6.1 图模型概述</h2>
+<p>前五章的模型有一个共同的隐含前提：输入是一个规整的张量。光谱是长度固定的向量，图像是宽高固定的矩阵，它们都能直接塞进卷积层。分子不行。一个分子有 3 个原子，另一个有 60 个；这个碳连着氧，那个碳连着氮。<strong>把分子强行排成一维序列，等于先告诉模型”第 7 位是氧”，而这个位置本身没有任何化学含义。</strong></p>
+<p>图模型解决的正是这个问题：它不要求输入规整，直接把分子按它本来的样子——一张图——喂给网络。</p>
+<section id="分子图结构与图数据定义" class="level3">
+<h3>6.1.1 分子图结构与图数据定义</h3>
+<blockquote>
+<p>师：乙醇的结构式，你会怎么念给计算机听？ 生：写成 SMILES，<code>CCO</code>。 师：那 <code>CCO</code> 这三个字符里，“第一个 C 连着第二个 C”这件事，存在哪里？ 生：……存在字符的先后顺序里。 师：对，但这是一种<strong>借用</strong>。顺序本来是序列的属性，我们借它来表示连接。分子图要做的，是把”连接”直接当成一等公民。</p>
+</blockquote>
+<p>SMILES 这类线性表示自 1988 年被系统提出以来[3]，一直是化学信息学最通用的交换格式，它的本质是<strong>把一个二维的图压成一维的字符串</strong>。图模型的出发点，则是把这种压缩再展开回去：让”连接”以张量的形式直接出现在输入里，而不是藏在字符的先后顺序中。</p>
+<p><strong>图（graph）</strong> 由节点集合 <span class="math inline">\(V\)</span> 与边集合 <span class="math inline">\(E\)</span> 构成，记为 <span class="math inline">\(G=(V,E)\)</span>。在分子中，<strong>节点是原子，边是化学键</strong>。这个对应不是比喻，而是化学结构式本身的数学形式：结构式画的就是一张图。</p>
+<p>要让网络能处理它，需要把图变成几组张量。定义如下：</p>
+<p><strong>节点特征矩阵</strong> <span class="math inline">\(X \in \mathbb{R}^{N \times d_v}\)</span>，第 <span class="math inline">\(i\)</span> 行是第 <span class="math inline">\(i\)</span> 个原子的特征向量。原子特征通常包括：元素种类（one-hot）、度（连接了几个重原子）、形式电荷、杂化类型（sp、sp²、sp³）、是否芳香、连接的氢原子数、是否在环上。</p>
+<p><strong>边索引</strong> <span class="math inline">\(E_{\text{idx}} \in \mathbb{Z}^{2 \times M}\)</span>，每一列是一条边，第一行是起点、第二行是终点。注意化学键是无向的，但实现时通常存成<strong>双向</strong>——<span class="math inline">\(i\to j\)</span> 与 <span class="math inline">\(j\to i\)</span> 各存一条，这样消息才能双向传递。</p>
+<p><strong>边特征矩阵</strong> <span class="math inline">\(E_{\text{attr}} \in \mathbb{R}^{M \times d_e}\)</span>，每条键的特征：键型（单、双、三、芳香）、是否共轭、是否在环上。</p>
+<p><strong>批索引</strong> <span class="math inline">\(b \in \mathbb{Z}^{N}\)</span>，记录每个节点属于批内哪张图。这是图模型与图像模型在工程上最大的差别：图像的批是一个四维张量，图的批是”把所有小图拼成一张大图，再用 <span class="math inline">\(b\)</span> 记住归属”。</p>
+<p>表 6-1 给出一个具体例子。</p>
+<p><strong>表 6-1 乙醇（CCO）的图数据表示</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点</td>
+<td>3 个（C、C、O）</td>
+<td>重原子，氢原子通常隐式处理</td>
+</tr>
+<tr>
+<td>边</td>
+<td>2 条（C–C、C–O），存双向共 4 条</td>
+<td>双向是为了消息双向传递</td>
+</tr>
+<tr>
+<td>节点特征</td>
+<td><span class="math inline">\(3 \times 33\)</span> 的矩阵</td>
+<td>本章代码中元素 12 维 + 度 6 维 + 电荷 5 维 + 杂化 3 维 + 芳香 1 维 + 氢数 5 维 + 成环 1 维</td>
+</tr>
+<tr>
+<td>边特征</td>
+<td><span class="math inline">\(4 \times 6\)</span> 的矩阵</td>
+<td>键型 4 维 + 共轭 1 维 + 成环 1 维</td>
+</tr>
+<tr>
+<td>批索引</td>
+<td><code>[0,0,0]</code></td>
+<td>单图时为全零</td>
+</tr>
+</tbody>
+</table>
+<p>这里有两个容易被忽略的选择，值得单独说明。</p>
+<p><strong>第一，氢原子要不要显式表示。</strong> 显式表示会更准确，但节点数会增加 1～3 倍，计算代价随之上升。常见的折中是”隐式氢”：不建节点，但把”这个碳连了几个氢”写进节点特征。本章代码采用后者。</p>
+<p><strong>第二，芳香键怎么处理。</strong> RDKit 中芳香键既不是单键也不是双键，而是单独一类。若把它强行归入单双键，苯与环己烷在特征上就会被混淆。本章代码把芳香键单列一维，这是分子图特征工程中最常见的坑之一。</p>
+<p><strong>示例 6-1</strong> 由 SMILES 构建分子图，并打印节点数、边数与特征维度。</p>
+<p>代码见 <code>ch06/common.py</code> 的 <code>mol_to_graph()</code> 与 <code>build_dataset()</code>。运行后可以看到：教学数据集的 109 个分子中，最小的重原子数为 1，最大的为 20 左右；节点特征固定 33 维，边特征固定 6 维——<strong>维度固定、数量可变</strong>，这正是图数据与图像数据的本质区别。</p>
+<p><strong>课堂练习 6-1</strong> 基础：把 <code>common.py</code> 中 <code>ELEMENTS</code> 列表末尾的 <code>"other"</code> 删掉，重新运行，观察会出现什么错误，并说明为什么”其他元素”这一类不能省。提高：为节点特征增加一维”相对原子质量除以 100”，说明这一维与已有的元素 one-hot 是否冗余；若冗余，为什么仍可能有帮助？思考：本章把氢原子隐式处理，对”预测分子量”这个任务会带来什么影响？（提示：看标签是怎么算的，再看模型能从哪里获得氢的信息。）</p>
+<p><strong>本节小结</strong> 分子图 = 节点（原子）+ 边（键）+ 特征。工程上要记住三件事：边存双向、批靠索引、氢可隐式。下一节回答一个更根本的问题——把分子表示成图，究竟比表示成指纹或序列多带来了什么。</p>
+</section>
+<section id="图神经网络适配化学任务优势" class="level3">
+<h3>6.1.2 图神经网络适配化学任务优势</h3>
+<blockquote>
+<p>师：分子指纹（第 2 章 2.4 节）已经把结构编码成向量了，为什么还要图神经网络？ 生：指纹是人工设计的，图网络是学出来的。 师：这是官话。具体一点——指纹丢掉了什么？ 生：……丢掉了”哪个基团连着哪个基团”？ 师：对。指纹记录的是”有哪些子结构、各有几个”，不记录它们怎么拼在一起。<strong>同分异构体在指纹上可能几乎一样，在图上一定不同。</strong></p>
+</blockquote>
+<p>把分子直接当作图输入网络，并不是新想法：Duvenaud 等人早在 2015 年就用可学习的”图指纹”取代人工设计的指纹[4]，Kearnes 等人随后系统比较了图卷积与指纹在性质预测上的表现[5]。本章讲的 GNN，是这条线索在消息传递框架下的成熟形态。</p>
+<p>这句话可以看成整章的出发点。图神经网络（graph neural network, GNN）之所以适配化学任务，原因有四条，前两条是技术性的，后两条是化学性的。</p>
+<p><strong>第一，它天然处理变长输入。</strong> 分子的大小差异极大，从甲烷的 1 个重原子到蛋白质的上万个原子。图网络对每个节点做同样的运算，节点数为 1 还是 10000 都不需要改结构。</p>
+<p><strong>第二，它具有置换不变性。</strong> 分子的原子编号是人为的，同一个分子换个编号顺序，图还是同一张图。图网络的聚合操作（求和、求平均、求最大）本身与顺序无关，因此输出不会因为编号改变而改变。这一点比”用序列模型加数据增强”要干净得多。</p>
+<p><strong>第三，它对应化学家的读结构方式。</strong> 化学家看结构式，是先看官能团、再看官能团之间怎么连。图网络的每一层传播，恰好就是”把一个原子的视野从自身扩大到一跳邻居、两跳邻居”。层数就是视野半径——这一点在 6.2.1 会用图直观展示。</p>
+<p><strong>第四，它能表达”局部环境决定性质”这一化学直觉。</strong> 一个羟基是醇羟基还是酚羟基，取决于它连在 sp³ 碳上还是芳香环上。这种”由邻居决定自身身份”的规律，正是消息传递机制擅长捕捉的。</p>
+<p>这四条优势不是空话，可以用一个对照实验量化。<strong>做法是：给模型完全相同的原子特征，唯一的差别是”知不知道谁和谁相连”。</strong></p>
+<ul>
+<li>实验组：GCN，节点特征 + 边索引。</li>
+<li>对照组：多层感知机（MLP），把所有原子特征按固定长度拼接，<strong>不含任何连接信息</strong>。</li>
+</ul>
+<p>在本章的教学数据上预测 logP（代理标签），实测结果如表 6-2。</p>
+<p><strong>表 6-2 图结构与无图结构基线的对比（logP 回归，测试集 17 个分子）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入</th>
+<th>测试集 MAE</th>
+<th>测试集 <span class="math inline">\(R^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GCN（2 层）</td>
+<td>原子特征 + 连接关系</td>
+<td>0.244</td>
+<td>0.951</td>
+</tr>
+<tr>
+<td>MLP 基线</td>
+<td>仅原子特征，无连接</td>
+<td>0.679</td>
+<td>0.755</td>
+</tr>
+</tbody>
+</table>
+<p>两者相差约 2.8 倍的 MAE。这个差距不能全部归功于”图卷积有多强”——MLP 还有拼接顺序带来的额外劣势。但它足以说明一件事：<strong>在这个任务上，“谁连着谁”携带的信息量，不亚于”有哪些原子”。</strong></p>
+<p>需要提醒的是，图模型并非在所有任务上都优于指纹方法。当样本量很小（几十条）、任务简单时，精心设计的指纹配合随机森林往往表现相当甚至更好，而且训练只需几秒钟。图模型的价值在数据量大、任务复杂、需要端到端学习时才会显现。这一点在 6.3.3 与 6.4.2 还会展开。</p>
+<p><strong>示例 6-2</strong> 运行对照实验。</p>
+<pre><code>python ch06/gcn_property.py</code></pre>
+<p>脚本会依次训练 GCN 与 MLP 基线，打印测试集 MAE 与 <span class="math inline">\(R^2\)</span>，并输出训练曲线与节点表示的可视化。请把两个模型的参数量也记下来——GCN 通常比 MLP 小得多，这是一个常被忽略的优势。</p>
+<p>图 6-1（<code>figs/gcn_training.png</code>）是这次训练的两条曲线。训练损失从 1.5 迅速压到接近零（末轮 0.0025），验证损失则长期在 0.1～0.2 之间抖动，第 90 轮附近还冒出一个 0.6 的尖峰。<strong>注意验证曲线并不平滑</strong>——验证集只有十几个分子，单轮指标的噪声很大，所以早停要配 patience 让它在若干轮内不改善才停，不能”看到最低点就收”。</p>
+<figure>
+<img src="插图/第06章/图6-1%20GCN%20训练与验证损失曲线.png" alt="图6-1 GCN 训练与验证损失曲线" />
+<figcaption aria-hidden="true">图6-1 GCN 训练与验证损失曲线</figcaption>
+</figure>
+<p><strong>课堂练习 6-2</strong> 基础：把 <code>MLPBaseline</code> 的 <code>max_atoms</code> 从 40 改成 8，重新运行，解释为什么它的性能会明显下降。提高：给 MLP 基线增加一维”原子数”，再运行一次，看差距是否缩小，并说明这说明什么。思考：如果某任务只关心分子式（如分子量），图结构是否必要？请设计一个实验来支持你的判断。</p>
+<p><strong>本节小结</strong> 图模型的优势可以压缩成一句话：<strong>它把”连接”当成输入的一部分，而不是从顺序里猜。</strong> 但要记住，优势是有条件的——数据量、任务复杂度、样本结构都会影响它是否真的赢。</p>
+</section>
+<section id="分子建模图模型整体工作流程" class="level3">
+<h3>6.1.3 分子建模图模型整体工作流程</h3>
+<blockquote>
+<p>师：拿到一批 SMILES 和一批性质数据，从哪一步开始？ 生：先划分训练测试集？ 师：再往前一步。 生：……先检查 SMILES 能不能解析？ 师：对。这一步不通过，后面全是白做。</p>
+</blockquote>
+<p>图模型的完整流程可以概括为七步。顺序不能乱，因为每一步都会影响后面所有步骤的可信度。</p>
+<p><strong>第一步：数据清洗与解析。</strong> 用 RDKit[6] 解析 SMILES，统计解析失败率。盐、混合物、带电荷的离子对，都要在这里决定是保留、拆分还是丢弃。这个决定必须写进报告——它直接影响模型能处理什么样的输入。</p>
+<p><strong>第二步：建图与特征化。</strong> 调用 <code>mol_to_graph()</code>，得到节点特征、边索引、边特征。特征维度和种类一旦确定，整章都不能再改，否则前后结果不可比。</p>
+<p><strong>第三歩：数据集划分。</strong> 这一步比想象中重要。随机划分会让”相似分子”同时出现在训练集与测试集，导致性能虚高。更严格的做法是<strong>按骨架划分</strong>（scaffold split）或按来源批次划分。MoleculeNet 等工作专门讨论过划分方式对结论的影响[7]。</p>
+<p><strong>第四步：批处理。</strong> 把若干张小图拼成一张大图，记录批索引。批大小对图模型的影响比图像更大：分子大小差异悬殊时，一个含大分子的批会显著拖慢训练。</p>
+<p><strong>第五步：训练。</strong> 定义损失、优化器与早停策略。回归用均方误差，分类用交叉熵，多任务则加权求和。</p>
+<p><strong>第六步：评估。</strong> 除常规指标外，图模型还要额外看两件事：一是<strong>不同随机种子下的方差</strong>（小数据集上方差往往很大）；二是<strong>模型对结构变化的敏感性</strong>（改动一个官能团，预测是否随之合理变化）。</p>
+<p><strong>第七步：解释与校验。</strong> 用 GNNExplainer 一类方法[8]或简单的遮挡实验，看模型到底关注了哪些子结构。若模型关注的是与任务无关的片段（比如只盯着分子大小），说明它学到的是捷径而非化学。</p>
+<p>表 6-3 把七步与本章代码对应起来，读者可以按图索骥。</p>
+<p><strong>表 6-3 图模型工作流程与代码对应关系</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>步骤</th>
+<th>关键动作</th>
+<th>本章代码位置</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 解析</td>
+<td>统计失败率、处理盐与离子</td>
+<td><code>build_dataset()</code></td>
+<td>静默丢弃解析失败的分子而不计数</td>
+</tr>
+<tr>
+<td>2 建图</td>
+<td>节点/边特征</td>
+<td><code>mol_to_graph()</code></td>
+<td>芳香键被当作单双键</td>
+</tr>
+<tr>
+<td>3 划分</td>
+<td>随机或按骨架</td>
+<td><code>split_index()</code></td>
+<td>相似分子同时进训练与测试</td>
+</tr>
+<tr>
+<td>4 批处理</td>
+<td>拼图 + 批索引</td>
+<td><code>batch_graphs()</code></td>
+<td>忘记给边索引加偏移量</td>
+</tr>
+<tr>
+<td>5 训练</td>
+<td>损失、优化器、早停</td>
+<td><code>train_model()</code></td>
+<td>只盯训练损失，不看验证</td>
+</tr>
+<tr>
+<td>6 评估</td>
+<td>指标 + 方差 + 敏感性</td>
+<td><code>evaluate()</code></td>
+<td>只报一个种子的一次结果</td>
+</tr>
+<tr>
+<td>7 解释</td>
+<td>子结构归因</td>
+<td>见 6.2.1 的节点可视化</td>
+<td>把相关性当因果</td>
+</tr>
+</tbody>
+</table>
+<p>第四步的”忘记加偏移量”是初学者最常见的 bug，值得多说一句。当把第二张图的边索引直接拼到第一张图后面时，它的节点编号仍然从 0 开始，会与第一张图的节点撞号。正确做法是给每张图的边索引加上”前面所有图的节点总数”。这个 bug 不会报错，只会让模型悄悄学到错误的连接关系——<strong>它是本章最难排查的错误之一</strong>。</p>
+<p><strong>示例 6-3</strong> 检查批处理是否正确。</p>
+<p>在 <code>common.py</code> 的 <code>batch_graphs()</code> 中，把 <code>g.edge_index + offset</code> 改成 <code>g.edge_index</code>，运行 <code>gcn_property.py</code>，观察性能变化。你会发现模型仍然能训练、损失仍然下降，但测试性能明显变差。这就是”静默错误”的典型形态。</p>
+<p><strong>课堂练习 6-3</strong> 基础：打印一个批的 <code>x.shape</code>、<code>edge_index.shape</code>、<code>batch</code> 三个张量，手算出它们之间应当满足的关系式。提高：写一个断言函数，检查”批内边索引的最大值不超过节点总数减一”，并把它加进 <code>batch_graphs()</code>。思考：如果按骨架划分，某些骨架的分子数少于 3 个，无法同时进入训练与测试，应当如何处理？这样做会引入什么偏差？</p>
+<p><strong>本节小结</strong> 七步流程中，前三步决定结果可不可信，后四步决定结果好不好。初学者常把精力全放在第五步（调模型），而真正的坑在前三步。 ***</p>
+</section>
+</section>
+<section id="图模型分类" class="level2">
+<h2>6.2 图模型分类</h2>
+<p>图模型不是一个模型，而是一族模型。它们的共同骨架是”消息传递”，区别在于<strong>消息怎么算、怎么聚合、怎么更新</strong>。本节讲三种最有代表性的结构：GCN、GIN、MPNN。选择这三种，不是因为它们最新，而是因为它们分别回答了三个递进的问题：怎样把邻居的信息用起来（GCN）、怎样不丢信息地用起来（GIN）、怎样把键的性质也用起来（MPNN）。关于这一族模型在分子性质预测中的整体图景，可参考 Wieder 等人的综述[9]。</p>
+<section id="图卷积网络" class="level3">
+<h3>6.2.1 图卷积网络</h3>
+<section id="gcn-节点特征聚合传递规则" class="level4">
+<h4>（1）GCN 节点特征聚合传递规则</h4>
+<blockquote>
+<p>师：一个碳原子的”身份”，由什么决定？ 生：由它是什么元素决定。 师：那乙醇里的碳和乙酸里的碳，都是碳，怎么区分？ 生：看它连了什么。 师：对。所以节点的表示不能只看自己，必须把邻居的信息拿过来——这就是一层图卷积。</p>
+</blockquote>
+<p><strong>图卷积网络（graph convolutional network, GCN）</strong> 的核心公式只有一行[10]：</p>
+<p><span class="math display">\[
+h_i^{(l+1)} = \sigma\left( W^{(l)} \cdot \frac{1}{|\mathcal{N}(i)|+1}\left( h_i^{(l)} + \sum_{j \in \mathcal{N}(i)} h_j^{(l)} \right) \right)
+\]</span></p>
+<p>逐项读：<span class="math inline">\(\mathcal{N}(i)\)</span> 是节点 <span class="math inline">\(i\)</span> 的邻居集合；求和项把邻居的表示加起来；<span class="math inline">\(+h_i\)</span> 是<strong>自环</strong>，保证自己的信息不被邻居淹没；除以 <span class="math inline">\(|\mathcal{N}(i)|+1\)</span> 是<strong>度归一化</strong>，让不同度数的节点处在可比的尺度上；<span class="math inline">\(W\)</span> 是待学习的权重；<span class="math inline">\(\sigma\)</span> 是非线性激活。</p>
+<p>这个公式可以拆成三个动作，本章代码也是按这三步写的：</p>
+<ol type="1">
+<li><strong>聚合</strong>：把邻居的表示按目标节点索引累加（<code>scatter_sum</code>）；</li>
+<li><strong>归一化</strong>：加上自环后除以度；</li>
+<li><strong>变换</strong>：乘权重矩阵、过激活函数。</li>
+</ol>
+<p>原文用的是对称归一化 <span class="math inline">\(D^{-1/2}(A+I)D^{-1/2}\)</span>，形式上更漂亮，实际效果与”先平均再变换”接近。本章代码采用后者，因为”平均”这个词在化学上更好理解：<strong>把邻居的意见取个平均，再结合自己的意见做判断。</strong></p>
+<p>为什么要归一化？设想一个分子里有一个连接了 4 个原子的碳，还有一个只连接 1 个原子的氧。若直接求和，碳的聚合结果量级是氧的 4 倍，网络会把”度数大”误当成”信号强”。归一化之后，两者处在同一量级，网络才能公平地比较它们。</p>
+<p>归一化也不是唯一的选择。图注意力网络（graph attention network, GAT）把固定的 <span class="math inline">\(1/(|\mathcal{N}(i)|+1)\)</span> 换成可学习的注意力权重，让模型自己决定”哪个邻居更值得听”[11]。本章不展开它的公式，但读者应当知道：<strong>“邻居的信息怎么加权”本身就是一个可设计的维度</strong>，等权平均只是其中最简单的一种。</p>
+<p><strong>层数等于视野半径。</strong> 一层卷积后，每个节点”看到”的是自己加一跳邻居；两层后是两跳；三层后是三跳。这不是比喻：在第 <span class="math inline">\(l\)</span> 层，节点 <span class="math inline">\(i\)</span> 的表示确实只依赖距离不超过 <span class="math inline">\(l\)</span> 的节点。对分子而言，两到三跳通常已经覆盖了官能团及其近邻环境，这也是为什么多数分子图模型只用 2～3 层。</p>
+<p>层数并非越多越好。堆到 4 层以上，所有节点的表示会趋于一致，这种现象称为<strong>过平滑（over-smoothing）</strong>：反复平均之后，局部差异被抹平，模型失去分辨能力。表 6-4 是在本章教学数据上实测的层数影响。</p>
+<p><strong>表 6-4 GCN 层数与性能（logP 回归，随机种子 0，测试集 17 个分子，由 <code>--sweep</code> 生成）</strong></p>
+<table>
+<thead>
+<tr>
+<th>层数</th>
+<th>验证集 MAE</th>
+<th>测试集 MAE</th>
+<th>测试集 <span class="math inline">\(R^2\)</span></th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.439</td>
+<td>0.266</td>
+<td>0.936</td>
+<td>视野只到一跳邻居，欠拟合</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.368</td>
+<td>0.244</td>
+<td>0.951</td>
+<td>本章默认配置</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.353</td>
+<td>0.263</td>
+<td>0.942</td>
+<td>验证仍在降，测试已开始升</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.384</td>
+<td>0.296</td>
+<td>0.936</td>
+<td>明显过平滑</td>
+</tr>
+</tbody>
+</table>
+<p>这条先降后升的曲线，是图模型最典型的”超参数地形”。它提醒读者：<strong>在图模型里，“更深”几乎从来不是答案。</strong></p>
+<p>表 6-4 还有一处值得停一下：<strong>验证集在第 3 层仍在下降，而测试集已经回升。</strong> 这说明按验证集挑层数也会挑错——验证集只有 16 个分子，它本身就有噪声。选超参数时，“验证集最优”只是一个估计，不是保证；后面 6.3.3 讨论预训练收益时会再次遇到同一个问题。</p>
+</section>
+<section id="小分子性质预测-gcn-搭建" class="level4">
+<h4>（2）小分子性质预测 GCN 搭建</h4>
+<blockquote>
+<p>师：结构定义清楚了，接下来把这行公式变成代码。第一步该做什么？ 生：写 <code>nn.Module</code>？ 师：先想清楚张量的形状。形状想不明白，代码一定写错。</p>
+</blockquote>
+<p>实现一个 GCN，需要四个部件：卷积层、堆叠、读出、预测头。表 6-5 给出各部件的作用与形状变化。</p>
+<p><strong>表 6-5 GCN 各部件与张量形状（以一个含 14 个节点、20 条边的批为例）</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>部件</th>
+<th>输入形状</th>
+<th>输出形状</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点特征</td>
+<td><span class="math inline">\(14 \times 33\)</span></td>
+<td>—</td>
+<td>初始原子表示</td>
+</tr>
+<tr>
+<td>第 1 层卷积</td>
+<td><span class="math inline">\(14 \times 33\)</span></td>
+<td><span class="math inline">\(14 \times 64\)</span></td>
+<td>聚合一跳邻居</td>
+</tr>
+<tr>
+<td>第 2 层卷积</td>
+<td><span class="math inline">\(14 \times 64\)</span></td>
+<td><span class="math inline">\(14 \times 64\)</span></td>
+<td>聚合两跳邻居</td>
+</tr>
+<tr>
+<td>读出（求和）</td>
+<td><span class="math inline">\(14 \times 64\)</span></td>
+<td><span class="math inline">\(4 \times 64\)</span></td>
+<td>把节点表示压成 4 张图的表示</td>
+</tr>
+<tr>
+<td>预测头</td>
+<td><span class="math inline">\(4 \times 64\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td>每个分子一个预测值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读出（readout）</strong> 是图模型特有的一步，也是最容易被轻视的一步。节点表示是”每个原子一个向量”，但任务是”每个分子一个数”，中间必须有一个聚合。常见做法有三种：求和、求平均、求最大。三者不是等价的，差别在 6.2.2 会用实验说明。</p>
+<p>训练循环与普通神经网络没有本质区别，唯一要注意的是<strong>每个批都要重新拼图</strong>：<code>batch_graphs()</code> 把这一批分子拼成一张大图，前向传播后再拆回每个分子的预测。因为分子大小不同，不能像图像那样预先堆成一个固定形状的张量。</p>
+<p><strong>示例 6-4</strong> 完整的训练与评估。</p>
+<pre><code>python ch06/gcn_property.py --layers 2</code></pre>
+<p>脚本依次做四件事：建图、划分（7:1.5:1.5）、训练 120 轮、在测试集上算 MAE 与 <span class="math inline">\(R^2\)</span>。标签做了标准化（减均值、除标准差），因此损失曲线上的数值是无量纲的，这一点在报告里要写清楚。</p>
+<p>实测结果：GCN 测试集 MAE 0.244、<span class="math inline">\(R^2\)</span> 0.951；同样原子特征但无连接信息的 MLP 基线为 0.679 与 0.755。这个对照已经在本章 6.1.2 讨论过，此处不再重复，只强调一句：<strong>报告里必须同时给出两个数，只报好的那个等于隐瞒。</strong></p>
+<p><strong>课堂练习 6-4</strong> 基础：把 <code>GCNLayer</code> 中的 <code>agg + x</code>（自环）删掉，重新训练，观察性能变化，并说明为什么去掉自环后”节点会逐渐忘记自己”。提高：把度归一化改为对称归一化 <span class="math inline">\(D^{-1/2}AD^{-1/2}\)</span>，实现它并比较结果。思考：读出用求和时，分子越大输出向量的量级越大。若不同分子的原子数相差 20 倍，会给回归任务带来什么麻烦？有什么办法缓解？</p>
+</section>
+<section id="分子图卷积层可视化分析" class="level4">
+<h4>（3）分子图卷积层可视化分析</h4>
+<blockquote>
+<p>师：模型说这个分子 logP 是 2.3。你信吗？ 生：看测试误差。 师：误差只告诉你”平均而言准不准”，不告诉你”它是凭什么算出来的”。 生：那要看什么？ 师：看它的节点表示有没有学出化学上说得通的结构。</p>
+</blockquote>
+<p>图模型有一个其他模型比不上的好处：它的中间结果可以<strong>按原子</strong>画出来。每个节点在每一层都有一个向量，把这些向量降到二维，就能看到”哪些原子被模型认为相似”。</p>
+<p><strong>示例 6-5</strong> 把节点表示做二维投影。</p>
+<pre><code>python ch06/gcn_property.py   # 生成 figs/gcn_nodes.png</code></pre>
+<p>脚本取 60 个分子、约 700 个原子，把卷积栈输出的节点表示做 PCA 投影，按元素着色。可以清楚看到三团：碳原子占据左侧一大片，氧原子聚在中部偏右，氮原子更靠右，三者基本不混。</p>
+<p><strong>但要看清这是几层之后的结果。</strong> 图 6-2（<code>figs/gcn_nodes.png</code>）画的是<strong>两层卷积之后</strong>的表示；若只取第一层（把 <code>node_embedding(..., upto=1)</code> 打开再画一遍），碳与氧仍有明显交叠，三团分不开。分离是随层数增加才清楚的——这与 6.1.3 讲的”层数即视野”是同一件事：一层只看到直接邻居，两层才看到”邻居的邻居”，含氧、含氮的局部环境才被完整区分开。</p>
+<figure>
+<img src="插图/第06章/图6-2%20两层卷积后的节点嵌入分布.png" alt="图6-2 两层卷积后的节点嵌入分布" />
+<figcaption aria-hidden="true">图6-2 两层卷积后的节点嵌入分布</figcaption>
+</figure>
+<p>这张图有两种读法，一种正确、一种错误。</p>
+<p><strong>正确的读法</strong>：观察同类原子是否因为环境不同而散开。如果羟基氧与羰基氧在表示中各聚成一小簇而不是叠在一起，说明模型确实在用邻居信息区分它们，这与化学直觉一致。</p>
+<p><strong>错误的读法</strong>：把这幅图当成”模型理解了化学”的证据。它只说明表示空间中存在与元素相关的结构，不说明模型在做因果推断。要更严格地归因，需要用 GNNExplainer[8]或遮挡实验：把某个子结构遮住，看预测变化多少。</p>
+<p>可视化的价值在于<strong>发现异常</strong>，而不是证明正确。如果投影图上所有原子混成一团，说明模型没有学到任何结构，无论测试指标多好看，都值得警惕——这可能意味着模型在利用批大小、分子大小之类的捷径。</p>
+<p><strong>课堂练习 6-5</strong> 基础：把着色方式从”元素”改为”是否在环上”，重新画图，观察环上原子与非环原子是否分开。提高：对同一个分子的所有原子，画出它们在第二层的表示之间的距离矩阵，说明”距离”在化学上对应什么。思考：如果模型把所有的氧都映射到同一个点，可能是因为什么？这与”过平滑”是同一件事吗？</p>
+<p><strong>本节小结</strong> GCN 用”平均 + 变换”把邻居信息融合进来。要记住三件事：层数即视野，2～3 层通常足够；读出方式决定信息如何汇总；可视化用来发现问题，不用来证明正确。下一节处理 GCN 的一个结构性缺陷——平均会丢信息。</p>
+</section>
+</section>
+<section id="图同构网络gin" class="level3">
+<h3>6.2.2 图同构网络（GIN）</h3>
+<section id="gin-区分不同分子拓扑结构原理" class="level4">
+<h4>（1）GIN 区分不同分子拓扑结构原理</h4>
+<blockquote>
+<p>师：一个分子里有 3 个羟基，另一个有 1 个。GCN 能分清吗？ 生：能吧，节点数不一样。 师：节点数确实不一样，但如果只看”平均每个原子的环境”，两者可能非常接近。 生：所以问题出在”平均”上？ 师：对。平均把”有几个”这件事抹掉了。</p>
+</blockquote>
+<p><strong>图同构网络（graph isomorphism network, GIN）</strong> 的提出，正是为了解决”聚合方式丢信息”这个问题。它的层公式是[12]：</p>
+<p><span class="math display">\[
+h_i^{(l+1)} = \mathrm{MLP}^{(l)}\left( (1+\epsilon^{(l)}) \cdot h_i^{(l)} + \sum_{j \in \mathcal{N}(i)} h_j^{(l)} \right)
+\]</span></p>
+<p>与 GCN 相比，改动只有两处，但都很关键。</p>
+<p><strong>第一处：把”平均”换成”求和”。</strong> 求和保留邻居的<strong>个数</strong>，平均不保留。三个羟基与一个羟基，求和后的量级差 3 倍，平均后几乎一样。对分子而言，“有几个”往往是最重要的信息之一——羟基数目直接决定氢键能力，进而影响溶解度与 logP。</p>
+<p><strong>第二处：聚合后接一个多层感知机（MLP），而不是一个线性层。</strong> 线性层只能做加权求和，不同的邻居组合可能被映射到同一个结果；MLP 具有更强的表达能力，能把不同的邻居多重集映射到不同的表示。原文证明，在 MLP 足够强、聚合用求和的条件下，GIN 的区分能力可以达到 <strong>1-WL 图同构测试</strong>的上界[12][13]。</p>
+<p>这里需要解释一下”1-WL”这个名词，因为它是理解 GIN 的关键。<strong>Weisfeiler-Lehman（WL）测试</strong>是一类判断两张图是否同构的经典算法。1-WL 的做法是：给每个节点一个初始标签，然后反复执行”把自己的标签与邻居标签集合在一起，哈希成新标签”，直到标签不再变化；最后比较两张图的标签分布。它不能判定所有同构图，但能区分绝大多数实际遇到的图。</p>
+<p>GIN 与 1-WL 的关系可以这样理解：<strong>1-WL 是这类”邻域迭代”算法的能力上限，GIN 恰好达到了这个上限，而 GCN 通常达不到。</strong> 达不到的原因就在于”平均”——平均是不可逆的压缩，多种不同的邻居组合会被压成同一个值。</p>
+<p>表 6-6 用本章的计数实验给出直接证据。三组配置的网络结构完全相同，唯一改动的是”图级读出”这一处。</p>
+<p><strong>表 6-6 聚合/读出方式对”计数任务”的影响（预测重原子数，测试集 17 个分子）</strong></p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>读方式</th>
+<th>测试集 MAE</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GCN</td>
+<td>均值</td>
+<td>1.08</td>
+<td>学不会”数数”：平均对图的大小不敏感</td>
+</tr>
+<tr>
+<td>GCN</td>
+<td>求和</td>
+<td>0.05</td>
+<td>一旦改成求和，计数立刻变准</td>
+</tr>
+<tr>
+<td>GIN</td>
+<td>求和</td>
+<td>0.07</td>
+<td>同样准，差异在随机波动范围内</td>
+</tr>
+</tbody>
+</table>
+<p>这组数字值得反复看。<strong>同一个网络、同一批数据、同样的训练轮数，只把”平均”换成”求和”，MAE 从 1.08 降到 0.05。</strong> 这不是调参的功劳，而是结构决定的——平均这个操作，从数学上就无法保留”有几个”的信息。</p>
+<p>图 6-3（<code>figs/gin_counting.png</code>）把三组配置的训练曲线画在一起，能看出差别不只是”降得慢”。两条求和读出的曲线在第 30 轮前后就压到接近零；均值读出那条一直在 0.05 以上反复冲顶（纵轴上限 0.14，多处被截断）。<strong>它不是收敛得慢，而是收敛到一个不为零的下限</strong>——这正是”平均丢掉数量信息”在训练曲线上的样子。判断一个结构行不行，看训练曲线的<strong>平台高度</strong>往往比看它下降多快更有效。</p>
+<figure>
+<img src="插图/第06章/图6-3%20三种读出方式的训练曲线.png" alt="图6-3 三种读出方式的训练曲线" />
+<figcaption aria-hidden="true">图6-3 三种读出方式的训练曲线</figcaption>
+</figure>
+<p>GCN 求和略优于 GIN 求和，这并不说明 GCN 更强。在这个任务上，求和读出已经能直接读出节点数，两种层结构的差别被任务本身掩盖了。换到需要区分拓扑的任务上（下一小节），差别才会显现。</p>
+</section>
+<section id="同分异构体精准识别建模" class="level4">
+<h4>（2）同分异构体精准识别建模</h4>
+<blockquote>
+<p>师：丁醇和乙醚，分子式都是 C₄H₁₀O，分子量一样，原子数一样。怎么区分？ 生：看连接方式。 师：那”连接方式”这件事，用一句话怎么描述给模型听？ 生：……它就是图本身。</p>
+</blockquote>
+<p>同分异构体是检验图模型的一块试金石，因为它把”图结构”的价值逼到了极致：分子式相同、原子数相同、组成完全相同，唯一的差别是<strong>连接方式</strong>。任何忽略连接的方法，在这个任务上都不可能做好。</p>
+<p>C₄H₁₀O 有四种构造异构体：丁-1-醇、丁-2-醇、2-甲基丙-1-醇、1-甲氧基丙烷。它们的差别看起来细微——羟基在链端还是链中，碳骨架是直链还是支链，氧是羟基还是醚——但在化学上，这四种物质的沸点、溶解度、反应性都明显不同。</p>
+<p><strong>示例 6-6</strong> 四种异构体的四分类。</p>
+<pre><code>python ch06/gin_isomer.py</code></pre>
+<p>脚本把每种结构复制 12 次构成数据集，用 3 层 GIN 做四分类，输出混淆矩阵。实测测试集准确率为 1.00。</p>
+<p>图 6-4（<code>figs/gin_isomer.png</code>）是这次实验的混淆矩阵：四类全部落在对角线上，各类测试样本数分别是 1、2、3、2，<strong>合计只有 8 条</strong>，非对角全为零。这一眼看上去”完美”的矩阵，正好引出下面两条必须打的折扣。</p>
+<figure>
+<img src="插图/第06章/图6-4%20同分异构体分类的混淆矩阵.png" alt="图6-4 同分异构体分类的混淆矩阵" />
+<figcaption aria-hidden="true">图6-4 同分异构体分类的混淆矩阵</figcaption>
+</figure>
+<p>这个 1.00 必须打个折扣来看，理由有两条，都要写进报告：</p>
+<p><strong>第一，同一结构重复出现，任务偏简单。</strong> 测试集里的分子与训练集里的分子，结构完全相同，只是 SMILES 写法一样、图也完全一样。模型只要记住这四张图，就能全对。它证明的是”GIN 有能力区分这四张图”，不是”GIN 能识别没见过的异构体”。</p>
+<p><strong>第二，样本量太小，方差极大。</strong> 48 个样本、四分类，换一个随机种子，准确率可能从 1.00 掉到 0.75。只看一次运行的结果没有意义。</p>
+<p>要让这个实验真正有说服力，应当改成<strong>留一骨架</strong>的划分：训练集只含其中两种骨架，测试集含另外两种。这时准确率会明显下降——而这个下降，才是”图模型泛化能力”的真实写照。</p>
+<p><strong>课堂练习 6-6</strong> 基础：把 <code>ISOMERS</code> 中的四种结构换成 C₃H₈O 的三种异构体（正丙醇、异丙醇、甲氧基乙烷），重新训练，观察准确率。提高：把划分改成”训练集两种、测试集两种”，记录准确率下降了多少，并解释原因。思考：如果把这四种异构体的分子指纹输入随机森林，准确率会是多少？请先预测，再验证，并说明这个对比说明了什么。</p>
+</section>
+<section id="gin-超参数调优实操方法" class="level4">
+<h4>（3）GIN 超参数调优实操方法</h4>
+<blockquote>
+<p>师：模型能跑了，接下来调什么？ 生：学习率、层数、隐藏维度…… 师：先调哪个？ 生：…… 师：先调那些”改了就一定变”的，再调”改了可能变”的。</p>
+</blockquote>
+<p>图模型的超参数不少，但影响程度差别很大。按实际经验排序，最该先定的是<strong>读出方式</strong>与<strong>层数</strong>，其次是隐藏维度与学习率，最后才是 <span class="math inline">\(\epsilon\)</span>、dropout 之类的细节。</p>
+<p><strong>读出方式</strong>：前面已经用实验说明，均值与求和在计数类任务上差别巨大。经验规则是——<strong>任务与”数量、总量、累加”有关时用求和；任务与”平均环境、比例”有关时用平均；不确定时两种都试。</strong> 这不是教条，而是一个可检验的假设。</p>
+<p><strong>层数</strong>：2～3 层是分子任务的常用区间。层数增加会扩大视野，但也会带来过平滑（表 6-4）。判断方法是画”层数—验证误差”曲线，取拐点。</p>
+<p><strong>隐藏维度</strong>：64～256 足够覆盖本章规模的数据。维度过大的直接后果是小数据上的过拟合，而不是”更强”。</p>
+<p><strong>学习率</strong>：图模型的损失面比 CNN 更崎岖，建议从 <span class="math inline">\(10^{-3}\)</span> 起步，配合梯度裁剪。本章代码统一用了 <code>clip_grad_norm_(5.0)</code>，这不是可选项——去掉它，训练在部分种子上会发散。</p>
+<p><strong><span class="math inline">\(\epsilon\)</span></strong>：GIN 原文把 <span class="math inline">\(\epsilon\)</span> 设为可学习参数，让它自己决定”自身信息与邻居信息的相对权重”。本章代码也是这样做的，初始化 0。实践中它很少成为瓶颈，不必优先调。</p>
+<p><strong>dropout</strong>：小数据上有效，但要注意位置——加在 MLP 内部有效，加在聚合之后往往无效，因为聚合结果已经被平均/求和抹平了尺度差异。</p>
+<p>表 6-7 给出一份可执行的调参顺序，读者可以照做，也可以质疑它。</p>
+<p><strong>表 6-7 图模型超参数的调优顺序与判断依据</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>顺序</th>
+<th>超参数</th>
+<th>候选范围</th>
+<th>判断依据</th>
+<th>常见误区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>读出方式</td>
+<td>sum / mean / max</td>
+<td>任务是否涉及计数</td>
+<td>默认用 mean，不做对照</td>
+</tr>
+<tr>
+<td>2</td>
+<td>层数</td>
+<td>1～4</td>
+<td>验证误差拐点</td>
+<td>认为越深越好</td>
+</tr>
+<tr>
+<td>3</td>
+<td>隐藏维度</td>
+<td>32～256</td>
+<td>训练/验证损失间距</td>
+<td>用小数据训大模型</td>
+</tr>
+<tr>
+<td>4</td>
+<td>学习率</td>
+<td><span class="math inline">\(10^{-4}\)</span>～<span class="math inline">\(10^{-2}\)</span></td>
+<td>损失是否稳定下降</td>
+<td>不设梯度裁剪</td>
+</tr>
+<tr>
+<td>5</td>
+<td>dropout</td>
+<td>0～0.5</td>
+<td>过拟合程度</td>
+<td>加在聚合之后</td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="math inline">\(\epsilon\)</span>、权重衰减</td>
+<td>默认即可</td>
+<td>影响很小</td>
+<td>优先调这些</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例 6-7</strong> 按表 6-7 的顺序做一次系统调参。</p>
+<p>固定随机种子与数据划分，按”读出方式 → 层数 → 隐藏维度”的顺序逐个改变，每次只改一个，记录验证集 MAE。把结果整理成一张表，观察哪一个超参数的跨度最大。在本章数据上，读出的影响最大（MAE 相差一个数量级），层数次之（0.05 左右，见表 6-4），隐藏维度再次。</p>
+<p><strong>课堂练习 6-7</strong> 基础：把隐藏维度从 64 改到 512，在 20 条训练样本上训练，观察训练损失与验证损失的距离，解释什么叫”记住了训练集”。提高：为 <code>train_model()</code> 加上早停（验证损失连续 20 轮不降就停），记录它节省了多少轮。思考：如果两个超参数组合的验证误差只差 0.01，而随机种子带来的波动是 0.05，应当如何判断哪个更好？这对”论文里报一个最好结果”的做法意味着什么？</p>
+<p><strong>本节小结</strong> GIN 的两处改动——求和聚合、MLP 变换——把图模型的表达能力推到了 1-WL 的上界。对化学任务而言，最直接的好处是”数得清”：官能团数目、环数目、氢键供体数，这些量都依赖”有几个”，而求和保住了它。下一节把边也纳入计算，处理键的性质。</p>
+</section>
+</section>
+<section id="消息传递神经网络mpnn" class="level3">
+<h3>6.2.3 消息传递神经网络（MPNN）</h3>
+<section id="原子间消息传递更新机制" class="level4">
+<h4>（1）原子间消息传递更新机制</h4>
+<blockquote>
+<p>师：GCN 和 GIN 都把键当成”存在或不存在的连线”。真实的化学键是这样吗？ 生：不是，单键、双键、芳香键完全不同。 师：那信息该从哪儿进来？ 生：从边上。</p>
+</blockquote>
+<p><strong>消息传递神经网络（message passing neural network, MPNN）</strong> 是这一族模型的统一框架[14]。它把每一层拆成”消息—聚合—更新”三个阶段：</p>
+<p><span class="math display">\[
+m_{ij} = \phi\left(h_i, h_j, e_{ij}\right), \qquad
+m_i = \sum_{j \in \mathcal{N}(i)} m_{ij}, \qquad
+h_i&#39; = \gamma\left(h_i, m_i\right)
+\]</span></p>
+<p>与 GCN/GIN 相比，多出来的关键一项是 <span class="math inline">\(e_{ij}\)</span>——<strong>边特征进入了消息函数</strong>。这意味着”这是一根双键”与”这是一根单键”，会在同一条消息里被区分开。</p>
+<p>本章代码采用的具体形式是：</p>
+<p><span class="math display">\[
+m_{ij} = \mathrm{MLP}\left(\left[h_i \,\|\, h_j \,\|\, e_{ij}\right]\right), \qquad
+h_i&#39; = \mathrm{GRU}\left(h_i,\ \sum_j m_{ij}\right)
+\]</span></p>
+<p>用 GRU 做更新是 Gilmer 等人的原始设计[14]，其思路可追溯到门控图序列神经网络（gated graph sequence neural network, GGNN）[15]：它让网络自己决定”新消息进来后，旧状态保留多少、更新多少”。相比直接相加，GRU 多了一个门控，训练更稳，但参数也更多。</p>
+<p>为什么化学任务需要边特征？举三个具体例子：</p>
+<p><strong>其一，键级决定反应性。</strong> 一个 C=O 与一个 C–O，在红外谱上的吸收位置差 200 cm⁻¹ 以上，在质谱中的断裂倾向也完全不同。若把两者都当作”有一条边”，模型无法区分。</p>
+<p><strong>其二，芳香性影响整体性质。</strong> 苯环上的离域体系决定了它的稳定性与紫外吸收。芳香键单列一类，模型才能学到”这是一个芳香体系”。</p>
+<p><strong>其三，共轭与成环影响分子柔性。</strong> 这些信息都在键上，不在原子上。</p>
+<p>代价是计算量：消息函数的输入维度从 <span class="math inline">\(2h\)</span> 变成 <span class="math inline">\(2h+d_e\)</span>，参数量增加；同时，边特征需要与节点特征一起批处理，实现更复杂。</p>
+<p><strong>示例 6-8</strong> 对比三种结构在同一任务上的表现。</p>
+<p>把 GCN、GIN、MPNN 分别用于 logP 回归，固定数据划分与训练轮数，记录测试集 MAE。你会发现三者的差距并不悬殊——这是正常的。<strong>在只关心原子组成与连接的任务上，键的细节带来的增益有限；当任务与键的性质直接相关（如谱图、反应性）时，差距才会拉开。</strong> 这个结论很重要，它提醒读者不要盲目追求”更复杂的结构”。Yang 等人在大规模分子性质基准上系统比较过多种表示（包括消息传递网络与各类指纹），结论与此一致：没有一种表示在所有任务上占优[16]。</p>
+<p><strong>课堂练习 6-8</strong> 基础：把 <code>MPNNLayer</code> 中拼接的 <code>edge_attr</code> 去掉，重新训练，观察谱图预测的相似度下降多少。提高：把 GRU 换成简单的线性残差更新 <span class="math inline">\(h_i&#39; = h_i + W m_i\)</span>，比较训练稳定性与最终性能。思考：如果键特征里加入”键长”（需要三维构象），会带来什么好处与什么新问题？</p>
+</section>
+<section id="分子能量谱峰正向预测" class="level4">
+<h4>（2）分子能量、谱峰正向预测</h4>
+<blockquote>
+<p>师：给你一个分子的结构，能画出它的质谱吗？ 生：可以用碎裂规则算。 师：规则算得准吗？ 生：重排反应就算不准了。 师：那让神经网络学呢？</p>
+</blockquote>
+<p><strong>谱图的正向预测</strong>（由结构算谱图）是分析化学最想要的能力之一：如果算得准，就能给没有标准品的化合物”补”一条参考谱。这个问题在图模型出现之前主要靠两类方法：基于规则的碎裂模拟（如 CFM-ID），以及基于分子指纹的统计模型。前者化学可解释但慢，且难以处理重排；后者快但常常给出物理上不可能的碎片。</p>
+<p>图模型给了一条中间路线。MassFormer 用图 Transformer 建模原子间的长程关系来预测串联质谱[17]；SCARF 则把质谱表示为一组分子子式的集合，用前缀树解码保证每个碎片都受母体分子式的约束，报告在 NIST20 上余弦相似度 0.726，且预测出的峰 100% 物理可行，而传统的分箱式神经网络约有 5% 的峰在物理上不可能出现[18]。这两个数字很能说明问题：<strong>分箱回归的老毛病，是把谱当成一条曲线去拟合，而不是当成一组碎片去推理。</strong></p>
+<p>本章的教学版本刻意做得简单，目的是让读者看清”难在哪里”。</p>
+<p><strong>示例 6-9</strong> 用 MPNN 预测”模拟质谱”。</p>
+<pre><code>python ch06/mpnn_spectra.py</code></pre>
+<p>数据构造：对每个分子的每一根键做单次断裂，取碎片的精确质量，按 4 Da 分箱，计数后归一化并做轻度平滑。这是一条<strong>可复现的代理标签</strong>，不是实验谱——真实质谱还涉及离子化效率、多级碎裂、重排与仪器条件。</p>
+<p>实测结果：测试集 17 个分子，预测谱与代理谱的平均余弦相似度 <strong>0.37</strong>，谱—结构匹配的 Top-1 命中率 <strong>0.06</strong>。</p>
+<p>这个结果不好，但很有教学价值。失败的原因有三条，每条都对应一个真实研究中的难点：</p>
+<p><strong>第一，输出是一个 60 维的连续向量，而真实谱是稀疏的棒图。</strong> 用均方误差回归，模型倾向于输出”平均谱”——一条处处有值、处处不尖的曲线。这与 7.2.2 讲的自编码器重构模糊是同一个病根：均方误差偏爱平滑解。</p>
+<p><strong>第二，没有物理约束。</strong> 模型可以预测出”碎片质量大于母体分子量”的峰，而这在物理上不可能。SCARF 的做法是让解码过程受母体分子式约束，从根本上排除这类错误[18]。</p>
+<p><strong>第三，样本太少。</strong> 76 个训练分子，要覆盖不同骨架的碎裂规律，远远不够。真实工作常用数十万条谱。</p>
+<p><strong>课堂练习 6-9</strong> 基础：把 <code>BIN_WIDTH</code> 从 4.0 改成 8.0，重新训练，观察余弦相似度如何变化，并解释”分箱变粗”为什么会让任务变简单。提高：把损失从均方误差改为余弦相似度损失，比较两种损失下预测谱的”尖锐程度”。思考：如果要求”预测的峰必须对应一个可能的子式”，应当怎样把这个约束加进模型？提示：可以先枚举候选子式，再让模型给每个候选打分。</p>
+</section>
+<section id="mpnn-批量分子数据集训练" class="level4">
+<h4>（3）MPNN 批量分子数据集训练</h4>
+<blockquote>
+<p>师：批大小设多少？ 生：32？ 师：一个分子 3 个原子，另一个 60 个。同一个批里放 32 个，会发生什么？ 生：这一批的图会很大，而且很不均匀。</p>
+</blockquote>
+<p>图模型的批处理比图像麻烦，原因在于<strong>每个样本的大小不同</strong>。图像的批是一个形状固定的四维张量；图的批必须”拼接”，因此批的实际规模取决于批内分子的原子总数，而不是分子个数。</p>
+<p><strong>批大小该怎么定？</strong> 更合理的做法是按<strong>节点总数</strong>控制，而不是按分子个数。例如设定”每个批不超过 2000 个节点”，再按分子大小动态组批。本章代码为了简洁，仍按分子个数组批，这是因为教学数据集的分子都很小（重原子数 1～20）；换到真实数据（如含 100 个重原子的天然产物），按个数组批会导致显存剧烈波动。</p>
+<p><strong>排序与打乱。</strong> 把所有分子按大小排序后再组批，可以显著减少填充与波动，但会破坏批内的随机性。常见折中是”分桶打乱”：把大小相近的分到同一桶，桶内打乱，桶间随机取。</p>
+<p><strong>梯度裁剪。</strong> 图模型的损失面较崎岖，梯度爆炸比 CNN 更常见。本章代码在 MPNN 中用了 <code>clip_grad_norm_(5.0)</code>，在 GCN 中依赖较小的学习率。建议一律加上裁剪，代价极小。</p>
+<p><strong>掩码与填充。</strong> 本章采用”拼图”而非”填充”，因此不需要掩码。若采用填充方式（把每个分子补到最大长度），必须同时提供掩码，否则填充位会被当成真实原子参与聚合——这是一个非常隐蔽的错误。</p>
+<p>表 6-8 汇总了批量训练的四个要点。</p>
+<p><strong>表 6-8 图模型批量训练的四个要点</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>要点</th>
+<th>做法</th>
+<th>不做的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组批依据</td>
+<td>按节点总数，而非分子数</td>
+<td>显存随分子大小剧烈波动</td>
+</tr>
+<tr>
+<td>批内顺序</td>
+<td>分桶打乱</td>
+<td>全排序会破坏随机性，全随机则效率低</td>
+</tr>
+<tr>
+<td>梯度处理</td>
+<td>统一加 <code>clip_grad_norm_</code></td>
+<td>部分种子训练发散</td>
+</tr>
+<tr>
+<td>填充与掩码</td>
+<td>用拼图法，或填充必带掩码</td>
+<td>填充位被当作真实原子，性能莫名下降</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例 6-10</strong> 观察批大小的影响。</p>
+<p>把 <code>make_batches()</code> 的 <code>batch_size</code> 从 16 改成 4 与 64，记录每轮的训练时间与最终 MAE。批太小，梯度噪声大、收敛慢；批太大，小数据集上一轮只有一两个批，相当于学习率被放大。本章数据上，16～32 是比较稳的区间。</p>
+<p><strong>课堂练习 6-10</strong> 基础：统计教学数据集中每个分子的重原子数分布，算出”按个数组批”时批内节点数的波动范围。提高：实现”按节点总数组批”，比较训练时间与最终性能。思考：如果一个批里恰好全是同一类分子，会对批归一化（若使用）产生什么影响？图模型为什么很少用批归一化？</p>
+<p><strong>本节小结</strong> MPNN 把键的性质纳入计算，适合与键直接相关的任务（谱图、能量、反应性）。但它没有解决”输出表示”的问题——用分箱向量回归谱图，仍会得到平滑的、物理上不一定可行的结果。这为 6.4.1 的讨论埋下伏笔。 ***</p>
+</section>
+</section>
+</section>
+<section id="预训练的图模型" class="level2">
+<h2>6.3 预训练的图模型</h2>
+<p>前三节讲的模型，都是”从零开始学”：给一批带标签的分子，训练一个能预测性质的网络。这条路的问题很明显——<strong>标签很贵</strong>。测一个 logP 要一次分配实验，测一个毒性要一批动物，测一条谱要一台仪器和一名操作员。相比之下，无标签的分子结构几乎免费：公开数据库里有数百万个分子，只有结构、没有标签。</p>
+<p>预训练要做的，就是先把这数百万个”只有结构”的分子用起来。</p>
+<section id="大规模分子库预训练逻辑" class="level3">
+<h3>6.3.1 大规模分子库预训练逻辑</h3>
+<blockquote>
+<p>师：一个没有标签的分子，能教给模型什么？ 生：……它长什么样？ 师：具体一点。模型能从”长什么样”里学到什么本事？ 生：学到哪些原子常连在一起，哪些基团常一起出现。 师：对。这些本事不用标签，只用结构就能学。</p>
+</blockquote>
+<p><strong>自监督预训练（self-supervised pretraining）</strong> 的核心思路是：<strong>从数据本身造一个任务</strong>。标签不用人标，从结构里自动生成。常见做法有三类。</p>
+<p><strong>其一，掩码预测（masked prediction）。</strong> 随机遮住一部分原子（把它的元素特征清零），让模型根据邻居猜它原来是什么。这个任务的直觉很化学：看到一个碳连着两个氧、还连着双键，你应该能猜出它是羰基碳。Hu 等人在系统比较多种预训练策略后指出，<strong>属性掩码与上下文预测的组合</strong>在分子性质预测上最为稳健[19]。</p>
+<p><strong>其二，上下文预测（context prediction）。</strong> 取一个节点周围的 <span class="math inline">\(k\)</span> 跳子图，判断另一个子图是否属于它的邻域。这个任务逼模型学习”局部环境”的概念。</p>
+<p><strong>其三，对比学习（contrastive learning）。</strong> 同一个分子的两种”视角”（例如不同的 SMILES 写法、不同的增强）应当得到相近的表示，不同分子应当远离。GROVER 就是这一思路的代表工作，它在大规模未标注分子上预训练图 Transformer[20]。</p>
+<p>这三类任务的共同点是：<strong>答案由数据自动给出，不需要化学家标注。</strong> 代价是任务与下游目标之间存在”语义鸿沟”——会猜被遮住的原子，不等于会预测 logP。弥合这道鸿沟的手段，就是下一节的微调。</p>
+<p>预训练到底学到了什么？可以分两层看。</p>
+<p><strong>低层学到的是”化学语法”</strong>：哪些元素常与哪些元素成键、什么价态合理、芳香环怎么构成。这一层几乎是纯结构规律，与具体任务无关，迁移性最好。</p>
+<p><strong>高层学到的是”结构—性质的粗关联”</strong>：某些骨架倾向亲脂、某些官能团倾向形成氢键。这一层开始与任务相关，迁移时需要小心。</p>
+<p>这也解释了为什么预训练对小样本任务帮助更大（6.3.3）：小样本缺的正是”化学语法”这一层的先验知识，而这层知识恰好可以从无标签数据里学到。</p>
+<p><strong>那预训练任务该怎么选？</strong> 三条判据，缺一条都会白费算力。<strong>其一，任务层面要对得上。</strong> 预训练与下游共享的”知识”必须落在同一层：预测被遮住的原子学到的是局部成键规则，对预测溶解度有用，对预测保留时间就未必——后者更多取决于极性与分子整体形状。<strong>其二，掩码比例要适中。</strong> 遮得太少，上下文信息过剩，模型不必推理就能抄答案；遮得太多，邻居也不够用，任务退化成猜。Hu 等人的扫描显示，遮住 15% 左右时下游效果较稳[19]，这也是本章 <code>pretrain_finetune.py</code> 取的量级。<strong>其三，化学空间要有重叠。</strong> 用无机晶体数据预训练、再去预测有机小分子，先验几乎不迁移——预训练数据的分布本身就是一种隐含假设。</p>
+<p><strong>本节小结</strong> 自监督预训练是把”无标签结构”转化成”有监督信号”的手段。它买到的是先验，不是任务能力；先验能不能用上，取决于任务层面是否对得上、化学空间是否重叠。这两条不满足时，预训练不但无益，还会把模型带偏。</p>
+</section>
+<section id="预训练模型迁移学习微调方案" class="level3">
+<h3>6.3.2 预训练模型迁移学习微调方案</h3>
+<blockquote>
+<p>师：预训练好的模型，直接拿来预测 logP 行不行？ 生：它没学过 logP。 师：那要改哪里？ 生：换掉最后那层，用 logP 数据重新训。 师：对，但只换最后一层往往不够。</p>
+</blockquote>
+<p><strong>微调（fine-tuning）</strong> 的做法是：保留预训练得到的编码器，替换下游任务的预测头，再用少量带标签数据训练。按”改多少”可以分为三档，各有适用场景。</p>
+<p><strong>第一档：只训预测头（线性探针）。</strong> 冻结整个编码器，只训练最后一层线性层。优点是快、不易过拟合、结果可复现；缺点是编码器可能”学偏了”，无法适应新任务。这一档常被用作<strong>基线</strong>：如果线性探针就能达到不错的效果，说明预训练表示确实好用。</p>
+<p><strong>第二档：全部微调。</strong> 解冻所有参数，用小学习率（通常是预训练时的 1/10）训练。效果通常最好，但在小数据上容易把预训练学到的知识”冲掉”，这种现象称为<strong>灾难性遗忘（catastrophic forgetting）</strong>。</p>
+<p><strong>第三档：分层微调。</strong> 浅层用小学习率（甚至冻结），深层用正常学习率。理由是浅层学的是通用的化学语法，不该改；深层学的是任务相关的模式，该改。</p>
+<p>表 6-9 给出三档的对照。</p>
+<p><strong>表 6-9 三种微调策略的适用场景</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>可训练参数</th>
+<th>适用数据量</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性探针</td>
+<td>仅预测头</td>
+<td>&lt; 100 条</td>
+<td>编码器与任务不匹配时上限低</td>
+</tr>
+<tr>
+<td>全部微调</td>
+<td>全部</td>
+<td>&gt; 1000 条</td>
+<td>小数据上灾难性遗忘</td>
+</tr>
+<tr>
+<td>分层微调</td>
+<td>深层为主</td>
+<td>100～1000 条</td>
+<td>实现稍复杂，需调层数分界</td>
+</tr>
+</tbody>
+</table>
+<p>除了”改多少”，还有三件事必须做对，否则微调结果不可信。</p>
+<p><strong>其一，检查预训练语料是否包含测试分子。</strong> 这是最严重、也最常见的数据泄漏。如果预训练用的百万级分子库里，恰好包含了你测试集里的分子，那么模型在微调之前就已经”见过”它们，测试性能必然虚高。做法是：先确定测试集，再从预训练语料中剔除这些分子（或至少剔除其近邻）。</p>
+<p><strong>其二，按骨架划分训练与测试。</strong> 随机划分会让相似分子同时出现在两侧。MoleculeNet 的工作专门讨论过划分方式对结论的影响[7]，按骨架划分得到的数字通常比随机划分低不少，但更接近真实应用。</p>
+<p><strong>其三，报告线性探针的结果。</strong> 若”全部微调”比”线性探针”高出很多，说明预训练表示本身一般，收益来自重新训练；若两者接近，说明预训练确实学到了可迁移的东西。这个对照能防止把”多训了几轮”误当成”预训练有用”。</p>
+<p><strong>示例 6-11</strong> 复现一个最小规模的预训练 + 微调流程。</p>
+<pre><code>python ch06/pretrain_finetune.py</code></pre>
+<p>脚本先在 109 个分子上做掩码原子预测（预训练），再固定 20 条带标签样本做微调，最后与”从随机初始化直接训练”对照。预训练阶段只用结构，不看标签——这一点必须在报告里说清楚，否则”预训练”就名不副实。</p>
+<p>图 6-5（<code>figs/pretrain.png</code>）是预训练阶段的交叉熵曲线：从 2.1 降到 0.2 附近，但沿途起伏很大。这不是训练不稳定——脚本每一轮都重新抽一遍被掩码的原子，任务难度本身在变。<strong>所以不要用某两轮损失的升降判断”预训练是否在起作用”</strong>，要看微调之后下游指标有没有改善。</p>
+<figure>
+<img src="插图/第06章/图6-5%20预训练阶段的交叉熵曲线.png" alt="图6-5 预训练阶段的交叉熵曲线" />
+<figcaption aria-hidden="true">图6-5 预训练阶段的交叉熵曲线</figcaption>
+</figure>
+<p><strong>课堂练习 6-11</strong> 基础：把微调阶段的训练样本从 20 条减到 10 条，观察预训练组与对照组的差距如何变化。提高：实现”线性探针”档（冻结编码器），与全部微调对比。思考：如果预训练语料与下游数据来自完全不同的化学空间（例如预训练用天然产物、下游做有机光伏材料），预训练还会有帮助吗？这种情形叫什么？</p>
+</section>
+<section id="小样本分子任务预训练优势" class="level3">
+<h3>6.3.3 小样本分子任务预训练优势</h3>
+<blockquote>
+<p>师：预训练一定有用吗？ 生：应该有用吧，毕竟多学了那么多分子。 师：那为什么很多论文里，预训练的提升只有一点点，甚至有时是负的？ 生：……是不是学的东西不对口？</p>
+</blockquote>
+<p>这个问题值得认真对待。本节标题里写的是”优势”，但读完你会发现，<strong>优势是有前提的，前提不成立时它就消失</strong>——而本章的教学实验恰好落在”前提不成立”这一侧。先看一个更基础的概念：<strong>预训练不是免费的午餐</strong>，它带来先验知识，也带来先验偏见。当预训练语料与下游任务的化学空间差异过大时，先验会变成干扰，这种现象称为<strong>负迁移（negative transfer）</strong>。</p>
+<p>在本章的教学实验里，结论比想象中更保守：<strong>预训练的收益小到测不出来。</strong> 这个”失败”本身也是教学内容——它说明”机制跑通”与”证明有效”是两件不同的事。</p>
+<p><strong>表 6-10 预训练与从零训练的小样本对照（训练 20 条，测试 17 条，logP 回归）</strong></p>
+<table>
+<thead>
+<tr>
+<th>随机种子</th>
+<th>预训练 + 微调 MAE</th>
+<th>从零训练 MAE</th>
+<th>配对差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.827</td>
+<td>1.016</td>
+<td>−0.189</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.060</td>
+<td>0.893</td>
+<td>+0.167</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.068</td>
+<td>1.084</td>
+<td>−0.016</td>
+</tr>
+<tr>
+<td><strong>均值</strong></td>
+<td><strong>0.985</strong></td>
+<td><strong>0.998</strong></td>
+<td><strong>−0.013</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这组数字的正确读法不是”预训练赢了”，而是<strong>“测不出预训练的收益”</strong>。均值上预训练确实略低（0.985 对 0.998），但差距只有 1.3%；而单个种子之间，MAE 在 0.83～1.07 之间摆动，摆动幅度（约 0.2）是均值差的十几倍。更要紧的是<strong>种子 1 出现了反转</strong>：预训练组反而更差 0.167。</p>
+<p>三个配对差值的绝对值都远大于它们的均值，这意味着效应被噪声淹没。因此本实验只能下一个保守结论：<strong>在本章这个规模上，预训练的收益小于随机波动。</strong></p>
+<p>这个结果与真实研究的差距在哪里？主要在规模。本实验的预训练语料只有 109 个分子，而真实工作常用 ChEMBL 这类收录了数百万化合物的数据库，或 ZINC 这类可枚举到十亿量级的虚拟库；评测方面，Open Graph Benchmark 提供了统一的划分方式与评测脚本[21]，可作为对照实验的参照。<strong>规模差四五个数量级，收益的稳定性自然不同。</strong> 因此，本实验只能说明”机制可以复现”，不能说明”预训练一定有用”；反过来，也不能因为本实验收益小，就否定大规模预训练的价值。</p>
+<p>那么，什么条件下预训练值得做？三条判断可以作为参考：</p>
+<p><strong>第一，下游标签少于一千条。</strong> 标签越少，先验的价值越大；标签多到上万条时，从零训练往往就够了。</p>
+<p><strong>第二，预训练语料与下游任务同属一个大类。</strong> 做小分子药物性质预测，就用小分子库预训练；做聚合物，就该用聚合物数据。跨大类迁移要格外谨慎。</p>
+<p><strong>第三，算力允许。</strong> 预训练的成本可能远高于下游任务本身。如果下游只有几百条样本、一个下午就能训完，而预训练要跑三天，这笔账要算清楚。</p>
+<p><strong>示例 6-12</strong> 观察数据量对预训练收益的影响。</p>
+<p>把微调样本从 10 条逐步增加到 60 条，每次跑 3 个种子，画”数据量—MAE”两条曲线（预训练组与对照组）。在真实的大规模预训练中，预期形态是：数据量很小时两条线差距大，随数据量增加逐渐靠拢。但本章这份语料只有 109 个分子，你很可能看到两条线始终重合（表 6-10 就属于这种情况）——这不是实验失败，而是”语料太小，学不到可迁移的知识”的直接证据。</p>
+<p><strong>课堂练习 6-12</strong> 基础：把预训练的轮数从 150 降到 30，重新实验，观察收益是否消失。提高：把预训练任务从”掩码原子”改成”掩码键”（遮住边特征让模型猜键型），比较两种预训练任务的下游收益。思考：如果下游任务只有 8 条样本，你会选择预训练、迁移学习，还是干脆用分子指纹加随机森林？请给出判断依据，并说明这个选择与 6.1.2 的结论是否矛盾。</p>
+<p><strong>本节小结</strong> 预训练把”无标签的分子结构”变成可迁移的先验，微调把先验接到具体任务上。要记住三件事：预训练语料不能包含测试分子；划分要按骨架；收益必须多种子验证。下一节看这些能力在真实分析化学任务中如何落地。</p>
+<hr />
+</section>
+</section>
+<section id="图模型应用" class="level2">
+<h2>6.4 图模型应用</h2>
+<p>前面三节讲的是”模型怎么搭”。这一节讲”搭起来能干什么”，以及”干不成的时候，问题出在哪”。三个应用场景按难度递增排列：谱图正向预测（最难，因为要生成一条曲线）、构效关系分析（中等，因为要解释）、批量性质预测（最易，因为只是回归）。</p>
+<section id="分子光谱信号正向预测" class="level3">
+<h3>6.4.1 分子光谱信号正向预测</h3>
+<blockquote>
+<p>师：如果一个分子没有标准谱，能不能算一条出来？ 生：可以算，但未必准。 师：什么地方最不准？ 生：……重排？还有强度？ 师：对。峰的位置相对好算，峰的强度极难算。</p>
+</blockquote>
+<p><strong>正向预测（forward prediction）</strong> 指由结构推谱图，与分析化学的常规方向相反——平时是”有谱图，猜结构”，这里是”有结构，算谱图”。它的价值在于给谱库”补条目录”：公开谱库收录的化合物数量，远少于已知化合物数量，大量分子根本没有参考谱。</p>
+<p>这个任务的难度，来自谱图本身的三个特点。</p>
+<p><strong>第一，谱图是”稀疏 + 尖峰”的。</strong> 一条质谱在大部分 m/z 位置上强度为零，只有少数位置有尖峰。用均方误差训练一个回归网络，模型会倾向于输出”处处有值”的平滑曲线——因为在均方误差下，把每个位置都预测成平均值，比冒险预测尖峰更安全。本章 6.2.3 的实验（余弦相似度 0.37）就是这个病根的现场演示。</p>
+<p><strong>第二，谱图的强度依赖实验条件。</strong> 同一物质，碰撞能量不同，碎片丰度就不同；离子源不同，分子离子峰的强弱也不同。这意味着”一条谱”其实不是一个确定的函数值，而是一个条件分布。模型若不把条件（能量、仪器）作为输入，就只能学到一个”平均条件”下的谱。</p>
+<p><strong>第三，存在物理约束。</strong> 碎片的质量不可能超过母体分子量；碎片的元素组成必须是母体的子集；电荷必须守恒。这些约束是硬性的，而普通的回归网络对此一无所知。</p>
+<p>针对这三点，目前有三条技术路线，各有取舍。</p>
+<p><strong>路线一：基于规则的碎裂模拟。</strong> 按化学规则逐键断裂、考虑重排，算出碎片。优点是化学可解释、物理可行；缺点是慢，且规则难以覆盖所有重排。</p>
+<p><strong>路线二：分箱回归。</strong> 把谱图当成固定长度的向量，用 GNN/MPNN 回归。优点是快、实现简单；缺点是会给出物理上不可能的峰。SCARF 的作者指出，这类方法约有 5% 的峰在物理上不可能出现[18]。</p>
+<p><strong>路线三：碎片集合预测。</strong> 不让模型预测”每个 m/z 位置的强度”，而是让它预测”有哪些碎片子式、各占多少”。SCARF 就是这个思路：把谱表示为一组分子子式，用前缀树解码，每个碎片都受母体分子式约束，因此物理可行性由构造保证[18]。MassFormer 则用图 Transformer 建模原子间长程关系，在多个数据集上优于此前的谱预测方法[17]。</p>
+<p>表 6-11 对三条路线作了对比。</p>
+<p><strong>表 6-11 谱图正向预测的三条技术路线</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表方法</th>
+<th>速度</th>
+<th>物理可行性</th>
+<th>主要瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则模拟</td>
+<td>碎裂规则引擎</td>
+<td>慢</td>
+<td>高</td>
+<td>重排难覆盖</td>
+</tr>
+<tr>
+<td>分箱回归</td>
+<td>GNN + 全连接</td>
+<td>快</td>
+<td>低（约 5% 峰不可能）</td>
+<td>输出平滑、无约束</td>
+</tr>
+<tr>
+<td>碎片集合预测</td>
+<td>SCARF 等</td>
+<td>中</td>
+<td>高（构造保证）</td>
+<td>依赖碎片标注质量</td>
+</tr>
+</tbody>
+</table>
+<p>对分析化学读者而言，这张表的用法是：<strong>先问”我要用它做什么”。</strong> 若只是给谱库补一条”大概长这样”的候选谱、供人工比对，分箱回归够用；若要用于自动鉴定、甚至入库参与打分，就必须要求物理可行性，否则错误会被下游放大。</p>
+<p>图 6-6（<code>figs/mpnn_training.png</code>）是本章分箱回归模型的训练损失：<strong>前几轮就从 0.14 掉到 0.002，之后 400 轮几乎贴着零</strong>。一条”漂亮”到这种程度的曲线，恰恰说明训练损失不能当验收指标——用 MSE 训练”处处有值”的平滑输出，本来就很容易讨巧，损失低而峰形失真可以同时成立。真正的验收要看余弦相似度（本章实测 0.37）这类与峰形直接相关的指标。</p>
+<figure>
+<img src="插图/第06章/图6-6%20MPNN%20分箱回归的训练损失.png" alt="图6-6 MPNN 分箱回归的训练损失" />
+<figcaption aria-hidden="true">图6-6 MPNN 分箱回归的训练损失</figcaption>
+</figure>
+<p><strong>示例 6-13</strong> 观察”分箱回归”的典型失败形态。</p>
+<p>运行 <code>python ch06/mpnn_spectra.py</code>，对比图 6-7（<code>figs/mpnn_sample.png</code>）里的两条曲线。蓝色棒图是”简化规则”生成的代理谱（示例分子为乙胺 <code>CCN</code>），红色曲线是 MPNN 的预测：它大体跟着棒图的外包络走，但<strong>一根尖峰也没复现出来</strong>，全部抹成了缓坡；更关键的是，在 m/z 约 60 处它冒出一个棒图里根本不存在的小鼓包——那就是模型在”编造碎片”。这类由平滑回归带来的假峰，正是表 6-11 中”物理可行性低”的具体表现。</p>
+<figure>
+<img src="插图/第06章/图6-7%20代理谱与%20MPNN%20预测谱的对照.png" alt="图6-7 代理谱与 MPNN 预测谱的对照" />
+<figcaption aria-hidden="true">图6-7 代理谱与 MPNN 预测谱的对照</figcaption>
+</figure>
+<p><strong>课堂练习 6-13</strong> 基础：在 <code>pseudo_ms()</code> 中把”单键断裂”改成”双键也断裂”，重新生成标签并训练，说明为什么任务变难了。提高：给预测结果加一条物理约束——把大于母体分子量的分箱强度置零，观察余弦相似度变化，并说明”后处理加约束”与”模型内生约束”的差别。思考：如果只用 20 条真实谱微调一个在大规模模拟谱上预训练的模型，属于 6.3 的哪一种策略？这个做法有什么风险？</p>
+</section>
+<section id="药物分子构效关系分析" class="level3">
+<h3>6.4.2 药物分子构效关系分析</h3>
+<blockquote>
+<p>师：一个模型能预测活性，是不是就意味着它能指导设计？ 生：不一定，还得知道它为什么认为有活性。 师：对。<strong>预测准与说得清，是两件事。</strong></p>
+</blockquote>
+<p><strong>构效关系（structure–activity relationship, SAR）</strong> 研究的是”结构怎么改，活性怎么变”。传统的 SAR 靠化学家逐个人工比较类似物，慢且依赖经验；图模型可以把这个过程半自动化：给定一批化合物及其活性，学一个映射，再用它筛新的候选。</p>
+<p>这方面最常被引用的案例，是 Stokes 等人 2020 年在《Cell》上报道的工作[22]。研究团队用定向消息传递网络在约 2335 个分子的抗菌活性数据上训练，随后对约 1.07 亿个化合物做虚拟筛选，从中发现了后来命名为 halicin 的候选分子，并在体外与动物实验中验证了其抗菌活性。这项工作之所以被反复讨论，不只是因为结果，而是因为它展示了一条完整链路：<strong>小规模高质量数据 → 图模型 → 大规模虚拟筛选 → 实验验证。</strong></p>
+<p>这条链路里，每一步都有陷阱。</p>
+<p><strong>陷阱一：数据质量。</strong> 2335 条数据听起来不多，但来源一致、测定方法统一。若把不同实验室、不同条件的数据混在一起，标签噪声会淹没信号。</p>
+<p><strong>陷阱二：虚拟筛选的适用域。</strong> 模型在训练集附近的化学空间内可靠，向外推时可靠性迅速下降。筛 1 亿个分子，其中绝大多数远离训练分布，模型给出的高分未必可信。这正是 6.4.3 要讲的”适用域”问题。</p>
+<p><strong>陷阱三：活性悬崖。</strong> 有些分子结构只差一个原子，活性却差上百倍。这类”活性悬崖”是 SAR 的难点，也是图模型容易失手的地方——因为它们的图结构太相似，模型很难区分。</p>
+<p><strong>陷阱四：把相关性当因果。</strong> 模型发现”含某个片段活性高”，可能是这个片段真的起作用，也可能只是训练集里含该片段的分子恰好都测自同一批。前者可指导设计，后者是伪相关。要区分两者，需要 GNNExplainer 一类的归因工具[8]，以及化学家的判断。</p>
+<p>关于可解释性，Jiménez-Luna 等人的综述给出了一个务实的立场：<strong>在药物发现中，可解释性不是为了”看懂模型”，而是为了”决定下一步做什么实验”。</strong> [23] 一个能指出”这个分子的活性主要来自这个杂环”的模型，比一个只给出分数的模型更有用，因为前者能指导结构改造。</p>
+<p><strong>示例 6-14</strong> 用归因方法看模型关注了什么。</p>
+<p>思路：取一条测试分子，逐个”遮挡”其子结构（把某个原子及其相邻键的特征置零），观察预测值变化。变化最大的子结构，就是模型最依赖的部分。若它恰好是已知的药效团，说明模型学到了化学；若它只是分子末端的一条长链，就要怀疑模型在利用分子大小之类的捷径。</p>
+<p><strong>课堂练习 6-14</strong> 基础：用 <code>gin_isomer.py</code> 训练好的模型，对四个异构体分别做遮挡实验，看模型区分它们时依据的是哪一部分。提高：把遮挡实验从”单原子”改为”官能团”，比较两种粒度的结论差异。思考：如果模型的高活性预测来自一个在训练集中从未出现过的新骨架，你会相信它吗？这与”适用域”是什么关系？</p>
+</section>
+<section id="未知分子理化性质批量预测" class="level3">
+<h3>6.4.3 未知分子理化性质批量预测</h3>
+<blockquote>
+<p>师：给你 10 万个分子，明天要一份性质表。怎么做？ 生：训个模型，批量跑一遍。 师：跑完之后，表里那些”模型其实不会”的分子，你怎么标出来？ 生：……</p>
+</blockquote>
+<p>批量预测是图模型最”工业”的用法：给定一个分子列表，输出一张性质表。它看起来只是”把模型跑一遍”，实际上最容易出问题，因为没有人工逐个复核的机会。</p>
+<p>一个负责任的批量预测流程，应当包含五步。</p>
+<p><strong>第一步：解析与清洗。</strong> 统计无法解析的分子数，单独列出。这些分子不是”预测失败”，而是”输入不合法”，不能混进结果表。</p>
+<p><strong>第二步：去重与标准化。</strong> 同一分子可能有多种 SMILES 写法（互变异构、电荷形式、立体化学），必须先标准化，否则同一物质会得到两个不同的预测值。</p>
+<p><strong>第三步：适用域判断。</strong> 这是最容易被跳过、也最重要的一步。判断一个分子是否在模型”会”的范围内，常用三种方法：一是看它与训练集最近邻的相似度（Tanimoto 相似度低于阈值即判为域外）；二是看模型的不确定性（集成模型的预测方差、或贝叶斯近似）；三是看表示空间中的距离。三者可以结合使用。</p>
+<p><strong>第四步：输出不确定性。</strong> 结果表里不能只有一个数，至少要给出”预测值 + 区间”或”预测值 + 置信等级”。这一点与分析化学的测量报告习惯一致：报结果必须报不确定度。</p>
+<p><strong>第五步：抽样验证。</strong> 从预测结果中随机抽若干条做实测，比较预测与实测的偏差。没有这一步，整张表都只是”模型说”。</p>
+<p>表 6-12 给出这张结果表应当包含的字段。</p>
+<p><strong>表 6-12 批量预测结果表的最小字段集</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>缺失的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smiles</code></td>
+<td>标准化后的结构</td>
+<td>无法追溯</td>
+</tr>
+<tr>
+<td><code>mol_id</code></td>
+<td>内部编号</td>
+<td>与原始清单对不上</td>
+</tr>
+<tr>
+<td><code>pred_value</code></td>
+<td>预测值</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pred_interval</code></td>
+<td>预测区间</td>
+<td>使用者误以为是确定值</td>
+</tr>
+<tr>
+<td><code>in_domain</code></td>
+<td>是否在适用域内</td>
+<td>域外结果被当作可信</td>
+</tr>
+<tr>
+<td><code>model_version</code></td>
+<td>模型版本</td>
+<td>结果无法复现</td>
+</tr>
+<tr>
+<td><code>train_set</code></td>
+<td>训练集标识</td>
+<td>无法判断适用域从何而来</td>
+</tr>
+</tbody>
+</table>
+<p>最后两列看似与化学无关，实则是可追溯性的基础。半年后有人质疑某个数值时，你必须能回答”这是哪个模型、用哪批数据训的”。</p>
+<p><strong>示例 6-15</strong> 给批量预测加上适用域标记。</p>
+<p>用 <code>gcn_property.py</code> 训练好的模型，对 20 个”域外分子”（例如含金属、含硼、含硅的分子，教学数据集中没有）做预测，计算每个分子与训练集的最近邻 Tanimoto 相似度，把相似度低于 0.3 的标为域外。观察域外分子的预测误差是否明显更大——若明显更大，说明适用域判断有效。</p>
+<p><strong>课堂练习 6-15</strong> 基础：为结果表增加一列 <code>n_neighbors</code>（训练集中相似度最高的前 3 个分子的编号），说明它对使用者有什么用。提高：用 3 个不同种子训练的模型做集成，用预测方差作为不确定性，比较”方差法”与”相似度法”标记出的域外分子是否一致。思考：如果一个分子的预测值很理想，但被标为域外，业务方坚持要用，你应当怎么处理？请写出你的回复要点。</p>
+<p><strong>本节小结</strong> 三个应用场景的难度递减，但对”可信”的要求递增。谱图预测难在物理约束，构效关系难在解释，批量预测难在适用域。三者共同的底线是：<strong>模型输出的不是事实，而是带有条件的估计；条件必须一起交付。</strong></p>
+<hr />
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p>本章从”分子为什么是图”出发，建立了图模型的完整认知链条。</p>
+<p>在表示层面，分子图的四个要素是节点特征、边索引、边特征与批索引。工程上有三个必须记住的细节：边存双向、批靠索引、芳香键单列。这些细节不影响”能不能跑”，只影响”跑出来对不对”。</p>
+<p>在结构层面，三种模型回答了三个递进的问题。GCN 用”平均 + 变换”把邻居信息融合进来，层数即视野，2～3 层通常足够，再深会出现过平滑（实测层数 1→4 时 <span class="math inline">\(R^2\)</span> 依次为 0.936、0.951、0.942、0.936）。GIN 把平均换成求和、把线性层换成 MLP，使区分能力达到 1-WL 的上界；实测中仅改动读出方式，计数任务的 MAE 就从 1.08 降到 0.05。MPNN 把边特征纳入消息函数，适合与键性质直接相关的任务。</p>
+<p>在训练层面，图模型的批处理比图像麻烦：按节点总数而非分子个数组批，统一加梯度裁剪，拼图时给边索引加偏移量。最后一条是最隐蔽的错误来源——它不报错，只让性能悄悄变差。</p>
+<p>在预训练层面，自监督任务把无标签的分子结构变成可迁移的先验。本章实测的收益小到测不出来（3 个种子均值 0.985 对 0.998，单个种子间的摆动约 0.2，其中一个种子还出现反转），这一结果恰好说明：<strong>小数据上的任何”提升”，都必须多种子验证；预训练语料的规模决定收益的稳定性。</strong></p>
+<p>在应用层面，谱图正向预测受制于物理约束与输出表示（本章教学版本的余弦相似度仅 0.37），构效关系分析受制于解释与伪相关，批量性质预测受制于适用域。三者共同的教训是：模型给的是估计，不是事实。</p>
+<p>本章讨论的方向始终是”由结构推性质”。把方向反过来——“由性质推结构”，即分子生成与逆设计——是第 7 章的主题，其系统综述见文献[24]。两条路线共用同一套图表示，区别只在最后一步：一个把图编码成数，一个把数解码回图。</p>
+<p>最后是本章的立场。图模型之所以在化学中有效，根本原因是”结构决定性质”这一化学信念——它不是一个算法巧合，而是一个世纪以来有机化学的基本假设。但模型学到的是<strong>相关性</strong>，不是<strong>因果</strong>。一个 <span class="math inline">\(R^2\)</span> 达到 0.94 的模型，仍然可能把”分子大小”当成”亲脂性”的替身。承认这一点，才是负责任地使用它。</p>
+<hr />
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<p><strong>一、概念辨析</strong></p>
+<ol type="1">
+<li><p>用一句话说明分子图与分子指纹在”保留了哪些信息”上的差别，并举一个两者结论会不同的化学例子。</p></li>
+<li><p>为什么图卷积要做度归一化？如果不做，度数大的原子会带来什么偏差？</p></li>
+<li><p>什么是过平滑？为什么它随层数增加而出现？请用”平均”这个操作解释，而不是背诵定义。</p></li>
+<li><p>GIN 的两处改动分别解决了什么问题？为什么说它的表达能力”达到了 1-WL 的上界”，而不说”超过了”？</p></li>
+<li><p>读出方式（求和/平均/最大）为什么会影响力预测的结果？请分别给出一个”该用求和”和”该用平均”的任务。</p></li>
+</ol>
+<p><strong>二、流程设计</strong></p>
+<ol start="6" type="1">
+<li><p>某实验室有 300 条化合物的拉曼谱与其结构，希望建立”由结构预测谱图”的模型。请设计完整流程，包括数据划分方式、模型选择、输出表示、评价指标，并指出你认为最可能失败的一环。</p></li>
+<li><p>你要为一个含 5 万个分子的清单做 logP 批量预测。请列出结果表的字段，并说明如何标记”模型其实不会”的分子。</p></li>
+<li><p>设计一个实验，用来判断”预训练带来的提升”是真实的还是随机波动。至少写出三个必须控制的变量。</p></li>
+</ol>
+<p><strong>三、编程实践</strong></p>
+<ol start="9" type="1">
+<li><p>运行 <code>ch06/gcn_property.py</code>，把层数从 1 改到 4，记录 MAE 与 <span class="math inline">\(R^2\)</span>，画出曲线，并与表 6-4 对照。若你的结果与表中不同，请分析原因（提示：随机种子、划分方式、训练轮数）。</p></li>
+<li><p>运行 <code>ch06/gin_isomer.py</code>，把数据集划分改为”训练两种骨架、测试两种骨架”，记录准确率，并与原来的 1.00 对比，说明差距的来源。</p></li>
+<li><p>运行 <code>ch06/mpnn_spectra.py</code>，把损失函数改为余弦相似度损失，比较两种损失下预测谱的形态差异，并解释原因。</p></li>
+</ol>
+<p><strong>四、开放批判</strong></p>
+<ol start="12" type="1">
+<li><p>某研究用 GNN 预测分子毒性，报告 <span class="math inline">\(R^2 = 0.98\)</span>。审稿人要求补充三项信息，你认为应当是哪三项？请说明每一项能排除什么风险。</p></li>
+<li><p>有人说”图神经网络能自动学到化学规律，所以不再需要化学家了”。请从本章的四个实验（结构对照、读出差別、预训练收益、谱图预测）出发，各给一条反驳。</p></li>
+<li><p>本章所有标签都是代理标签（RDKit 计算的 logP、简化规则生成的谱）。请说明：用代理标签训练出的模型，能否用于真实实验数据的预测？在什么条件下可以，什么条件下绝对不行？</p></li>
+</ol>
+<hr />
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p></li>
+<li><p>[2] Fey, M. and J.E. Lenssen, Fast Graph Representation Learning with PyTorch Geometric. ICLR Workshop on Representation Learning on Graphs and Manifolds, 2019.</p></li>
+<li><p>[3] Weininger, D., SMILES, a Chemical Language and Information System. 1. Introduction to Methodology and Encoding Rules. Journal of Chemical Information and Computer Sciences, 1988. 28(1): p. 31–36.</p></li>
+<li><p>[4] Duvenaud, D., et al., Convolutional Networks on Graphs for Learning Molecular Fingerprints. Advances in Neural Information Processing Systems, 2015. 28: p. 2215–2223.</p></li>
+<li><p>[5] Kearnes, S., et al., Molecular Graph Convolutions: Moving Beyond Fingerprints. Journal of Computer-Aided Molecular Design, 2016. 30(8): p. 595–608.</p></li>
+<li><p>[6] RDKit: Open-Source Cheminformatics Software. https://www.rdkit.org （访问日期：2026-11-12）</p></li>
+<li><p>[7] Wu, Z., et al., MoleculeNet: A Benchmark for Molecular Machine Learning. Chemical Science, 2018. 9(2): p. 513–530.</p></li>
+<li><p>[8] Ying, R., et al., GNNExplainer: Generating Explanations for Graph Neural Networks. Advances in Neural Information Processing Systems, 2019. 32: p. 9240–9251.</p></li>
+<li><p>[9] Wieder, O., et al., A Compact Review of Molecular Property Prediction with Graph Neural Networks. Drug Discovery Today: Technologies, 2020. 37: p. 1–12.</p></li>
+<li><p>[10] Kipf, T.N. and M. Welling, Semi-Supervised Classification with Graph Convolutional Networks. International Conference on Learning Representations, 2017.</p></li>
+<li><p>[11] Veličković, P., et al., Graph Attention Networks. International Conference on Learning Representations, 2018.</p></li>
+<li><p>[12] Xu, K., et al., How Powerful are Graph Neural Networks? International Conference on Learning Representations, 2019.</p></li>
+<li><p>[13] Morris, C., et al., Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks. Proceedings of the AAAI Conference on Artificial Intelligence, 2019. 33: p. 4602–4609.</p></li>
+<li><p>[14] Gilmer, J., et al., Neural Message Passing for Quantum Chemistry. Proceedings of the 34th International Conference on Machine Learning, 2017: p. 1263–1272.</p></li>
+<li><p>[15] Li, Y., et al., Gated Graph Sequence Neural Networks. International Conference on Learning Representations, 2016.</p></li>
+<li><p>[16] Yang, K., et al., Analyzing Learned Molecular Representations for Property Prediction. Journal of Chemical Information and Modeling, 2019. 59(8): p. 3370–3389.</p></li>
+<li><p>[17] Young, A., B. Wang and H. Röst, MassFormer: Tandem Mass Spectrum Prediction for Small Molecules using Graph Transformers. arXiv preprint arXiv:2111.04824, 2021.</p></li>
+<li><p>[18] Goldman, S., et al., Prefix-Tree Decoding for Predicting Mass Spectra from Molecules. Advances in Neural Information Processing Systems, 2023.</p></li>
+<li><p>[19] Hu, W., et al., Strategies for Pre-training Graph Neural Networks. International Conference on Learning Representations, 2020.</p></li>
+<li><p>[20] Rong, Y., et al., Self-Supervised Graph Transformer on Large-Scale Molecular Data. Advances in Neural Information Processing Systems, 2020. 33: p. 12559–12571.</p></li>
+<li><p>[21] Hu, W., et al., Open Graph Benchmark: Datasets for Machine Learning on Graphs. Advances in Neural Information Processing Systems, 2020. 33: p. 22118–22133.</p></li>
+<li><p>[22] Stokes, J.M., et al., A Deep Learning Approach to Antibiotic Discovery. Cell, 2020. 180(4): p. 688–702.</p></li>
+<li><p>[23] Jiménez-Luna, J., F. Grisoni and G. Schneider, Drug Discovery with Explainable Artificial Intelligence. Nature Machine Intelligence, 2020. 2(10): p. 573–584.</p></li>
+<li><p>[24] Sanchez-Lengeling, B. and A. Aspuru-Guzik, Inverse Molecular Design Using Machine Learning: Generative Models for Matter Engineering. Science, 2018. 361(6400): p. 360–365.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch05.html">← 第 5 章 深度学习基础</a>
+<a href="ch07.html">第 7 章 生成式 AI 与数据增强 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>

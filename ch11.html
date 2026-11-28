@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章 AI 在色谱、质谱和组学分析中的应用 · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第三部分：应用篇</div>
+<nav class="toc"><ul>
+<li><a href="#第-11-章-ai-在色谱质谱和组学分析中的应用" id="toc-第-11-章-ai-在色谱质谱和组学分析中的应用">第 11 章 AI 在色谱、质谱和组学分析中的应用</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#色谱分离技术概述" id="toc-色谱分离技术概述">11.1 色谱分离技术概述</a>
+<ul>
+<li><a href="#气相液相色谱信号特征" id="toc-气相液相色谱信号特征">11.1.1 气相、液相色谱信号特征</a></li>
+<li><a href="#色谱峰拖尾重叠干扰成因" id="toc-色谱峰拖尾重叠干扰成因">11.1.2 色谱峰拖尾、重叠干扰成因</a></li>
+<li><a href="#色谱保留时间影响因素总结" id="toc-色谱保留时间影响因素总结">11.1.3 色谱保留时间影响因素总结</a></li>
+</ul></li>
+<li><a href="#ai-在色谱分析中的应用" id="toc-ai-在色谱分析中的应用">11.2 AI 在色谱分析中的应用</a>
+<ul>
+<li><a href="#重叠色谱峰智能拆分算法" id="toc-重叠色谱峰智能拆分算法">11.2.1 重叠色谱峰智能拆分算法</a></li>
+<li><a href="#保留时间预测与色谱条件优化" id="toc-保留时间预测与色谱条件优化">11.2.2 保留时间预测与色谱条件优化</a></li>
+<li><a href="#色谱图杂质自动识别定量" id="toc-色谱图杂质自动识别定量">11.2.3 色谱图杂质自动识别定量</a></li>
+</ul></li>
+<li><a href="#质谱分析技术概述" id="toc-质谱分析技术概述">11.3 质谱分析技术概述</a>
+<ul>
+<li><a href="#不同电离模式质谱数据特点" id="toc-不同电离模式质谱数据特点">11.3.1 不同电离模式质谱数据特点</a></li>
+<li><a href="#质谱分子离子峰碎片峰规律" id="toc-质谱分子离子峰碎片峰规律">11.3.2 质谱分子离子峰、碎片峰规律</a></li>
+<li><a href="#质谱数据库匹配检索原理" id="toc-质谱数据库匹配检索原理">11.3.3 质谱数据库匹配检索原理</a></li>
+</ul></li>
+<li><a href="#质谱数据特点与预处理" id="toc-质谱数据特点与预处理">11.4 质谱数据特点与预处理</a>
+<ul>
+<li><a href="#质谱基线噪声同位素处理" id="toc-质谱基线噪声同位素处理">11.4.1 质谱基线、噪声、同位素处理</a></li>
+<li><a href="#质谱峰自动检测与对齐算法" id="toc-质谱峰自动检测与对齐算法">11.4.2 质谱峰自动检测与对齐算法</a></li>
+<li><a href="#大批量质谱数据批量清洗流程" id="toc-大批量质谱数据批量清洗流程">11.4.3 大批量质谱数据批量清洗流程</a></li>
+</ul></li>
+<li><a href="#深度学习在蛋白质组学-代谢组学中的应用" id="toc-深度学习在蛋白质组学-代谢组学中的应用">11.5 深度学习在蛋白质组学 / 代谢组学中的应用</a>
+<ul>
+<li><a href="#蛋白质谱碎片峰-ai-解析" id="toc-蛋白质谱碎片峰-ai-解析">11.5.1 蛋白质谱碎片峰 AI 解析</a></li>
+<li><a href="#代谢物未知峰自动结构匹配" id="toc-代谢物未知峰自动结构匹配">11.5.2 代谢物未知峰自动结构匹配</a></li>
+<li><a href="#疾病标志物组学数据筛选" id="toc-疾病标志物组学数据筛选">11.5.3 疾病标志物组学数据筛选</a></li>
+</ul></li>
+<li><a href="#实战质谱数据峰检测" id="toc-实战质谱数据峰检测">11.6 实战：质谱数据峰检测</a>
+<ul>
+<li><a href="#原始质谱信号降噪基线校正" id="toc-原始质谱信号降噪基线校正">11.6.1 原始质谱信号降噪基线校正</a></li>
+<li><a href="#深度学习峰识别模型训练" id="toc-深度学习峰识别模型训练">11.6.2 深度学习峰识别模型训练</a></li>
+<li><a href="#峰面积自动积分定量计算" id="toc-峰面积自动积分定量计算">11.6.3 峰面积自动积分定量计算</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a>
+<ul>
+<li><a href="#一概念辨析" id="toc-一概念辨析">一、概念辨析</a></li>
+<li><a href="#二计算与推导" id="toc-二计算与推导">二、计算与推导</a></li>
+<li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
+<li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
+</ul></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第三部分：应用篇 / 第 11 章 AI 在色谱、质谱和组学分析中的应用</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第-11-章-ai-在色谱质谱和组学分析中的应用" class="level1">
+<h1>第 11 章 AI 在色谱、质谱和组学分析中的应用</h1>
+<p>色谱与质谱是现代分析实验室里数据量最大的两类仪器。一台液相色谱-高分辨质谱联用仪在一天的蛋白质组学实验中可以产生上千张二级谱图、数十万个峰；一次代谢组学队列研究涉及数百个样本、上万个特征。这些数据的共同特征是：信号本身有明确的物理与化学来源，但可读性差、干扰多、人工判读的成本随样本数线性增长。人工智能在这一领域的价值，集中在把“看得见但读不过来”的信号转成“可比较、可统计、可追溯”的量。</p>
+<p>本章沿三条技术线展开。第一条是色谱线：单峰怎么描述、重叠怎么拆分、保留时间能不能预测、痕量杂质怎么从主峰拖尾上分出来。第二条是质谱线：不同电离模式给出什么样的谱、分子离子与碎片遵循什么规律、谱库匹配靠什么打分。第三条是组学线：谱图预测、结构匹配、标志物筛选三个环节里，模型的失效方式各不相同。第 11.6 节用一个端到端的实战把三条线串起来，从原始轮廓谱一路做到峰面积。</p>
+<p>本章的教学代码分三条数据线：色谱线用指数修正高斯（EMG）合成的液相与气相色谱图，质谱线用小分子 ESI 谱与肽段 b/y 序列离子，组学线用固定种子生成的定量矩阵与指纹-谱对应关系。所有数据都由 <code>ch11/common.py</code> 现场生成，不对应任何一次真实测量，也不得作为仪器性能或方法优越性的引用依据。正文中出现的每一个数值，都能由 <code>ch11/</code> 下对应脚本原样跑出。</p>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<p>学完本章，应当能够：</p>
+<ol type="1">
+<li>说清气相与液相色谱在峰宽、拖尾、峰容量上的量级差别，并解释这些差别对采样率与数据处理提出的不同要求。</li>
+<li>用指数修正高斯描述拖尾峰，算出半高全宽、拖尾因子与分离度，并说明垂直分割为什么在重叠峰上失效。</li>
+<li>写出线性溶剂强度模型 <span class="math inline">\(\log k=\log k_w-S\varphi\)</span>，并判断改变有机相比例、柱温、流速分别通过哪一项影响保留。</li>
+<li>把重叠峰拆分拆成“已知组分数”与“未知组分数”两类问题，说清基函数拟合与非线性最小二乘各自的适用边界。</li>
+<li>用时序描述符建立定量保留-结构关系（QSRR），并对“外推”与“插值”两种任务分别给出可信度判断。</li>
+<li>区分 ESI 正负模式、加合离子、EI 碎片谱在信息量上的差别，知道加合物分布会怎样改写定量结果。</li>
+<li>由同位素包络的 M+1、M+2 相对丰度推断卤素与硫，并说明精确质量反推分子式的容差敏感性。</li>
+<li>写出谱库检索的四种打分函数，解释为什么必须归一化、为什么峰匹配率在低信噪比下会崩塌。</li>
+<li>完成质谱数据的基线估计、平滑、峰检测与跨样本对齐，并对每一步的收益给出量化说明。</li>
+<li>说明批次效应在什么设计下会变成假阳性，以及为什么样本间归一化无法替代批内校正。</li>
+<li>用 target-decoy 策略估计 FDR，并解释候选库规模如何压低 top-1 正确率。</li>
+<li>判断“训练集 AUC”与“独立验证集 AUC”的差别，知道标志物筛选中最常见的过拟合形态。</li>
+</ol>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
+<p>除 <code>torch</code> 外均为第 3 章起就使用的库。<code>torch</code> 在 11.6 只用于一个约 1300 参数的网络，CPU 上单次训练约 20 s。</p>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p><strong>学时安排。</strong> 建议 12 学时：11.1 两学时，11.2 三学时，11.3 两学时，11.4 两学时，11.5 两学时，11.6 一学时。若课时紧张，11.3.2 与 11.5.2 可改为课后阅读，这两节的计算量小、结论以定性为主。</p>
+<p><strong>讲课顺序。</strong> 本章按“信号—模型—数据”组织，但课堂不必严格照此推进。一条更顺的路线是先讲 11.6 的端到端流程，让学生看到一条完整链路上有哪几个环节会出错，再回头讲 11.1 与 11.4 里的每一步为什么必须这么做。这条路线需要提前把 <code>ch11/</code> 的脚本跑一遍，把图和输出准备好。</p>
+<p><strong>演示与动手的比例。</strong> 11.1、11.3 以演示为主，重在建立量级感：LC 峰宽是秒级、GC 是零点几秒，这个差别决定了同样的采样率不可能同时服务两种模式。11.2、11.4、11.5 适合让学生自己改参数：把重叠度调到 <span class="math inline">\(R&lt;0.5\)</span> 看拟合怎么崩、把容差从 0.05 min 放到 0.4 min 看假匹配怎么涨。11.6 建议整节作为一次上机实验。</p>
+<p><strong>关于模拟数据。</strong> 本章所有图都是合成数据。讲课时务必交代清楚两件事：一是化学上合理的部分（EMG 峰形、同位素天然丰度、b/y 序列离子、中性丢失）确实按真实规律算；二是教学设定的部分（峰宽、噪声、缺失率、批效应倍数）是为了把“重叠到什么程度拆不开”“校正前后差多少”变成可算的量，数值本身没有实验意义。学生若把这里的数字当成仪器指标引用，就违背了本章的用意。</p>
+<p><strong>易错点提示。</strong> 从往届作业看，四处错误反复出现：把整条色谱图上算出的半高全宽当成单峰宽度；用未归一化的点积做谱库检索还拿固定阈值判定；把特征选择之后的训练集 AUC 当作模型性能；在批次与组别混杂的设计上直接做 <span class="math inline">\(t\)</span> 检验。这四处分别对应 11.1.2、11.3.3、11.5.3、11.4.3，讲课时可以提前埋一句。</p>
+</section>
+<section id="色谱分离技术概述" class="level2">
+<h2>11.1 色谱分离技术概述</h2>
+<p>色谱把混合物拆成一个个峰，后续一切定量都建立在“这个峰代表多少物质”之上。峰的形状、宽度、位置与重叠程度，决定了数据处理的难度上限。本节先把三种最基本的量——峰宽、拖尾、峰容量——在气相与液相两种模式下量出来，再讨论拖尾与重叠的成因，最后把影响保留时间的因素逐项拆开。</p>
+<section id="气相液相色谱信号特征" class="level3">
+<h3>11.1.1 气相、液相色谱信号特征</h3>
+<blockquote>
+<p>师：同样一根柱子、同样一个检测器，为什么气相色谱的峰尖得像针，液相色谱的峰却胖得多？ 生：因为气相是气体扩散，液相是液体扩散，扩散系数差好几个数量级。 师：那就先把这个差别量出来，再谈它对采样率意味着什么。</p>
+</blockquote>
+<p><strong>峰宽</strong>通常用半高全宽（full width at half maximum，FWHM）表示，即峰高一半处左右两侧的时间差。<strong>拖尾因子</strong>（asymmetry factor，<span class="math inline">\(A_s\)</span>）按美国药典（USP）定义取 10% 峰高处右半宽与左半宽之比，理想对称峰为 1。<strong>峰容量</strong>（peak capacity）指在给定时间内最多能容纳多少个彼此分开的峰，它是“这条色谱图的信息上限”。</p>
+<p><strong>示例 11-1</strong> 用 <code>ch11/11_1_signal.py</code> 各生成一条液相与气相色谱图：液相 12 个组分、900 s 梯度、采样间隔 0.5 s；气相 15 个组分、120 s、采样间隔 0.02 s。两种模式下各取一个孤立峰，截窗后算 FWHM 与 <span class="math inline">\(A_s\)</span>，结果见表 11-1。</p>
+<p><strong>表 11-1 气相与液相单峰特征对比</strong></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>气相色谱</th>
+<th>液相色谱</th>
+<th>比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半高全宽 FWHM / s</td>
+<td>0.90</td>
+<td>10.58</td>
+<td>11.8</td>
+</tr>
+<tr>
+<td>拖尾因子 <span class="math inline">\(A_s\)</span></td>
+<td>1.10</td>
+<td>1.89</td>
+<td>1.72</td>
+</tr>
+<tr>
+<td>采样间隔下的点数 / 峰</td>
+<td>45</td>
+<td>21</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>峰容量 /（个/min）</td>
+<td>44.5</td>
+<td>3.8</td>
+<td>0.085</td>
+</tr>
+</tbody>
+</table>
+<p>竖读这张表：三行数字把两种模式的性格说清楚了。气相峰窄、拖尾轻、单位时间能塞下的峰多；液相峰宽一个数量级、拖尾重、峰容量只有气相的十分之一不到。横读则要注意第三行：液相虽然峰宽大，但采样间隔也大，落到每个峰上的点数反而更少（21 点），这意味着液相数据在峰形细节上更吃亏。</p>
+<p><strong>示例 11-2</strong> 固定采样间隔，从 0.50 s 逐级缩到 0.02 s，对两种模式各做 100 次带噪声的实现，统计峰高与峰宽的偏差，结果见表 11-2。</p>
+<p><strong>表 11-2 采样间隔对峰高、峰宽的影响（100 次噪声实现的平均）</strong></p>
+<table>
+<thead>
+<tr>
+<th>采样间隔 / s</th>
+<th>GC 峰高误差</th>
+<th>GC 峰宽误差</th>
+<th>LC 峰高误差</th>
+<th>LC 峰宽误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.50</td>
+<td>−9.1%</td>
+<td>14.1%</td>
+<td>−0.1%</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>−1.5%</td>
+<td>1.6%</td>
+<td>−0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>−0.4%</td>
+<td>0.3%</td>
+<td>−0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>−0.1%</td>
+<td>0.1%</td>
+<td>−0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>−0.0%</td>
+<td>0.0%</td>
+<td>−0.0%</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>竖读 GC 两列：间隔 0.50 s 时峰内只剩约 1.8 点，峰顶被漏采，峰高偏低 9.1%、峰宽偏大 14.1%（漏采使半高处的位置向外移）。横读 LC 两列：同一间隔下误差都在 0.2% 以内，因为 LC 峰内有 21 点。</p>
+<p>这张表回答了一个实践问题：仪器的采样率是按液相设计的，用到气相上就会系统性削峰。9.1% 的峰高损失在归一化定量里可能被吸收，在需要绝对峰高的方法（如面积归一化法之外的对照品法）里就是系统误差。</p>
+<figure>
+<img src="插图/第11章/图11-1%20气相与液相色谱的峰形、采样误差与峰容量.png" alt="图11-1 气相与液相色谱的峰形、采样误差与峰容量" />
+<figcaption aria-hidden="true">图11-1 气相与液相色谱的峰形、采样误差与峰容量</figcaption>
+</figure>
+<p><strong>图 11-1</strong> 给出四条曲线：气相与液相的单峰轮廓（放大到同一相对时间轴）、峰高与峰宽误差随采样间隔的变化、以及两种模式的峰容量随梯度时间的变化。读图时注意左上子图：两条曲线在归一化时间轴上的形状差别，正是拖尾因子 1.10 与 1.89 的直观来源。</p>
+<p><strong>课堂练习 11-1</strong></p>
+<p>基础：把 <code>11_1_signal.py</code> 里液相的采样间隔改成 2 s，重算表 11-2 的两列，解释峰宽误差为什么会变成负数（提示：漏采峰顶会让半高处的位置外移还是内移？）。 提高：给气相色谱加一条 30 m 的柱长变化（把保留时间整体乘 1.0/1.5/2.0），观察峰容量与峰宽是否按同一比例变化，并说明原因。 思考：如果一台仪器的采样率只能二选一，你会优先保证液相还是气相？从“峰高误差”与“峰容量”两个角度各写一段理由。</p>
+<p><strong>本节小结</strong> 气相与液相的差别不在“哪个更好”，而在峰宽差一个数量级，进而对采样率、数据处理窗口、峰容量算法提出不同要求。单峰指标必须先截窗再算，整图直接算 FWHM 会跨越多个峰，得到无意义的数。</p>
+</section>
+<section id="色谱峰拖尾重叠干扰成因" class="level3">
+<h3>11.1.2 色谱峰拖尾、重叠干扰成因</h3>
+<blockquote>
+<p>师：拖尾是从哪儿来的？ 生：柱外体积、二次保留、柱过载，书上列了三种。 师：那就把三种都造出来，看它们的拖尾因子和半高宽各是什么样。</p>
+</blockquote>
+<p><strong>柱外体积</strong>（extra-column volume）指进样器、连接管、检测池里死体积造成的额外展宽，它把峰整体拉宽但基本对称。<strong>二次保留</strong>（secondary retention）指组分在固定相上存在快慢两种保留位点，慢位点造成右拖尾。<strong>柱过载</strong>（column overload）指进样量超过柱容量，等温线由线性转为凸形，峰出现前伸（左偏）。</p>
+<p><strong>示例 11-3</strong> 用同一组峰参数分别叠加上述三种机制，得到四条轮廓，截窗后算 FWHM 与 <span class="math inline">\(A_s\)</span>，结果见表 11-3。</p>
+<p><strong>表 11-3 四种峰形的半高宽与拖尾因子</strong></p>
+<table>
+<thead>
+<tr>
+<th>峰形</th>
+<th>FWHM / s</th>
+<th><span class="math inline">\(A_s\)</span></th>
+<th>形态特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理想</td>
+<td>5.18</td>
+<td>1.01</td>
+<td>对称</td>
+</tr>
+<tr>
+<td>柱外体积</td>
+<td>8.01</td>
+<td>1.00</td>
+<td>变宽但对称</td>
+</tr>
+<tr>
+<td>二次保留</td>
+<td>9.18</td>
+<td>2.55</td>
+<td>右拖尾</td>
+</tr>
+<tr>
+<td>柱过载</td>
+<td>9.18</td>
+<td>0.40</td>
+<td>前伸</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：柱外体积与二次保留都把 FWHM 从 5.18 s 推到 8–9 s，但 <span class="math inline">\(A_s\)</span> 一个仍是 1.00、一个到 2.55，可见“变宽”与“拖尾”是两件独立的事，不能只看峰宽判断故障来源。横读第三、四行：二次保留与柱过载的 FWHM 完全相同，<span class="math inline">\(A_s\)</span> 却一个 2.55、一个 0.40，方向相反。</p>
+<p><strong>示例 11-4</strong> 用高斯模型拟合五条拖尾程度不同的峰，比较拟合面积与真实面积的偏差，结果见表 11-4。</p>
+<p><strong>表 11-4 高斯模型拟合拖尾峰的系统偏差</strong></p>
+<table>
+<thead>
+<tr>
+<th>真实 <span class="math inline">\(A_s\)</span></th>
+<th>拟合 <span class="math inline">\(\sigma\)</span> / s</th>
+<th>面积偏差</th>
+<th>相对残差 RMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.01</td>
+<td>2.20</td>
+<td>+0.0%</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>1.45</td>
+<td>2.67</td>
+<td>−0.7%</td>
+<td>0.038</td>
+</tr>
+<tr>
+<td>1.94</td>
+<td>3.15</td>
+<td>−2.3%</td>
+<td>0.074</td>
+</tr>
+<tr>
+<td>2.46</td>
+<td>3.65</td>
+<td>−4.0%</td>
+<td>0.106</td>
+</tr>
+<tr>
+<td>3.41</td>
+<td>4.55</td>
+<td>−6.1%</td>
+<td>0.156</td>
+</tr>
+</tbody>
+</table>
+<p>竖读最后一列：残差 RMS 由 0 涨到 0.156，说明 <span class="math inline">\(A_s&gt;2\)</span> 之后高斯模型已经贴不上峰形。横读第二列：拟合出的 <span class="math inline">\(\sigma\)</span> 由 2.20 s 涨到 4.55 s，模型靠“把峰放宽”来补偿拖尾，面积因此被低估。</p>
+<p><strong>示例 11-5</strong> 造一对等面积、等宽的部分重叠峰（<span class="math inline">\(\sigma=2.2\)</span> s、<span class="math inline">\(\tau=3.0\)</span> s、<span class="math inline">\(A_s=1.60\)</span>），改变峰间距 <span class="math inline">\(\Delta t\)</span>，算分离度 <span class="math inline">\(R=2(t_2-t_1)/(w_1+w_2)\)</span>（<span class="math inline">\(w\)</span> 取基线宽度 <span class="math inline">\(4\sigma\)</span>），并比较“垂直分割”（在两峰之间的谷底作垂线，把信号分给左右两峰）的定量误差，结果见表 11-5。</p>
+<p><strong>表 11-5 分离度、峰谷深度与垂直分割的定量误差</strong></p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">\(\Delta t\)</span> / s</th>
+<th>分离度 <span class="math inline">\(R\)</span></th>
+<th>谷值 / 峰高</th>
+<th>左峰误差</th>
+<th>右峰误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>0.91</td>
+<td>76.5%</td>
+<td>−32.6%</td>
+<td>+32.6%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.14</td>
+<td>49.3%</td>
+<td>−24.3%</td>
+<td>+24.3%</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1.48</td>
+<td>23.8%</td>
+<td>−15.0%</td>
+<td>+15.0%</td>
+</tr>
+<tr>
+<td>16</td>
+<td>1.82</td>
+<td>11.1%</td>
+<td>−9.2%</td>
+<td>+9.2%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2.27</td>
+<td>3.9%</td>
+<td>−4.7%</td>
+<td>+4.7%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>2.84</td>
+<td>1.0%</td>
+<td>−2.0%</td>
+<td>+2.0%</td>
+</tr>
+</tbody>
+</table>
+<p>这张表的读法值得多说一句。<span class="math inline">\(R=1.48\)</span> 离药典对完全分离的要求（<span class="math inline">\(R\ge1.5\)</span>）只差一点，但谷底仍有峰高的 23.8%，垂直分割把谷里的信号全划给了左峰，导致误差 −15.0%。也就是说，<span class="math inline">\(R\)</span> 达到合格线并不等于积分可靠；判断积分是否可用，要看谷值与误差，而不是只看 <span class="math inline">\(R\)</span>。</p>
+<figure>
+<img src="插图/第11章/图11-2%20重叠峰的形状、分辨率与垂直分割误差.png" alt="图11-2 重叠峰的形状、分辨率与垂直分割误差" />
+<figcaption aria-hidden="true">图11-2 重叠峰的形状、分辨率与垂直分割误差</figcaption>
+</figure>
+<p><strong>图 11-2</strong> 左边四个子图画四种峰形的轮廓与 10% 峰高线，中间子图给出 <span class="math inline">\(R\)</span> 与谷值的关系曲线，右边子图给出垂直分割误差随 <span class="math inline">\(R\)</span> 的变化。读右图可以看到误差在 <span class="math inline">\(R&lt;1\)</span> 时急剧恶化，<span class="math inline">\(R&gt;2.5\)</span> 之后才收到 2% 以内。</p>
+<p><strong>课堂练习 11-2</strong></p>
+<p>基础：把示例 11-4 的拖尾因子从 3.41 降到 1.5，重算高斯拟合的面积偏差，画出偏差随 <span class="math inline">\(A_s\)</span> 的变化曲线。 提高：在 <code>11_1_overlap.py</code> 里把垂直分割换成“按峰高比例分配谷区信号”，重算表 11-4，讨论这种分配在高斯峰上是否严格正确。 思考：为什么制药行业的质量标准里同时规定 <span class="math inline">\(R\)</span> 与拖尾因子，而不只规定其中一个？</p>
+<p><strong>本节小结</strong> 变宽与拖尾要分开诊断：柱外体积只变宽，二次保留右拖尾，柱过载前伸。重叠峰的积分误差主要由谷值决定，<span class="math inline">\(R\)</span> 合格不代表积分可用；垂直分割在 <span class="math inline">\(R&lt;1.5\)</span> 时误差已达 15%，这是后文引入模型拟合拆分的直接理由。</p>
+</section>
+<section id="色谱保留时间影响因素总结" class="level3">
+<h3>11.1.3 色谱保留时间影响因素总结</h3>
+<blockquote>
+<p>师：同一根柱子上，改变有机相比例、柱温、流速，保留时间分别怎么动？ 生：有机相多则出峰早，温度高则出峰早，流速快则出峰早。 师：三句话都对，但它们作用在保留方程的不同项上，量级也差很远。</p>
+</blockquote>
+<p>反相液相色谱的保留因子 <span class="math inline">\(k\)</span> 与有机相体积分数 <span class="math inline">\(\varphi\)</span> 的经验关系是<strong>线性溶剂强度模型</strong>（linear solvent strength，LSS）：</p>
+<p><span class="math display">\[\log k=\log k_w-S\varphi\]</span></p>
+<p>其中 <span class="math inline">\(k_w\)</span> 是纯水相外推的保留因子，<span class="math inline">\(S\)</span> 是溶剂强度常数。柱温的影响由<strong>van’t Hoff 方程</strong>给出，<span class="math inline">\(\ln k=-\Delta H/(RT)+C\)</span>。流速的影响不走保留因子，而走<strong>van Deemter 方程</strong>描述的塔板高度 <span class="math inline">\(H=A+B/u+Cu\)</span>，它改变的是峰宽而非峰位。</p>
+<p>色谱方法开发长期依赖经验试错与操作者的隐性经验，自动化平台与机器学习的结合正在改变这一局面：平台批量产出标准化数据，模型建立分子结构、色谱条件与保留结果之间的定量关系[1]。</p>
+<p><strong>示例 11-6</strong> 取六个化合物，按 LSS 算 <span class="math inline">\(\varphi=0.40\)</span> 与 <span class="math inline">\(0.60\)</span> 下的保留时间，结果见表 11-6。</p>
+<p><strong>表 11-6 六种化合物的 LSS 参数与保留时间（<span class="math inline">\(t_0=1.2\)</span> min）</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>化合物</th>
+<th><span class="math inline">\(\log k_w\)</span></th>
+<th><span class="math inline">\(S\)</span></th>
+<th><span class="math inline">\(t_R(\varphi=0.40)\)</span> / min</th>
+<th><span class="math inline">\(t_R(\varphi=0.60)\)</span> / min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>2.00</td>
+<td>4.6</td>
+<td>2.93</td>
+<td>1.41</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2.60</td>
+<td>4.0</td>
+<td>13.20</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>C</td>
+<td>3.00</td>
+<td>5.0</td>
+<td>13.20</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2.40</td>
+<td>3.4</td>
+<td>14.36</td>
+<td>3.95</td>
+</tr>
+<tr>
+<td>E</td>
+<td>3.40</td>
+<td>4.4</td>
+<td>53.58</td>
+<td>8.11</td>
+</tr>
+<tr>
+<td>F</td>
+<td>3.80</td>
+<td>5.4</td>
+<td>53.58</td>
+<td>5.56</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：<span class="math inline">\(\varphi\)</span> 只提高 0.20，F 的保留时间就从 53.58 min 压到 5.56 min，压缩比接近 10 倍；A 只从 2.93 降到 1.41 min。横读 B 与 C：两者在 <span class="math inline">\(\varphi=0.40\)</span> 时 <span class="math inline">\(t_R\)</span> 同为 13.20 min（完全重合），到 <span class="math inline">\(\varphi=0.60\)</span> 却分成 3.10 与 2.40 min，这是后文选择性反转的来源。</p>
+<p><strong>示例 11-7</strong> 在四个有机相比例上算相邻峰对的选择性因子 <span class="math inline">\(\alpha=k_2/k_1\)</span>，结果见表 11-7。</p>
+<p><strong>表 11-7 相邻峰对的选择性因子随乙腈比例的变化</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>峰对</th>
+<th><span class="math inline">\(\alpha(0.35)\)</span></th>
+<th><span class="math inline">\(\alpha(0.45)\)</span></th>
+<th><span class="math inline">\(\alpha(0.55)\)</span></th>
+<th><span class="math inline">\(\alpha(0.65)\)</span></th>
+<th>是否反转</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C/D</td>
+<td>0.91</td>
+<td>1.32</td>
+<td>1.91</td>
+<td>2.75</td>
+<td>是</td>
+</tr>
+<tr>
+<td>E/F</td>
+<td>1.12</td>
+<td>0.89</td>
+<td>0.71</td>
+<td>0.56</td>
+<td>是</td>
+</tr>
+<tr>
+<td>A/B</td>
+<td>6.46</td>
+<td>7.41</td>
+<td>8.51</td>
+<td>9.77</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：<span class="math inline">\(\alpha\)</span> 穿过 1 的时刻就是<strong>选择性反转</strong>（selectivity reversal）。C/D 从 0.91 升到 2.75，E/F 从 1.12 降到 0.56，两对的方向相反，说明它们的 <span class="math inline">\(\log k_w\)</span> 与 <span class="math inline">\(S\)</span> 的大小关系恰好颠倒。横读 A/B 一行：<span class="math inline">\(\alpha\)</span> 始终在 6 以上且单调增大，这一对永远不会合并。实践含义很直接：方法开发时若在某个比例下看到两峰合并，换一个比例可能就分开了，因为顺序变了。</p>
+<p><strong>示例 11-8</strong> 固定 <span class="math inline">\(\varphi=0.55\)</span>、<span class="math inline">\(\Delta H=-12\)</span> kJ/mol，把柱温从 20 ℃ 升到 40 ℃，结果见表 11-8。</p>
+<p><strong>表 11-8 柱温对容量因子与保留时间的影响（化合物 E）</strong></p>
+<table>
+<thead>
+<tr>
+<th>柱温 / ℃</th>
+<th><span class="math inline">\(k(T)\)</span></th>
+<th><span class="math inline">\(t_R\)</span> / min</th>
+<th><span class="math inline">\(t_R\)</span> 变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>10.37</td>
+<td>13.65</td>
+<td>+7.8%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>9.55</td>
+<td>12.66</td>
+<td>+0.0%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>8.82</td>
+<td>11.78</td>
+<td>−6.9%</td>
+</tr>
+<tr>
+<td>35</td>
+<td>8.16</td>
+<td>10.99</td>
+<td>−13.2%</td>
+</tr>
+<tr>
+<td>40</td>
+<td>7.57</td>
+<td>10.29</td>
+<td>−18.7%</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：温度每升 5 ℃，<span class="math inline">\(k\)</span> 降 7%–8%，<span class="math inline">\(t_R\)</span> 的降幅随温度略增。横读需要与前一节对照：柱温改变的是 <span class="math inline">\(\Delta H\)</span> 项，它对不同化合物符号可以不同，因此不能假定“升温一律提前”，这一点在方法转移时尤其要注意。</p>
+<p><strong>示例 11-9</strong> 固定 <span class="math inline">\(k=9\)</span>，把流速从 0.2 调到 0.8 mL/min，按 van Deemter 方程算塔板高度与分离度，结果见表 11-9。</p>
+<p><strong>表 11-9 流速对死时间、塔板高度与分离度的影响</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>流速 /（mL/min）</th>
+<th><span class="math inline">\(t_0\)</span> / min</th>
+<th><span class="math inline">\(H\)</span> / mm</th>
+<th><span class="math inline">\(N\)</span></th>
+<th><span class="math inline">\(R\)</span>（<span class="math inline">\(\alpha=1.08\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2</td>
+<td>2.40</td>
+<td>1.95</td>
+<td>7692</td>
+<td>1.62</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>1.60</td>
+<td>1.69</td>
+<td>8867</td>
+<td>1.74</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>1.20</td>
+<td>1.60</td>
+<td>9375</td>
+<td>1.79</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.80</td>
+<td>1.58</td>
+<td>9474</td>
+<td>1.80</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>0.60</td>
+<td>1.65</td>
+<td>9091</td>
+<td>1.77</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：<span class="math inline">\(H\)</span> 在 0.6 mL/min 处取极小值 1.58 mm，<span class="math inline">\(N\)</span> 同步取极大 9474，<span class="math inline">\(R\)</span> 也在同一位置达到 1.80。横读最后两行：流速从 0.6 提到 0.8，<span class="math inline">\(t_R\)</span> 减半而 <span class="math inline">\(R\)</span> 只降 0.03，说明在这根柱子上用流速换时间几乎不损失分离——但这是 <span class="math inline">\(H\)</span> 曲线较平的特例，换一根柱子结论可能相反。</p>
+<figure>
+<img src="插图/第11章/图11-3%20保留因子、选择性、柱温与流速对分离的影响.png" alt="图11-3 保留因子、选择性、柱温与流速对分离的影响" />
+<figcaption aria-hidden="true">图11-3 保留因子、选择性、柱温与流速对分离的影响</figcaption>
+</figure>
+<p><strong>图 11-3</strong> 四个子图依次为：六条 <span class="math inline">\(\log k\)</span>–<span class="math inline">\(\varphi\)</span> 直线、三对化合物的 <span class="math inline">\(\alpha\)</span>–<span class="math inline">\(\varphi\)</span> 曲线、柱温对 <span class="math inline">\(t_R\)</span> 的影响、流速对 <span class="math inline">\(H\)</span> 与 <span class="math inline">\(R\)</span> 的影响。读第一张图时注意六条直线的斜率差异，<span class="math inline">\(S\)</span> 大的化合物对有机相比例更敏感，这正是梯度洗脱能把宽极性范围样品压进短时间的道理。</p>
+<p><strong>课堂练习 11-3</strong></p>
+<p>基础：把示例 11-6 的 <span class="math inline">\(\varphi\)</span> 范围缩到 0.42–0.48，步长 0.005，找出两对化合物反转点的精确位置。 提高：给 <code>11_1_retention.py</code> 加一段梯度洗脱的解析解 <span class="math inline">\(t_R=t_0+\ln(1+k_0S\beta)/(S\beta)\)</span>，与等度结果对比同一样品的分析时间。 思考：既然升温、增有机相、提流速都能让峰提前，为什么方法开发里通常先调有机相比例，而不是先升温？</p>
+<p><strong>本节小结</strong> 三个因素作用在不同项上：有机相比例改 <span class="math inline">\(k\)</span>（并可能改选择性），柱温改 <span class="math inline">\(\Delta H\)</span> 项，流速改峰宽。判断某个因素能否解决分离问题，要看它改的是“位置”还是“宽度”——只有改位置的因素才可能改变峰的顺序，也才可能救回一对合并峰。</p>
+</section>
+</section>
+<section id="ai-在色谱分析中的应用" class="level2">
+<h2>11.2 AI 在色谱分析中的应用</h2>
+<p>色谱数据的处理有三个层次：把重叠的峰分开、把出峰时间算准、把痕量成分从主峰旁边捞出来。三层依次递进，前者错则后者无从谈起。本节按这三个层次展开，每一层都给出“传统方法能做到哪一步、模型进来补哪一段”的对照，而不假定模型一定更好。</p>
+<section id="重叠色谱峰智能拆分算法" class="level3">
+<h3>11.2.1 重叠色谱峰智能拆分算法</h3>
+<blockquote>
+<p>师：三个峰叠在一起，只给你一条曲线，能拆开吗？ 生：得知道有几个峰吧？不然无穷多组解。 师：对。所以第一个问题永远是组分数从哪来。</p>
+</blockquote>
+<p><strong>峰拆分</strong>（peak deconvolution）的任务是从一条叠加曲线上恢复各组分的峰位、峰宽与面积。它在数学上是<strong>病态反问题</strong>：未知量的个数少于数据点数时仍有唯一解，但一旦噪声介入，解会剧烈摆动。因此实践中的拆分总要附加约束，而不同的约束方式就是不同的算法。多维色谱把难度又抬高一档，全二维谱的峰容量更大、跨维重叠更复杂，峰检测与对齐几乎完全交给算法[2]。</p>
+<p><strong>示例 11-10</strong> 用 <code>ch11/11_2_deconv.py</code> 造一个三峰簇（<span class="math inline">\(\sigma=1.8\)</span> s、<span class="math inline">\(\tau=2.4\)</span> s，面积比 1.00∶0.70∶1.30，噪声 0.5%），在五种峰间距下比较四种策略的逐峰面积误差，结果见表 11-10。</p>
+<p><strong>表 11-10 四种拆分策略的逐峰面积平均绝对误差</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>峰间距 / s</th>
+<th>分离度 <span class="math inline">\(R\)</span></th>
+<th>单峰近似</th>
+<th>垂直分割</th>
+<th>三组分拟合</th>
+<th>NNLS 基拟合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.0</td>
+<td>0.42</td>
+<td>22%</td>
+<td>32.0%</td>
+<td>0.7%</td>
+<td>3.8%</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>0.56</td>
+<td>22%</td>
+<td>29.7%</td>
+<td>0.2%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>0.76</td>
+<td>22%</td>
+<td>24.6%</td>
+<td>0.1%</td>
+<td>1.5%</td>
+</tr>
+<tr>
+<td>7.0</td>
+<td>0.97</td>
+<td>22%</td>
+<td>19.2%</td>
+<td>0.1%</td>
+<td>1.4%</td>
+</tr>
+<tr>
+<td>9.0</td>
+<td>1.25</td>
+<td>22%</td>
+<td>12.9%</td>
+<td>0.1%</td>
+<td>1.4%</td>
+</tr>
+</tbody>
+</table>
+<p>竖读第一列与第三列：单峰近似的误差恒为 22%，与重叠度完全无关——因为它把总面积按 1∶1∶1 均分给三个峰，而真值是 1.00∶0.70∶1.30，误差就是这一固定比例差。这一列的“平”恰恰说明它根本没在拆，只是换了种说法。横读第三、四列：垂直分割的误差从 32.0% 随 <span class="math inline">\(R\)</span> 增大收到 12.9%，收敛慢；NNLS 基拟合从 3.8% 收到 1.4%，几乎不随重叠度变化。</p>
+<p><strong>示例 11-11</strong> 考察两种拟合的“信息前提”。三组分拟合把峰数固定为 3、峰宽固定为真值，只让峰高与峰位自由；NNLS 基拟合既不知组分数也不知峰位，只在一组基函数上做非负最小二乘。前者在 <span class="math inline">\(R=0.42\)</span> 时误差 0.7%，后者 3.8%——精度换来的前提是“有人告诉你几个峰、峰有多宽”。实际样品里这两个前提都要另找依据：组分数靠峰检测或质谱提取离子流，峰宽靠柱效估计。</p>
+<figure>
+<img src="插图/第11章/图11-4%20重叠峰拆分的四种策略与面积误差.png" alt="图11-4 重叠峰拆分的四种策略与面积误差" />
+<figcaption aria-hidden="true">图11-4 重叠峰拆分的四种策略与面积误差</figcaption>
+</figure>
+<p><strong>图 11-4</strong> 四个子图给出：<span class="math inline">\(R=0.42\)</span> 时四种策略的拆分结果叠加、面积误差随 <span class="math inline">\(R\)</span> 的收敛曲线、NNLS 的基函数与系数、以及残差曲线。看第一张子图时注意垂直分割的垂线位置——它落在两峰的谷底，而真实分界位于谷底左侧，这就是系统性低估左峰的来源。</p>
+<p><strong>课堂练习 11-4</strong></p>
+<p>基础：把示例 11-10 的面积比改成 1∶1∶1，重算表 11-10 第一列，解释为什么单峰近似的误差会降为 0。 提高：给三组分拟合一个错误的峰宽（真实值的 0.8 倍与 1.2 倍），观察误差随 <span class="math inline">\(R\)</span> 的变化是否还单调，说明“先验错了会怎样”。 思考：如果组分数判错了（真值 3 而模型按 2 拟合），误差会比“组分数对但峰宽错”更大还是更小？先猜，再改脚本验证。</p>
+<p><strong>本节小结</strong> 拆分的精度由先验约束的强度决定，而非由优化算法的高级程度决定。组分数与峰宽已知时，非线性最小二乘能把误差压到 1% 以内；两者都未知时，NNLS 基拟合仍能做到 1.3%–3.8%。“单峰近似”与“垂直分割”在 <span class="math inline">\(R&lt;1\)</span> 时的误差分别固定在 22% 与 20%–32%，属于不可用的量级。</p>
+</section>
+<section id="保留时间预测与色谱条件优化" class="level3">
+<h3>11.2.2 保留时间预测与色谱条件优化</h3>
+<blockquote>
+<p>师：一个新化合物，没有标准品，你怎么知道它什么时候出峰？ 生：按结构算一个描述符，用同类化合物的规律外推。 师：那外推到结构差别很大的化合物上，还准不准？</p>
+</blockquote>
+<p><strong>定量保留-结构关系</strong>（quantitative structure-retention relationship，QSRR）用分子描述符回归保留时间，是色谱领域最早引入机器学习的任务之一。它的实用价值在于“没有标准品也能定位”，因此<strong>外推能力</strong>比插值精度更关键。</p>
+<p>把人工神经网络与 QSRR 结合是这条线上最早的一批尝试，综述统计的结果是 ANN 类模型的预测误差普遍低于纯线性 QSRR[3]。改进方向之一是局部化：只为目标化合物挑结构相近的训练集建模，在方法开发阶段比全局模型更可靠[4]。另一条路是换描述符体系，把疏水减法模型的结构参数直接作为 QSRR 的输入[5]；也有工作绕过保留因子，用简单分子描述符与 ANN 直接预测色谱疏水指数[6]。</p>
+<p><strong>示例 11-12</strong> 用 <code>ch11/11_2_predict.py</code> 生成 80 个化合物的八个描述符（相对分子质量、<span class="math inline">\(\log P\)</span>、氢键给体/受体数、极性表面积、可旋转键数、芳环数、酸性标志），保留时间由线性溶剂强度模型在梯度条件下解析求出，叠加 0.04 min 测量噪声。四种模型做 5 折交叉验证，结果见表 11-11。</p>
+<p><strong>表 11-11 保留时间预测：四种模型的 5 折交叉验证</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th><span class="math inline">\(R^2\)</span></th>
+<th>RMSE / min</th>
+<th>RMSE / 常数基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性·全描述符（8 个）</td>
+<td>0.993</td>
+<td>0.170</td>
+<td>0.081</td>
+</tr>
+<tr>
+<td>线性·三描述符</td>
+<td>0.987</td>
+<td>0.240</td>
+<td>0.115</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>0.944</td>
+<td>0.496</td>
+<td>0.237</td>
+</tr>
+<tr>
+<td>梯度提升</td>
+<td>0.974</td>
+<td>0.338</td>
+<td>0.162</td>
+</tr>
+</tbody>
+</table>
+<p>这张表的结果与“树模型更强”的直觉相反。竖读：线性模型 <span class="math inline">\(R^2\)</span> 最高、RMSE 最低；随机森林最差。原因不在数据量，而在生成方式——<span class="math inline">\(\log k_w\)</span> 与 <span class="math inline">\(S\)</span> 都是描述符的线性函数，<span class="math inline">\(tR\)</span> 只是它们的一个缓变函数，在 2–10 min 区间内接近线性。树模型需要额外去“学习”这段近线性关系，80 个样本喂不饱 300 棵树。横读最后一列：就算是最差的随机森林，RMSE 也只有常数基线的 0.237 倍，说明“有模型”总比“一律取均值”强得多。</p>
+<p><strong>示例 11-13</strong> 把训练集从 12 个化合物增到 80 个，观察两种模型的精度变化（表 11-12）；再把训练集限制在 <span class="math inline">\(\log P\le1.6\)</span> 的化合物上，预测 <span class="math inline">\(\log P&gt;1.6\)</span> 的（表 11-13）。</p>
+<p><strong>表 11-12 训练集规模对预测精度的影响</strong></p>
+<table>
+<thead>
+<tr>
+<th>训练集 n</th>
+<th>线性 <span class="math inline">\(R^2\)</span></th>
+<th>线性 RMSE</th>
+<th>森林 <span class="math inline">\(R^2\)</span></th>
+<th>森林 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>0.810</td>
+<td>1.006</td>
+<td>0.767</td>
+<td>1.115</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.975</td>
+<td>0.343</td>
+<td>0.877</td>
+<td>0.767</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0.989</td>
+<td>0.207</td>
+<td>0.924</td>
+<td>0.549</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0.993</td>
+<td>0.170</td>
+<td>0.944</td>
+<td>0.495</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 11-13 外推测试（训练 40 个 <span class="math inline">\(\log P\le1.6\)</span>，测试 40 个 <span class="math inline">\(\log P&gt;1.6\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th><span class="math inline">\(R^2\)</span></th>
+<th>RMSE / min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性·全描述符</td>
+<td>0.923</td>
+<td>0.293</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>−3.559</td>
+<td>2.256</td>
+</tr>
+<tr>
+<td>常数基线</td>
+<td>0.000</td>
+<td>3.701</td>
+</tr>
+</tbody>
+</table>
+<p>表 11-12 的竖读要点是“边际收益递减”：从 12 增到 24，线性 <span class="math inline">\(R^2\)</span> 一下从 0.810 跳到 0.975；从 48 增到 80 只再涨 0.004。表 11-13 则是真正的分水岭：训练集 <span class="math inline">\(tR\)</span> 上限 6.09 min，测试集上限 10.18 min，随机森林的预测最大值只有 5.78 min——树模型的输出不会超出训练标签的取值区间，这是它的结构决定的，不是参数没调好。线性模型在外推区仍有 0.923，但误差也在放大。</p>
+<p>把模型输出接回实验条件，就得到条件优化。一类做法用 ANN 或自适应神经模糊推理系统拟合条件与响应之间的曲面，用较少的实验点找出最优组合[7]。另一类把优化放进闭环：AutoLC 直接与液相色谱仪器交互，自动运行实验、由化学计量学模型迭代调整梯度，在无人决策的情况下达到目标分离度[8]。还有一类不碰仪器，用模型预测保留因子，在计算机里先筛条件、再拿少量实验验证[9]。</p>
+<p><strong>示例 11-14</strong> 把 QSRR 用于条件优化：给定 12 个化合物的 <span class="math inline">\((\log k_w,S)\)</span>，按梯度条件下的解析解扫梯度斜率 <span class="math inline">\(\beta\)</span>，用相邻峰最小间距除以固定基线宽 0.12 min 得到最差一对的分离度，结果见表 11-14。</p>
+<p><strong>表 11-14 梯度斜率 <span class="math inline">\(\beta\)</span> 的扫描（12 个化合物，<span class="math inline">\(t_0=1.20\)</span> min）</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">\(\beta\)</span> /（1/min）</th>
+<th>最长 <span class="math inline">\(t_R\)</span> / min</th>
+<th>最小 <span class="math inline">\(R\)</span></th>
+<th>是否可行（<span class="math inline">\(\le15\)</span> min）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.03</td>
+<td>57.37</td>
+<td>0.48</td>
+<td>超时</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>37.73</td>
+<td>0.92</td>
+<td>超时</td>
+</tr>
+<tr>
+<td>0.07</td>
+<td>28.63</td>
+<td>1.01</td>
+<td>超时</td>
+</tr>
+<tr>
+<td>0.09</td>
+<td>23.31</td>
+<td>0.78</td>
+<td>超时</td>
+</tr>
+<tr>
+<td>0.12</td>
+<td>18.45</td>
+<td>0.33</td>
+<td>超时</td>
+</tr>
+<tr>
+<td>0.16</td>
+<td>14.63</td>
+<td>0.06</td>
+<td>可行</td>
+</tr>
+<tr>
+<td>0.22</td>
+<td>11.37</td>
+<td>0.11</td>
+<td>可行</td>
+</tr>
+</tbody>
+</table>
+<p>竖读第二列：<span class="math inline">\(\beta\)</span> 越小梯度越缓，最长保留时间单调拉长，0.03 时到 57.37 min。横读第三列：最小 <span class="math inline">\(R\)</span> 在 <span class="math inline">\(\beta=0.07\)</span> 处取极大 1.01，之后随 <span class="math inline">\(\beta\)</span> 增大而崩塌，0.16 时只剩 0.06。两列合起来说明一件事：<strong>分离度最优的点（0.07）与分析时间可接受的点（<span class="math inline">\(&gt;0.16\)</span>）不相交</strong>。在 15 min 的约束下最好的可行解是 <span class="math inline">\(\beta=0.22\)</span>，此时 <span class="math inline">\(R\)</span> 只有 0.11，等于没分开。这个结论比“优化成功”更有价值：它说明这 12 个化合物在给定柱长与梯度范围下无法在 15 min 内全部分开，必须动柱长、柱温或梯度范围，而不是继续调 <span class="math inline">\(\beta\)</span>。</p>
+<figure>
+<img src="插图/第11章/图11-5%20定量结构—保留关系模型的预测与外推残差.png" alt="图11-5 定量结构—保留关系模型的预测与外推残差" />
+<figcaption aria-hidden="true">图11-5 定量结构—保留关系模型的预测与外推残差</figcaption>
+</figure>
+<p><strong>图 11-5</strong> 三个子图：梯度提升的预测-实测散点、<span class="math inline">\(R^2\)</span> 随训练样本数的变化、外推区残差随 <span class="math inline">\(\log P\)</span> 的分布。看第三张子图，随机森林的残差在 <span class="math inline">\(\log P&gt;1.6\)</span> 之后呈系统性负偏（预测偏低），而线性模型的残差有正有负、幅度更大——两者失效方式不同。</p>
+<p><strong>课堂练习 11-5</strong></p>
+<p>基础：把示例 11-13 的外推边界从 1.6 改到 2.4，重算表 11-13，解释随机森林的 <span class="math inline">\(R^2\)</span> 为什么可能回升。 提高：在描述符里加入 <span class="math inline">\(\log P\)</span> 的平方项，重做表 11-11，看线性模型能否追平或超过原结果。 思考：QSRR 模型报告的 RMSE 是 0.170 min，若方法的保留时间窗口是 ±0.3 min，这个模型能不能用于定性？若窗口是 ±0.1 min 呢？</p>
+<!-- LECTURE-FIG F135 起 -->
+<figure>
+<img src="插图/第11章/图11-6%20保留时间与峰位对照色谱图.jpg" alt="图11-6 保留时间与峰位对照色谱图" />
+<figcaption aria-hidden="true">图11-6 保留时间与峰位对照色谱图</figcaption>
+</figure>
+<p><strong>图 11-6 保留时间与峰位对照色谱图</strong></p>
+<p>图 11-6 为上下两幅各含五个尖峰的色谱图，横轴为保留时间：上、下两幅对应两种分离条件，条件改变后各峰位置整体移动，下幅中第 3、4、5 个峰出现部分重叠。该图可说明分离条件对峰位与重叠程度的影响。讲义转引图，纵坐标与数值不可读，本章定量结果均由脚本给出。引自课程讲义《4 AI 在色谱学中的应用.pptx》第 9 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F135 止 -->
+<!-- LECTURE-FIG F139 起 -->
+<figure>
+<img src="插图/第11章/图11-7%20保留时间漂移下的二维色谱图重新对齐流程.jpg" alt="图11-7 保留时间漂移下的二维色谱图重新对齐流程" />
+<figcaption aria-hidden="true">图11-7 保留时间漂移下的二维色谱图重新对齐流程</figcaption>
+</figure>
+<p><strong>图 11-7 保留时间漂移下的二维色谱图重新对齐流程</strong></p>
+<p>图 11-7 为四步串联的重对齐流程：初始状态下两张二维色谱图的相关性很差（A），先按图像金字塔做粗对齐（B），再做峰匹配细对齐（C），对齐后相关图的对角线结构明显改善（D）。该图可说明保留时间漂移校正分「粗对齐＋细对齐」两级的通行做法。流程文字较小，图内数值为讲义示例，具体算法与参数以本章脚本为准。引自课程讲义《4 AI 在色谱学中的应用.pptx》第 13 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F139 止 -->
+<!-- LECTURE-FIG F130 起 -->
+<figure>
+<img src="插图/第11章/图11-8%20保留行为预测的三层神经网络结构.jpg" alt="图11-8 保留行为预测的三层神经网络结构" />
+<figcaption aria-hidden="true">图11-8 保留行为预测的三层神经网络结构</figcaption>
+</figure>
+<p><strong>图 11-8 保留行为预测的三层神经网络结构</strong></p>
+<p>图 11-8 为以结构变量为输入、经隐层映射输出对映体分辨率估计值的网络结构图。该图可说明定量结构—保留关系的建模框架。图中为通用网络示意，节点数与训练设置以本章脚本为准。引自课程讲义《4 AI 在色谱学中的应用.pptx》第 4 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F130 止 -->
+<!-- LECTURE-FIG F133 起 -->
+<figure>
+<img src="插图/第11章/图11-9%20保留时间预测模型的预测—实测散点回归图.jpg" alt="图11-9 保留时间预测模型的预测—实测散点回归图" />
+<figcaption aria-hidden="true">图11-9 保留时间预测模型的预测—实测散点回归图</figcaption>
+</figure>
+<p><strong>图 11-9 保留时间预测模型的预测—实测散点回归图</strong></p>
+<p>图 11-9 为四幅并排的回归评估图：左列两幅是预测—实测散点图，右列两幅是对应的残差图。该图可讲解回归评估「散点＋残差」两栏的读法。坐标数值不可读，不作为本章准确率或误差的来源。引自课程讲义《4 AI 在色谱学中的应用.pptx》第 7 页，原图见文献[6]。</p>
+<!-- LECTURE-FIG F133 止 -->
+<p><strong>本节小结</strong> QSRR 的精度高度依赖“生成关系是否近似线性”与“测试点是否在训练范围内”。插值任务上线性模型常常够用甚至更好；外推任务上所有数据驱动模型都会失效，失效方式各异——树模型被标签范围夹住，线性模型沿错误斜率放大。条件优化的价值不只在于找到最优点，也在于发现“可行域为空”，这时应当改硬件条件而不是继续调参数。</p>
+</section>
+<section id="色谱图杂质自动识别定量" class="level3">
+<h3>11.2.3 色谱图杂质自动识别定量</h3>
+<blockquote>
+<p>师：主峰后面拖着一条长尾，尾巴上有个 0.05% 的杂质峰，你怎么找出来？ 生：扣掉主峰再看残差？ 师：扣不干净呢？</p>
+</blockquote>
+<p><strong>杂质报告阈值</strong>（reporting threshold）是药品质量标准里规定的“低于此值不必报告”的限度，常见量级为 0.05%。难点不在阈值本身，而在主峰的拖尾在同样位置上往往比杂质高一个数量级：<strong>能不能检出，主要取决于主峰怎么处理</strong>。</p>
+<p><strong>示例 11-15</strong> 用 <code>ch11/11_2_impurity.py</code> 造一条含主峰与杂质的色谱（主峰 <span class="math inline">\(\sigma=2.0\)</span> s、<span class="math inline">\(\tau=5.0\)</span> s，杂质位于主峰后 9 s），比较五条路线：原始信号上的局部极大、二阶导数找拐点、全窗拟合扣除、窄窗拟合扣除、参考谱扣除。判据统一为“3<span class="math inline">\(\sigma\)</span> 显著度 + 0.5–8 s 半高宽 + <span class="math inline">\(\pm4\)</span> s 搜索窗”，结果见表 11-15。</p>
+<p><strong>表 11-15 五种处理的杂质检出率（每格 30 次独立噪声实现）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>掺入量</th>
+<th>A 原始局部极大</th>
+<th>B 二阶导数</th>
+<th>C 拟合扣除·全窗</th>
+<th>D 拟合扣除·窄窗</th>
+<th>E 参考谱扣除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.020%</td>
+<td>0%</td>
+<td>100%</td>
+<td>3%</td>
+<td>77%</td>
+<td>73%</td>
+</tr>
+<tr>
+<td>0.050%</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>0.100%</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>0.500%</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>竖读 A 列：始终 0%。这不是算法差，而是“局部极大”这个判据在主峰拖尾的陡降段根本不成立——杂质只让下降变缓，不会让曲线回头。竖读 B 列：始终 100%。这同样不是好事，下一张表会说明原因。</p>
+<p><strong>示例 11-16</strong> 在完全没有杂质的空白谱上跑同一套流程，统计假阳性，并统计检出后 0.5% 档的积分误差，结果见表 11-16。</p>
+<p><strong>表 11-16 低档检出率、假阳性率与 0.5% 定量误差</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>0.020%</th>
+<th>0.050%</th>
+<th>假阳性</th>
+<th>定量误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 原始局部极大</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B 二阶导数</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C 拟合扣除·全窗</td>
+<td>3%</td>
+<td>100%</td>
+<td>0%</td>
+<td>−93.4%</td>
+</tr>
+<tr>
+<td>D 拟合扣除·窄窗</td>
+<td>77%</td>
+<td>100%</td>
+<td>13%</td>
+<td>−1.5%</td>
+</tr>
+<tr>
+<td>E 参考谱扣除</td>
+<td>73%</td>
+<td>100%</td>
+<td>0%</td>
+<td>−2.3%</td>
+</tr>
+</tbody>
+</table>
+<p>这张表要横着读。A 与 B 构成一对失败的两极：A 从不报警（假阳性 0、检出 0），B 永远报警（假阳性 100%），两者都不能用。C 能检出却定不准：全窗拟合把杂质当成主峰的一部分吸收了，0.5% 的面积只剩 6.6%，误差 −93.4%。D 把拟合窗收窄到杂质位置之前，定量误差降到 −1.5%，代价是窄窗里的点少、拟合不稳，假阳性升到 13%。E 参考谱扣除两头都好，但前提是必须有一条真正同基质的对照谱。</p>
+<p><strong>示例 11-17</strong> 改变主峰拖尾程度（<span class="math inline">\(\tau\)</span> 从 3 s 到 10 s，<span class="math inline">\(A_s\)</span> 从 1.71 到 4.13），在 0.02% 掺入量下重测检出率，结果见表 11-17。</p>
+<p><strong>表 11-17 主峰拖尾对 0.02% 杂质检出率的影响</strong></p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">\(\tau\)</span> / s</th>
+<th><span class="math inline">\(A_s\)</span></th>
+<th>A</th>
+<th>B</th>
+<th>C 全窗</th>
+<th>D 窄窗</th>
+<th>E 参考谱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1.71</td>
+<td>0%</td>
+<td>100%</td>
+<td>3%</td>
+<td>83%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2.76</td>
+<td>0%</td>
+<td>100%</td>
+<td>23%</td>
+<td>70%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4.13</td>
+<td>0%</td>
+<td>100%</td>
+<td>77%</td>
+<td>70%</td>
+<td>63%</td>
+</tr>
+</tbody>
+</table>
+<p>这张表藏着一个陷阱：C 的检出率随拖尾加重从 3% 涨到 77%，看上去“变好了”，实际是残差被拖尾结构整体抬高、假信号变多。判断方法好坏不能只看检出率上升，必须同时看假阳性与定量误差。D 与 E 则随拖尾略降（83%→70%、67%→63%），方向合理：拖尾越重，扣除越难做干净。</p>
+<figure>
+<img src="插图/第11章/图11-10%20单峰拖尾下%201%%20杂质的检出.png" alt="图11-10 单峰拖尾下 1% 杂质的检出" />
+<figcaption aria-hidden="true">图11-10 单峰拖尾下 1% 杂质的检出</figcaption>
+</figure>
+<p><strong>图 11-10</strong> 五个子图：1% 杂质落在主峰拖尾上的位置、扣除后的残差与真实差值、检出率随掺入量的曲线、三种拖尾程度的峰形、空白谱上的假阳性柱状图。看第二张子图，单 EMG 的残差在杂质位置两侧各留一个反向鼓包，这是模型失配的特征，也是 C 路线定量偏低的原因。</p>
+<p><strong>课堂练习 11-6</strong></p>
+<p>基础：把示例 11-16 的判据从 3<span class="math inline">\(\sigma\)</span> 改成 5<span class="math inline">\(\sigma\)</span>，重算表 11-16，讨论假阳性与 0.02% 检出率怎么变。 提高：给参考谱人为加 0.3% 的浓度偏差（模拟对照与样品浓度不同），重算 E 路线的定量误差，说明面积归一化为什么是必需的。 思考：为什么 3<span class="math inline">\(\sigma\)</span> 判据在 100 点搜索窗上的假阳性接近 100%？从“独立噪声采样数”的角度解释，并估计把搜索窗缩到 10 点后假阳性会降到多少。</p>
+<!-- LECTURE-FIG F137 起 -->
+<figure>
+<img src="插图/第11章/图11-11%20二维色谱图差异的可视化.jpg" alt="图11-11 二维色谱图差异的可视化" />
+<figcaption aria-hidden="true">图11-11 二维色谱图差异的可视化</figcaption>
+</figure>
+<p><strong>图 11-11 二维色谱图差异的可视化</strong></p>
+<p>图 11-11 为黑底彩色峰点配下方图例的二维色谱差异图：绿色代表下调的峰、红色代表上调的峰、白色代表两组共有的峰，图例逐行列出化合物名。该图可说明把色谱图当作图像、以颜色编码含量差异的技术路线。图例文字较小，颜色含义以图面图例为准，具体数值不用于本章结论。引自课程讲义《4 AI 在色谱学中的应用.pptx》第 11 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F137 止 -->
+<p><strong>本节小结</strong> 杂质检出的瓶颈在主峰扣除，不在峰检测算法。不扣主峰（局部极大）永不报警，粗暴扣（二阶导数）永远报警，两者都不可用；拟合扣除与参考谱扣除能把 0.05% 稳定检出，其中拟合窗是否覆盖杂质区段直接决定定量是否偏低 90%。假阳性列必须先于检出率列看。</p>
+</section>
+</section>
+<section id="质谱分析技术概述" class="level2">
+<h2>11.3 质谱分析技术概述</h2>
+<p>质谱给出的信息比色谱多一层：不仅有“什么时候出来”，还有“是什么质量、碎成什么样”。代价是谱的形态高度依赖电离方式，同一化合物换一种源就可能面目全非。本节先比较电离模式，再整理分子离子与碎片的规律，最后讨论谱库匹配靠什么打分。</p>
+<section id="不同电离模式质谱数据特点" class="level3">
+<h3>11.3.1 不同电离模式质谱数据特点</h3>
+<blockquote>
+<p>师：同一个化合物，ESI 正模式和负模式给出的 m/z 差多少？ 生：差两个氢，2.0146。 师：那信号强度差多少？</p>
+</blockquote>
+<p><strong>电喷雾电离</strong>（electrospray ionization，ESI）把溶液中的离子直接送入气相，适合极性、大分子；<strong>电子轰击电离</strong>（electron ionization，EI）先用电子把分子打碎再电离，碎片丰富、重现性好，适合挥发性的小分子；<strong>大气压化学电离</strong>（APCI）与<strong>基质辅助激光解吸电离</strong>（MALDI）分别覆盖中等极性与大分子/整菌分析。</p>
+<!-- LECTURE-FIG F036 起 -->
+<figure>
+<img src="插图/第11章/图11-12%20液相色谱—质谱联用仪器链路示意图.jpg" alt="图11-12 液相色谱—质谱联用仪器链路示意图" />
+<figcaption aria-hidden="true">图11-12 液相色谱—质谱联用仪器链路示意图</figcaption>
+</figure>
+<p><strong>图 11-12 液相色谱—质谱联用仪器链路示意图</strong></p>
+<p>图 11-12 为按液相色谱单元、色谱柱、接口与离子源、质量分析器、检测器与数据处理电脑顺序排列的联用仪器模块图。该图可说明色谱流出物经接口进入离子源、再由质谱完成质量分离的完整链路，电离源在链路中的位置正是本节比较四种电离模式的起点。讲义示意图，未给出仪器参数或实测数据。引自课程讲义《4 AI in mass spectrometry.pdf》第 40 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F036 止 -->
+<p><strong>示例 11-18</strong> 用 <code>ch11/11_3_ion.py</code> 算十个化合物的 <span class="math inline">\([M+H]^+\)</span>、<span class="math inline">\([M-H]^-\)</span> 与类别，结果见表 11-18（节选）。</p>
+<p><strong>表 11-18 同一组化合物在正负模式下的分子离子（节选）</strong></p>
+<table>
+<thead>
+<tr>
+<th>化合物</th>
+<th>类别</th>
+<th><span class="math inline">\(M\)</span></th>
+<th><span class="math inline">\([M+H]^+\)</span></th>
+<th><span class="math inline">\([M-H]^-\)</span></th>
+<th>ESI+</th>
+<th>ESI−</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>布洛芬</td>
+<td>酸</td>
+<td>206.1307</td>
+<td>207.1380</td>
+<td>205.1234</td>
+<td>5</td>
+<td>100</td>
+</tr>
+<tr>
+<td>赖氨酸</td>
+<td>碱</td>
+<td>146.1055</td>
+<td>147.1128</td>
+<td>145.0983</td>
+<td>100</td>
+<td>8</td>
+</tr>
+<tr>
+<td>对乙酰氨基酚</td>
+<td>中性</td>
+<td>151.0633</td>
+<td>152.0706</td>
+<td>150.0561</td>
+<td>45</td>
+<td>52</td>
+</tr>
+<tr>
+<td>葡萄糖</td>
+<td>中性</td>
+<td>180.0634</td>
+<td>181.0707</td>
+<td>179.0561</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>萘</td>
+<td>中性</td>
+<td>128.0626</td>
+<td>129.0699</td>
+<td>127.0553</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：同一行里 <span class="math inline">\([M+H]^+\)</span> 与 <span class="math inline">\([M-H]^-\)</span> 只差 2.0146（两个氢），但响应列的差距达 10–25 倍（布洛芬 5 对 100、赖氨酸 100 对 8）。横读最后两行：中性化合物在两个模式下都弱，萘只有 2 与 1，这是 ESI 的选择性来源，也是它漏检非极性组分的原因。表里的响应值是教学设定的相对量级，用来看趋势，不能当作响应因子引用。</p>
+<p><strong>示例 11-19</strong> 固定某碱性药物 <span class="math inline">\(M=234.1368\)</span>、流动相含 0.1% 甲酸，把 Na<span class="math inline">\(^+\)</span> 浓度从 0.02 调到 2 mmol/L，按 Hill 型竞争关系算加合物分布，结果见表 11-19。</p>
+<p><strong>表 11-19 Na<span class="math inline">\(^+\)</span> 浓度对加合物分布与定量偏差的影响</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Na<span class="math inline">\(^+\)</span> /（mmol/L）</th>
+<th><span class="math inline">\([M+H]^+\)</span></th>
+<th><span class="math inline">\([M+Na]^+\)</span></th>
+<th><span class="math inline">\([M+NH_4]^+\)</span></th>
+<th>只积 <span class="math inline">\([M+H]^+\)</span> 的低估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.02</td>
+<td>87.3%</td>
+<td>5.1%</td>
+<td>7.6%</td>
+<td>12.7%</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>69.8%</td>
+<td>24.1%</td>
+<td>6.1%</td>
+<td>30.2%</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>32.1%</td>
+<td>65.1%</td>
+<td>2.8%</td>
+<td>67.9%</td>
+</tr>
+<tr>
+<td>2.00</td>
+<td>9.6%</td>
+<td>89.6%</td>
+<td>0.8%</td>
+<td>90.4%</td>
+</tr>
+</tbody>
+</table>
+<p>竖读最后一行：钠离子到 2 mmol/L 时九成信号跑到 <span class="math inline">\([M+Na]^+\)</span> 上，只积分 <span class="math inline">\([M+H]^+\)</span> 会低估 90.4%。横读第二、三列：两者的此消彼长是竞争关系，不是叠加关系——总额并不守恒，因为不同加合物的电离效率不同。实践含义：玻璃器皿、缓冲盐、色谱柱残留都会抬高 Na<span class="math inline">\(^+\)</span>，用 <span class="math inline">\([M+H]^+\)</span> 单离子定量前必须先确认加合物分布稳定。</p>
+<p><strong>示例 11-20</strong> 整理四种电离源的谱图形态，见表 11-20。</p>
+<p><strong>表 11-20 四种电离源的谱图形态</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>电离源</th>
+<th>主要离子</th>
+<th>分子离子相对强度</th>
+<th>碎片峰数</th>
+<th>碎片化程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EI（70 eV，真空）</td>
+<td>分子离子自由基 <span class="math inline">\(M^{+\bullet}\)</span></td>
+<td>5%–20%</td>
+<td>20–60</td>
+<td>高</td>
+</tr>
+<tr>
+<td>ESI（大气压）</td>
+<td><span class="math inline">\([M+H]^+\)</span> / <span class="math inline">\([M-H]^-\)</span></td>
+<td>50%–90%</td>
+<td>1–5</td>
+<td>低</td>
+</tr>
+<tr>
+<td>APCI</td>
+<td><span class="math inline">\([M+H]^+\)</span></td>
+<td>30%–70%</td>
+<td>3–10</td>
+<td>中</td>
+</tr>
+<tr>
+<td>MALDI</td>
+<td><span class="math inline">\([M+H]^+\)</span> / <span class="math inline">\([M+Na]^+\)</span></td>
+<td>40%–80%</td>
+<td>2–8</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<p>表中的区间取质谱教材的通行量级，用来说明趋势。竖读“碎片峰数”一列：EI 的 20–60 个碎片是库检索的基础（谱图特征丰富、重现性好），ESI 的 1–5 个碎片则要靠串联质谱再打一级才能得到结构信息。</p>
+<figure>
+<img src="插图/第11章/图11-13%20正负离子模式响应与钠加合物.png" alt="图11-13 正负离子模式响应与钠加合物" />
+<figcaption aria-hidden="true">图11-13 正负离子模式响应与钠加合物</figcaption>
+</figure>
+<p><strong>图 11-13</strong> 三个子图：十个化合物在正负模式下的响应对比、Na<span class="math inline">\(^+\)</span> 浓度对三种加合物的影响、<span class="math inline">\(M=234.1368\)</span> 的三簇分子离子位置。看第三张子图，<span class="math inline">\([M+Na]^+\)</span> 与 <span class="math inline">\([M+H]^+\)</span> 相隔 21.98 Da，这个间距足以在低分辨仪器上被误认为一个独立组分。</p>
+<p><strong>课堂练习 11-7</strong></p>
+<p>基础：算咖啡因（C<span class="math inline">\(_8\)</span>H<span class="math inline">\(_{10}\)</span>N<span class="math inline">\(_4\)</span>O<span class="math inline">\(_2\)</span>）的 <span class="math inline">\([M+H]^+\)</span> 与 <span class="math inline">\([M+Na]^+\)</span>，并与示例 11-18 的口径核对。 提高：把甲酸换成 10 mmol/L 乙酸铵，重设加合竞争参数，重算表 11-19，讨论铵加合物占比为什么会上升。 思考：为什么用 ESI 做定量时，通常要求“同一个加合物、同一个电荷态”？如果样品里同时有两个电荷态，标曲还能用吗？</p>
+<p><strong>本节小结</strong> 电离模式的选择比参数调节影响大一个数量级：同一化合物换模式后 m/z 只差 2.0146，响应却差 10–25 倍。加合物分布随基质与盐浓度变化，直接决定单离子定量是否成立。EI 与 ESI 的信息结构不同——前者碎片丰富适合库检索，后者准分子离子干净但结构信息少。</p>
+</section>
+<section id="质谱分子离子峰碎片峰规律" class="level3">
+<h3>11.3.2 质谱分子离子峰、碎片峰规律</h3>
+<blockquote>
+<p>师：拿到一个 <span class="math inline">\(m/z\)</span> 234.1368 的峰，你怎么知道分子式？ 生：看同位素，再看精确质量。 师：容差放到 10 ppm，会有几个候选？</p>
+</blockquote>
+<p><strong>单同位素质量</strong>（monoisotopic mass）是按最丰同位素算出的质量，是质谱定分子式的基准。<strong>同位素包络</strong>（isotopic envelope）由各元素天然丰度卷积得到：<span class="math inline">\(^{13}\)</span>C 1.07%、<span class="math inline">\(^{34}\)</span>S 4.25%、<span class="math inline">\(^{37}\)</span>Cl 24.22%、<span class="math inline">\(^{81}\)</span>Br 49.31%。这些丰度是常数，因此包络的形状可以直接反推元素组成。</p>
+<p><strong>示例 11-21</strong> 用 <code>ch11/11_3_frag.py</code> 按天然丰度卷积算六个分子式的同位素包络，结果见表 11-21。</p>
+<p><strong>表 11-21 同位素包络的相对丰度（<span class="math inline">\(M\)</span> 记 1.000）</strong></p>
+<table>
+<thead>
+<tr>
+<th>分子式</th>
+<th><span class="math inline">\(M\)</span></th>
+<th><span class="math inline">\((M+1)/M\)</span></th>
+<th><span class="math inline">\((M+2)/M\)</span></th>
+<th><span class="math inline">\((M+3)/M\)</span></th>
+<th><span class="math inline">\((M+4)/M\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>萘 C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_8\)</span></td>
+<td>128.0626</td>
+<td>0.109</td>
+<td>0.005</td>
+<td>0.0002</td>
+<td>0.00000</td>
+</tr>
+<tr>
+<td>C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{15}\)</span>Cl</td>
+<td>170.0862</td>
+<td>0.110</td>
+<td>0.325</td>
+<td>0.0353</td>
+<td>0.00175</td>
+</tr>
+<tr>
+<td>C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{14}\)</span>Cl<span class="math inline">\(_2\)</span></td>
+<td>204.0473</td>
+<td>0.110</td>
+<td>0.645</td>
+<td>0.0704</td>
+<td>0.10586</td>
+</tr>
+<tr>
+<td>C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{15}\)</span>Br</td>
+<td>214.0357</td>
+<td>0.110</td>
+<td>0.978</td>
+<td>0.1071</td>
+<td>0.00531</td>
+</tr>
+<tr>
+<td>C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{14}\)</span>S</td>
+<td>166.0816</td>
+<td>0.118</td>
+<td>0.051</td>
+<td>0.0052</td>
+<td>0.00026</td>
+</tr>
+<tr>
+<td>C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{18}\)</span>Si</td>
+<td>166.1178</td>
+<td>0.161</td>
+<td>0.045</td>
+<td>0.0041</td>
+<td>0.00020</td>
+</tr>
+</tbody>
+</table>
+<p>竖读 <span class="math inline">\((M+1)/M\)</span> 一列：前四行都是 0.110，因为都是 10 个碳，<span class="math inline">\(^{13}\)</span>C 贡献 <span class="math inline">\(10\times1.07\%\approx0.107\)</span>；含硫与含硅两行升到 0.118 与 0.161，多出来的是 <span class="math inline">\(^{33}\)</span>S（0.75%）与 <span class="math inline">\(^{29}\)</span>Si（4.67%）。横读 <span class="math inline">\((M+2)/M\)</span> 一列：0.005（无卤素）、0.325（1 个 Cl）、0.645（2 个 Cl）、0.978（1 个 Br），四个值彼此分得很开，看一眼就能定卤素数目。再看 <span class="math inline">\((M+4)/M\)</span>：只有二氯代物是 0.106，其余都在 0.006 以下，这是“两个 <span class="math inline">\(^{37}\)</span>Cl 同时出现”的指纹。</p>
+<p><strong>示例 11-22</strong> 取咖啡因的 <span class="math inline">\([M+H]^+=195.0877\)</span>，在 C<span class="math inline">\(_{0-40}\)</span>H<span class="math inline">\(_{0-80}\)</span>N<span class="math inline">\(_{0-6}\)</span>O<span class="math inline">\(_{0-10}\)</span> 范围内枚举候选分子式，要求环加双键当量为非负整数，统计不同容差下的候选数，结果见表 11-22。</p>
+<p><strong>表 11-22 质量容差对候选分子式个数的影响</strong></p>
+<table>
+<thead>
+<tr>
+<th>容差 / ppm</th>
+<th>候选式数</th>
+<th>候选分子式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20.0</td>
+<td>2</td>
+<td>C<span class="math inline">\(_8\)</span>H<span class="math inline">\(_{10}\)</span>N<span class="math inline">\(_4\)</span>O<span class="math inline">\(_2\)</span>、C<span class="math inline">\(_7\)</span>H<span class="math inline">\(_{14}\)</span>O<span class="math inline">\(_6\)</span></td>
+</tr>
+<tr>
+<td>10.0</td>
+<td>2</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>1</td>
+<td>C<span class="math inline">\(_8\)</span>H<span class="math inline">\(_{10}\)</span>N<span class="math inline">\(_4\)</span>O<span class="math inline">\(_2\)</span></td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>1</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>1</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>竖读：容差从 20 ppm 收到 5 ppm，候选从 2 个减到 1 个，5 ppm 以下不再变化。横读第二列：真正起作用的门槛是 5 ppm 左右，这与“高分辨质谱通常报 5 ppm 以内”的实践习惯一致。要注意的是，这里只枚举了 C/H/N/O 四个元素，若把 Na、K 加合物与含硫情况一并算进来，候选数会成倍增加——所以实际操作必须先确认离子形式，再定分子式。</p>
+<p><strong>示例 11-23</strong> 取六肽 YGGFLR，按残基单同位素质量逐一切断生成 b/y 序列离子，结果见表 11-23（节选）。</p>
+<p><strong>表 11-23 肽段 YGGFLR 的 b/y 序列离子（理论 m/z）</strong></p>
+<table>
+<thead>
+<tr>
+<th>离子</th>
+<th>理论 m/z</th>
+<th>规则强度</th>
+<th>可判读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b1</td>
+<td>164.0706</td>
+<td>0.77</td>
+<td>是</td>
+</tr>
+<tr>
+<td>b2</td>
+<td>221.0921</td>
+<td>0.88</td>
+<td>弱</td>
+</tr>
+<tr>
+<td>b3</td>
+<td>278.1135</td>
+<td>1.00</td>
+<td>弱</td>
+</tr>
+<tr>
+<td>b4</td>
+<td>425.1819</td>
+<td>0.88</td>
+<td>是</td>
+</tr>
+<tr>
+<td>b5</td>
+<td>538.2660</td>
+<td>0.77</td>
+<td>是</td>
+</tr>
+<tr>
+<td>y1</td>
+<td>175.1190</td>
+<td>0.77</td>
+<td>是</td>
+</tr>
+<tr>
+<td>y2</td>
+<td>288.2030</td>
+<td>0.88</td>
+<td>是</td>
+</tr>
+<tr>
+<td>y3</td>
+<td>435.2714</td>
+<td>1.00</td>
+<td>是</td>
+</tr>
+<tr>
+<td>y4</td>
+<td>492.2929</td>
+<td>0.88</td>
+<td>是</td>
+</tr>
+<tr>
+<td>y5</td>
+<td>549.3144</td>
+<td>0.77</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>竖读相邻 b 离子的质量差：b2−b1 = 57.0215 Da，正是甘氨酸残基的质量；用同样的方法逐段读出差值，序列就能定出来。横读“规则强度”一列：中间残基的离子强、两端的弱，这是碎裂能量分配的普遍规律，也是 de novo 测序总要补模型的原因——强度信息本身携带序列位置信息，但规律不够硬。“可判读”一列是模拟强度过阈值的结果，用来说明“理论上有这个离子”与“实际能看见”是两件事。</p>
+<figure>
+<img src="插图/第11章/图11-14%20同位素包络、候选分子式与%20b／y%20碎片谱.png" alt="图11-14 同位素包络、候选分子式与 b／y 碎片谱" />
+<figcaption aria-hidden="true">图11-14 同位素包络、候选分子式与 b／y 碎片谱</figcaption>
+</figure>
+<p><strong>图 11-14</strong> 三个子图：三条同位素包络曲线、候选分子式数随容差的变化、YGGFLR 的 b/y 棒状谱。看第一张子图时注意 C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{15}\)</span>Br 的 <span class="math inline">\(M+2\)</span> 几乎与 <span class="math inline">\(M\)</span> 等高，这在低分辨仪器上极易被误判成两个不同组分。</p>
+<p><strong>课堂练习 11-8</strong></p>
+<p>基础：算 C<span class="math inline">\(_{10}\)</span>H<span class="math inline">\(_{14}\)</span>Cl<span class="math inline">\(_2\)</span> 的 <span class="math inline">\((M+2)/M\)</span> 理论值（提示：<span class="math inline">\(2\times0.2422\times0.7576\)</span> 与 <span class="math inline">\(0.2422^2\)</span> 两项相加），与表 11-21 的 0.645 核对。 提高：把示例 11-22 的容差降到 0.2 ppm，观察候选数是否仍为 1；若变为 0，说明什么？ 思考：为什么用同位素包络判卤素比用精确质量判分子式更稳？从“天然丰度是常数”与“质量容差依赖仪器校准”两个角度回答。</p>
+<!-- LECTURE-FIG F046 起 -->
+<figure>
+<img src="插图/第11章/图11-15%20数据依赖型自下而上蛋白质组学的采集示意.png" alt="图11-15 数据依赖型自下而上蛋白质组学的采集示意" />
+<figcaption aria-hidden="true">图11-15 数据依赖型自下而上蛋白质组学的采集示意</figcaption>
+</figure>
+<p><strong>图 11-15 数据依赖型自下而上蛋白质组学的采集示意</strong></p>
+<p>图 11-15 为把一级质谱棒图、母离子选取与二级碎裂标注串联起来的采集流程图：一级谱中选出 10–20 个母离子，经高能碰撞解离（HCD）碎裂产生 b/y 离子，或经电子转移解离（ETD）碎裂产生 c/z 离子，页内以一条肽段的碎裂示意收尾。该图可说明母离子与碎片谱产生的先后关系，以及两种碎裂方式给出的离子系列不同。讲义页内为英文标题，术语以本章中文表述为准。引自课程讲义《4 AI in mass spectrometry.pdf》第 43 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F046 止 -->
+<p><strong>本节小结</strong> 同位素包络是最稳的元素指纹：<span class="math inline">\((M+1)/M\)</span> 定碳数，<span class="math inline">\((M+2)/M\)</span> 定氯溴，<span class="math inline">\((M+4)/M\)</span> 确认双氯。精确质量反推分子式的分辨率高度依赖容差，5 ppm 是实践中的常见门槛；肽段的 b/y 相邻质量差直接给出残基序列，但强度规律不够硬，需要模型补。</p>
+</section>
+<section id="质谱数据库匹配检索原理" class="level3">
+<h3>11.3.3 质谱数据库匹配检索原理</h3>
+<blockquote>
+<p>师：库里有一万张谱，来一张查询谱，你怎么排第一？ 生：算相似度。 师：用哪个相似度？</p>
+</blockquote>
+<p><strong>谱库检索</strong>（library search）把查询谱与库中每条谱逐一打分，取分数最高者。整菌 MALDI 谱的鉴定就是这条路线的典型应用：研究者用谱图模式匹配加 bootstrapping 评估置信度，把这张谱属于哪一株菌变成带置信区间的判断[10]。谱图模式还能追踪细菌自身的状态变化：抗生素冲击下细菌形态改变，MALDI-TOF 谱把这种形态—表达的联动量化为谱图差异[11]。<strong>打分函数</strong>（scoring function）的选择比检索算法本身更影响结果，常见的四种是：未归一化点积、余弦、平方根加权余弦（谱库检索的通行做法，压低强峰、抬高中等峰）、峰匹配率（<span class="math inline">\(\pm2\)</span> Da 内成对出现的峰的 Jaccard 系数）。</p>
+<p><strong>示例 11-24</strong> 用 <code>ch11/11_3_library.py</code> 造 20 个化合物的模拟 EI 谱（每谱 30 个峰，落在 40–500 Da 的 1 Da 网格上），对每条查询施加四类扰动，比较四种打分的 top-1 正确率，结果见表 11-24。</p>
+<p><strong>表 11-24 四种打分函数在扰动下的 top-1 正确率</strong></p>
+<table>
+<thead>
+<tr>
+<th>查询条件</th>
+<th>点积</th>
+<th>余弦</th>
+<th>sqrt 余弦</th>
+<th>峰匹配率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>干净</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>强度 0.1–10 倍</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>峰缺失 50%</td>
+<td>99%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>污染 30%</td>
+<td>97%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>污染 60%</td>
+<td>76%</td>
+<td>95%</td>
+<td>92%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>低信噪比</td>
+<td>95%</td>
+<td>100%</td>
+<td>99%</td>
+<td>71%</td>
+</tr>
+</tbody>
+</table>
+<p>这张表要先横着看两个方向。前四行的 99%–100% 不能当成“方法好”的证据——库只有 20 条、每谱 30 个峰，区分度本来就够。真正拉开差距的是污染 60% 与低信噪比：余弦 95%、sqrt 余弦 92%、峰匹配率掉到 71%。峰匹配率崩得快，是因为噪声造出大量假峰，Jaccard 的分母被稀释。</p>
+<p>竖读“强度 0.1–10 倍”一行：四种打分全部 100%，因为整体缩放不改变排序（余弦严格不变、点积按比例缩放、峰集合完全不变）。这提示一个常被忽略的事实：<strong>归一化与否不影响排名，却决定分数能不能和一个固定阈值比</strong>。同一查询缩放 0.1 倍与 10 倍时，点积从 2614.6 变到 261459.5（整 100 倍），余弦始终 0.9747——所以拿点积配“0.7 以上算命中”是不可移植的做法。</p>
+<p>库覆盖不到的部分只能靠预测。图 Transformer 一类模型可以直接从小分子结构生成串联谱，作为实测库的补充[12]。</p>
+<figure>
+<img src="插图/第11章/图11-16%20谱库检索的打分与污染谱识别.png" alt="图11-16 谱库检索的打分与污染谱识别" />
+<figcaption aria-hidden="true">图11-16 谱库检索的打分与污染谱识别</figcaption>
+</figure>
+<p><strong>图 11-16</strong> 三个子图：污染 60% 后的查询谱与库谱对比、四种打分在六种条件下的柱状图、污染 60% 时正确与错误命中的 sqrt 余弦分布。看第三张子图，两组分布重叠严重（正确中位 0.813、错误中位 0.742），单靠一个阈值无法把错判排除，这正是需要 target-decoy 之类的统计框架的原因。</p>
+<p><strong>课堂练习 11-9</strong></p>
+<p>基础：把示例 11-24 的库从 20 条扩到 200 条，重算表 11-24，讨论正确率怎么变。 提高：实现“权重指数”版本的余弦（<span class="math inline">\(\sum a^{w}b^{w}\)</span>，<span class="math inline">\(w\)</span> 取 0.5/1/2），比较三个权重下的抗噪能力。 思考：既然 sqrt 加权余弦在本例中没有优于普通余弦，为什么商品谱库仍普遍采用它？给出至少两条可能的原因。</p>
+<!-- LECTURE-FIG F067A 起 -->
+<figure>
+<img src="插图/第11章/图11-17%20谱图相似度打分的余弦度量示意.png" alt="图11-17 谱图相似度打分的余弦度量示意" />
+<figcaption aria-hidden="true">图11-17 谱图相似度打分的余弦度量示意</figcaption>
+</figure>
+<p><strong>图 11-17 谱图相似度打分的余弦度量示意</strong></p>
+<p>图 11-17 分三步演示余弦相似度的计算：先把原始谱图整理成峰列表（A），再把查询谱与库谱对叠（B），最后把两张谱的峰强度看成两个向量、按夹角给出相似度（C）。该图可帮助理解「打分函数把两张谱变成一个数」的过程，与本节开头四种打分中的余弦一项对应。图内公式与峰形为讲义示意，具体计算以本章脚本为准。引自课程讲义《4 AI in mass spectrometry.pdf》第 17 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F067A 止 -->
+<p>谱图模式匹配路线的三篇工作都公开了 R 脚本：单株菌 bootstrapping 鉴定的代码在 BacteriaMS 仓库[10]，混合菌直接鉴定在 BacteriaMS-mixture 仓库[13]，抗生素冲击下表达变化的分析在 BacteriaMS-difference 仓库[11]，三者的许可均为 BSD。示例峰表随仓库发布；完整参考谱库来自商用 Biotyper 体系，公开渠道下载后仍需厂商软件转成峰表，复现时要注意这一步。</p>
+<p><strong>本节小结</strong> 谱库检索的四种打分在小库、干净谱上差别很小，差别只在污染与低信噪比下才显现。归一化不改变排名，但决定分数阈值能否复用。峰匹配率依赖峰集合的纯净度，噪声下崩塌最快。任何单一阈值都无法把正确与错误命中分开，必须配合统计框架。</p>
+</section>
+</section>
+<section id="质谱数据特点与预处理" class="level2">
+<h2>11.4 质谱数据特点与预处理</h2>
+<p>色谱回答“什么时候出来”，质谱回答“出来的是什么”。要把两者合起来用，先得把质谱的原始轮廓数据整理成一张能横向比较的峰表。这一节按清洗链路的顺序走：先扣基线、估噪声、读同位素；再把峰检出来、跨样本装进同一列；最后处理大批量数据里最难对付的一项——批次效应。</p>
+<section id="质谱基线噪声同位素处理" class="level3">
+<h3>11.4.1 质谱基线、噪声、同位素处理</h3>
+<blockquote>
+<p>师：一段质谱里，哪一部分能算“物质”？ 生：峰。 师：峰以外的成分有三类——基线、噪声、同位素包络，三者的处理顺序不能颠倒，先看为什么。</p>
+</blockquote>
+<p><strong>基线</strong>（baseline）是检测器在没有离子到达时的响应，来源包括电子学零点漂移、进样系统残留与离子源污染。它有两个特征：一是缓慢漂移，二是在切换操作条件（例如改变扫描窗口、切换极性、梯度回流）时出现台阶式跳变。<strong>随机噪声</strong>（random noise）叠加在基线之上，幅度用无峰区段的标准差 <span class="math inline">\(\sigma\)</span> 描述，它是“一个凸起够不够格算峰”的唯一基准。<strong>同位素包络</strong>（isotope envelope）则属于信号：同一元素的重、轻同位素按天然丰度随机组合，使一个化合物在质谱上呈现 M、M+1、M+2 一组峰，各组分的相对高度由分子式唯一决定。</p>
+<p>处理顺序之所以重要，在于噪声估计依赖基线已经被扣掉。若直接在原始谱上取无峰区段的标准差，漂移与台阶会被计入，<span class="math inline">\(\sigma\)</span> 被抬高一个数量级；阈值随之抬高，真正的弱峰全部落在阈值之下。示例 11-25 的第一行就是这个后果：白噪声只有 4，实测的“无峰段标准差”却是 45.85，高出一个数量级。</p>
+<p>基线估计有三大类做法。全局多项式拟合把整条谱当一个光滑函数拟合，计算最省，代价是遇到台阶时严重失真——多项式在间断点附近必然过冲。<strong>SNIP</strong>（statistics-sensitive non-linear iterative peak-clipping）从大窗口向小窗口迭代，每轮把每个点替换成“自身与左右邻域最小值”中的较小者；峰是凸的，削不掉，基线随时间缓变的凹处会被逐轮压低，因此对台阶这类非光滑结构更稳健。形态学方法（滚动球、开运算）思路相近，用结构元素沿谱线滑动取下包络线。工程上 SNIP 用得最多，参数只有一个迭代次数，取 40–100 之间即可。</p>
+<p><strong>示例 11-25</strong> 用 <code>ch11/11_4_denoise.py</code> 合成一条 m/z 400–800、步长 0.01 Da 的轮廓谱，包含 12 个化合物、每个 3 个同位素峰，基线由正弦漂移、m/z 610 处的 +90 强度台阶和 <span class="math inline">\(\sigma=4\)</span> 的白噪声叠加而成，最高峰真高 264.4。四种处理的结果见表 11-25。</p>
+<p><strong>表 11-25 四种处理的基线残余、峰高与检出</strong></p>
+<table>
+<thead>
+<tr>
+<th>处理</th>
+<th>基线残余</th>
+<th>最高峰高</th>
+<th>峰高偏差</th>
+<th>S/N</th>
+<th>检出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始</td>
+<td>45.85</td>
+<td>449.8</td>
+<td>+70.1%</td>
+<td>10</td>
+<td>9/12</td>
+</tr>
+<tr>
+<td>5 阶多项式</td>
+<td>15.03</td>
+<td>309.1</td>
+<td>+16.9%</td>
+<td>21</td>
+<td>9/12</td>
+</tr>
+<tr>
+<td>SNIP</td>
+<td>6.94</td>
+<td>287.6</td>
+<td>+8.8%</td>
+<td>41</td>
+<td>12/12</td>
+</tr>
+<tr>
+<td>SNIP+SG</td>
+<td>5.95</td>
+<td>278.0</td>
+<td>+5.1%</td>
+<td>47</td>
+<td>12/12</td>
+</tr>
+</tbody>
+</table>
+<p>先竖着看“基线残余”一列：45.85 → 15.03 → 6.94 → 5.95，每一步都往下走，但收益递减。多项式一次性去掉 67%，SNIP 再去掉 54%，到 Savitzky–Golay 平滑时只剩 14%。这说明白噪声的底（<span class="math inline">\(\sigma=4\)</span>）已经快到了，继续压只能靠平滑，而平滑会付出峰形展宽的代价。同一列往下对应“峰高偏差”从 +70.1% 收到 +5.1%：不扣基线时读到的最高峰是基线与真峰的叠加，把 264.4 抬成了 449.8，任何基于峰高的定量都错得离谱。</p>
+<p>再横着看“检出”一列，有一处值得停一下。多项式把基线残余从 45.85 压到 15.03，检出数却仍是 9/12。原因是 5<span class="math inline">\(\sigma\)</span> 阈值随 <span class="math inline">\(\sigma\)</span> 一起降，从 229 降到 75，可三个最弱峰的真高只有 30 上下，仍在阈值之下。真正让检出补齐的是 SNIP：阈值降到 35，弱峰才越过线。这提示一个容易被忽略的判据关系——<strong>阈值是 <span class="math inline">\(\sigma\)</span> 的倍数，改善 <span class="math inline">\(\sigma\)</span> 的效果取决于弱峰的绝对高度，两者必须一起看</strong>。</p>
+<p>台阶处的差别更说明问题。在 598–622 这段区间，5 阶多项式的基线误差均值只有 +1.8，标准差却高达 39.6；SNIP 的误差均值是 −19.2，标准差 18.6。前者无偏但方差大，后者稳定但系统偏低——SNIP 的迭代削峰会把宽峰的肩部一并削掉，因此在宽峰附近读出的基线偏低，扣完之后峰高反而偏正。这就是 SNIP 虽然把标准差压到一半、峰高仍偏高 8.8% 的原因。</p>
+<figure>
+<img src="插图/第11章/图11-18%20多项式与%20SNIP%20基线估计的对照.png" alt="图11-18 多项式与 SNIP 基线估计的对照" />
+<figcaption aria-hidden="true">图11-18 多项式与 SNIP 基线估计的对照</figcaption>
+</figure>
+<p><strong>图 11-18</strong> 两个子图。(a) 把原始谱、真实基线、5 阶多项式与 SNIP 估计画在一起。多项式是一条光滑曲线，在 m/z 610 的台阶处根本跟不上：台阶之前它整体压在真基线之上，台阶之后又落到真基线之下，两侧误差符号相反。SNIP 能跳上台阶，但有明显滞后，随后整段略低于真基线。(b) 是两种扣除结果，虚线标出台阶位置。多项式那一侧在台阶左侧留下一片约 −15 的负残差，台阶右侧抬起一大片正残差，把紧随台阶的第一个峰抬到 300 以上（该峰真高约 200），并向右缓慢衰减；SNIP 那一侧基线基本压在 0 附近，只有台阶右侧一小段约 +40 的正残差。一个把台阶抹平，一个把台阶打弯，两种失真方向不同，都说明单靠一种扣法不够。</p>
+<p>同位素包络的用法在这条谱上可以顺手演示。取一条两侧 1.5 Da 内没有邻居的峰簇（m/z 615.70），读它的 M+1 与 M 之比得到 0.32；按碳的 <span class="math inline">\(^{13}\mathrm{C}\)</span> 天然丰度约 1.07% 粗估，碳数约为 <span class="math inline">\(0.32/0.0107\approx 30\)</span>。本谱设定的真实份额是 0.28，对应约 26 个碳。读出来偏高，说明相邻簇仍有干扰。这个偏差本身是有用的信息：<strong>M+1/M 的读数只要偏高，就提示有共流出或同量异位素叠加</strong>，比单纯相信一个整数可靠。</p>
+<p>把前体这一层的同位素与电荷信息系统地用起来，可以在不做二级谱的情况下完成蛋白鉴定：MonoMS1 用前体 MS1 特征加逻辑回归打分，把有没有这个蛋白变成可算的概率[14]。</p>
+<p><strong>课堂练习 11-10</strong></p>
+<p>基础：把 <code>11_4_denoise.py</code> 里的白噪声从 <span class="math inline">\(\sigma=4\)</span> 改到 12，重跑表 11-25，说明哪一行的检出最先崩。 提高：把 SNIP 的迭代次数从 80 分别改为 20、40、160，画出基线残余与峰高偏差随迭代次数的变化。 思考：既然 SNIP 在宽峰附近系统性偏低，有没有办法用“峰区与非峰区分别处理”的思路修正？这样做会引入什么新风险？</p>
+<p><strong>本节小结</strong> 基线的漂移与台阶必须分开对付，全局多项式在间断点必然过冲，SNIP 更稳健但有系统偏低。噪声估计必须在扣完基线之后做，否则 <span class="math inline">\(\sigma\)</span> 被抬高一个数量级。基线残余降低不自动等于检出提高，阈值是 <span class="math inline">\(\sigma\)</span> 的倍数，要连同弱峰绝对高度一起判断。同位素包络是有用信号，M+1/M 的读数偏高本身就是共流出的证据。</p>
+</section>
+<section id="质谱峰自动检测与对齐算法" class="level3">
+<h3>11.4.2 质谱峰自动检测与对齐算法</h3>
+<blockquote>
+<p>师：每个样本单独找峰，各自都找得很准，为什么合成一张表就乱了？ 生：因为同一种物质在不同样本里出来的时间不完全一样。 师：差多少算“不完全一样”？这个量决定了后处理有没有救。</p>
+</blockquote>
+<p><strong>峰检测</strong>（peak picking）从轮廓谱里定位局部极大并给出峰位、峰高、峰面积，输出通常称为质心化（centroiding）结果。<strong>峰对齐</strong>（peak alignment，也称 warping）把不同样本中代表同一物质的峰装进同一列，最终形成“样本 × 特征”的矩阵，即<strong>特征表</strong>（feature table）。<strong>缺失值</strong>（missing value）在特征表里通常不是真的没测到，而是峰位漂到了搜索窗之外，被当成缺失。</p>
+<p>非靶向 GC-MS 数据的全自动解析正是围绕峰检测与对齐这两步构建的：检测给出候选，对齐与解卷积把候选整理成跨样本可比的特征[15]。</p>
+<p>对齐的难度由一个比值决定：保留时间漂移的幅度与相邻特征间隔之比。漂移远小于间隔时，一个固定的容差窗口就够；漂移接近间隔的一半时，最近邻配对开始把相邻峰错认；漂移超过间隔时，任何基于峰位的后处理都无法恢复，因为信息在采集阶段就已经丢失。</p>
+<p><strong>示例 11-26</strong> 用 <code>ch11/11_4_align.py</code> 造 20 个样本 × 25 个特征峰，间隔 0.40–0.49 min（平均 0.45 min），每个样本叠加整体漂移（<span class="math inline">\(\sigma=0.22\)</span> min）、随保留时间弯曲的项（<span class="math inline">\(\sigma=0.22\)</span> min，两端为零、中间最大）与逐峰抖动（<span class="math inline">\(\sigma=0.01\)</span> min），另有 10% 单元随机缺失，实际单元 452 个。四种做法的结果见表 11-26。</p>
+<p><strong>表 11-26 四种对齐做法的装列正确率</strong></p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>留下单元</th>
+<th>装对比例</th>
+<th>装错单元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不对齐</td>
+<td>452/452</td>
+<td>60%</td>
+<td>183</td>
+</tr>
+<tr>
+<td>容差 0.15 min</td>
+<td>279/452</td>
+<td>42%</td>
+<td>91</td>
+</tr>
+<tr>
+<td>整体平移</td>
+<td>452/452</td>
+<td>64%</td>
+<td>162</td>
+</tr>
+<tr>
+<td>分段线性 warping</td>
+<td>452/452</td>
+<td>67%</td>
+<td>149</td>
+</tr>
+</tbody>
+</table>
+<p>这张表的读法要小心分母。装对比例的分母是实际单元数 452，而不是“留下的单元数”，所以丢弃单元同样会拉低比例。容差 0.15 min 这一行最能说明问题：它把 173 个单元直接丢掉，剩下的 279 个里还有 91 个装错，装对比例从 60% 掉到 42%——<strong>收紧容差减少了错配的绝对数，却提高了错配的相对比例</strong>，因为被丢掉的多是最容易配对的边缘单元之外的那部分。这类“看起来更严格、指标更差”的现象，在多参数清洗流程里非常常见。</p>
+<p>竖着看另外三行：不对齐 60%、整体平移 64%、分段线性 warping 67%。三种做法都在同一量级，说明漂移幅度已经吃掉了大部分可恢复空间。整体平移只扣一个常数，对整体漂移（<span class="math inline">\(\sigma=0.22\)</span>）有效，对两端为零、中间最大的弯曲项无效；三个锚点的分段线性 warping 能吸收一部分弯曲，但锚点之间仍是直线，弯曲是正弦形，残差依然存在。</p>
+<p>容差该设多大，表 11-27 给出了另一半答案。</p>
+<p><strong>表 11-27 匹配容差与“两峰并入一列”的次数</strong></p>
+<table>
+<thead>
+<tr>
+<th>容差/min</th>
+<th>并入次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.02</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.40</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>容差从 0.02 一路放宽到 0.20，并入次数始终为 0；到 0.40 突然出现 11 次。原因很直接：相邻特征的平均间隔是 0.45 min，一半是 0.225 min。容差一旦超过半间隔，同一个实测峰就会同时落进左右两个特征列的搜索窗，被两边各收一次，于是两列共享了同一批峰。<strong>容差的上界由特征间隔的一半决定</strong>，这是一个可以事先算出来的数，不必靠试。色谱-质谱软件里常见的 <code>bw</code>、<code>ppm</code>、<code>mzwid</code> 一类参数，作用与此相同，设定时都受同一约束。</p>
+<figure>
+<img src="插图/第11章/图11-19%20三种对齐方式的峰位分布.png" alt="图11-19 三种对齐方式的峰位分布" />
+<figcaption aria-hidden="true">图11-19 三种对齐方式的峰位分布</figcaption>
+</figure>
+<p><strong>图 11-19</strong> 三个子图并排，分别是“不对齐”“整体平移”“分段线性 warping”的峰位分布，每个子图画了前 8 个样本（纵轴为样本序号），蓝色竖线是实测峰位，红色小点是该峰的真实归属。三张图肉眼差别很小，这正是本节要说明的事：漂移 0.22 min 已接近间隔 0.45 min 的一半，几种后处理都只能收回一小部分错配。细看仍有差别——不对齐那张同一列竖线在不同样本间左右错开最宽；整体平移把每个样本内部的偏移压窄了，却压不掉样本之间的弯曲；warping 那张在两端最整齐、中段仍有小幅摆动。这个观感与装对率 60%、64%、67% 的排序一致。</p>
+<p>结论落在一句反直觉的话上：这组数据里四种做法都停在 60%–67%，后处理不是瓶颈。漂移 0.22 min 已接近间隔 0.45 min 的一半，贪心最近邻配对的错配是结构性的，调容差只能改变错配与丢弃的比例，不能提高装对率。真正的办法在采集端：控制梯度重现性、用内标做保留时间锁定、把同一批样本放在相邻的进样序列里。软件端的算法再精巧，也补不回采集时丢掉的时间一致性。</p>
+<p><strong>课堂练习 11-11</strong></p>
+<p>基础：把缺失率从 10% 改到 30%，重算表 11-26，说明装对比例的分母变化如何影响结论。 提高：把整体平移改为“中位数 + 线性回归”两段式（先扣中位偏差，再对保留时间做一次线性拟合），看装对比例能到多少。 思考：容差 0.40 时出现 11 次并入。若特征间隔本身不均匀（例如代谢物在 1–3 min 密集、8–12 min 稀疏），单一的容差值会带来什么问题？实际软件怎么处理？</p>
+<!-- LECTURE-FIG F010 起 -->
+<figure>
+<img src="插图/第11章/图11-20%20峰识别中的阈值判定与局部放大.jpg" alt="图11-20 峰识别中的阈值判定与局部放大" />
+<figcaption aria-hidden="true">图11-20 峰识别中的阈值判定与局部放大</figcaption>
+</figure>
+<p><strong>图 11-20 峰识别中的阈值判定与局部放大</strong></p>
+<p>图 11-20 为色谱峰信噪比的几何测量示意：信号高度 <span class="math inline">\(H\)</span> 从峰顶量到外推基线，噪声幅度 <span class="math inline">\(h\)</span> 取噪声带的峰谷差，按 <span class="math inline">\(S/N=2H/h\)</span> 折算。该图可说明峰检测阈值判定的几何依据。图内尺寸数值为讲义示例，参数以本章脚本为准。引自课程讲义《4 AI in mass spectrometry.pdf》第 12 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F010 止 -->
+<p><strong>本节小结</strong> 对齐的可行区间由“漂移幅度与特征间隔之比”决定，漂移达到间隔一半时，最近邻配对开始结构性错配。收紧容差会丢单元，装对比例的分母是全部实际单元，因此指标可能反而更差。容差上限受半间隔约束，超过即出现两峰并入一列。后处理只能收拾采集阶段的轻微不一致，无法弥补时间重现性的缺失。</p>
+</section>
+<section id="大批量质谱数据批量清洗流程" class="level3">
+<h3>11.4.3 大批量质谱数据批量清洗流程</h3>
+<blockquote>
+<p>师：一百个样本分三天测完，第四天做统计，为什么标志物比预期的多得多？ 生：因为三天不是同一天。 师：对，这就是批次效应，它是组学数据里假阳性的第一大来源。</p>
+</blockquote>
+<p><strong>批次效应</strong>（batch effect）指与生物学因素无关、但按检测批次系统性变化的测量偏差，来源包括试剂批号、仪器状态、柱效衰减、操作者与日期。<strong>归一化</strong>（normalization）在样本层面做，消除样本间整体缩放；<strong>批内中心化</strong>（batch centering）在“特征 × 批次”层面做，消除逐特征的批偏移。<strong>多重检验校正</strong>用 Benjamini–Hochberg（BH）方法控制错误发现率，是把成千上万个 <span class="math inline">\(t\)</span> 检验变成可用结论的必要步骤。近年也有工作反过来检验 <span class="math inline">\(t\)</span> 检验在这类数据上的效力：把 18 种无监督异常检测算法与 Welch 检验、limma 放在同一批蛋白组数据上比较，MCD 一类方法在召回、精确与准确三项上都更好[16]。</p>
+<p>两类做法的分工可以用一个式子看清。若把第 <span class="math inline">\(b\)</span> 批第 <span class="math inline">\(j\)</span> 个特征的观测写成 <span class="math inline">\(\log x_{ij}= \mu_j + \beta_{bj} + \varepsilon_{ij}\)</span>，样本层面归一化只能消掉与 <span class="math inline">\(j\)</span> 无关的公共因子（相当于对每个样本乘一个常数），逐特征的 <span class="math inline">\(\beta_{bj}\)</span> 原封不动；批内中心化直接对 <span class="math inline">\(\beta_{bj}\)</span> 减去批内均值，才能把它压掉。这就是为什么表 11-28 里前两种做法的真阳性虽然补齐了，假阳性仍有几十个。</p>
+<p><strong>示例 11-27</strong> 用 <code>ch11/11_4_batch.py</code> 造 60 个样本 × 400 个特征、3 个批次，其中 20 个是真标志物（上调 1.8 倍），缺失率 29.6%，三个批次的整体强度倍数分别为 ×1.00、×1.45、×0.70，并叠加逐特征的批效应。关键在于组别与批次<strong>不完全正交</strong>：三批的病例对照比分别为 16∶4、4∶16、10∶10。四种处理的结果见表 11-28。</p>
+<p><strong>表 11-28 四种清洗方式的真阳性、假阳性与 AUC</strong></p>
+<table>
+<thead>
+<tr>
+<th>处理</th>
+<th>真阳性</th>
+<th>假阳性</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不处理</td>
+<td>16/20</td>
+<td>99/380</td>
+<td>0.903</td>
+</tr>
+<tr>
+<td>中位数归一化</td>
+<td>20/20</td>
+<td>48/380</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>log2 + 分位数归一化</td>
+<td>20/20</td>
+<td>50/380</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td>批内中心化</td>
+<td>20/20</td>
+<td>0/380</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<p>先看“不处理”这一行：380 个本来没有差异的特征里有 99 个被报成显著，占 26%，而 20 个真标志物只检出 16 个。一个名义上 <span class="math inline">\(q&lt;0.05\)</span> 的流程报出四分之一的假阳性，原因不是检验本身错了，而是检验的前提——样本独立同分布——被批次破坏了。</p>
+<p>竖读“假阳性”一列能看到三层：99 → 48 → 50 → 0。中位数归一化把假阳性砍掉一半，说明批次的整体强度差异确实是假阳性的主要来源之一；分位数归一化几乎和中位数归一化打平（50 对 48），说明在整体缩放这一层，两种做法的效果没有实质差别；真正把假阳性清零的是批内中心化。</p>
+<p>再看批次的整体强度：三个批次的特征中位数分别是 45308、74445、34553，第二批比第一批高 64%，第三批低 24%。样本层面归一化正是冲着这个差异去的——每个样本乘一个常数，把中位数拉平。所以它只能消掉这一层。</p>
+<p>逐特征的偏移才是剩下的部分。取三个特征看它们在三个批次里的中位数：特征 1 是 163050、108991、75789，特征 2 是 9670、9620、4372，特征 3 是 2459、2807、1007。特征 2 在第一批与第二批几乎一样，第三批却只有一半；特征 3 在第二批反而略高。<strong>批效应不必对所有特征同向、同幅</strong>，这正是“乘一个常数”无法修正的原因。</p>
+<figure>
+<img src="插图/第11章/图11-21%20批次效应的主成分表现与批内中心化.png" alt="图11-21 批次效应的主成分表现与批内中心化" />
+<figcaption aria-hidden="true">图11-21 批次效应的主成分表现与批内中心化</figcaption>
+</figure>
+<p><strong>图 11-21</strong> 三个子图。(a) 未处理数据的前两个主成分，三个批次分成三团，批次在 PC1 与 PC2 上都分得开——在这种状态下，任何分类器学到的首先是批次。(b) 批内中心化之后，三团混在一起，同一批内的样本按其真实组别散布，PC1 的跨度从十几缩到 0.6 以内。(c) 是 400 个特征的 Welch <span class="math inline">\(t\)</span> 统计量分布，灰色是不处理、蓝色是批内中心化：灰色的分布明显更宽，两侧都拖出长尾（右侧一直到 +7 附近），这些尾部就是那 99 个假阳性；蓝色收窄了一半以上，但中心并未严格落在 0 上，而是略偏正——20 个真标志物本来就在上调，这部分差异不该被消掉。</p>
+<p>还有一处值得单独提：三种处理下 AUC 都在 0.9 以上，中位数归一化与批内中心化甚至是 1.000。AUC 衡量的是“按 <span class="math inline">\(|t|\)</span> 排序能不能把标志物排前面”，它对假阳性的多寡不敏感——99 个假阳性只要排在 20 个真标志物之后，AUC 就不受影响。所以<strong>用 AUC 评估清洗流程是选错了指标</strong>，该看的是固定 <span class="math inline">\(q\)</span> 阈值下的真阳性与假阳性计数。</p>
+<p>这里有一个前提必须说清：批内中心化之所以能把假阳性压到 0，是因为每一批里都还有对照样本，批内的组间比较仍然可做。若某一批全部是病例、另一批全部是对照，组别与批次完全共线，那么任何算法都无法把它们分开——此时唯一的办法是重新采样。设计阶段的混杂程度决定了校正方法的上限，这一点在 11.5.3 还会以另一种形式出现。</p>
+<p><strong>课堂练习 11-12</strong></p>
+<p>基础：把标志物的上调倍数从 1.8 改到 1.2，重算表 11-28，说明哪种处理最先失效。 提高：把批内中心化改为“加性 + 乘性”模型（每批先扣均值再加回总均值，然后按批内标准差缩放），比较假阳性数。 思考：若一批样本全部来自同一组别，从统计上能否通过建模“外推”出批效应？给出你的理由，并说明这种外推在什么条件下会被接受。</p>
+<p><strong>本节小结</strong> 批次效应是组学假阳性的首要来源，混杂设计决定了校正上限。样本层面归一化只消除整体缩放，逐特征的批偏移必须按“特征 × 批次”处理。AUC 对假阳性不敏感，不适合作为清洗流程的评价指标，应看固定 <span class="math inline">\(q\)</span> 阈值下的真阳性与假阳性。任何校正都以“批内仍有组间可比样本”为前提，设计阶段的失误无法用算法弥补。</p>
+</section>
+</section>
+<section id="深度学习在蛋白质组学-代谢组学中的应用" class="level2">
+<h2>11.5 深度学习在蛋白质组学 / 代谢组学中的应用</h2>
+<p>质谱数据经过 11.4 的清洗，得到的是一张能横向比较的峰表。组学要回答的问题在峰表之上：这条二级谱对应哪条肽段、这个未知峰是什么结构、哪些特征能把两组样本分开。这三个问题的共同点是“候选空间巨大而证据稀疏”，也正是机器学习最容易给出漂亮但站不住脚的答案的地方。本节按这三个问题依次展开，每一节都保留一个负结果。</p>
+<section id="蛋白质谱碎片峰-ai-解析" class="level3">
+<h3>11.5.1 蛋白质谱碎片峰 AI 解析</h3>
+<blockquote>
+<p>师：一条二级谱有几十个峰，候选肽段有上百万条，凭什么说这条谱来自那一条？ 生：看峰能不能对上理论碎片。 师：那“对上多少算对上”？这个判断本身就是打分函数的全部内容。</p>
+</blockquote>
+<p>实测谱库的覆盖总是有限的，用模型生成谱库因此成为一条独立路线：DeepDIA 用深度学习为数据独立采集生成 in silico 谱库，把没有实测谱的肽段也纳入检索范围[17]；DeepGP 把同一思路推广到糖肽，用预测的糖肽串联谱支撑糖蛋白组学[18]；DeepGPO 进一步把预测扩展到 O-糖肽，在缺少位点决定离子的情形下也能支持 O-糖基化位点定位[19]。宏蛋白组方面，数据独立采集的定量深度已明显优于数据依赖采集[20]，定量宏蛋白组也已用于刻画白酒发酵剂中微生物群落的组成与代谢特征[21]。</p>
+<p><strong>从头测序</strong>（de novo sequencing）指不依赖数据库、直接从谱图读序列；实践中更常见的是<strong>数据库检索</strong>（database search）：把每条候选肽段理论上会产生的碎片离子算出来，与观测谱比对打分，取最高分。肽段在主链酰胺键处断裂，含 N 端的碎片称 <strong>b 离子</strong>，含 C 端的称 <strong>y 离子</strong>，两者合起来覆盖序列的全部断裂位点，相邻 b 离子之间的质量差就是一个残基的质量。</p>
+<p>候选打分之后必须回答“这个分数可信吗”。<strong>诱饵</strong>（decoy）策略把库中每条真序列用固定规则改写成一条不存在的序列（例如随机打乱、单点替换），与真序列一起打分；若一条查询在诱饵上的最高分与在真序列上的最高分相当，这条命中就应视为可疑。由此得到<strong>错误发现率</strong>（false discovery rate，FDR）的估计：在被接受的命中里，诱饵所占的比例就是 FDR 的直接估计。数据独立采集的谱图在色谱上共洗脱，靶-诱饵策略要按提取得到的峰组做竞争评分，GproDIA 为数据独立采集糖蛋白组学实现了这类统计控制[22]。</p>
+<p><strong>示例 11-28</strong> 用 <code>ch11/11_5_spectra.py</code> 取 6 条六肽，前 3 条作训练、后 3 条作测试。每条肽段按 b/y 序列离子算出理论谱，再施加四类扰动模拟实测谱：丢失 70% 的峰、强度加 0.5 的相对噪声、混入 30 个杂峰。对每个“观测谱-候选序列”对，提取四个特征——峰匹配率、强度加权匹配率、最长连续匹配段长度、匹配峰强度相关系数，用逻辑回归训练一个判真模型。</p>
+<p>模型在 2700 条样本（正例 900）上学到的权重是：匹配率 +5.84、强度加权匹配率 +6.14、连续段 +1.05、强度相关 +0.20，训练集准确率 0.976。权重本身说明了信息分布——<strong>峰“在不在”与“高不高”贡献最大，峰高的相对走势几乎不提供额外信息</strong>，因为噪声与杂峰已经把强度比例打乱。</p>
+<p>真正决定成败的是候选库有多大。表 11-29 把候选数从 5 增到 500（每条谱除 1 条真序列外，其余都是单点替换的诱饵）。</p>
+<p><strong>表 11-29 候选库规模对 top-1 正确率的影响（全叠加扰动）</strong></p>
+<table>
+<thead>
+<tr>
+<th>候选数</th>
+<th>峰匹配数</th>
+<th>强度加权</th>
+<th>模型打分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>98%</td>
+<td>98%</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>93%</td>
+<td>92%</td>
+<td>93%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>90%</td>
+<td>88%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>500</td>
+<td>85%</td>
+<td>83%</td>
+<td>85%</td>
+</tr>
+</tbody>
+</table>
+<p>竖着看“模型打分”一列：98% → 93% → 90% → 85%，每扩大一档库容就掉几个百分点。这个下降与打分函数的好坏无关，纯粹是抽样效应：库里有 500 条诱饵时，总有一条诱饵的峰恰好与观测谱碰得比较齐，撞上来的概率随条数增长。这就是检索软件报告 <strong>E 值</strong>（expectation value）而不是单纯报告分数的原因——同一个分数，在小库里意味着可信，在大库里意味着还要再想想。</p>
+<p>横着看三列：候选 5 条时三种打分都是 98%，候选 500 条时分别是 85%、83%、85%，最大差距只有 2 个百分点。四维逻辑回归没有明显优于最简单的峰匹配率。这个结果需要如实交代：在这份构造数据里，诱饵是“单点替换”，与真序列只差一个残基，于是所有打分函数都面临同一类困难，复杂度并不能换来分辨力。<strong>打分函数的复杂度不解决问题，问题在候选空间本身。</strong></p>
+<p>把判据放松会看到另一半。表 11-30 固定候选与扰动条件，只把分数阈值从 +2.0 逐步降到 −1.0。</p>
+<p><strong>表 11-30 分数阈值、命中数与诱饵率</strong></p>
+<table>
+<thead>
+<tr>
+<th>阈值</th>
+<th>真肽段命中</th>
+<th>诱饵命中</th>
+<th>诱饵占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+2.0</td>
+<td>18</td>
+<td>6</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>+1.0</td>
+<td>24</td>
+<td>6</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>+0.0</td>
+<td>30</td>
+<td>6</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>−1.0</td>
+<td>45</td>
+<td>6</td>
+<td>12%</td>
+</tr>
+</tbody>
+</table>
+<p>这张表有一处容易误读：阈值放松，真肽段命中从 18 涨到 45，诱饵命中却始终是 6。看起来“放松阈值只多收了真肽段”，很划算。但诱饵占比说明另一半事实：阈值 +2.0 时收进来的 24 条里有 6 条是假的，占 25%；阈值 −1.0 时收进来的 51 条里有 6 条是假的，占 12%。<strong>假命中的绝对数没变，比例的改善来自分母变大</strong>，而分母里混进了大量低分真肽段——它们能被收进来，只是因为阈值低。这正是 target-decoy 必须报告 FDR 而不是报告“命中数”的理由：单看命中数，任何方法都能通过放松阈值变得“更好”。</p>
+<p>位点定位把 FDR 推到了更细的层级：一条肽段鉴定正确，不等于其磷酸化位点定位正确，因此需要单独控制误定位率（FLR，false localization rate）。位点定位并非深度学习独有：phosphoRS 依据位点决定离子的强度比较给出定位概率，是这一任务的早期通用工具[23]。DeepFLR 用深度学习直接估计位点定位的 FLR[24]；DeepMS2-phospho 则先用模型预测碎片谱、再依谱匹配定位，属于先补谱再判位点的思路[25]。</p>
+<figure>
+<img src="插图/第11章/图11-22%20理论碎片谱、判真概率与打分对照.png" alt="图11-22 理论碎片谱、判真概率与打分对照" />
+<figcaption aria-hidden="true">图11-22 理论碎片谱、判真概率与打分对照</figcaption>
+</figure>
+<p><strong>图 11-22</strong> 三个子图。(a) 一条测试肽段的理论 b/y 谱（向上）与含扰动的观测谱（向下），可以看到观测谱只保留了约三成的理论峰，还多出一批杂峰。(b) 固定其余三个特征取中值时，判真概率随“强度相关系数”的变化——曲线几乎是平的，与权重 +0.20 一致。(c) 三种打分在四档候选数下的柱状图，四组柱子高度接近，唯一明显的趋势是整体随候选数下降。</p>
+<!-- LECTURE-FIG F067 起 -->
+<figure>
+<img src="插图/第11章/图11-23%20预训练与微调模型预测串联谱的对比.png" alt="图11-23 预训练与微调模型预测串联谱的对比" />
+<figcaption aria-hidden="true">图11-23 预训练与微调模型预测串联谱的对比</figcaption>
+</figure>
+<p><strong>图 11-23 预训练与微调模型预测串联谱的对比</strong></p>
+<p>图 11-23 为同一条双电荷肽段的两份预测串联谱与实测谱的对照：上排是预训练模型的预测谱，标注的预测-实测相关系数为 0.623；下排是用 50 条实测谱微调后的预测谱，相关系数升到 0.987。图内用颜色区分离子系列，主要峰对应 b/y 离子。该图可说明谱图预测模型「先预训练、再用少量实测谱微调」的精度变化——谱图预测正是本节从谱库生成到位点定位多项工作的共同基础。图内数值为讲义示例，不用于本章定量结论。引自课程讲义《4 AI in mass spectrometry.pdf》第 56 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F067 止 -->
+<p><strong>课堂练习 11-13</strong></p>
+<p>基础：把扰动中的丢峰比例从 70% 改到 40%，重算表 11-29，说明哪一档候选数受益最大。 提高：把单点替换诱饵换成“同质量不同序列”的诱饵（总质量相同、残基组成不同），重算表 11-29，解释为什么这种诱饵更难分辨。 思考：表 11-30 里诱饵命中始终是 6，这个“恒定”是数据的性质还是代码的性质？如果要让它随阈值变化，应该如何构造诱饵集合？</p>
+<!-- LECTURE-FIG F074 起 -->
+<figure>
+<img src="插图/第11章/图11-24%20多肽一级质谱可检测性预测的多面板结果.jpg" alt="图11-24 多肽一级质谱可检测性预测的多面板结果" />
+<figcaption aria-hidden="true">图11-24 多肽一级质谱可检测性预测的多面板结果</figcaption>
+</figure>
+<p><strong>图 11-24 多肽一级质谱可检测性预测的多面板结果</strong></p>
+<p>图 11-24 为可检测性预测的四个面板：(a) 从肽段序列到可检测性打分的网络示意；(b) 两个数据集上的预测-实测曲线；(c) 打分阈值取 0.805 与 0.767 时对应的灵敏度与假阳性；(d) 阈值扫描下鉴定蛋白数与错误鉴定占比的对比，并与不经过滤及直接 DIA 检索的结果对照。该图可帮助理解「可检测性」预测任务及其对检索结果的影响。多面板小字不可读，图内数值不用于本章定量结论。引自课程讲义《4 AI in mass spectrometry.pdf》第 63 页，原图见文献[17]。</p>
+<!-- LECTURE-FIG F074 止 -->
+<p>这些工作大多有公开实现，可作为复现与二次开发的起点。DeepDIA 的训练与预测代码以 Python 发布（BSD 许可），谱库与模型数据登录于 ProteomeXchange 与 iProX[17]；GproDIA 公开了带统计控制的完整分析流程（BSD）[22]；DeepGP、DeepGPO 与 DeepFLR 分别发布糖肽谱预测、O-糖肽谱预测与误定位率估计的模型代码，原始数据登录于 ProteomeXchange 与 PRIDE[18][19][24]；DeepMS2-phospho 以 R 脚本公开谱库生成与匹配流程[25]，phosphoRS 算法另有独立的命令行封装可用[23]。此外，从一级谱信息直接识别蛋白的 MonoMS1[14] 与宏蛋白组分析可视化的 metaproteomics-utilities[20][21][26] 也已公开。这些仓库的可运行性以发表时为准，数据编号与权重文件的获取方式以各文 Data availability 段落为准。</p>
+<p><strong>本节小结</strong> 肽段鉴定的核心是打分与显著性判断两件事，前者决定排序，后者决定接受到哪里。候选库规模直接压低 top-1 正确率，这种下降来自抽样而非算法。打分函数的复杂度在小库、弱诱饵的设定下换不来分辨力。FDR 必须报告，因为命中数可以通过放松阈值无限做大，而假命中的比例才是可比较的量。</p>
+</section>
+<section id="代谢物未知峰自动结构匹配" class="level3">
+<h3>11.5.2 代谢物未知峰自动结构匹配</h3>
+<blockquote>
+<p>师：一个未知峰，谱图有了，怎么知道它是什么？ 生：去库里比，找最像的。 师：如果库里没有呢？如果噪声把最像的排到了第二呢？</p>
+</blockquote>
+<p>代谢物鉴定有两条路。一条是<strong>谱库检索</strong>（spectral library search），把查询谱与库中每条实测谱比对，取最相似者，属于“在已知集合里认出”；另一条是<strong>谱到结构的反推</strong>（spectrum-to-structure inference），先用一批“结构-谱”配对训练一个映射，再把查询谱映射回结构表示，属于“外推到未知集合”。前者受限于库的覆盖率，后者受限于训练数据的规模与映射的可辨识性。</p>
+<p>结构通常用<strong>分子指纹</strong>（molecular fingerprint）表示：一个定长二值向量，每一位对应一个子结构片段是否存在。指纹的好处是紧凑、可比对、能直接接入相似性搜索；代价是它丢掉了一部分信息，并且不同指纹定义之间的差异会影响模型能学到什么。</p>
+<p><strong>示例 11-29</strong> 用 <code>ch11/11_5_structure.py</code> 造 200 个代谢物、每个 128 位指纹（密度 0.159），谱为 300 维。生成规则是固定的线性变换：谱 = |指纹 × 权重矩阵|，再加上不同程度的加性噪声。100 个化合物用于训练反推模型（岭回归），100 个作为检索库。三种路线并行比较：欧氏距离检索、余弦检索、反推指纹后再比对。结果见表 11-31。</p>
+<p><strong>表 11-31 三种检索路线的 top-1 命中率</strong></p>
+<table>
+<thead>
+<tr>
+<th>噪声水平</th>
+<th>欧氏距离</th>
+<th>余弦</th>
+<th>反推指纹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>100%</td>
+<td>100%</td>
+<td>11%</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>100%</td>
+<td>100%</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>82%</td>
+<td>82%</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+<p>库有 100 条，随机猜的命中率是 1%。三种路线的差距不是几个百分点，而是一个数量级。</p>
+<p>竖看“反推指纹”一列：11% → 4% → 2%，噪声一升就掉到接近随机。再看训练集上的表现：反推模型在训练集上的指纹相关系数中位数是 0.997，几乎完美。训练集近乎完美而库检索几乎全错，这个组合只能说明一件事——<strong>模型记住的是训练样本，没有学到可迁移的映射</strong>。根子在维度：训练样本 100 条，谱维数 300，岭回归在欠定条件下有无穷多组解，训练集拟合得再好也不代表新样本能被正确映射。</p>
+<p>再看“欧氏距离”与“余弦”两列：两者逐行完全一致（100%/100%/82%）。原因是所有谱的模长接近，排序只由方向决定，此时归一化与否不改变排名。这与 11.3.3 的结论互相印证：<strong>在谱空间里，归一化的作用主要体现在分数能否复用，而不体现在排名上</strong>。</p>
+<p>噪声升到 0.6 时两种检索都掉到 82%，说明精确匹配在强噪声下开始失效。此时可以退一步：不要求第一位命中，只要真值排在前几名即可。表 11-32 给出 top-<span class="math inline">\(k\)</span> 的命中率（噪声 0.3）。</p>
+<p><strong>表 11-32 top-k 命中率（噪声 0.3）</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>欧氏距离</th>
+<th>反推指纹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100%</td>
+<td>7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>100%</td>
+<td>11%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>100%</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>100%</td>
+<td>26%</td>
+</tr>
+</tbody>
+</table>
+<p>把 <span class="math inline">\(k\)</span> 从 1 放宽到 10，反推指纹从 7% 升到 26%，提升明显但仍不可用；欧氏距离在 <span class="math inline">\(k=1\)</span> 时已经是 100%，放宽没有意义。两条曲线的形态完全不同：一条已经到顶，另一条还在爬坡却离及格线很远。<strong>这个差别决定了工程上该选哪条路</strong>——当库能覆盖目标化合物时，谱空间检索的性价比远高于反推，反推的价值在于库覆盖不到的部分，而它需要的数据量是十万级而非百级。</p>
+<figure>
+<img src="插图/第11章/图11-25%20查询谱与库谱对照及指纹矩阵.png" alt="图11-25 查询谱与库谱对照及指纹矩阵" />
+<figcaption aria-hidden="true">图11-25 查询谱与库谱对照及指纹矩阵</figcaption>
+</figure>
+<p><strong>图 11-25</strong> 三个子图。(a) 一条查询谱（红，含噪声）与库中真值谱（蓝）叠在一起。300 个谱通道上是一系列尖峰，两者的峰位一一对应，但每根峰的高度都不相同，查询谱的峰高在真值附近上下抖动，个别峰甚至差出一倍。(b) 库中前 20 个化合物的指纹矩阵，黑格为存在的子结构位，不同化合物的指纹密度相近但位置差异明显。(c) 三条路线随噪声变化的曲线，欧氏与余弦重合在上方，反推指纹贴在底部，三条线之间没有交叉。</p>
+<p><strong>课堂练习 11-14</strong></p>
+<p>基础：把训练样本从 100 增到 200、400（相应缩小库），重算表 11-31，画出反推命中率随训练样本数的变化。 提高：改用“先降维再回归”（对谱做 PCA 取前 50 维，再做岭回归），比较反推命中率是否改善，并解释原因。 思考：本例的谱是由指纹线性变换得到的，反推尚且只有个位数命中率。真实的谱-结构关系是非线性、多值的（同一结构在不同碰撞能量下谱不同）。这对训练数据的要求意味着什么？</p>
+<p><strong>本节小结</strong> 谱库检索与结构反推是两条不同的技术路线，前者受库覆盖限制，后者受训练规模限制。反推模型的训练集拟合度不能作为可用性的证据，维度远高于样本数时岭回归是欠定的。欧氏与余弦在模长接近的谱空间里排名一致，归一化不影响排序。检索在噪声下失效时可以退到 top-<span class="math inline">\(k\)</span>，反推无法通过放宽 <span class="math inline">\(k\)</span> 补救。</p>
+</section>
+<section id="疾病标志物组学数据筛选" class="level3">
+<h3>11.5.3 疾病标志物组学数据筛选</h3>
+<blockquote>
+<p>师：两千个特征、六十个样本，挑出五十个“最显著”的做模型，训练集 AUC 0.94，能发文章吗？ 生：能吧，AUC 这么高。 师：那把这五十个换成一个病人编号的哈希值再挑一次，看看 AUC 是多少。</p>
+</blockquote>
+<p><strong>特征选择</strong>（feature selection）在组学里几乎是必做步骤：特征数远大于样本数时，先筛一批“有差异”的特征再建模，可以降低维数、提高稳定性。问题在于筛选本身使用了样本的标签，若筛选与评估在同一批样本上完成，评估结果就带有<strong>选择偏差</strong>（selection bias）。<strong>零假设</strong>（null hypothesis）数据在这里是最好的检验工具：所有特征都没有真实差异，此时任何“显著”都是噪声，模型表现应当回落到随机水平。</p>
+<p>小样本、高维特征在临床组学里是常态：细胞外囊泡肽组数据只有几十例，研究者用 SVM 层次分类并以 micro/macro AUC 报告结果[27]；多体液组学与临床表型的融合则把特征级与决策级融合放在同一框架里，用于子宫内膜癌分层[28]。这两项工作的共同点是把样本量小写进方法设计，而不是事后补救。宏蛋白组也能直接刻画疾病状态：结直肠癌患者肠道菌群的功能改变已由宏蛋白组定量表征[26]。</p>
+<p><strong>示例 11-30</strong> 用 <code>ch11/11_5_marker.py</code> 造 60 个样本 × 2000 个特征，其中 20 个是真标志物（上调 1.5 倍）。关键设计是两套独立数据：训练集用种子 11 生成，验证集用种子 22 生成，两者的标志物位置相同但样本不同。筛选规则按<strong>带符号的</strong> <span class="math inline">\(t\)</span> 统计量排序取前 50——只取上调方向。若按 <span class="math inline">\(|t|\)</span> 排序，下调方向的噪声特征会混进来，取均值后与上调特征正负抵消，训练集 AUC 反而接近 0.5，这是一个容易踩的坑。</p>
+<p><strong>表 11-33 训练集选出的 50 个特征在独立验证集上的表现</strong></p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>训练 AUC</th>
+<th>验证 AUC</th>
+<th>随机 50 个</th>
+<th>命中真标志物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有真标志物</td>
+<td>1.000</td>
+<td>0.989</td>
+<td>0.419</td>
+<td>20/20</td>
+</tr>
+<tr>
+<td>纯零假设</td>
+<td>0.940</td>
+<td>0.591</td>
+<td>0.419</td>
+<td>0/20</td>
+</tr>
+</tbody>
+</table>
+<p>先看第一行，这是流程正常工作的样子：训练 1.000、验证 0.989，两者接近，说明选出的特征在独立样本上仍然有效。再看第二行，这是同一套流程作用在纯噪声数据上的结果：训练 AUC 0.940，验证 AUC 0.591。数据里一个真标志物都没有（命中 0/20），但流程照样报出了 0.940 的训练 AUC。<strong>这 0.940 完全是由“先挑再评”这个动作造出来的</strong>，与数据内容无关。</p>
+<p>横看“随机 50 个”这一列：两行都是 0.419，低于 0.5。这不是异常，而是因为在同一验证集上把 50 个特征的均值当分数，随机选出的特征之间正负抵消，方向恰好偏向了对照组。它的作用是一个基准线：0.419 与 0.591 的差距（0.17）就是零假设下“挑选”带来的虚高幅度。</p>
+<p>这个虚高会随选入特征数放大。表 11-34 在纯零假设数据上改变选入的特征数。</p>
+<p><strong>表 11-34 纯零假设下训练与验证 AUC 的分离</strong></p>
+<table>
+<thead>
+<tr>
+<th>选入特征数</th>
+<th>训练 AUC</th>
+<th>验证 AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.896</td>
+<td>0.532</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.940</td>
+<td>0.591</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.983</td>
+<td>0.554</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.993</td>
+<td>0.451</td>
+</tr>
+</tbody>
+</table>
+<p>竖看“训练 AUC”一列：0.896 → 0.940 → 0.983 → 0.993，选得越多越漂亮，最终逼近满分。模型本身并没有变强；发生的是<strong>从 2000 个纯噪声特征里挑 500 个，总能挑出一批在这 60 个样本上恰好分得很开的</strong>。噪声的极端值被系统性地选了出来。</p>
+<p>同一列往下对应“验证 AUC”：0.532 → 0.591 → 0.554 → 0.451，在 0.45–0.59 之间波动，围着 0.5。选 500 个特征时验证 AUC 甚至低于 0.5，因为被选中的是训练集上的极端噪声，它们在独立样本上的行为与训练集相反。</p>
+<p>把两张表放在一起，结论很直接：<strong>训练集上的 AUC 是“选出来的”，不能当性能报告</strong>。任何以“筛选 + 同批评估”方式得到的 AUC，其可信度必须通过与零假设数据的对照来确定——零假设下能到多少，实数据的超出部分才是真信号。</p>
+<figure>
+<img src="插图/第11章/图11-26%20真标志物与零假设下的%20t%20统计量散点.png" alt="图11-26 真标志物与零假设下的 t 统计量散点" />
+<figcaption aria-hidden="true">图11-26 真标志物与零假设下的 t 统计量散点</figcaption>
+</figure>
+<p><strong>图 11-26</strong> 三个子图。(a) 有真标志物时，训练集 <span class="math inline">\(t\)</span> 与验证集 <span class="math inline">\(t\)</span> 的散点：前 20 个真标志物（红色）落在右上角，两个方向的 <span class="math inline">\(t\)</span> 都在 5 以上，其余特征拥挤在原点附近。(b) 纯零假设时的同一张散点，红点消失，所有点以原点为中心呈一团散布，个别点的训练 <span class="math inline">\(t\)</span> 能到 3 以上，验证 <span class="math inline">\(t\)</span> 却落在 0 附近。(c) 纯零假设下训练与验证 AUC 随选入特征数的曲线：红线从 0.896 一路升到 0.993，蓝线从 0.532 升到 0.591 后又降到 0.451，始终在 0.5 附近徘徊。两条线的开口就是选择偏差的大小。</p>
+<p><strong>课堂练习 11-15</strong></p>
+<p>基础：把选入特征数固定为 50，把训练集样本数从 60 增到 200，重算表 11-34，说明虚高幅度如何随样本量变化。 提高：改用“交叉验证内部筛选”（每折内重新做 <span class="math inline">\(t\)</span> 检验再建模），比较纯零假设下的验证 AUC 是否回落到 0.5。 思考：表 11-34 里选 500 个特征时验证 AUC 低于 0.5。这是偶然还是必然？如果必然，它对“特征越多越好”的说法意味着什么？</p>
+<p><strong>本节小结</strong> 特征选择本身消耗了标签信息，在同批样本上评估会得到系统性虚高的 AUC。零假设数据是量化虚高幅度的唯一可靠基准。虚高随选入特征数放大，训练 AUC 可以逼近满分而验证 AUC 停在 0.5 附近甚至更低。按带符号的 <span class="math inline">\(t\)</span> 排序而不是 <span class="math inline">\(|t|\)</span>，可以避免上下调特征在均值处互相抵消。</p>
+</section>
+</section>
+<section id="实战质谱数据峰检测" class="level2">
+<h2>11.6 实战：质谱数据峰检测</h2>
+<p>前五节把色谱与质谱的每个环节单独拆开讲过。这一节把它们串成一条完整链路：从一条原始轮廓谱出发，经降噪与基线校正、峰识别、面积积分，最终得到可用于定量的峰表。三个小节共用 <code>ch11/11_6_end2end.py</code>，脚本的输出按顺序分成三段，正好对应三个小节。</p>
+<p>数据设定如下：40 张模拟 LC-MS 轮廓谱，每张 6000 点、采样间隔 0.02 s（总长 120 s），含 8–15 个高斯峰（位置 400–5600 点、高度 20–200、宽度 6–16 点），基线由常数 40、正弦漂移、随时间的线性项与 4200 点处的 +60 台阶叠加而成，再叠 <span class="math inline">\(\sigma=3\)</span> 的白噪声。前 20 张训练、后 20 张测试。真值给出每个峰的位置、高度、宽度与面积，因此每一步的误差都能算到具体数字。</p>
+<section id="原始质谱信号降噪基线校正" class="level3">
+<h3>11.6.1 原始质谱信号降噪基线校正</h3>
+<blockquote>
+<p>师：一条谱进来，第一件事做什么？ 生：扣基线、平滑。 师：做完这两步，怎么知道它确实变好了？</p>
+</blockquote>
+<p><strong>降噪</strong>（denoising）在这里指两件不同的事：扣除低频的基线，与压制高频的随机噪声。前者用 <strong>SNIP</strong>（11.4.1 已介绍），后者用 <strong>Savitzky–Golay 平滑</strong>——在滑动窗口内做低阶多项式最小二乘拟合，取中心点的拟合值作为输出。它比滑动平均好的地方是保留峰形：滑动平均会把峰顶削平、峰宽拉大，而二次多项式在峰顶附近能贴合曲率。</p>
+<p>判断“变好了”需要不依赖真值的指标。最直接的两个是：<strong>无峰区段的标准差</strong>（<span class="math inline">\(\sigma\)</span>，越小越好）与<strong>信噪比</strong>（最高点与 <span class="math inline">\(\sigma\)</span> 之比，越大越好）。这两个指标都不需要知道真峰在哪，只要能从图上看出一段没有峰的平区即可，因此在真实数据上也能算。</p>
+<p><strong>示例 11-31</strong> 取 0 号谱（14 个峰），先用 SNIP 迭代 80 次扣基线，再用窗口 15 点、3 阶的 Savitzky–Golay 平滑，结果见表 11-35。</p>
+<p><strong>表 11-35 预处理前后的信号指标</strong></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>原始</th>
+<th>处理后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无峰段标准差</td>
+<td>29.70</td>
+<td>9.06</td>
+</tr>
+<tr>
+<td>信噪比 S/N</td>
+<td>12</td>
+<td>30</td>
+</tr>
+<tr>
+<td>最高点强度</td>
+<td>344.6</td>
+<td>273.6</td>
+</tr>
+</tbody>
+</table>
+<p>竖着看两列：<span class="math inline">\(\sigma\)</span> 从 29.70 降到 9.06，压掉 69%；S/N 从 12 提到 30。这两项改善的来源不同——<span class="math inline">\(\sigma\)</span> 的下降主要来自扣基线（正弦漂移与台阶贡献了大部分方差，白噪声只占 <span class="math inline">\(\sigma=3\)</span>），S/N 的进一步改善才来自平滑。</p>
+<p>再看“最高点强度”一行，这是全表最容易被误读的地方。处理后最高点仍有 273.6，而本谱最高的真峰高只有 199.5，看起来“处理没起作用”。实际原因是两个峰在这个位置重叠，强度相加，再叠加残余基线。<strong>最高点不等于最高峰高</strong>，把前者当成后者的读数，会在重叠区域系统性高估。这个坑在 11.2.1 已经出现过一次，只是那次发生在色谱图上。真实样本里这种叠加更常见：混合菌的 MALDI 谱就是多株菌指纹谱的加权叠加，直接鉴定要么先把叠加拆开，要么整体当作模式匹配问题处理[13]。该文的峰表格式、峰匹配容差与归一化写法都已随代码公开，可作峰表处理的直接参照。</p>
+<p>值得注意的是，<span class="math inline">\(\sigma\)</span> 降到 9.06 而不是降到 3 附近。剩下的这部分不是白噪声，而是 SNIP 没有完全扣净的基线残余，以及 Savitzky–Golay 平滑对残余的低频成分无能为力。要在真实数据上继续压，通常要换更强的基线模型（例如分段拟合或形态学开运算），代价是计算量与小峰被误削的风险。</p>
+<figure>
+<img src="插图/第11章/图11-27%20端到端流程中的基线校正与%20SNIP%20滞后.png" alt="图11-27 端到端流程中的基线校正与 SNIP 滞后" />
+<figcaption aria-hidden="true">图11-27 端到端流程中的基线校正与 SNIP 滞后</figcaption>
+</figure>
+<p><strong>图 11-27</strong> 两个子图。(a) 原始谱（灰）、真实基线（红）与 SNIP 估计（蓝）画在一起。峰区之前 SNIP 贴得较近但仍整体偏低约十个强度单位；到了 t≈84 s 的台阶处，真基线是一步跳上去，SNIP 却是一条缓慢上升的曲线，要近 20 s 才追平。这个滞后在图上很显眼，是 SNIP 这类迭代削峰方法在非光滑结构上的固有弱点。(b) 扣除真基线的结果（灰）与 SNIP+SG 的结果（蓝）。两者的峰位完全重合，但蓝线整体抬高约十个单位，台阶后还拖出一段衰减尾巴——这正是 (a) 中 SNIP 偏低与滞后留在残差上的形状。</p>
+<p><strong>课堂练习 11-16</strong></p>
+<p>基础：把 Savitzky–Golay 的窗口从 15 点改为 31 点，重算表 11-35，说明 <span class="math inline">\(\sigma\)</span> 与峰高各怎么变。 提高：把 SNIP 的迭代次数从 80 改为 20、40、160，画出 <span class="math inline">\(\sigma\)</span> 与最高点强度随迭代次数的变化，找出“过扣”开始出现的点。 思考：若一段谱里有两个相邻的宽峰，峰间没有平区，<span class="math inline">\(\sigma\)</span> 该从哪里估？给出至少两种可行做法并说明各自的偏差方向。</p>
+<!-- LECTURE-FIG F009 起 -->
+<figure>
+<img src="插图/第11章/图11-28%20质谱峰检测中信噪比%20S%20与噪声%20N%20的标注.jpg" alt="图11-28 质谱峰检测中信噪比 S 与噪声 N 的标注" />
+<figcaption aria-hidden="true">图11-28 质谱峰检测中信噪比 S 与噪声 N 的标注</figcaption>
+</figure>
+<p><strong>图 11-28 质谱峰检测中信噪比 S 与噪声 N 的标注</strong></p>
+<p>图 11-28 为蓝色质谱棒图，右侧用红色虚线与箭头标出信号高度 <span class="math inline">\(S\)</span>（峰顶到基线）与噪声幅度 <span class="math inline">\(N\)</span>（噪声带峰谷差）。该图可说明信噪比阈值的几何含义。讲义示意，S/N 的具体取值以本章脚本为准。引自课程讲义《4 AI in mass spectrometry.pdf》第 12 页；原始出处未回查到，暂记为课程讲义，页内回查线索见 <code>编务/讲义/图与原始出处清单.md</code>。</p>
+<!-- LECTURE-FIG F009 止 -->
+<p><strong>本节小结</strong> 降噪分扣基线与压噪声两步，前者针对低频漂移与台阶，后者针对高频随机起伏。评价降噪效果要用不依赖真值的指标：无峰段标准差与信噪比。最高点强度不等于最高峰高，重叠区的叠加会让读数偏高。<span class="math inline">\(\sigma\)</span> 压不下去的部分通常是基线残余，不在白噪声这一层。</p>
+</section>
+<section id="深度学习峰识别模型训练" class="level3">
+<h3>11.6.2 深度学习峰识别模型训练</h3>
+<blockquote>
+<p>师：峰检测不是有现成算法吗，为什么还要上神经网络？ 生：因为阈值不好定。 师：那网络解决的是“定阈值”这件事，还是别的？</p>
+</blockquote>
+<p>常规峰检测的做法是“阈值 + 寻峰”：先估 <span class="math inline">\(\sigma\)</span>，取 <span class="math inline">\(k\sigma\)</span> 作为高度门槛，再要求相邻峰间距不小于某个值。这一套在干净数据上工作得很好，问题出在门槛的取舍上——门槛高则漏掉小峰，门槛低则噪声峰大量涌入。示例 11-31 的处理后数据里，若取 3<span class="math inline">\(\sigma\)</span>，候选数会远多于真峰数。</p>
+<p>一个自然的想法是用神经网络替代整个检测器。这个做法在实践中往往失败，原因是<strong>滑窗逐点打分会产生海量候选</strong>，模型必须在每一个点上判断“这里是不是峰中心”，负样本的分布与正样本严重失衡，训练目标被稀释。更稳的做法是把网络放在<strong>复核层</strong>：先用一个宽松的阈值（3<span class="math inline">\(\sigma\)</span>）生成候选，再用网络对每个候选窗判断“这个候选是真的还是噪声”。候选数已经压到百量级，正负样本接近平衡，网络要学的只是一个二分类判别。</p>
+<p><strong>示例 11-32</strong> 沿用同一脚本。候选窗取中心点两侧各 60 点（共 121 点，约 ±1.2 s），窗内先做 z-score 标准化再送入网络。网络是两层一维卷积加全局平均池化：Conv1d(1→8, 核 9) → ReLU → MaxPool → Conv1d(8→16, 核 9) → ReLU → 自适应平均池化 → 全连接(16→2)，共 1282 个参数。</p>
+<p>训练集来自编号 100–119 的 20 张谱。正样本取每个真峰的中心窗，负样本取 3<span class="math inline">\(\sigma\)</span> 候选里离任何真峰都超过 6 点的那些窗，共得 505 条（正 214、负 291）。用 Adam（学习率 3×10⁻³）、批大小 128 训练 25 轮，第 1 轮损失 0.6893、训练准确率 0.576，第 25 轮损失 0.2351、训练准确率 0.911。</p>
+<p><strong>表 11-36 三档峰识别在 20 张测试谱上的表现</strong></p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>检出</th>
+<th>检出率</th>
+<th>误报</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3σ 粗筛</td>
+<td>235/245</td>
+<td>96%</td>
+<td>291</td>
+</tr>
+<tr>
+<td>5σ 粗筛</td>
+<td>218/245</td>
+<td>89%</td>
+<td>113</td>
+</tr>
+<tr>
+<td>3σ + 模型复核</td>
+<td>228/245</td>
+<td>93%</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p>20 张测试谱共 245 个真峰。先看“3σ 粗筛”一行：检出 96%，看起来很好，但误报 291 个——检出的峰总数是 235+291=526，其中一半以上是假的。这说明单靠高度阈值不可能同时拿到高检出与低误报。</p>
+<p>再看“5σ 粗筛”：把阈值抬高，误报从 291 降到 113，代价是检出掉到 89%。这是一次典型的“用检出换误报”的交换，而且交换比很差——误报减半，漏检却多了 17 个真峰。</p>
+<p>最后看“3σ + 模型复核”：检出 93%，误报 33。与 5σ 相比，它多检出 10 个真峰（228 对 218），同时误报少了 80 个（33 对 113）。也就是说，<strong>模型在更高的检出水平上取得了更低的误报</strong>，这是单纯调阈值做不到的。</p>
+<p>再看一处细节：模型把 3σ 的 235 个检出降到 228，少了 7 个。这 7 个是被模型判为假的真峰，多数是与其他峰重叠、形状被改变的那些。复核层不是无损的，它用少量漏检换来了误报的大幅下降。工程上是否接受这笔交易，取决于下游用途：定性筛查可以容忍误报，定量则不能。</p>
+<p>训练准确率 0.911 与测试检出率 93% 是两个不同的量，不能互相替代。前者在 505 条已标注的窗上算，后者在 20 张整谱上算，还包括了“候选生成阶段就已漏掉”的那部分峰——模型再好也补不回没有成为候选的峰。表 11-36 里“3σ+模型”的 93% 低于“3σ 粗筛”的 96%，差额来自复核层丢掉的那 7 个。</p>
+<figure>
+<img src="插图/第11章/图11-29%20端到端网络的训练损失与准确率.png" alt="图11-29 端到端网络的训练损失与准确率" />
+<figcaption aria-hidden="true">图11-29 端到端网络的训练损失与准确率</figcaption>
+</figure>
+<p><strong>图 11-29</strong> 两个子图。(a) 25 轮训练过程：红点线是交叉熵损失（左轴），蓝方线是训练准确率（右轴）。损失从 0.69 单调降到 0.235，前 7 轮最陡。准确率的走势更值得看：前 6 轮一直贴在 0.575 不动，第 7 轮突然跳到 0.90 以上，此后缓慢升到 0.92 附近。0.575 恰好是训练窗里负样本的占比（291/505），说明前 6 轮模型把所有窗都判成了负类，第 7 轮才学会分辨。(b) 一条测试谱上的候选（橙色竖线）与复核后保留的峰（红色三角）。真峰位置上的橙线都换成了红三角；被剔除的候选密集聚在台阶之后那段衰减尾巴上，说明复核层学到的是曲线形状像不像一个孤立峰，而非简单的强度门槛。</p>
+<p><strong>课堂练习 11-17</strong></p>
+<p>基础：把粗筛阈值从 3<span class="math inline">\(\sigma\)</span> 改为 2<span class="math inline">\(\sigma\)</span>，候选数会大幅增加，重算表 11-36，说明复核层的作用是否被放大。 提高：把窗宽从 121 点改为 61 点与 241 点，比较三档检出与误报，解释窗宽为什么不能太小。 思考：训练集的负样本取自 3<span class="math inline">\(\sigma\)</span> 候选，而测试时也用 3<span class="math inline">\(\sigma\)</span> 候选。这个一致性是必要的吗？若测试时改用 5<span class="math inline">\(\sigma\)</span> 候选，模型的表现会怎样变化？</p>
+<p><strong>本节小结</strong> 网络放在复核层而不是替代检测器，是为了让正负样本接近平衡、让任务退化成干净的二分判别。3<span class="math inline">\(\sigma\)</span> 粗筛的检出很高但误报过半，5<span class="math inline">\(\sigma\)</span> 提高门槛只是把误报换成漏检。复核层在更高检出下取得更低误报，代价是丢掉少量重叠峰。训练准确率与整谱检出率是两个不同口径，不能互相替代。</p>
+</section>
+<section id="峰面积自动积分定量计算" class="level3">
+<h3>11.6.3 峰面积自动积分定量计算</h3>
+<blockquote>
+<p>师：峰检出来了，面积怎么算？ 生：在峰底下积分。 师：积到哪儿为止？边界稍微挪一点，面积差多少？</p>
+</blockquote>
+<p><strong>峰面积</strong>是定量的最终依据。最朴素的做法是<strong>梯形积分</strong>：在峰两侧各取若干个 <span class="math inline">\(\sigma\)</span> 的边界，对区间内的信号做梯形求和。它的优点是无需假设峰形，缺点是边界内的所有东西都会被积进去——残余基线、相邻峰的拖尾、以及没被完全压掉的噪声。</p>
+<p>另一条路是<strong>峰形拟合积分</strong>：用一个解析峰形（这里用高斯）拟合窗口内的信号，拟合时把基线偏移 <span class="math inline">\(b\)</span> 作为自由参数一并解出，再由拟合参数算面积 <span class="math inline">\(A\sigma\sqrt{2\pi}\)</span>。它假设了峰形，因此对基线与邻居的处理更干净，代价是当实际峰形偏离假设时会引入模型误差。</p>
+<p><strong>示例 11-33</strong> 对 20 张测试谱中所有被检出的峰做两种积分，与真值面积比较。真值面积按 <span class="math inline">\(h\sigma\sqrt{2\pi}\cdot\Delta t\)</span> 算，对应无噪声、无基线的理想高斯；梯形窗口取峰中心两侧各 4<span class="math inline">\(\sigma\)</span>（用真值宽度，即“最理想”的边界），拟合模型为 <span class="math inline">\(A\exp[-(x-\mu)^2/(2\sigma^2)]+b\)</span>。结果见表 11-37。</p>
+<p><strong>表 11-37 两种定量方式的相对误差</strong></p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>中位偏差</th>
+<th>90 分位绝对误差</th>
+<th>峰数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>梯形积分 ±4σ</td>
+<td>+33.5%</td>
+<td>117.0%</td>
+<td>228</td>
+</tr>
+<tr>
+<td>高斯拟合积分</td>
+<td>+0.5%</td>
+<td>57.3%</td>
+<td>228</td>
+</tr>
+</tbody>
+</table>
+<p>先看中位偏差。梯形积分的 +33.5% 是一个<strong>系统性正偏</strong>，方向明确、幅度稳定，说明它不是随机误差，而是窗口内混进了额外的东西。即使用了真值宽度划出的 ±4σ 窗口，这个偏置依然存在，因此偏置的来源在窗口内部：窗口内的残余基线被一并积了进去——峰的面积相对基线面积只是一个不大的量，残余的百分之几乘上窗口宽度就足以造成三成的偏差。</p>
+<p>高斯拟合 +0.5% 的中位偏差说明这条路径基本消除了系统偏置：把 <span class="math inline">\(b\)</span> 作为自由参数，等于在拟合的同时扣了一次局部基线，残余基线的贡献被吸收进 <span class="math inline">\(b\)</span> 里。</p>
+<p>再看 90 分位绝对误差，结论就完全不同了。梯形 117.0%、高斯 57.3%，两者都很大。也就是说，即便用高斯拟合，仍有 10% 的峰误差超过 57%。这个长尾来自<strong>重叠</strong>：窗口里若还有第二个峰，单高斯模型无法描述，梯形更是把邻居整个积进去。中位数好看、分位数难看，是组学定量数据的典型形态。</p>
+<p>把两个数字放在一起，可以得到一条实用规则：<strong>定量误差必须报分位数，只报中位数会掩盖长尾</strong>。中位偏差可以通过校准曲线校正（乘以一个固定系数），而 90 分位的长尾无法用任何全局系数修正，只能在峰识别阶段就避开重叠峰，或者改用多峰拟合。</p>
+<figure>
+<img src="插图/第11章/图11-30%20端到端流程中峰面积的两种积分方式.png" alt="图11-30 端到端流程中峰面积的两种积分方式" />
+<figcaption aria-hidden="true">图11-30 端到端流程中峰面积的两种积分方式</figcaption>
+</figure>
+<p><strong>图 11-30</strong> 两个子图。(a) 单个峰的两种积分方式：蓝色曲线是处理后信号，红色填充区是梯形积分窗（±4σ），绿色虚线是高斯拟合曲线。拟合曲线与实测点几乎重合，峰高约 78，两侧的基线水平（约 8–10）由自由参数 <span class="math inline">\(b\)</span> 吸收，因此拟合算出的面积里不含这部分基线。(b) 两种方式的相对误差分布直方图（横轴 ±40%）：梯形（红）的质量全部落在正值一侧，从约 +10% 一直铺到 +40%，没有一个峰偏负；高斯拟合（绿）集中在 0 附近，主峰在 −5% 到 +5% 之间，但仍有一小撮落在 −15% 到 −35% 的负向离群点。这撮离群就是 90 分位误差 57.3% 的主要来源——窗口里有邻居时，单高斯拟合会把它错当成主峰的一部分而估偏。</p>
+<p><strong>课堂练习 11-18</strong></p>
+<p>基础：把梯形窗口从 ±4σ 缩到 ±2σ、扩到 ±6σ，各算一次中位偏差，说明偏差随窗口宽度的变化趋势。 提高：把拟合模型从单高斯改为双高斯（允许两个峰），重算表 11-37，看 90 分位误差能降到多少，并说明代价。 思考：本例的梯形窗口用了真值峰宽，实际分析中并不知道 <span class="math inline">\(\sigma\)</span>。若改用“从峰高一半处估宽度”，误差会往哪个方向变？请设计一个不依赖真值的边界规则并论证其合理性。</p>
+<p><strong>本节小结</strong> 梯形积分无需假设峰形，但会把残余基线与邻居一并积进去，产生系统性正偏。峰形拟合把基线偏移作为自由参数，能消除中位偏置，代价是引入模型假设。两种方式的中位误差都可以通过校准修正，90 分位的长尾不能——它来自重叠，只能在峰识别或拟合模型层面解决。定量结果必须报分位数。</p>
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p>11.1 建立了色谱信号的量级感。同样一根柱子，气相色谱的峰半高宽是 0.90 s、拖尾因子 1.10、峰容量 44.5 个/min，液相色谱对应 10.58 s、1.89、3.8 个/min——峰宽差 11.8 倍、拖尾因子差 1.72 倍。这个量级差直接决定了采样率不能通用：采样间隔放到 0.50 s 时，气相峰的峰高被低估 9.1%、峰宽误差 14.1%，液相几乎不受影响。拖尾的三个成因在数值上可以分开识别：理想峰半高宽 5.18 s、拖尾因子 1.01；柱外体积把半高宽推到 8.01 s 而拖尾因子仍为 1.00；二次保留同时把半高宽推到 9.18 s、拖尾因子推到 2.55；柱过载给出同样的半高宽 9.18 s，拖尾因子却是 0.40（前伸）。高斯模型对拖尾峰的拟合会系统性少算面积，拖尾因子 1.01 时偏差 +0.0%，2.46 时 −4.0%，3.41 时 −6.1%。保留时间受三类因素控制：有机相比例走 LSS 模型的 <span class="math inline">\(S\)</span> 项（<span class="math inline">\(\varphi\)</span> 从 0.40 到 0.60，最晚出峰的化合物从 53.58 min 掉到 5.56 min），柱温走 van’t Hoff 项（20→40 ℃ 时各化合物变化从 +7.8% 到 −18.7% 不等），流速走 van Deemter 项（0.2→0.8 mL/min 时 <span class="math inline">\(H\)</span> 从 1.95 降到 1.60 再回到 1.65，存在最优流速）。</p>
+<p>11.2 把色谱里的机器学习任务分成三类。重叠峰拆分上，峰间距从 3.0 s 拉到 9.0 s 时，单峰近似的面积误差恒为 22%，垂直分割从 32.0% 收到 12.9%，三组分非线性拟合从 0.7% 到 0.1%，NNLS 基函数拟合从 3.8% 到 1.4%——方法的选择取决于是否已知组分数与峰形先验。保留预测上，线性模型在插值任务上给出 <span class="math inline">\(R^2\)</span> 0.993、RMSE 0.170 min，树模型反而只有 0.944；外推到 <span class="math inline">\(\log P&gt;1.6\)</span> 的化合物时，线性 <span class="math inline">\(R^2\)</span> 0.923，随机森林 −3.559，两个方向都失效但失效方式不同。条件优化上，把梯度斜率从 0.03 扫到 0.22 时最长保留时间从 57.37 min 缩到 11.37 min，<span class="math inline">\(R\)</span> 最优出现在 <span class="math inline">\(\beta=0.07\)</span>（1.01）但超出 15 min 时限，可行域内只能取 <span class="math inline">\(\beta=0.22\)</span>、<span class="math inline">\(R\)</span> 仅 0.11——这组化合物在给定柱长与柱温下根本分不开，结论应当是改硬件而不是继续调参数。痕量杂质识别上，0.020% 档五条路线的检出率分别是 0%、100%、3%、77%、73%，其中 100% 的那条同时有 100% 的假阳性，等于没有判据；拟合扣除类做法在 0.5% 档的定量误差为 −1.5% 与 −2.3%。</p>
+<p>11.3 讲质谱的三种谱。电离模式决定谱的形态：同一化合物的 <span class="math inline">\([\mathrm{M+H}]^+\)</span> 与 <span class="math inline">\([\mathrm{M-H}]^-\)</span> 相差 2.0146，而信号强度可以差一个数量级以上；钠加合物的份额随 <span class="math inline">\(\mathrm{Na}^+\)</span> 浓度从 0.02 升到 2.00 mmol/L 时，<span class="math inline">\([\mathrm{M+H}]^+\)</span> 的占比从 87.3% 掉到 9.6%，按质子加合物定量会低估 90.4%。分子式反推的容差敏感性可以量化：咖啡因的 <span class="math inline">\([\mathrm{M+H}]^+\)</span> 195.0877 在 20 与 10 ppm 下各命中 2 个候选，5 ppm 才收敛为 1 个。碎片规律的用途是读序列与读结构：YGGFLR 的 10 个 b/y 离子质量差恰好等于残基质量，相邻 b 离子之差 57.0215 对应 Gly。谱库检索的四种打分在小库、干净谱上没有区别，差别只在污染 60% 与低信噪比下显现（点积掉到 76%，峰匹配率掉到 71%）；归一化不改变排名，但决定分数阈值能否复用。</p>
+<p>11.4 是质谱的清洗链路。基线处理上，5 阶多项式把无峰段标准差从 45.85 压到 15.03 却在台阶处留下 39.6 的误差标准差，SNIP 压到 6.94 且台阶处误差标准差 18.6，代价是系统性偏低 19.2；阈值是 <span class="math inline">\(\sigma\)</span> 的倍数，因此降低 <span class="math inline">\(\sigma\)</span> 不自动提高检出（多项式那一档检出仍是 9/12）。跨样本对齐上，四种做法全部停在 60%–67%，因为漂移 0.22 min 已接近峰间隔 0.45 min 的一半，贪心最近邻配对开始结构性错配；容差一旦超过半间隔（0.40 min）就出现 11 次两峰并入一列。批次校正上，不处理时 380 个零假设特征有 99 个被报成显著，中位数归一化降到 48、分位数归一化 50、批内中心化 0；AUC 在三种处理下都接近 1，说明它不适合评价清洗流程。</p>
+<p>11.5 是组学的三个典型任务，每一节都留了一个负结果。肽段鉴定上，候选库从 5 条扩到 500 条，top-1 从 98% 掉到 85%，而三种打分之间的差距始终在 2 个百分点以内——库容的影响远大于打分函数的复杂度；阈值从 +2.0 放松到 −1.0 时真肽段命中从 18 涨到 45，诱饵命中恒为 6，占比从 25% 降到 12%，说明“命中数”可以被阈值无限做大。结构匹配上，谱空间检索在噪声 0.3 下仍是 100%，反推指纹只有 4%，根子在训练样本 100 远小于谱维数 300，岭回归欠定；训练集指纹相关系数 0.997 是记忆而非泛化。标志物筛选上，纯零假设数据的训练 AUC 能到 0.940、验证只有 0.591，选入 500 个特征时训练 0.993、验证 0.451——训练集 AUC 是“选出来的”，不能当性能报告。</p>
+<p>11.6 把链路串起来。预处理使无峰段标准差从 29.70 降到 9.06、S/N 从 12 提到 30，但最高点强度仍高于最高真峰高，因为重叠峰在叠加。峰识别上，3<span class="math inline">\(\sigma\)</span> 粗筛检出 96% 却有 291 个误报，5<span class="math inline">\(\sigma\)</span> 把误报降到 113 而检出掉到 89%，3<span class="math inline">\(\sigma\)</span> 加模型复核在 93% 的检出下把误报压到 33——复核层之所以有效，是因为它把任务从“逐点判断”变成了“候选窗二分类”，正负样本接近平衡。定量上，梯形积分（±4<span class="math inline">\(\sigma\)</span>，用真值宽度）中位偏差 +33.5%、90 分位 117.0%，高斯拟合 +0.5% 与 57.3%；中位偏置可以用校准修正，长尾不能。</p>
+<p><strong>边界条件必须和结论一起记住</strong>：以上全部数字来自 <code>ch11/common.py</code> 与各脚本用固定种子生成的模拟数据——色谱线用指数修正高斯合成，质谱线用小分子精确质量与天然丰度卷积，组学线用固定种子的定量矩阵。其中化学上合理的部分（峰形的 EMG 形式、同位素天然丰度、b/y 序列离子、中性丢失、LSS 与 van Deemter 关系）确实按真实规律计算，教学设定的部分（峰宽、噪声、缺失率、批效应倍数、峰重叠程度）是为了把“重叠到什么程度拆不开”“校正前后差多少”变成可算的量，其数值没有实验意义。本章任何数字都不得作为仪器性能、方法优越性或临床结论的引用依据。</p>
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<section id="一概念辨析" class="level3">
+<h3>一、概念辨析</h3>
+<ol type="1">
+<li>半高全宽、拖尾因子、分离度三个量各自描述峰形或峰间关系的哪一面？为什么“整条色谱图上算出的半高全宽”没有意义？</li>
+<li>垂直分割在 <span class="math inline">\(\Delta t=25\)</span> s 时面积误差只有 −2.0%，在 <span class="math inline">\(\Delta t=8\)</span> s 时达到 −32.6%。请从“分割线的几何含义”解释这个差别，并说明为什么 <span class="math inline">\(R=0.91\)</span> 时误差会突然放大。</li>
+<li>LSS 模型的 <span class="math inline">\(S\)</span> 项与 van’t Hoff 的 <span class="math inline">\(\Delta H\)</span> 项都能让峰提前，为什么两者的“提前”对不同化合物的幅度不同？表 11-7 里 <span class="math inline">\(\alpha\)</span> 出现反转说明了什么？</li>
+<li>同位素包络的 M+1 份额能粗估碳数。若分子里含氯或溴，这个估计会偏高还是偏低？为什么？</li>
+<li>平方根加权余弦在商品谱库里被广泛采用，但表 11-24 里它并没有优于普通余弦。请给出至少两条“工程上仍然选择它”的理由。</li>
+<li>批内中心化把假阳性压到 0，中位数归一化只降到 48。请用 <span class="math inline">\(\log x_{ij}=\mu_j+\beta_{bj}+\varepsilon_{ij}\)</span> 这个式子说明两者各自消除了哪一项。</li>
+<li>表 11-33 里纯零假设数据的训练 AUC 是 0.940。如果换一批同样大小、同样生成方式的独立数据重做，这个数字会变吗？它衡量的是什么？</li>
+<li>“复核层”与“端到端检测器”的分工差别在哪里？为什么前者在小样本下更可行？</li>
+</ol>
+</section>
+<section id="二计算与推导" class="level3">
+<h3>二、计算与推导</h3>
+<ol start="9" type="1">
+<li>已知某峰 <span class="math inline">\(\sigma=1.8\)</span> s、<span class="math inline">\(\tau=2.4\)</span> s，按 EMG 写出其表达式，并推导半高全宽需要数值求解的原因。</li>
+<li>表 11-5 中 <span class="math inline">\(\Delta t=8\)</span> s 时 <span class="math inline">\(R=0.91\)</span>、谷值 76.5%，<span class="math inline">\(\Delta t=25\)</span> s 时 <span class="math inline">\(R=2.84\)</span>、谷值 1.0%。请用 <span class="math inline">\(R=2(t_2-t_1)/(w_1+w_2)\)</span> 与谷值定义，说明两者为何不是线性关系。</li>
+<li>某化合物 <span class="math inline">\(\log k_w=3.40\)</span>、<span class="math inline">\(S=4.40\)</span>、<span class="math inline">\(t_0=1.2\)</span> min。分别算 <span class="math inline">\(\varphi=0.40\)</span> 与 <span class="math inline">\(0.60\)</span> 时的 <span class="math inline">\(k\)</span> 与 <span class="math inline">\(t_R\)</span>，并与表 11-6 的 E 行对照。</li>
+<li>咖啡因 <span class="math inline">\([\mathrm{M+H}]^+\)</span> 的理论值 195.0877。请由 C、H、N、O 的单同位素质量手算这个数，并说明为什么 5 ppm 容差下只剩一个候选。</li>
+<li>一条肽段序列 YGGFLR，请写出全部 b 与 y 离子的单同位素质量（至少 6 个），并验证 <span class="math inline">\(b_2-b_1=57.0215\)</span>。</li>
+<li>表 11-28 中不处理的 AUC 是 0.903、批内中心化是 1.000，而假阳性从 99 降到 0。请构造一个假想情形，使 AUC 保持 1.000 但假阳性很多，用来说明 AUC 为何不适合评价清洗流程。</li>
+<li>表 11-34 中选入 500 个特征时验证 AUC 是 0.451。请从“训练集极端值被选中”的角度解释为什么会低于 0.5，并说明这为什么不是随机波动。</li>
+<li>表 11-37 的梯形积分中位偏差 +33.5%。设残余基线为常数 <span class="math inline">\(\delta\)</span>、窗口半宽 <span class="math inline">\(4\sigma\)</span>、真峰面积 <span class="math inline">\(A\)</span>，写出相对偏差的表达式，并估算 <span class="math inline">\(\delta\)</span> 的量级。</li>
+</ol>
+</section>
+<section id="三实验设计" class="level3">
+<h3>三、实验设计</h3>
+<ol start="17" type="1">
+<li>设计一个实验，判定某色谱图上“垂直分割误差 −32.6%”是来自拖尾还是来自重叠。要求给出可执行的判据与至少两组对照。</li>
+<li>11.2.2 的条件优化得出“<span class="math inline">\(\beta=0.22\)</span> 时 <span class="math inline">\(R\)</span> 仅 0.11，应改硬件”。请设计一个后续实验：在柱长、柱温、梯度范围三个变量中选择一个，说明选择依据与预期收益如何量化。</li>
+<li>你要为一批 200 个样本的代谢组学数据设计清洗流程。请按顺序列出至少五步，并说明每一步用哪个指标验证其有效性、哪一步可能引入新的假阳性。</li>
+<li>11.6.2 的复核层用 3<span class="math inline">\(\sigma\)</span> 候选作训练负样本。请设计一个对照实验，检验“训练与推理的候选生成方式必须一致”这一说法是否成立。</li>
+<li>某实验室要在 15 min 内分离 12 个化合物，用 QSRR 模型预测后发现可行域为空。请写出一份给项目负责人的说明，列出三条可选方案与各自的代价，避免只给“分不开”这一个结论。</li>
+</ol>
+</section>
+<section id="四综合与思辨" class="level3">
+<h3>四、综合与思辨</h3>
+<ol start="22" type="1">
+<li>本章多处出现负结果：杂质识别路线 B 的 100% 检出伴随 100% 假阳性、反推指纹只有个位数命中率、纯零假设的验证 AUC 停在 0.5、5<span class="math inline">\(\sigma\)</span> 粗筛交换比很差。请说明为什么教材要保留这些结果，而不是换一组让方法“看起来有效”的参数。</li>
+<li>本章所有数据都是模拟的，正文每个数字都能由脚本跑出，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么情况下，一份完全可复现的模拟结果仍会误导读者？</li>
+<li>有观点认为“端到端深度学习会取代所有手工步骤”。请结合 11.6.2 的复核层设计、11.5.2 的欠定回归与 11.4.2 的对齐失效，写一段反驳意见，要求给出可检验的判据而非价值判断。</li>
+<li>从“信号—模型—数据”三条线看，本章哪一节的结论最可能被真实数据推翻？请说明理由，并设计一个最小的验证实验去检验它。</li>
+</ol>
+</section>
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] LIU C, MO F. Automation and AI-powered prediction in chromatographic separation[J]. Accounts of Chemical Research, 2026, 59: 138-150. DOI: 10.1021/acs.accounts.5c00677.</p></li>
+<li><p>[2] CARATTI A, SQUARA S, BICCHI C, et al. Boosting comprehensive two-dimensional chromatography with artificial intelligence: application to food-omics[J]. TrAC Trends in Analytical Chemistry, 2024, 174: 117669. DOI: 10.1016/j.trac.2024.117669.</p></li>
+<li><p>[3] SINGH Y R, SHAH D B, KULKARNI M, et al. Current trends in chromatographic prediction using artificial intelligence and machine learning[J]. Analytical Methods, 2023, 15: 2785-2797. DOI: 10.1039/d3ay00362k.</p></li>
+<li><p>[4] PARK S H, DE PRA M, HADDAD P R, et al. Localised quantitative structure-retention relationship modelling for rapid method development in reversed-phase high performance liquid chromatography[J]. Journal of Chromatography A, 2020, 1609: 460508. DOI: 10.1016/j.chroma.2019.460508.</p></li>
+<li><p>[5] WEN Y, TALEBI M, AMOS R I J, et al. Retention prediction in reversed phase high performance liquid chromatography using quantitative structure-retention relationships applied to the hydrophobic subtraction model[J]. Journal of Chromatography A, 2018, 1541: 1-11. DOI: 10.1016/j.chroma.2018.01.053.</p></li>
+<li><p>[6] CIURA K, KOVACEVIC S, PASTEWSKA M, et al. Prediction of the chromatographic hydrophobicity index with immobilized artificial membrane chromatography using simple molecular descriptors and artificial neural networks[J]. Journal of Chromatography A, 2021, 1660: 462666. DOI: 10.1016/j.chroma.2021.462666.</p></li>
+<li><p>[7] ABBA S I, USMAN A G, ISIK S. Simulation for response surface in the HPLC optimization method development using artificial intelligence models: a data-driven approach[J]. Chemometrics and Intelligent Laboratory Systems, 2020, 201: 104007. DOI: 10.1016/j.chemolab.2020.104007.</p></li>
+<li><p>[8] BOS T S, BOELRIJK J, MOLENAAR S R A, et al. Chemometric strategies for fully automated interpretive method development in liquid chromatography[J]. Analytical Chemistry, 2022, 94(47): 16060-16068. DOI: 10.1021/acs.analchem.2c03160.</p></li>
+<li><p>[9] MARCHETTO A, TIRAPELLE M, MAZZEI L, et al. In silico high-performance liquid chromatography method development via machine learning[J]. Analytical Chemistry, 2025, 97(12): 6991-7001. DOI: 10.1021/acs.analchem.4c03466.</p></li>
+<li><p>[10] YANG Y, LIN Y, CHEN Z, et al. Bacterial whole cell typing by mass spectra pattern matching with bootstrapping assessment[J]. Analytical Chemistry, 2017, 89(22): 12556-12561. DOI: 10.1021/acs.analchem.7b03820.</p></li>
+<li><p>[11] ZHANG D, YANG Y, QIN Q, et al. MALDI-TOF characterization of protein expression mutation during morphological changes of bacteria under the impact of antibiotics[J]. Analytical Chemistry, 2019, 91(3): 2352-2359. DOI: 10.1021/acs.analchem.8b05080.</p></li>
+<li><p>[12] YOUNG A, RÖST H, WANG B. Tandem mass spectrum prediction for small molecules using graph transformers[J]. Nature Machine Intelligence, 2024, 6(4): 404-416. DOI: 10.1038/s42256-024-00816-8.</p></li>
+<li><p>[13] YANG Y, LIN Y, QIAO L. Direct MALDI-TOF MS identification of bacterial mixtures[J]. Analytical Chemistry, 2018, 90(17): 10400-10408. DOI: 10.1021/acs.analchem.8b02258.</p></li>
+<li><p>[14] DAI Y, YANG Y, WU E, et al. Deep learning powers protein identification from precursor MS information[J]. Journal of Proteome Research, 2024, 23(9): 3837-3846. DOI: 10.1021/acs.jproteome.4c00118.</p></li>
+<li><p>[15] FAN X, XU Z, ZHANG H, et al. Fully automatic resolution of untargeted GC-MS data with deep learning assistance[J]. Talanta, 2022, 244: 123415. DOI: 10.1016/j.talanta.2022.123415.</p></li>
+<li><p>[16] XU G, WU E, LIN Y, et al. Unsupervised machine learning for differential analysis in proteomics[J]. Analytical Chemistry, 2025, 97(41): 22530-22540. DOI: 10.1021/acs.analchem.5c03117.</p></li>
+<li><p>[17] YANG Y, LIU X, SHEN C, et al. In silico spectral libraries by deep learning facilitate data-independent acquisition proteomics[J]. Nature Communications, 2020, 11: 146. DOI: 10.1038/s41467-019-13866-z.</p></li>
+<li><p>[18] ZONG Y, WANG Y, QIU X, et al. Deep learning prediction of glycopeptide tandem mass spectra powers glycoproteomics[J]. Nature Machine Intelligence, 2024, 6(8): 950-961. DOI: 10.1038/s42256-024-00875-x.</p></li>
+<li><p>[19] ZONG Y, WANG Y, QIAO L. Deep learning prediction of O-glycopeptide tandem mass spectra enhances O-glycoproteomics[J]. Advanced Science, 2026, 13(58): e76760. DOI: 10.1002/advs.76760.</p></li>
+<li><p>[20] ZHAO J, YANG Y, XU H, et al. Data-independent acquisition boosts quantitative metaproteomics for deep characterization of gut microbiota[J]. npj Biofilms and Microbiomes, 2023, 9: 4. DOI: 10.1038/s41522-023-00373-9.</p></li>
+<li><p>[21] ZHAO J, YANG Y, CHEN L, et al. Quantitative metaproteomics reveals composition and metabolism characteristics of microbial communities in Chinese liquor fermentation starters[J]. Frontiers in Microbiology, 2023, 13: 1098268. DOI: 10.3389/fmicb.2022.1098268.</p></li>
+<li><p>[22] YANG Y, YAN G, KONG S, et al. GproDIA enables data-independent acquisition glycoproteomics with comprehensive statistical control[J]. Nature Communications, 2021, 12: 6073. DOI: 10.1038/s41467-021-26246-3.</p></li>
+<li><p>[23] TAUS T, KOECHER T, PICHLER P, et al. Universal and confident phosphorylation site localization using phosphoRS[J]. Journal of Proteome Research, 2011, 10(12): 5354-5362. DOI: 10.1021/pr200611n.</p></li>
+<li><p>[24] ZONG Y, WANG Y, YANG Y, et al. DeepFLR facilitates false localization rate control in phosphoproteomics[J]. Nature Communications, 2023, 14: 2269. DOI: 10.1038/s41467-023-38035-1.</p></li>
+<li><p>[25] YANG Y, HORVATOVICH P, QIAO L. Fragment mass spectrum prediction facilitates site localization of phosphorylation[J]. Journal of Proteome Research, 2021, 20(1): 634-644. DOI: 10.1021/acs.jproteome.0c00580.</p></li>
+<li><p>[26] LONG S, YANG Y, SHEN C, et al. Metaproteomics characterizes human gut microbiome function in colorectal cancer[J]. npj Biofilms and Microbiomes, 2020, 6: 14. DOI: 10.1038/s41522-020-0123-4.</p></li>
+<li><p>[27] YANG Y, LI D, WU P, et al. Machine learning-driven extracellular vesicles peptidomics powers precision classification of endometrial cancer[J]. Analytical Chemistry, 2025, 97(51): 28148-28157. DOI: 10.1021/acs.analchem.5c02234.</p></li>
+<li><p>[28] LI D, WU P, ZHENG J, et al. Artificial intelligence-driven integration of multi-biofluid omics and clinical phenotype enables stratification of endometrial cancer[J]. Cell Reports Medicine, 2026, 7: 102805. DOI: 10.1016/j.xcrm.2026.102805.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch10.html">← 第 10 章 AI 在光谱分析中的应用</a>
+<a href="ch12.html">第12章 AI在核磁共振波谱学中的应用 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>

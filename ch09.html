@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章 多模态人工智能模型 · 人工智能分析化学</title>
+<link rel="stylesheet" href="assets/vendor/highlight.css">
+<style>
+:root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.shell { display:flex; min-height:100vh; }
+.sidebar { width:310px; flex:0 0 310px; background:var(--panel); border-right:1px solid var(--line); padding:24px 18px; height:100vh; position:sticky; top:0; overflow-y:auto; }
+.brand { font-size:17px; font-weight:600; margin-bottom:8px; }
+.brand a { color:var(--text); }
+.part { color:var(--muted); font-size:13px; margin-bottom:18px; }
+.toc ul { list-style:none; padding-left:14px; margin:6px 0; }
+.toc > ul { padding-left:0; }
+.toc li { margin:3px 0; font-size:13.5px; }
+.toc .nav-part { color:var(--accent2); font-size:12px; margin-top:14px; font-weight:500; }
+.toc .nav-chapter > a { color:var(--text); font-weight:500; }
+.toc .nav-sub a { color:var(--muted); font-size:12.5px; }
+.toc a { color:var(--muted); }
+.toc a:hover { color:var(--accent); }
+.main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.crumb { color:var(--muted); font-size:13px; flex:1; }
+button { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+.draft { background:#5a3a12; color:#ffe9c9; padding:10px 14px; border-radius:8px; margin-bottom:20px; font-size:14px; }
+html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
+.content h1 { font-size:28px; line-height:1.4; margin:0 0 24px; padding-bottom:12px; border-bottom:2px solid var(--accent); }
+.content h2 { font-size:23px; margin:42px 0 14px; }
+.content h3 { font-size:19px; margin:30px 0 10px; }
+.content h4 { font-size:16px; margin:24px 0 8px; color:var(--muted); }
+.content table { border-collapse:collapse; width:100%; margin:18px 0; display:block; overflow-x:auto; }
+.content th, .content td { border:1px solid var(--line); padding:7px 11px; font-size:14px; text-align:left; }
+.content th { background:var(--surface); }
+.content pre { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.6; }
+.content code { font-family:"JetBrains Mono",Consolas,"Courier New",monospace; }
+.content :not(pre) > code { background:var(--surface); padding:1px 5px; border-radius:4px; font-size:14px; }
+.content img { max-width:100%; height:auto; display:block; margin:16px auto; border:1px solid var(--line); border-radius:6px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:52px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+.pager a { flex:1; }
+.pager a:last-child { text-align:right; }
+.math { color:var(--text); }
+.content section[id="参考文献"] ul { list-style:none; padding-left:0; }
+.content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
+nav#TOC ul { padding-left:14px; }
+@media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="assets/vendor/tex-svg-full.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">人工智能分析化学</a></div>
+<div class="part">第二部分：核心方法篇</div>
+<nav class="toc"><ul>
+<li><a href="#第-9-章-多模态人工智能模型" id="toc-第-9-章-多模态人工智能模型">第 9 章 多模态人工智能模型</a>
+<ul>
+<li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
+<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
+<li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
+<li><a href="#概述" id="toc-概述">9.1 概述</a>
+<ul>
+<li><a href="#分析化学多模态数据类型定义" id="toc-分析化学多模态数据类型定义">9.1.1 分析化学多模态数据类型定义</a></li>
+<li><a href="#单模态模型存在的局限性" id="toc-单模态模型存在的局限性">9.1.2 单模态模型存在的局限性</a></li>
+<li><a href="#多模态融合建模核心价值" id="toc-多模态融合建模核心价值">9.1.3 多模态融合建模核心价值</a></li>
+</ul></li>
+<li><a href="#多模态特征融合技术" id="toc-多模态特征融合技术">9.2 多模态特征融合技术</a>
+<ul>
+<li><a href="#早期融合中期融合晚期融合区别" id="toc-早期融合中期融合晚期融合区别">9.2.1 早期融合、中期融合、晚期融合区别</a>
+<ul>
+<li><a href="#三种层次的信息通路" id="toc-三种层次的信息通路">（1）三种层次的信息通路</a></li>
+<li><a href="#同源对照实验" id="toc-同源对照实验">（2）同源对照实验</a></li>
+</ul></li>
+<li><a href="#光谱-质谱双模态特征拼接方法" id="toc-光谱-质谱双模态特征拼接方法">9.2.2 光谱 + 质谱双模态特征拼接方法</a>
+<ul>
+<li><a href="#拼接前的三件事" id="toc-拼接前的三件事">（1）拼接前的三件事</a></li>
+<li><a href="#拼接不提供缺失鲁棒性" id="toc-拼接不提供缺失鲁棒性">（2）拼接不提供缺失鲁棒性</a></li>
+</ul></li>
+<li><a href="#注意力机制跨模态特征对齐" id="toc-注意力机制跨模态特征对齐">9.2.3 注意力机制跨模态特征对齐</a>
+<ul>
+<li><a href="#从注意力到跨模态对齐" id="toc-从注意力到跨模态对齐">（1）从注意力到跨模态对齐</a></li>
+<li><a href="#一次诚实的失败与三项消融" id="toc-一次诚实的失败与三项消融">（2）一次诚实的失败与三项消融</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#伪样本构建技术" id="toc-伪样本构建技术">9.3 伪样本构建技术</a>
+<ul>
+<li><a href="#跨模态混合生成伪样本原理" id="toc-跨模态混合生成伪样本原理">9.3.1 跨模态混合生成伪样本原理</a>
+<ul>
+<li><a href="#混合公式与跨模态的特殊性" id="toc-混合公式与跨模态的特殊性">（1）混合公式与跨模态的特殊性</a></li>
+</ul></li>
+<li><a href="#模态数据不均衡扩充方案" id="toc-模态数据不均衡扩充方案">9.3.2 模态数据不均衡扩充方案</a>
+<ul>
+<li><a href="#两类不均衡要分开" id="toc-两类不均衡要分开">（1）两类不均衡要分开</a></li>
+<li><a href="#相关系数为什么会骗人" id="toc-相关系数为什么会骗人">（2）相关系数为什么会骗人</a></li>
+</ul></li>
+<li><a href="#伪样本有效性定量验证方法" id="toc-伪样本有效性定量验证方法">9.3.3 伪样本有效性定量验证方法</a>
+<ul>
+<li><a href="#查一真值一致性" id="toc-查一真值一致性">（1）查一：真值一致性</a></li>
+<li><a href="#查二分布保真度" id="toc-查二分布保真度">（2）查二：分布保真度</a></li>
+<li><a href="#查三下游效用" id="toc-查三下游效用">（3）查三：下游效用</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#应用案例" id="toc-应用案例">9.4 应用案例</a>
+<ul>
+<li><a href="#光谱-成像多模态物质识别" id="toc-光谱-成像多模态物质识别">9.4.1 光谱 + 成像多模态物质识别</a></li>
+<li><a href="#质谱-核磁联合结构解析" id="toc-质谱-核磁联合结构解析">9.4.2 质谱 + 核磁联合结构解析</a></li>
+<li><a href="#传感器-图像多模态检测系统" id="toc-传感器-图像多模态检测系统">9.4.3 传感器 + 图像多模态检测系统</a></li>
+</ul></li>
+<li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
+<li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a>
+<ul>
+<li><a href="#一概念辨析" id="toc-一概念辨析">一、概念辨析</a></li>
+<li><a href="#二计算与推导" id="toc-二计算与推导">二、计算与推导</a></li>
+<li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
+<li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
+</ul></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<a href="index.html">总目录</a>
+<span class="crumb">第二部分：核心方法篇 / 第 9 章 多模态人工智能模型</span>
+<button id="themeBtn" type="button">切换深浅色</button>
+</header>
+
+<article class="content">
+<section id="第-9-章-多模态人工智能模型" class="level1">
+<h1>第 9 章 多模态人工智能模型</h1>
+<section id="本章学习目标" class="level2">
+<h2>本章学习目标</h2>
+<ol type="1">
+<li>能说清分析化学中“模态”的判据，把常见仪器信号按数据形态归类，并解释为什么不同模态不能直接相加。</li>
+<li>会用“信息是否互补”判断一个任务需不需要融合，能说明单模态模型在什么条件下存在不可突破的性能上限。</li>
+<li>能区分早期、中期、晚期三种融合层次，解释为什么概率平均表达不了需要跨模态交互的判别规则。</li>
+<li>掌握双模态拼接前必须处理的三件事：量纲、维度不均衡、缺失模态，能写出可复现的标准化与拼接代码。</li>
+<li>理解缩放点积交叉注意力的 Query–Key–Value 结构，能判断注意力输出里 Query 内容有没有直通路径。</li>
+<li>能构造跨模态混合伪样本，并用真值一致性、分布保真度、下游效用三查判定其是否可用。</li>
+<li>树立“模拟数据与伪样本不得冒充实测数据”“不利结果照实报告”的科研诚信底线。</li>
+</ol>
+</section>
+<section id="本章代码与运行环境" class="level2">
+<h2>本章代码与运行环境</h2>
+<p>本章以 NumPy 与 scikit-learn 建立基线，用 PyTorch 实现可学习融合，Matplotlib 出图；各库版本下限汇总于书末附录《运行环境》，NumPy[1]、scikit-learn[2]、PyTorch[3] 与 Matplotlib[4] 的软件文献见本章参考文献表。全部脚本 CPU 可运行，不需要 GPU。</p>
+<p>配套代码位于本书代码仓库 <code>ch09/</code> 目录，10 个脚本均可独立运行，数据由 <code>common.py</code> 按固定种子现场生成，无需下载任何外部数据集。</p>
+</section>
+<section id="本章教学建议" class="level2">
+<h2>本章教学建议</h2>
+<p>建议 8 学时，其中理论 5 学时、上机 3 学时。教学重点是 9.1.2 的单模态上限、9.2.1 的融合层次与 9.3.3 的伪样本三查；教学难点是 9.2.3 的注意力信息通路，建议先在黑板上画出 Query、Key、Value 三条箭头，再写公式、最后看代码。先修内容为第 4 章机器学习基础、第 5 章深度学习基础与第 7 章数据增强，第 7 章的合成数据三查法会在 9.3.3 直接复用。</p>
+<p>上机安排：10 个脚本全量复跑约 5 分钟（2 线程 CPU 实测，2026-11-13），可在一学时内完成；<code>9_2_fusion_strategies.py</code>（3 个种子）与 <code>9_3_validate.py</code> 稍慢，建议课前预跑一次并把终端输出发给学生。考核建议以 9.3.3 的三查报告为载体：评分重点不是准确率高低，而是学生能否在“整体相关系数 0.6588 看起来不错”时，仍去查特征碎片区并发现 r 只有 0.2019。</p>
+<p><strong>本章全部数据都是固定种子现场生成的教学构造模拟数据</strong>，不对应任何一次真实仪器测量，不是任何公开数据集的节选，不得作为实测值引用。这样设计不是图省事：本章要回答的是“融合究竟有没有提供真信息”，只有生成规则已知，这个问题才可以被算出来，而不是靠某个模型碰巧跑出高分来证明。教材里所有数字都由 <code>ch09/</code> 脚本端到端跑出，输出留档于 <code>ch09/results/_out_all.txt</code>。</p>
+<hr />
+</section>
+<section id="概述" class="level2">
+<h2>9.1 概述</h2>
+<p>前面几章里，一个样本通常只对应一个数组：一条谱、一张图、一组描述符。但真实的样品从来不会只给一次信号。同一样品常常同时有拉曼谱、质谱、显微图像与传感器响应，它们由不同仪器、在不同时间、按不同物理量纲记录。前面几章的做法是挑一个模态建模，把其余的搁在一边；本章要问的是，把几路信号一起用，究竟能多得到什么。</p>
+<p>答案并不总是“更多更好”。本章会先构造一个生成规则完全已知的双模态任务，把“融合有没有用”变成一个可计算的问题，再依次回答三个层次的问题：单模态为什么不够、把信息放在哪一层合并、以及当某一种数据稀缺时该不该自己造一些。</p>
+<section id="分析化学多模态数据类型定义" class="level3">
+<h3>9.1.1 分析化学多模态数据类型定义</h3>
+<p><strong>导入。</strong> 教师把三张图并排贴在屏幕上：一条 400～1800 cm⁻¹ 的拉曼谱、一张 m/z 50～600 的质谱、一张 8×8 的显微图像块，问：“这是三份数据，还是同一个样品的三个模态？”学生多半会答“三份数据”。追问一句：“如果把质谱的纵坐标从离子计数改成任意单位，谱的形状不变，它还是同一份数据吗？如果把 8×8 图像逐行拉平成 64 维向量，它就变成一条谱了吗？”教室会安静下来——这两个问题指向的正是本节要建立的判据。</p>
+<p><strong>讲解。</strong> 模态（modality）不是按文件个数数出来的，而是指<strong>由同一种观测机制产生、具有同一种数据形态与语义的一路信号</strong>。多模态机器学习领域常用的综述把多模态性归纳为若干挑战：表示、翻译、对齐、融合与协同学习[5]；分析化学的数据融合综述则按融合发生的层次，沿用低层（数据级）、中层（特征级）、高层（决策级）数据融合的划分[6]。两种划分并不冲突：前者问“两路信号之间要解决什么关系”，后者问“在哪一步把它们合起来”。</p>
+<p>具体到仪器信号，判断两路数据能不能直接相加，要看四个维度的异质性。</p>
+<p>第一，<strong>物理量纲</strong>。吸光度、离子计数、像素灰度、电导响应不是同一物理量，数值大小没有可比性；直接拼成一个向量，等于默认 1 个吸光度单位和 1 个离子计数等价。第二，<strong>采样率与维度</strong>。本章构造的光谱是 160 个等间隔波数点，质谱是 120 个 m/z 分箱，图像是 8×8 的二维网格；不仅长度不同，连“相邻”的含义都不同——光谱相邻点是相邻波数，图像相邻点还可能跨行。第三，<strong>稀疏性</strong>。连续谱几乎每一点都有非零读数，而质谱绝大多数分箱为零，峰只占少数位置。第四，<strong>配准关系</strong>。同一批样品的谱与图是否一一对应、是否同一时刻采集，决定了能不能按行拼；样品编号对不上，融合就无从谈起。</p>
+<p>为使这些讨论可计算，本章构造一套<strong>已知生成规则</strong>的教学数据。每一样品有两个二值隐因子 a、b：光谱的示踪峰位置只由 a 决定（780 或 1080 cm⁻¹），质谱的特征碎片峰只由 b 决定（m/z 145 或 285），标签取 y = a XOR b。于是“某一路信号到底告诉了我们什么”可以逐项对账。仓库 <code>ch09/common.py</code> 中的规格常量与峰形函数是：</p>
+<pre class="python"><code>N_SPEC = 160
+N_MS = 120
+WAVENUMBER = np.linspace(400.0, 1800.0, N_SPEC)
+MZ = np.linspace(50.0, 600.0, N_MS)
+SPEC_MARKER = {0: 780.0, 1: 1080.0}
+MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
+<p>峰形用高斯函数生成，实现也只有一行：</p>
+<pre class="python"><code>def _gauss(x: np.ndarray, center: float, width: float) -&gt; np.ndarray:
+    return np.exp(-0.5 * ((x - center) / width) ** 2)</code></pre>
+<p><code>9_1_data_types.py</code> 打印出表 9-1 与表 9-2。</p>
+<p><strong>表 9-1 本章双模态教学数据的规格（600 条样品，固定种子 0）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>数组形状</th>
+<th>零值比例</th>
+<th>最小值</th>
+<th>最大值</th>
+<th>承载的隐因子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光谱</td>
+<td>(600, 160)</td>
+<td>0.0000</td>
+<td>−0.449</td>
+<td>1.355</td>
+<td>a</td>
+</tr>
+<tr>
+<td>质谱</td>
+<td>(600, 120)</td>
+<td>0.6814</td>
+<td>0.000</td>
+<td>1.096</td>
+<td>b</td>
+</tr>
+</tbody>
+</table>
+<p>竖着读表 9-1，最刺眼的是零值比例这一列：光谱是逐点连续读数，600×160 个位置里几乎没有精确零；质谱有 68.14% 的分箱是零，信号只集中在少数峰位。横着读，两列特征数 160 与 120 不相同，值域一个是可负的连续量、一个是非负计数，正是前述四种异质性里的第二、第三项。这组对照说明：<strong>所谓“把两个模态拼起来”，第一步不是拼接，而是先承认它们根本不是同一种东西。</strong></p>
+<p><strong>表 9-2 已知生成规则的真值表（每组 150 条）</strong></p>
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th>y = a XOR b</th>
+<th>样本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>150</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>150</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>150</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>150</td>
+</tr>
+</tbody>
+</table>
+<p>竖读表 9-2，两类各 300 条、四组各 150 条，类别是严格平衡的，所以后面任何“比随机猜测好”的结论都不能归因于类别不平衡。横读更关键：固定 a = 0 时，b 从 0 变到 1，y 从 0 翻到 1；固定 b 也一样。换句话说，<strong>只知道 a 或只知道 b，对 y 一点信息都没有</strong>——这句话下一节会用实验验证。</p>
+<p>脚本还做了一个交叉检验：光谱按 a 分组的最大平均差异在 778.6 cm⁻¹（0.910），质谱按 b 分组在 285.7 m/z（0.984）；反过来，光谱按 b 分组的最大差异只有 0.024，质谱按 a 分组只有 0.009，都已落到噪声量级。这确认了“各管一个因子”的构造没有被随机噪声破坏。</p>
+<figure>
+<img src="插图/第09章/图9-1%20两个模态各自只携带一个隐因子.png" alt="图9-1 两个模态各自只携带一个隐因子" />
+<figcaption aria-hidden="true">图9-1 两个模态各自只携带一个隐因子</figcaption>
+</figure>
+<p><strong>图 9-1 两个模态各自只携带一个隐因子</strong> 左面板 (a) 横轴为波数（cm⁻¹，400～1800），纵轴为分组平均强度（任意单位）：蓝线 a=0 在约 780 cm⁻¹ 有示踪峰，橙线 a=1 在约 1080 cm⁻¹ 有示踪峰，两条线共用约 1000 与 1450 cm⁻¹ 的两个公共峰。右面板 (b) 横轴为 m/z（50～600），纵轴同为平均强度：蓝线 b=0 在约 145 有特征碎片峰，橙线 b=1 在约 285 有特征碎片峰，两者共用约 90、220、420 三个峰。两面板共同说明：每个模态的信息都真实存在，但每个模态只回答了两个问题中的一个。</p>
+<p><strong>示例 9-1</strong> 某实验室同批样品有红外谱（1700 点）、LC–MS 峰表（不定长）和显微照片（1024×1024）。请按四个异质性维度列出融合前必须登记的信息。</p>
+<p>解：量纲上，红外为吸光度、峰表为离子计数、图像为像素灰度，需分别记录单位与是否已归一化；采样与维度上，红外是一维等间隔、峰表是稀疏键值对、图像是二维网格，需明确各自的坐标含义与长度；稀疏性上，峰表绝大多数 m/z 为零，逐列标准化会把这些低方差列放大；配准上，需给出样品编号到三份文件的映射表与采集时间，确认一一对应。四项齐了才谈得上拼接。<strong>凡配准关系不清楚的数据集，融合实验不能开始。</strong></p>
+<p><strong>课堂练习 9-1</strong> 如果把 8×8 图像逐行拉平成 64 维，再与 160 维光谱拼成 224 维向量，这一操作解决了表 9-1 中的哪一列问题、又没有解决哪一列？若两路数据的样品编号有一半对不上，应该先做融合还是先做别的事？</p>
+<p><strong>本节小结</strong> 模态按观测机制与数据形态划分，不按文件个数划分。判断能否拼接要看量纲、采样与维度、稀疏性、配准四项；本章用已知真值的 a、b 双因子把两个模态彻底拆开，为后面每一节的“能不能算出来”提供了标尺。一句要记住的话：<strong>先说清每一路信号测的是哪个因子，再谈融合。</strong></p>
+</section>
+<section id="单模态模型存在的局限性" class="level3">
+<h3>9.1.2 单模态模型存在的局限性</h3>
+<p><strong>导入。</strong> 学生常有一个很自然的反驳：“9.1.1 里两条谱的峰位区别这么明显，随便一个模型都能看出来，怎么会判不对？”这正是本节要拆掉的直觉。请学生先猜：只给光谱，用逻辑回归、随机森林、两层 MLP 分别建模，测试准确率大约是多少？多数人会猜 0.8 以上。</p>
+<p><strong>讲解。</strong> 猜错的根源是把“能测到信号”和“能确定标签”混为一谈。表 9-2 已经写明：给定 a，b 仍有两种可能，y 随之取 0 或 1，且各占一半。因此任何只以光谱为输入的函数，无论多复杂，其贝叶斯最优准确率就是 0.5。这不是模型容量不够，也不是训练没调好，而是<strong>输入里没有足够的信息</strong>。同理，只看质谱也只能得到 0.5。这类结构性上限在早期的多模态深度学习研究里就被明确指出：仅靠单模态特征学习，无法补出另一模态才提供判别信息的那部分[7]。</p>
+<p><code>9_1_single_limit.py</code> 在同一分层划分（seed=42）、同一训练集统计量下，用三种复杂度差异很大的模型验证这件事，结果见表 9-3。</p>
+<p><strong>表 9-3 单模态预测 y = a XOR b 的测试准确率（测试集 n=150）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>逻辑回归</th>
+<th>随机森林</th>
+<th>两层 MLP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅光谱</td>
+<td>0.5333</td>
+<td>0.5000</td>
+<td>0.5000</td>
+</tr>
+<tr>
+<td>仅质谱</td>
+<td>0.5067</td>
+<td>0.4467</td>
+<td>0.5933</td>
+</tr>
+</tbody>
+</table>
+<p>竖读每一列，六种组合全部落在 0.4467～0.5933 之间，围绕 0.5 上下波动；横读每一行，把模型从线性换成集成树再换成神经网络，也没有把准确率推离随机水平。竖读的波动幅度（最大 0.0933）本身就是有限测试集上的抽样噪声，不应被解读成“MLP 对质谱更合适”。<strong>把一个 0.5933 当成“有微弱信号”去调参，是最常见的一种过拟合解读。</strong></p>
+<p>三种模型由同一个入口函数切换，保证差别只在模型本身：</p>
+<pre class="python"><code>def fit_score(Xtr, ytr, Xte, yte, kind: str, seed: int = 0) -&gt; float:
+    if kind == &quot;LR&quot;:
+        clf = LogisticRegression(max_iter=2000)
+        clf.fit(Xtr, ytr)
+        return C.accuracy(yte, clf.predict(Xte))
+    if kind == &quot;RF&quot;:
+        clf = RandomForestClassifier(n_estimators=120, random_state=seed, n_jobs=2)
+        clf.fit(Xtr, ytr)
+        return C.accuracy(yte, clf.predict(Xte))
+    return C.train_mlp(Xtr, ytr, Xte, yte, epochs=80, seed=seed)[&quot;test_acc&quot;]</code></pre>
+<p>为了证明“信息确实在，只是组合不在”，脚本又加做了一个<strong>隐因子探针</strong>：把标签从 y 换成该模态自己承载的因子 a 或 b，其余设置不变（<code>9_1_single_limit.py</code> 中的探针循环）。两个探针的测试准确率都是 1.0000。这一步至关重要：它排除了“峰太弱、噪声太大、模型读不出信号”这一整类解释。剩下的唯一解释是，<strong>两路信息必须进入同一个非线性函数才能确定 y</strong>。任何一个模态单独下结论，都只能猜。</p>
+<figure>
+<img src="插图/第09章/图9-2%20单模态模型停在随机水平.png" alt="图9-2 单模态模型停在随机水平" />
+<figcaption aria-hidden="true">图9-2 单模态模型停在随机水平</figcaption>
+</figure>
+<p><strong>图 9-2 单模态模型停在随机水平</strong> 六根柱分别对应表 9-3 的六种组合，纵轴为测试准确率（0～1.05），前三根蓝色为光谱、后三根橙色为质谱，柱上标注 0.533、0.500、0.500、0.507、0.447、0.593；红色虚线为 0.50 的随机猜测基线。六根柱都贴着虚线，其中质谱+随机森林的 0.447 还略低于基线——这正是有限样本波动，不构成“比随机还差”的方法学结论。</p>
+<p><strong>示例 9-2</strong> 某同学报告“质谱单模态 MLP 达到 0.5933，说明模型学到了一部分规律，继续加深网络即可突破”。请用本节的三项证据逐条驳回。</p>
+<p>解：其一，表 9-2 的真值表给出理论上限 0.5，0.5933 与 0.5 的差在 150 条测试集上属于抽样波动（表 9-3 里同为质谱的随机森林只有 0.4467，波动方向相反）；其二，三种容量差别很大的模型结果全在 0.5 附近，不支持“容量不足”这一解释；其三，探针准确率 1.0000 说明该模态该测的信息已经测全了，加深网络不会凭空造出 b 之外的信息。正确做法是引入另一模态并让二者在融合层交互。</p>
+<p><strong>课堂练习 9-2</strong> 若把任务改成 y = a（标签只依赖光谱因子），只给光谱的逻辑回归探针会是多少？只给质谱呢？这一改动会让 9.1.3 的融合增益变成什么？先写出预测，再用 <code>9_1_fusion_value.py</code> 的 single 分支核对。</p>
+<p><strong>本节小结</strong> 单模态的局限有两类，必须分开诊断：一类是<strong>信号没测到</strong>（预处理、噪声、容量问题，可以靠改进模型解决），另一类是<strong>标签依赖该模态之外的信息</strong>（结构性上限，只能靠融合解决）。隐因子探针是区分二者的最小实验。本节的 0.4467～0.5933 与 1.0000 放在一起，才构成完整证据。</p>
+</section>
+<section id="多模态融合建模核心价值" class="level3">
+<h3>9.1.3 多模态融合建模核心价值</h3>
+<p><strong>导入。</strong> 既然单模态卡在 0.5，那是不是所有任务都该上融合？教师换个问法：“若某个待测量本来就能由一条谱单独定出，再加一台质谱、多采一路数据、多一套维护成本，值得吗？”这个问题把讨论从“能不能”推到“值不值”。</p>
+<p><strong>讲解。</strong> 融合的核心价值只有一句话：<strong>让两个模态的信息进入同一个非线性函数</strong>。当标签需要跨模态交互才能确定时（本章的 XOR 任务），这一步是必需的；当标签只依赖其中一个模态时（本章的 single 对照任务），这一步只是增加参数、预处理与仪器成本。分析化学里关于高层数据融合的研究也提醒，融合带来的性能提升并不是无条件的，与基模型质量、信息冗余程度及融合规则都有关[8]。</p>
+<p><code>9_1_fusion_value.py</code> 用同一个脚本跑两个任务，两个任务共用划分、标准化方式与 80 epoch 训练预算：</p>
+<pre class="python"><code>def run_task(task: str) -&gt; dict[str, float]:
+    d = C.make_dataset(task=task)
+    y = d[&quot;y&quot;]
+    tr, te = C.train_test_indices(y)
+    s = C.standardize(d[&quot;X_spec&quot;][tr], d[&quot;X_spec&quot;][te])
+    m = C.standardize(d[&quot;X_ms&quot;][tr], d[&quot;X_ms&quot;][te])
+    Xtr = C.concat_modalities(s[0], m[0])
+    Xte = C.concat_modalities(s[1], m[1])
+    r_spec = C.train_mlp(s[0], y[tr], s[1], y[te], epochs=80, seed=0)
+    r_ms = C.train_mlp(m[0], y[tr], m[1], y[te], epochs=80, seed=0)
+    r_fuse = C.train_mlp(Xtr, y[tr], Xte, y[te], epochs=80, seed=0)
+    return {
+        &quot;spec&quot;: r_spec[&quot;test_acc&quot;],
+        &quot;ms&quot;: r_ms[&quot;test_acc&quot;],
+        &quot;single_best&quot;: max(r_spec[&quot;test_acc&quot;], r_ms[&quot;test_acc&quot;]),
+        &quot;fusion&quot;: r_fuse[&quot;test_acc&quot;],
+        &quot;macro_f1&quot;: r_fuse[&quot;macro_f1&quot;],
+    }</code></pre>
+<p><strong>表 9-4 互补任务与冗余对照任务的融合增益</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th>仅光谱</th>
+<th>仅质谱</th>
+<th>最优单模态</th>
+<th>早期融合</th>
+<th>融合增益</th>
+<th>融合 macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>y = a XOR b（互补）</td>
+<td>0.5000</td>
+<td>0.5933</td>
+<td>0.5933</td>
+<td>0.9800</td>
+<td>+0.3867</td>
+<td>0.9800</td>
+</tr>
+<tr>
+<td>y = a（冗余对照）</td>
+<td>1.0000</td>
+<td>0.5333</td>
+<td>1.0000</td>
+<td>1.0000</td>
+<td>+0.0000</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>竖读增益这一列，从上到下由 +0.3867 掉到 0.0000，差别不在模型、不在数据规模、不在训练预算，而只在标签是否依赖两个模态的组合。横读第一行，融合把 0.5933 抬到 0.9800，macro-F1 同为 0.9800，说明两类都判得准，不是靠偏向多数类刷出来的；横读第二行，单模态已经满分，融合能做的只剩“不减分”。<strong>融合不是免费的：多一路数据就多一套采集、配准、标准化与失效模式。</strong></p>
+<figure>
+<img src="插图/第09章/图9-3%20融合价值取决于标签是否需要跨模态交互.png" alt="图9-3 融合价值取决于标签是否需要跨模态交互" />
+<figcaption aria-hidden="true">图9-3 融合价值取决于标签是否需要跨模态交互</figcaption>
+</figure>
+<p><strong>图 9-3 融合价值取决于标签是否需要跨模态交互</strong> 左右两个面板纵轴均为测试准确率（0～1.1），各有红色虚线标出 0.50 随机基线。左面板 (a) 为 y = a XOR b：single best 柱 0.593、early fusion 柱 0.980，蓝绿两柱差距明显；右面板 (b) 为 y = a 对照：两柱都是 1.000，完全等高。图上的对比说明，融合的价值来自“补上另一半信息”，而不是来自“模型更复杂”。</p>
+<p><strong>示例 9-3</strong> 某项目拟为一套已经能单独完成定量的近红外方法增加一台质谱仪，理由是“多模态是先进方向”。请给出立项前必须回答的三个可检验问题。</p>
+<p>解：一，现有单模态在独立测试集上的误差是否已逼近方法本身的重复性限差？若是，融合没有可提升的空间（对应表 9-4 第二行）；二，待测量是否存在近红外无法观测、而质谱能观测的变异来源（如共流出杂质的定性信息）？这决定标签是否真的互补；三，新增模态的配准、缺失率与长期漂移成本是多少，是否会被增益抵消。三个问题都要用<strong>预实验的固定划分对照</strong>回答，不能靠文献里的平均提升幅度推断。</p>
+<p><strong>课堂练习 9-3</strong> 表 9-4 第二行里，融合模型参数更多却没有掉点。能否据此说“融合至少无害”？请从训练成本、测试时模态缺失、以及 9.2.2 即将给出的缺失实验三个角度各写一条反例。</p>
+<p><strong>本节小结</strong> 融合提供的是一种特定的能力：把分散在多路信号里的因子放进同一个非线性决策函数。它需要满足“标签互补”这个前提才产生价值；在冗余任务上，增益为零，成本为正。本节所有结论都限于本章的 600 条模拟样品、80 epoch 与固定划分，不构成对融合方法的一般性评价。</p>
+<hr />
+</section>
+</section>
+<section id="多模态特征融合技术" class="level2">
+<h2>9.2 多模态特征融合技术</h2>
+<p>9.1 回答了“要不要合”，本节回答“合在哪一步、怎么合”。这两问常被混为一谈：融合层次是<strong>信息通路</strong>的选择，拼接与注意力是<strong>具体实现</strong>的选择。层次选错，实现再精巧也补不回来。</p>
+<section id="早期融合中期融合晚期融合区别" class="level3">
+<h3>9.2.1 早期融合、中期融合、晚期融合区别</h3>
+<p><strong>导入。</strong> 教师给出三张结构草图：第一张把两个数组直接首尾相接送进一个网络；第二张让两路各过一个编码器，再把两个隐向量接起来；第三张让两路各自训练出一个判断，最后把两个概率平均。问：“三条线用的都是同一批数据、同一个分类器族，结果会差多少？”</p>
+<section id="三种层次的信息通路" class="level4">
+<h4>（1）三种层次的信息通路</h4>
+<p><strong>早期融合（early fusion）</strong>，又称数据级或低层融合[6]：在原始特征层就把两路信号拼成一个向量，后续网络从第一层起就能看到跨模态的组合。它的表达力最强，但要求两路数据严格配准、并且在同一尺度上。</p>
+<p><strong>中期融合（intermediate fusion）</strong>，对应特征级或中层融合[6]：每路先由自己的编码器压成一个隐向量，再在隐空间合并后接分类头。它容许两个模态有各自的预处理与维度，是深度学习里最常见的做法。</p>
+<p><strong>晚期融合（late fusion）</strong>，对应决策级或高层融合[6][8]：每路独立训练出一套预测，再用平均、投票或门控把结论合起来。工程上最省事——某一路仪器坏了可以只换那一路的模型，也便于分期建设——但它的数学形式受限。设两路给出的类别概率为 <span class="math inline">\(p_s(\mathbf{x}_s)\)</span> 与 <span class="math inline">\(p_m(\mathbf{x}_m)\)</span>，等权平均得到 <span class="math inline">\(p=\tfrac12 p_s+\tfrac12 p_m\)</span>，这是两个各自只依赖单模态的函数的<strong>和</strong>。而本章的 <span class="math inline">\(y=a\oplus b\)</span> 无法写成 <span class="math inline">\(f(a)+g(b)\)</span> 的形式：若可以，则固定 a 时 <span class="math inline">\(y\)</span> 随 b 的变化量必须与 a 无关，但真值表 9-2 里 a=0 时 y 从 0 变 1、a=1 时 y 从 1 变 0，变化量反号，矛盾。所以晚期融合在本章任务上<strong>理论上就做不到</strong>，与训练轮数、网络宽度都无关。</p>
+</section>
+<section id="同源对照实验" class="level4">
+<h4>（2）同源对照实验</h4>
+<p><code>9_2_fusion_strategies.py</code> 把三者放在同一划分（seed=42）、同一训练集统计量、同一 80 epoch / Adam / lr=0.01、3 个随机种子 0/1/2 下比较。中期融合的编码器实现为：</p>
+<pre class="python"><code>class MidFusion(nn.Module):
+    &quot;&quot;&quot;中期融合：两个编码器各出一个隐向量，再在隐空间拼接。&quot;&quot;&quot;
+
+    def __init__(self, d_spec: int, d_ms: int, hidden: int = 64):
+        super().__init__()
+        self.enc_s = nn.Sequential(nn.Linear(d_spec, hidden), nn.ReLU())
+        self.enc_m = nn.Sequential(nn.Linear(d_ms, hidden), nn.ReLU())
+        self.head = nn.Sequential(
+            nn.Linear(2 * hidden, hidden), nn.ReLU(), nn.Linear(hidden, 2)
+        )
+
+    def forward(self, spec, ms):
+        z = torch.cat([self.enc_s(spec), self.enc_m(ms)], dim=1)
+        return self.head(z)</code></pre>
+<p><strong>表 9-5 三种融合层次的测试准确率（3 个种子，测试集 n=150）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>均值</th>
+<th>标准差</th>
+<th>三次结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期融合（特征拼接）</td>
+<td>0.9889</td>
+<td>0.0063</td>
+<td>0.9800 / 0.9933 / 0.9933</td>
+</tr>
+<tr>
+<td>中期融合（隐向量拼接）</td>
+<td>0.9867</td>
+<td>0.0109</td>
+<td>0.9733 / 0.9867 / 1.0000</td>
+</tr>
+<tr>
+<td>晚期融合（概率平均）</td>
+<td>0.5933</td>
+<td>0.0109</td>
+<td>0.5933 / 0.6067 / 0.5800</td>
+</tr>
+</tbody>
+</table>
+<p>竖读均值这一列，从 0.9889 到 0.9867 几乎不动，再往下跳到 0.5933，断崖出现在“是否允许两路信息进入同一个非线性函数”这条线上，而不是早期与中期之间。横读三次结果，早、中期都在 0.97 以上且标准差不超过 0.0109，晚期三次都贴着 0.6，波动也小——说明这不是某次训练失手，而是结构决定的。</p>
+<p><strong>表 9-6 三种策略的可训练参数量（seed=0）</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>参数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期融合</td>
+<td>22274</td>
+</tr>
+<tr>
+<td>中期融合</td>
+<td>26434</td>
+</tr>
+<tr>
+<td>晚期融合</td>
+<td>26628</td>
+</tr>
+</tbody>
+</table>
+<p>表 9-6 是为了堵住一个常见质疑：晚期融合输，是不是因为参数最少？恰恰相反，它的两路独立 MLP 加起来参数最多（26628），却只拿到 0.5933。<strong>在这个对照里，决定结果的是信息通路，不是参数预算。</strong></p>
+<figure>
+<img src="插图/第09章/图9-4%20融合层次决定能否表达跨模态交互.png" alt="图9-4 融合层次决定能否表达跨模态交互" />
+<figcaption aria-hidden="true">图9-4 融合层次决定能否表达跨模态交互</figcaption>
+</figure>
+<p><strong>图 9-4 融合层次决定能否表达跨模态交互</strong> 三根柱自左至右为 early（特征拼接）、mid（隐向量拼接）、late（概率平均），纵轴为 3 个种子的测试准确率均值 ± 标准差（0～1.15），柱顶分别标注 0.989、0.987、0.593 并带误差棒；紫色虚线为 0.50 随机基线，横穿第三根柱的中部。前两根柱贴近 1.0、第三根只略高于虚线，正是表 9-5 的图形化。</p>
+<p><strong>示例 9-4</strong> 某现场快检系统两路仪器分期采购，甲方要求“先只上一路，以后加装第二路时不要重训已有模型”。应优先选哪种融合层次？代价是什么？</p>
+<p>解：优先晚期融合，因为两路模型可独立训练、独立升级，加装时只需再定一个融合规则。代价正是表 9-5 第三行：若待判规则需要跨模态交互（例如本章的 XOR、或“谱峰与碎片峰必须同时出现才算阳性”这类合取规则），概率平均表达不了，会停在随机水平附近。折中方案是保留两路编码器、只重训一个轻量的融合头，即中期融合的工程变体；这已经不是纯粹的晚期融合了。</p>
+<p><strong>课堂练习 9-4</strong> 把晚期融合的等权平均改成“用验证集学一个加权系数 w”，即 <span class="math inline">\(p=w p_s+(1-w)p_m\)</span>，能否表达 XOR？若再改成把两个概率向量拼接后接两层 MLP 呢？请分别说明理由，并指出后者实质上属于哪一层次。</p>
+<p><strong>本节小结</strong> 三种层次的差别在于两路信息何时第一次相遇：早期在输入层、中期在隐空间、晚期在决策之后。只要规则需要交互，前两者可行而后者不可行；这一结论由可加性直接推出，并被 3 种子实验确认。参数量不是决定因素。选择时还要把工程约束（分期建设、故障隔离）一并计入。</p>
+</section>
+</section>
+<section id="光谱-质谱双模态特征拼接方法" class="level3">
+<h3>9.2.2 光谱 + 质谱双模态特征拼接方法</h3>
+<p><strong>导入。</strong> 学生写融合代码，最常见的第一行是 <code>X = np.hstack([spec, ms])</code>。教师问：“160 个吸光度点接 120 个离子计数点，模型会怎么理解第 161 列？”如果没做过标准化，模型只会看到一组数值范围完全不同、且 68% 位置恒为零的列。</p>
+<section id="拼接前的三件事" class="level4">
+<h4>（1）拼接前的三件事</h4>
+<p><strong>量纲</strong>：<code>9_2_concat.py</code> 打印的训练集统计量见表 9-7。</p>
+<p><strong>表 9-7 两个模态的维度与量纲（训练集 n=450）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>特征数</th>
+<th>训练均值</th>
+<th>逐列方差均值</th>
+<th>量纲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光谱</td>
+<td>160</td>
+<td>0.1399</td>
+<td>0.0223</td>
+<td>吸光度 / 任意单位</td>
+</tr>
+<tr>
+<td>质谱</td>
+<td>120</td>
+<td>0.0825</td>
+<td>0.0110</td>
+<td>离子计数 / 任意单位</td>
+</tr>
+</tbody>
+</table>
+<p>拼接后维度 160 + 120 = 280，光谱块占 0.571。竖读方差列，两模态相差约一倍；横读均值列，两者也不在同一水平。若直接拼接，梯度会被数值尺度更大的那一块主导。</p>
+<p><strong>维度不均衡</strong>：逐列标准化之后每列方差都变成 1，于是整块的方差和就正比于列数——光谱块 160.0、质谱块 120.0（表 9-8）。这等于隐式地告诉模型“光谱更重要”，仅仅因为它采样点更多。块缩放的做法是每块再除以 <span class="math inline">\(\sqrt{d}\)</span>（<span class="math inline">\(d\)</span> 为该块维数），使两块方差和都变成 1.0000。</p>
+<p><strong>标准化统计量只能来自训练集</strong>，<code>ch09/common.py</code> 的实现还特意给标准差过小的列留了下限，避免把质谱里的稀疏零列放大成噪声：</p>
+<pre class="python"><code>def standardize(train: np.ndarray, *others: np.ndarray,
+                floor: float = 1e-6) -&gt; tuple[np.ndarray, ...]:
+    &quot;&quot;&quot;只用训练集统计量做标准化；标准差过小的列不放大噪声。&quot;&quot;&quot;
+    mu = train.mean(axis=0)
+    sd = train.std(axis=0)
+    sd = np.where(sd &gt; floor, sd, 1.0)
+    return tuple([(train - mu) / sd] + [(o - mu) / sd for o in others])
+
+
+def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;早期融合：沿特征维拼接。调用前各自已完成标准化。&quot;&quot;&quot;
+    return np.hstack([x_spec, x_ms]).astype(np.float32)</code></pre>
+<p><strong>表 9-8 三种拼接前处理的块方差与测试准确率</strong></p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>光谱块方差和</th>
+<th>质谱块方差和</th>
+<th>测试准确率</th>
+<th>macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始直接拼接</td>
+<td>—</td>
+<td>—</td>
+<td>1.0000</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>各自标准化后拼接</td>
+<td>160.0</td>
+<td>120.0</td>
+<td>0.9800</td>
+<td>0.9800</td>
+</tr>
+<tr>
+<td>标准化 + 块缩放</td>
+<td>1.0000</td>
+<td>1.0000</td>
+<td>1.0000</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>这张表值得慢读，因为它给出了一个<strong>反直觉结果</strong>：所谓“标准做法”的逐列标准化（0.9800）反而不如什么都不做（1.0000）。原因是本数据的两个模态量级差本身携带了模态身份信息；逐列标准化又把 120 个稀疏分箱里方差极小的列放大，引入了噪声。块缩放把方差贡献拉平后回到 1.0000，说明问题确实出在块间不平衡。教材照实报告这个结果，而不是把它抹掉：<strong>“拼接前必须标准化”不是教条，它是一条需要用对照实验确认的假设。</strong></p>
+</section>
+<section id="拼接不提供缺失鲁棒性" class="level4">
+<h4>（2）拼接不提供缺失鲁棒性</h4>
+<p>现场最常发生的事是某台仪器没出数。脚本在模型仍用完整数据训练的前提下，于测试时把一整个模态块置零，结果见表 9-9。</p>
+<p><strong>表 9-9 测试时整块模态缺失的准确率</strong></p>
+<table>
+<thead>
+<tr>
+<th>测试输入</th>
+<th>测试准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整输入</td>
+<td>0.9800</td>
+</tr>
+<tr>
+<td>缺光谱块</td>
+<td>0.4867</td>
+</tr>
+<tr>
+<td>缺质谱块</td>
+<td>0.5667</td>
+</tr>
+</tbody>
+</table>
+<p>竖读可见，缺任一块都直接跌回随机水平；缺光谱更严重（0.4867），因为该模型在标准化空间里对光谱块的依赖更重。这提醒我们：早期融合把两路信号绑成了一条输入通道，<strong>任何一路失效都是分布外输入</strong>，模型没有“跳过这一路”的机制。9.3.2 会讨论扩充方案，9.4.3 会给出工程上的门控解法。</p>
+<figure>
+<img src="插图/第09章/图9-5%20拼接前处理与模态缺失.png" alt="图9-5 拼接前处理与模态缺失" />
+<figcaption aria-hidden="true">图9-5 拼接前处理与模态缺失</figcaption>
+</figure>
+<p><strong>图 9-5 拼接前处理与模态缺失</strong> 左面板 (a) 纵轴为测试准确率（0～1.1），三根柱 raw / standardized / + block scaling 分别为 1.000、0.980、1.000，红、蓝、绿三色。右面板 (b) 纵轴相同，三根柱 both / no spectrum / no MS 分别为 0.980、0.487、0.567，紫色虚线标出 0.50 随机基线；后两根柱都在虚线附近。两面板合起来说明：调好预处理能把完整输入做到满分，但换不来对缺失的鲁棒性。</p>
+<p><strong>示例 9-5</strong> 某同学把 2048 位 ECFP4 指纹与 12 个理化描述符拼接，未做块缩放，训练后发现模型几乎只依赖指纹。请给出诊断顺序与两条改进。</p>
+<p>解：先按表 9-8 的算法打印两块的逐列方差和，确认 2048 与 12 带来的量级失衡（指纹每列为 0/1，方差和约 2048 量级；描述符量纲各异）；再做一个“只给描述符”的探针，确认描述符本身确实携带标签信息，排除“描述符没用”这一解释。改进一：两块各自标准化后各除以 <span class="math inline">\(\sqrt{d}\)</span>，再拼接；改进二：改用中期融合，让两路各有编码器，由网络自己学权重。改进后仍需在同一划分上对照，不能只看训练集指标。</p>
+<p><strong>课堂练习 9-5</strong> 表 9-9 的置零发生在标准化后的空间，等价于把缺失块填成训练集均值。若改为在<strong>原始</strong>空间置零再标准化（即填成明显偏离均值的常数值），你预期准确率更高还是更低？写出理由，并说明这与 9.4.3 的“传感器卡死”实验有什么联系。</p>
+<p><strong>本节小结</strong> 拼接要处理量纲、维度不均衡与缺失三件事；统计量只能来自训练集，块缩放按 <span class="math inline">\(\sqrt{d}\)</span> 拉平方差贡献。本章实测中原始拼接与块缩放同为 1.0000，逐列标准化为 0.9800，说明前处理必须做对照而不是照抄流程。最后，拼接本身不提供缺失鲁棒性——这是它最容易被忽略的代价。</p>
+</section>
+</section>
+<section id="注意力机制跨模态特征对齐" class="level3">
+<h3>9.2.3 注意力机制跨模态特征对齐</h3>
+<p><strong>导入。</strong> 拼接把 280 个位置一视同仁地喂给全连接层。教师追问：“我们其实知道示踪峰在 780 或 1080 cm⁻¹、碎片峰在 145 或 285 m/z，能不能让模型自己学会‘这一段谱该去看哪一段质谱’，而不是硬拼？”这正是跨模态对齐（cross-modal alignment）要解决的问题。</p>
+<section id="从注意力到跨模态对齐" class="level4">
+<h4>（1）从注意力到跨模态对齐</h4>
+<p>缩放点积注意力由 Query、Key、Value 三组投影构成[9]：</p>
+<p><span class="math display">\[
+\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V,\qquad
+\alpha_{ij}=\frac{\exp(q_i\cdot k_j/\sqrt{d_k})}{\sum_{j&#39;}\exp(q_i\cdot k_{j&#39;}/\sqrt{d_k})}.
+\]</span></p>
+<p>把光谱切成 8 个 token 作 Query、质谱切成 6 个 token 作 Key/Value，得到的 <span class="math inline">\(8\times6\)</span> 权重矩阵 <span class="math inline">\(\alpha\)</span> 就是“每个光谱片段该看哪个质荷比区间”的软对应。之所以强调“软”，是因为不同模态的采样率与长度都不同，往往不存在一一对应的硬配对；处理未对齐多模态序列的 Multimodal Transformer 正是用跨模态注意力来建立这种软联系[10]，ViLBERT 用协同注意力在图像区域与文本词元之间做类似的事[11]。另一条路线不做显式注意力，而是用对比学习把两路表示拉到同一空间，CLIP 是这一思路的代表[12]；本章只实现前一条，因为它的权重矩阵可以直接画出来给学生看。</p>
+</section>
+<section id="一次诚实的失败与三项消融" class="level4">
+<h4>（2）一次诚实的失败与三项消融</h4>
+<p><code>9_2_attention.py</code> 把光谱 160 点切成 8 个 token（每个 225.0 cm⁻¹）、质谱 120 个分箱切成 6 个 token（每个 91.67 m/z），以光谱作 Query、质谱作 Key/Value。为符合“同训练预算”，所有变体的分类头都与拼接基线一样是「两层 MLP + 64 隐单元」。结果见表 9-10。</p>
+<p><strong>表 9-10 交叉注意力与拼接基线对照（同划分、同 80 epoch、同分类头）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>测试准确率</th>
+<th>macro-F1</th>
+<th>可训练参数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拼接 + MLP</td>
+<td>0.9800</td>
+<td>0.9800</td>
+<td>22274</td>
+</tr>
+<tr>
+<td>交叉注意力（均值读出）</td>
+<td>0.5600</td>
+<td>0.5593</td>
+<td>2706</td>
+</tr>
+<tr>
+<td>交叉注意力（保留 Query 位置）</td>
+<td>0.8267</td>
+<td>0.8264</td>
+<td>9874</td>
+</tr>
+<tr>
+<td>交叉注意力（加残差、保留位置）</td>
+<td>0.9067</td>
+<td>0.9067</td>
+<td>9874</td>
+</tr>
+</tbody>
+</table>
+<p>竖读准确率列 0.5600 → 0.8267 → 0.9067，两次消融共拉回 0.3467，但仍未追上拼接的 0.9800。横读参数量列，注意力模型只有 2706～9874 个参数，远少于拼接基线的 22274；<strong>本章条件下，交叉注意力省了参数却输了精度</strong>，这一点必须照实写，不能因为“注意力更先进”就替它找补。</p>
+<p>机制上有两条，都被消融验证过。第一，<code>z = \alpha V</code> 只是 Value 的凸组合，Query 的内容只能通过权重 <span class="math inline">\(\alpha\)</span> 间接影响输出，并没有一条直通分类头的路径；加残差 <code>z = z + s</code> 才把 Query 自身送回去。第二，若再对 Query 位置做均值读出，连“是哪个光谱 token”也一起被抹掉——这与第 5 章遇过的“池化抹掉位置信息”是同一类错误。只保留位置（0.8267）比只加残差（0.5133，另一组诊断运行）有效得多，说明两条通路缺一不可。</p>
+<p>平均注意力矩阵的最大权重出现在 S1 → M2，为 0.2557；6 列均匀分配时每列应为 0.1667，全矩阵取值约 0.09～0.26。而 m/z 145 与 285 两个特征碎片分别落在 M1 与 M2。也就是说，模型确实在 M2/M3 一带有轻微集中，但整体仍是<strong>分散的软对齐</strong>，不是清晰的“峰对峰”硬对应。这里要克制：注意力权重可画、可描述，但不能直接当成化学解释——把它写成“模型发现了 285 碎片与某光谱片段的对应关系”，就超出了这张热图能支撑的范围。</p>
+<figure>
+<img src="插图/第09章/图9-6%20注意力热图与精度对照.png" alt="图9-6 注意力热图与精度对照" />
+<figcaption aria-hidden="true">图9-6 注意力热图与精度对照</figcaption>
+</figure>
+<p><strong>图 9-6 注意力热图与精度对照</strong> 左面板 (a) 为测试集平均交叉注意力热图，横轴 MS token index（0～5）、纵轴 Spectrum token index（0～7），颜色条为注意力权重 0.00～0.25；较亮的格子集中在第 2 列与第 3 列，其余多为中等色，没有出现单一亮格。右面板 (b) 纵轴为测试准确率（0～1.1），四根柱 concat MLP / attn mean / attn keep pos. / attn + residual 分别标注 0.980、0.560、0.827、0.907，紫色虚线为 0.50 基线；绿柱最高、第一根蓝柱次之，两根中间色柱明显更低。</p>
+<p><strong>示例 9-6</strong> 某论文报告“跨模态注意力权重集中在某几个 m/z 区间，证明模型学到了碎片—谱峰对应规律”。请列出三条审稿意见。</p>
+<p>解：一，权重集中要给出与均匀基线的比较（本章均匀为 0.1667，实测最大 0.2557，且全矩阵 0.09～0.26 仍很分散），只展示最亮格子不能证明显著；二，需报告下游任务指标，本章注意力模型 0.5600 明显低于拼接基线 0.9800，权重好看与判别有效是两回事；三，需做消融排除替代解释——本章的均值读出与缺少残差都能让权重分布相似而精度崩塌，说明权重可能只是架构副产物。可解释性主张的强度不得超过实验能支撑的强度。</p>
+<p><strong>课堂练习 9-6</strong> 若把 Query 与 Key 对调（质谱查光谱），<span class="math inline">\(8\times6\)</span> 矩阵会变成 <span class="math inline">\(6\times8\)</span>，对齐结论需要如何改写？如果把 token 数从 8/6 改成 40/30，注意力矩阵的计算量按什么量级增长？请写出 <span class="math inline">\(O(\cdot)\)</span> 并说明为什么长序列要专门的稀疏注意力。</p>
+<p><strong>本节小结</strong> 跨模态注意力用软权重建立不等长序列之间的对应，理论基础是缩放点积注意力[9]。本章在 600 条模拟样品、无预训练、80 epoch 的条件下，交叉注意力 0.5600～0.9067 均低于拼接基线 0.9800；消融把原因定位到 Query 内容缺少直通路径与均值读出抹掉位置。注意力权重是软对齐的证据，不是化学机理的证据。这不构成对注意力机制的一般性否定：在模态内 token 大量冗余、且有大规模预训练支撑的场景里[10][11][12]，它的价值已由那些工作证明。</p>
+<hr />
+</section>
+</section>
+</section>
+<section id="伪样本构建技术" class="level2">
+<h2>9.3 伪样本构建技术</h2>
+<p>分析化学里 multimodal 数据的麻烦往往不是“模型不够好”，而是“凑不齐”：某台仪器机时紧张、某类样品本身稀有、某个模态采集会破坏样品。第 7 章讨论过用生成模型造新样本，本章讨论两条更轻量的路线——把已有样本混合，以及把缺失的模态补出来。二者都产出<strong>伪样本（pseudo-sample）</strong>：不是仪器测出来的，却要进训练集。本节的中心问题不是“怎么造”，而是“造出来的东西能不能用”。</p>
+<section id="跨模态混合生成伪样本原理" class="level3">
+<h3>9.3.1 跨模态混合生成伪样本原理</h3>
+<p><strong>导入。</strong> 教师给出一个小样本场景：训练集只有 60 条（四组各 15 条），测试集仍是 150 条独立真实样品。问：“把两条已有样品按 1:1 混合，能不能当第三条？”学生通常答“能，混合样品本来就是真实存在的”。追问：“那它的标签该写 0 还是 1？”</p>
+<section id="混合公式与跨模态的特殊性" class="level4">
+<h4>（1）混合公式与跨模态的特殊性</h4>
+<p>mixup 的做法是对两个样本及其标签作同一个线性插值[13]：</p>
+<p><span class="math display">\[
+\tilde{\mathbf{x}}=\lambda\mathbf{x}_i+(1-\lambda)\mathbf{x}_j,\qquad
+\tilde{y}=\lambda y_i+(1-\lambda)y_j,\qquad
+\lambda\sim\mathrm{Beta}(\alpha,\alpha),
+\]</span></p>
+<p>训练时对软标签 <span class="math inline">\(\tilde y\)</span> 用交叉熵。SMOTE 则是在<strong>同类</strong>少数类样本之间插值以缓解类别不均衡[14]，两者的差别在于配对是否跨类。到了多模态场景，公式要写成对每一路信号用<strong>同一个</strong> <span class="math inline">\(\lambda\)</span>：<span class="math inline">\(\tilde{\mathbf{x}}_s=\lambda\mathbf{x}_s^i+(1-\lambda)\mathbf{x}_s^j\)</span>、<span class="math inline">\(\tilde{\mathbf{x}}_m=\lambda\mathbf{x}_m^i+(1-\lambda)\mathbf{x}_m^j\)</span>。这隐含了一个很强的化学假设：两路信号对同一次物理混合都近似线性可加。吸光度在稀溶液里近似满足朗伯–比尔定律，尚可接受；但质谱存在离子抑制与基质效应，响应并不随浓度线性变化。<strong>跨模态伪样本的第一个风险，是把数学上的线性插值误当成物理上的均匀混合。</strong></p>
+<p><code>9_3_mixup.py</code> 的训练循环从仓库原样摘录如下，注意软标签不是 one-hot，所以损失要自己写成 <span class="math inline">\(-\sum_c \tilde y_c \log p_c\)</span>：</p>
+<pre class="python"><code>def train_mixup(Xtr, ytr, Xte, yte, use_mixup: bool, seed: int) -&gt; float:
+    C.set_seed(seed)
+    torch.manual_seed(seed)
+    model = C.MLP(Xtr.shape[1], hidden=64)
+    opt = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=1e-4)
+    xt = torch.as_tensor(Xtr, dtype=torch.float32)
+    yt = torch.as_tensor(ytr, dtype=torch.long)
+    onehot = nn.functional.one_hot(yt, 2).float()
+    rng = np.random.default_rng(seed)
+    for _ in range(EPOCHS):
+        opt.zero_grad()
+        if use_mixup:
+            perm = rng.permutation(len(xt))
+            lam = torch.as_tensor(
+                rng.beta(ALPHA, ALPHA, size=(len(xt), 1)).astype(np.float32)
+            )
+            xm = lam * xt + (1 - lam) * xt[perm]
+            ym = lam * onehot + (1 - lam) * onehot[perm]
+            loss = -(ym * torch.log_softmax(model(xm), dim=1)).sum(1).mean()
+        else:
+            loss = nn.functional.cross_entropy(model(xt), yt)
+        loss.backward()
+        opt.step()
+    with torch.no_grad():
+        pred = model(torch.as_tensor(Xte, dtype=torch.float32)).argmax(1).numpy()
+    return C.accuracy(yte, pred)</code></pre>
+<p>脚本取父代 i 为 (a=0, b=0, y=0)、父代 j 为 (a=1, b=0, y=1)，λ=0.5：混合谱在 780 cm⁻¹ 处强度 0.418、在 1080 cm⁻¹ 处 0.635，两个示踪峰并存；质谱在 m/z 145 处 0.974、285 处 0.034，只有一个碎片峰；软标签是 0.5。这个样本既不是 0 类也不是 1 类，也不对应任何一组 (a, b)。它有没有用，只能由独立测试集说了算。</p>
+<p><strong>表 9-11 小样本下 mixup 的下游效果（3 个种子，同 120 epoch / 同网络）</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>训练方式</th>
+<th>均值</th>
+<th>标准差</th>
+<th>三次结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不增强</td>
+<td>0.8378</td>
+<td>0.0300</td>
+<td>0.8800 / 0.8133 / 0.8200</td>
+</tr>
+<tr>
+<td>标准 mixup（Beta(0.2, 0.2)）</td>
+<td>0.6756</td>
+<td>0.0572</td>
+<td>0.7467 / 0.6067 / 0.6733</td>
+</tr>
+</tbody>
+</table>
+<p>竖读均值列，mixup 比不增强低 0.1622；横读三次结果，mixup 三次全部低于不增强的对应种子，且标准差从 0.0300 涨到 0.0572，既掉点又更不稳。原因不神秘：本章的判别规则是 XOR，而 mixup 造出的“两峰并存”样本把 <span class="math inline">\(a\)</span> 这一个因子的信息抹成了中间态，软标签 0.5 又强行要求模型对这种中间态输出不确定——等于系统性地教模型忽略恰好最关键的峰位差异。<strong>在标签由离散组合决定的任务上，线性插值会系统性地造出反例。</strong></p>
+<figure>
+<img src="插图/第09章/图9-7%20跨模态混合伪样本及其下游效用.png" alt="图9-7 跨模态混合伪样本及其下游效用" />
+<figcaption aria-hidden="true">图9-7 跨模态混合伪样本及其下游效用</figcaption>
+</figure>
+<p><strong>图 9-7 跨模态混合伪样本及其下游效用</strong> 左面板 (a) 横轴为波数（cm⁻¹，400～1800）、纵轴为强度（任意单位，−0.4～1.2），蓝线 parent i 在约 780 有峰、橙线 parent j 在约 1080 有峰，红线 mix (λ=0.5) 在两个峰位各有一个约 0.4～0.45 的峰，三条线在约 1000 与 1450 的公共峰处重合。右面板 (b) 纵轴为 3 种子的测试准确率（0～1.15），两根柱 no augmentation 0.838、mixup 0.676，均带误差棒，紫色虚线为 0.50 基线。红线上的双峰与右图的掉点，是同一件事的两种看法。</p>
+<p><strong>示例 9-7</strong> 某同学用 mixup 增强一组“合格 / 不合格”二分类谱图，报告训练集损失更平滑、验证集准确率却下降。请给出三条不依赖调参的诊断。</p>
+<p>解：一，检查是否存在由离散特征组合决定的规则（如“两个特征峰同时出现才不合格”），若有，插值必然产生标签模糊的中间态；二，把 λ 固定在 0.5 单独跑一组，看掉点是否随 λ 接近 0.5 而加重（9.3.3 的查一会给出定量做法）；三，检查软标签与物理含义是否一致——混合两份样品的谱可近似线性叠加，但“合格”这个属性一般不线性可加。三条都指向“增强方式与任务语义不匹配”，不是学习率问题。</p>
+<p><strong>课堂练习 9-7</strong> 若把 mixup 的配对限制在<strong>同一类别内部</strong>（即只在同一 y 的两条样品之间插值，标签保持硬标签），你预期表 9-11 的第二行会升还是会降？请结合 9.3.3 的三查汇总里“+ 同类内插”一行核对，并解释为什么“标签不再模糊”仍未必带来提升。</p>
+<p><strong>本节小结</strong> 跨模态混合用同一个 λ 对各路信号与标签插值，实现简单，但要求标签对混合比例近似线性、且各路信号物理可加。本章的 XOR 任务两条都不满足，实测 0.8378 → 0.6756。生成伪样本之前先问一句“这个标签在 0.5 处是什么意思”，往往比换一个更强的增强算法更管用。</p>
+</section>
+</section>
+<section id="模态数据不均衡扩充方案" class="level3">
+<h3>9.3.2 模态数据不均衡扩充方案</h3>
+<p><strong>导入。</strong> 现实里更常见的不是“样本少”，而是“配不齐”：135 条样品两台仪器都测了，另 315 条只有光谱。教师问：“是丢掉那 315 条，还是想办法把质谱补出来？”学生几乎都选后者——毕竟数据越多越好。本节会用一个反例说明这个直觉为什么危险。</p>
+<section id="两类不均衡要分开" class="level4">
+<h4>（1）两类不均衡要分开</h4>
+<p><strong>类别不均衡</strong>指某些标签的样本少，经典对策是重采样或在少数类内部插值[14]；<strong>模态不均衡</strong>指某些样品缺少某一路观测，二者机理不同、对策也不同。自训练与伪标签那一类方法[15]提示了另一条思路：用已有模型给缺标签的数据造标签，再回灌训练集。把它迁移到模态缺失上，就是“用成对样本训练一个光谱→质谱的补全器，给缺失样品生成伪质谱”。</p>
+<p><code>9_3_imbalance.py</code> 设定训练集 450 条中只有 135 条（30%）成对，测试集 150 条始终两路齐全；被隐藏的质谱只用于事后核对，绝不参与训练。四种处置共用同一划分、同一标准化统计量（取自 135 条成对子集）与同一 80 epoch 训练预算。补全器是带岭回归正则的线性映射：</p>
+<p><span class="math display">\[
+\min_{W}\ \big\|X^{\text{paired}}_{\text{spec}}W-X^{\text{paired}}_{\text{ms}}\big\|_F^2+\alpha\|W\|_F^2,\qquad \alpha=10.
+\]</span></p>
+<p><strong>表 9-12 模态不均衡的四种处置（测试集两路齐全）</strong></p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>参与训练样本数</th>
+<th>测试准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>丢弃不完整样品</td>
+<td>135</td>
+<td>0.9133</td>
+</tr>
+<tr>
+<td>零值填补</td>
+<td>450</td>
+<td>0.8600</td>
+</tr>
+<tr>
+<td>成对子集均值填补</td>
+<td>450</td>
+<td>0.7800</td>
+</tr>
+<tr>
+<td>伪质谱补全</td>
+<td>450</td>
+<td>0.5733</td>
+</tr>
+</tbody>
+</table>
+<p>竖读准确率列，从 0.9133 一路降到 0.5733，顺序恰好与“补全得越像”相反；横读样本数列，用了全部 450 条的三种方案没有一个超过只用 135 条的丢弃方案。<strong>更多数据不等于更多信息</strong>：填补出来的 315 条质谱不含该样品真实的 b，却让模型看见了 315 个带有系统性偏差的输入。</p>
+</section>
+<section id="相关系数为什么会骗人" class="level4">
+<h4>（2）相关系数为什么会骗人</h4>
+<p>伪质谱与隐藏真值的整体相关系数 r = 0.6588、平均绝对误差 0.0569，看起来相当不错；平均曲线几乎重合。但把范围缩到决定标签的特征碎片区（m/z 145 与 285 附近 ±15），r 只剩 0.2019。脚本还打印了峰位均值：m/z 145 处真值 0.5000 → 伪质谱 0.5283，m/z 285 处 0.4759 → 0.5729，两个峰被补成了几乎一样高。整体相关系数被 90、220、420 三个公共强峰撑起来了，而对判别真正有用的“哪个峰更高”恰恰被抹平。</p>
+<figure>
+<img src="插图/第09章/图9-8%20模态不均衡处置与伪质谱质量.png" alt="图9-8 模态不均衡处置与伪质谱质量" />
+<figcaption aria-hidden="true">图9-8 模态不均衡处置与伪质谱质量</figcaption>
+</figure>
+<p><strong>图 9-8 模态不均衡处置与伪质谱质量</strong> 左面板 (a) 纵轴为测试准确率（0～1.0），四根柱 drop unpaired / zero fill / mean fill / pseudo MS 分别标注 0.913、0.860、0.780、0.573，紫色虚线为 0.50 基线，最后一根绿柱只略高于虚线。右面板 (b) 横轴为 m/z（50～600）、纵轴为平均强度（0～0.7），蓝色实线 true MS (hidden) 与红色虚线 pseudo MS 在约 100、145、220、285、420 五个峰位几乎重合，图题标注 r=0.659。<strong>右图两条曲线贴得越紧，越要警惕左图最后一根柱</strong>：平均意义下相像，不等于逐样本可判别。</p>
+<p><strong>示例 9-8</strong> 审阅一份用生成模型补全缺失模态的实验报告，作者只给出“补全体与真值的相关系数 0.66，故补全有效”。请写出三条补充要求。</p>
+<p>解：一，要求分区域报告相关系数，尤其是与标签相关的特征峰区（本章整体 0.6588、碎片区 0.2019）；二，要求下游任务对照，且必须包含“直接丢弃不完整样品”这一最朴素的基线（本章 0.9133 优于所有补全方案）；三，要求说明补全器训练用了多少成对样本、是否存在分布外外推，以及测试集是否始终只用真实观测。没有这三条，相关系数只能证明“曲线画得像”。</p>
+<p><strong>课堂练习 9-8</strong> 表 9-12 里“零值填补”0.8600 反而优于“均值填补”0.7800。请从标准化空间里两种填法的取值差异给出解释，并推测：若在训练时随机把一部分完整样品的质谱整块置零（即把缺失模式也当成一种增强），结果会怎样？这个改动与 9.4.3 的门控方案有何本质区别？</p>
+<p><strong>本节小结</strong> 模态不均衡与类别不均衡是两类问题。本章实测中，最朴素的“只用成对样本”0.9133 最优，看似最聪明的伪质谱补全 0.5733 最差；原因是整体相关系数被公共峰抬高，判别信息所在的碎片区 r 仅 0.2019。评价补全要看<strong>下游对照 + 关键区域指标</strong>，不能只看整体重构误差。</p>
+</section>
+</section>
+<section id="伪样本有效性定量验证方法" class="level3">
+<h3>9.3.3 伪样本有效性定量验证方法</h3>
+<p><strong>导入。</strong> 第 7 章给合成数据立过“三查法”。教师把问题搬过来：“9.3.1 的混合伪样本和 9.3.2 的伪质谱，凭什么说它们不合格？”本节把三查改造成三个可计算的量：<strong>真值一致性、分布保真度、下游效用</strong>。本章数据的生成规则已知，所以第一查可以算得比一般场景更硬。</p>
+<section id="查一真值一致性" class="level4">
+<h4>（1）查一：真值一致性</h4>
+<p>伪样本若还在生成模型的支撑集上，它的两个示踪峰应当能分出主次、两个碎片峰也应当能分出主次，从而反推出唯一的 (a, b)。<code>9_3_validate.py</code> 用 60 条真实样本标定峰差阈值（光谱 0.2975、质谱 0.4388），再对每档 λ 生成 300 条跨类混合伪样本，统计“至少一个模态分不出主次”的比例：</p>
+<pre class="python"><code>def marker_values(spec: np.ndarray, ms: np.ndarray) -&gt; tuple[np.ndarray, ...]:
+    k780 = np.argmin(np.abs(C.WAVENUMBER - 780.0))
+    k1080 = np.argmin(np.abs(C.WAVENUMBER - 1080.0))
+    k145 = np.argmin(np.abs(C.MZ - 145.0))
+    k285 = np.argmin(np.abs(C.MZ - 285.0))
+    return spec[..., k780], spec[..., k1080], ms[..., k145], ms[..., k285]</code></pre>
+<p>λ 取 0.1 / 0.3 / 0.5 / 0.7 / 0.9 时，支撑集违反率分别为 0.0033 / 0.6533 / 0.9233 / 0.7100 / 0.0000。两端接近零、λ=0.5 处达到 0.9233，与“五五开的时候两个峰一样高、根本判不出隐因子”完全吻合。这一查不依赖任何模型，只依赖已知生成规则，因此是最硬的一查。</p>
+</section>
+<section id="查二分布保真度" class="level4">
+<h4>（2）查二：分布保真度</h4>
+<p>把伪样本与真实样本都投影到标准化后的 280 维拼接空间，比较最近邻距离：真实样本之间的留一最近邻距离中位数 20.6840、95 分位 22.1568；伪样本到真实样本的最近邻距离中位数 14.5906，超过 95 分位的离群率 0.0000。离群率为零，却<strong>不能</strong>据此判定保真——伪样本比真实样本彼此还要更近，说明它们全挤在真实样本之间的插值区域，缺乏真实数据自身的离散度。这是“距离小 = 更像真的”这一类直觉最容易踩的坑；若要在表示空间做分布校验，对比学习提供了一类把“相似/不相似”显式建模的思路[16]，但仍需同时报告多样性指标。</p>
+</section>
+<section id="查三下游效用" class="level4">
+<h4>（3）查三：下游效用</h4>
+<p>最后在<strong>只用真实样本的独立测试集</strong>上结账，训练集分别为 60 条真样本、加 120 条同类内插伪样本、加 120 条跨类内插伪样本，测试准确率 0.8800 / 0.8133 / 0.8667。两种伪样本都没带来提升。</p>
+<p><strong>表 9-13 本章伪样本三查汇总</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>查</th>
+<th>指标</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真值一致性</td>
+<td>λ=0.5 支撑集违反率</td>
+<td>0.9233</td>
+<td>不通过</td>
+</tr>
+<tr>
+<td>分布保真度</td>
+<td>离群率 / 距离中位数对比</td>
+<td>0.0000 / 14.5906 &lt; 20.6840</td>
+<td>不通过（多样性不足）</td>
+</tr>
+<tr>
+<td>下游效用</td>
+<td>独立真实测试集准确率</td>
+<td>0.8800 → 0.8133 / 0.8667</td>
+<td>不通过</td>
+</tr>
+</tbody>
+</table>
+<p>竖读判定列，三查全不通过；横读实测列，三查分别从生成规则、数据分布、任务结果三个独立角度给出了同一个结论。这正是三查法的设计意图：任何单一查都可能被巧合骗过，三者同时指向“不可用”才可以下结论。<strong>三查全过的伪样本才配进训练集；查不过的进了训练集，就是污染。</strong></p>
+<figure>
+<img src="插图/第09章/图9-9%20伪样本三查.png" alt="图9-9 伪样本三查" />
+<figcaption aria-hidden="true">图9-9 伪样本三查</figcaption>
+</figure>
+<p><strong>图 9-9 伪样本三查</strong> 左面板 (a) 横轴为混合系数 λ（0.1～0.9）、纵轴为支撑集违反率（0～1.0），红色折线呈单峰：两端贴近 0，λ=0.3 约 0.65、λ=0.5 达峰值约 0.92、λ=0.7 约 0.71。中间面板 (b) 横轴为最近邻距离、纵轴为密度：浅橙色 pseudo-real 分布集中在 14～15，蓝色 real-real 分布在 18～22，红色虚线标出真实分布的 95 分位（约 22），伪样本整体位于虚线左侧。右面板 (c) 纵轴为测试准确率（0～1.0），三根柱 real only / + same-class / + cross-class 分别标注 0.880、0.813、0.867，紫色虚线为 0.50 基线，没有一根超过第一根。</p>
+<p><strong>示例 9-9</strong> 某组用扩散模型为稀有污染物生成 2000 条谱图，报告 FID 很低、分类器准确率提升 3 个百分点。请按三查法设计验收方案。</p>
+<p>解：查一，把生成谱与已知机理的峰位/峰强约束对照，统计违反率，并按生成强度（相当于本章的 λ）扫描；查二，除最近邻距离外必须报告多样性与覆盖率，确认生成样本没有挤在少数真实样本之间（本章 14.5906 &lt; 20.6840 就是反例）；查三，测试集只用真实样本，且必须报告“只用真实样本”的基线、多种子重复与置信区间，3 个百分点要先与种子波动比较。此外要求生成数据与真实数据在报告中分栏列示、不得合并计数——这是数据诚信的底线，不是格式偏好。</p>
+<p><strong>课堂练习 9-9</strong> 若把查一的阈值 τ 从“真实样本峰差的 5 分位的一半”调大一倍，λ=0.3 与 0.7 两档的违反率会怎样变化？这一改动会不会让三查结论反转？请说明阈值应当如何标定，以及“为了让结论好看而调阈值”属于什么问题。</p>
+<p><strong>本节小结</strong> 三查分别回答“合不合生成规则”“像不像真实分布”“对下游有没有用”，缺一不可。本章这批伪样本三查全不通过，因此教材明确不把它写进任何可用方案。把模拟数据、插值样本或模型补全结果标成实测数据、或只挑有利的一查报告，都会直接损害结果的可复现性——<strong>标注数据出身，是使用伪样本的第一条纪律</strong>。</p>
+<hr />
+</section>
+</section>
+</section>
+<section id="应用案例" class="level2">
+<h2>9.4 应用案例</h2>
+<p>前三节的方法都要落到具体系统上。<code>9_4_cases.py</code> 在同一套生成规则上派生出三个案例：光谱 + 成像、质谱 + 核磁、传感器 + 图像。三个案例分别对应本章的三条主线——互补信息、候选排序、故障冗余，并共用图 9-10。</p>
+<figure>
+<img src="插图/第09章/图9-10%20第%209%20章三个应用案例.png" alt="图9-10 第 9 章三个应用案例" />
+<figcaption aria-hidden="true">图9-10 第 9 章三个应用案例</figcaption>
+</figure>
+<section id="光谱-成像多模态物质识别" class="level3">
+<h3>9.4.1 光谱 + 成像多模态物质识别</h3>
+<p><strong>导入。</strong> 教师拿出两张显微照片：一张是横向条纹、一张是纵向条纹，肉眼一眼可分；再给出两条平均光谱，峰位几乎一样。问：“如果被测物的差别只写在形貌里，光谱模型再深有用吗？”反过来也成立：形貌相同而成分不同的样品，只靠图像也判不出。</p>
+<p><strong>讲解。</strong> 光谱给的是<strong>成分</strong>信息，成像给的是<strong>形态与空间分布</strong>信息，二者天然互补。食品基质中微塑料的多模态分析综述就指出，光谱/成像技术能提供颜色、形状等形态信息而检出限受限，质谱方法则以成分定性作为补充[17]；成像质谱与分子影像的多模态整合综述同样讨论了把空间分布与分子信息结合的价值与挑战[18]。这些文献讨论的是真实仪器系统，教材不引用它们的任何具体指标，只借用“形态与成分互补”这一条思路。</p>
+<p>本章把成像抽象成 8×8 灰度图像块，条纹方向只由隐因子 b 决定；光谱仍只由 a 决定，标签还是 y = a XOR b。生成函数在 <code>ch09/9_4_cases.py</code> 中：</p>
+<pre class="python"><code>def image_of_b(b: int, rng, noise: float = 0.06) -&gt; np.ndarray:
+    yy, xx = np.mgrid[0:8, 0:8]
+    base = np.exp(-((xx - 3.5) ** 2 + (yy - 3.5) ** 2) / 8.0)
+    stripe = (np.sin(xx * np.pi / 3) ** 2 if b == 0
+              else np.sin(yy * np.pi / 3) ** 2) * 0.6
+    return (base + stripe + rng.normal(0, noise, IMG_SHAPE)).ravel()</code></pre>
+<p><strong>表 9-14 案例 9.4.1：光谱 + 成像物质识别（测试集 n=150）</strong></p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>测试准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅光谱</td>
+<td>0.5000</td>
+</tr>
+<tr>
+<td>仅成像</td>
+<td>0.5400</td>
+</tr>
+<tr>
+<td>光谱 + 成像拼接</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>竖读从 0.5000、0.5400 跳到 1.0000，与 9.1.3 表 9-4 第一行的形态完全一致；横读可见两个单模态都没有明显优势，说明这次互补是对称的。把 9.2.2 的标准化流程原样搬到图像块上，再与 160 维光谱拼接成 224 维，就得到这一结果。</p>
+<p><strong>图 9-10 第 9 章三个应用案例</strong> 四面板。(a) 案例 9.4.1，纵轴测试准确率（0～1.1），三根柱 spectrum / imaging / fused 为 0.500、0.540、1.000；(b) 案例 9.4.2，三根柱 NMR only / MS only / joint 为 0.526、0.520、1.000；(c) 案例 9.4.3，五根柱 sensor / image / fused normal / fused 30% stuck / gated 为 1.000、0.887、1.000、0.847、0.973；三个柱状面板均有紫色虚线标出 0.50 基线。(d) 两张 8×8 灰度图像块左右并列，中间以红色竖线分隔，左为 b=0（横向条纹）、右为 b=1（纵向条纹），右侧色标为强度（任意单位，约 0.0～1.4）。四个面板共同说明：互补时融合决定成败，冗余时工程设计决定鲁棒性。</p>
+<p><strong>示例 9-10</strong> 某批工业粉体的“合格/不合格”由粒度形貌与杂质成分共同决定，形貌用显微图像、成分用近红外。请写出开题阶段的三项对照实验。</p>
+<p>解：一，分别训练仅图像、仅光谱两个单模态基线，确认各自是否达到随机水平（对应表 9-14 前两行）——若某一路已接近满分，说明标签并不互补，无须融合；二，在同一划分下比较早/中/晚期融合，验证判别规则是否需要交互（9.2.1）；三，统计两路数据的配准率与各自的缺失率，因为图像与谱往往不是同视场、同时刻采集，配准错误会直接伪装成“融合无效”。</p>
+<p><strong>课堂练习 9-10</strong> 若把图像块的条纹方向改成也由 a 决定（与光谱同源，不再互补），表 9-14 的三行会怎么变？这一改动相当于 9.1.3 里的哪个任务？请结合图 9-10(c) 的冗余案例说明，此时系统工程重点应从“提升精度”转向什么。</p>
+<p><strong>本节小结</strong> 光谱与成像分别提供成分与形态信息，是典型的互补案例：本章两个单模态 0.5000 / 0.5400，拼接后 1.0000。真实系统还要额外处理视场配准、分辨率差异与成像检出限[17][18]，本章 8×8 图像块只保留了“互补”这一条骨架。</p>
+</section>
+<section id="质谱-核磁联合结构解析" class="level3">
+<h3>9.4.2 质谱 + 核磁联合结构解析</h3>
+<p><strong>导入。</strong> 结构解析的提问方式与前几节不同。教师问：“未知物不是要判 0 还是 1，而是要从一批候选结构里挑出最像的那一个。这时候融合该做在分数上，还是做在特征上？”</p>
+<p><strong>讲解。</strong> 计算机辅助结构解析（computer-assisted structure elucidation, CASE）长期依赖 NMR 与 MS 的联合证据；近年关于机器学习辅助天然产物结构注释的综述，系统梳理了基于 MS/MS 与 NMR 两条线的方法、以及把二者与候选生成/排序结合的趋势[19]。这里的任务本质上是<strong>检索与排序</strong>，不是分类：先由分子式与谱学约束生成候选结构，再按各路证据打分排序。</p>
+<p>本章把它抽象成一个可算的最小版本：把 (a, b) 的四种组合当成 4 类候选结构，每类从训练集取 20 条求原型 <span class="math inline">\(\boldsymbol\mu_k\)</span>，未知样品按联合最近原型距离排序：</p>
+<p><span class="math display">\[
+\hat k=\arg\min_{k\in\{0,1,2,3\}}\Big(
+\|\mathbf{x}_{\text{NMR}}-\boldsymbol\mu_k^{\text{NMR}}\|_2+
+\|\mathbf{x}_{\text{MS}}-\boldsymbol\mu_k^{\text{MS}}\|_2\Big).
+\]</span></p>
+<p>其中“核磁型”信号由本章的光谱通道充当（携带 a），“质谱”通道携带 b。<strong>必须说清这是教学抽象</strong>：真实 CASE 的候选空间可达成千上万个异构体，还要处理化学位移预测、碎片树、立体化学与谱图重叠[19]，与本章 4 类候选、152 条检索完全不是同一量级；这里保留的只是“两路证据共同缩小候选空间”这一条逻辑。</p>
+<p><strong>表 9-15 案例 9.4.2：4 类候选结构的 top-1 命中率（检索样本 152 条）</strong></p>
+<table>
+<thead>
+<tr>
+<th>检索方式</th>
+<th>top-1 命中率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅核磁型（光谱型）检索</td>
+<td>0.5263</td>
+</tr>
+<tr>
+<td>仅质谱检索</td>
+<td>0.5197</td>
+</tr>
+<tr>
+<td>联合距离检索</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>竖读 0.5263 / 0.5197 → 1.0000，两个单模态都只能把候选缩到 2 类（4 类中随机挑一的期望正是 0.5 左右），联合距离才唯一定位；横读可见两条证据的贡献几乎对称，谁都没有资格被省略。图 9-10(b) 把这三根柱画在一起，绿色 joint 柱明显高于两根蓝橙色柱。</p>
+<p><strong>示例 9-11</strong> 某未知物的 MS 证据支持含氯、NMR 证据支持存在乙基，两路各自都指向多个候选。请说明为什么“把两路分数相加”在本章的检索框架里可行，而在 9.2.1 的晚期融合里却失败。</p>
+<p>解：因为相加的对象不同。本章相加的是<strong>同一个候选 k 的两路距离</strong>，求和后仍对每个候选分别打分，再做 argmin——交互体现在“同一个候选必须同时满足两条证据”，是合取约束；9.2.1 相加的是<strong>两个已经各自下完结论的类别概率</strong>，属于决策级可加组合，无法表达跨模态交互。两者都叫“融合”，但一个发生在候选打分阶段（中期）、一个发生在决策之后（晚期）。这也提示：判断融合层次要看信息在哪一步相遇，不能看公式里有没有加号。</p>
+<p><strong>课堂练习 9-11</strong> 若把联合距离从 <span class="math inline">\(d_{\text{NMR}}+d_{\text{MS}}\)</span> 改成加权 <span class="math inline">\(d_{\text{NMR}}+w\,d_{\text{MS}}\)</span>，并在测试集上扫描 w 取最大值，会犯什么方法学错误？若要公平比较“只用 MS”与“联合”，除了 top-1 还应报告哪些量？</p>
+<p><strong>本节小结</strong> 联合结构解析是把多路证据汇到同一个候选的打分上，属于中期融合；本章 4 类候选的 top-1 从 0.5263 / 0.5197 提升到 1.0000。真实 CASE 的难点在候选空间规模与谱学约束的复杂性[19]，本章结果只能说明“互补证据确实必要”，不能当作结构解析系统的性能指标。</p>
+</section>
+<section id="传感器-图像多模态检测系统" class="level3">
+<h3>9.4.3 传感器 + 图像多模态检测系统</h3>
+<p><strong>导入。</strong> 回到 9.2.2 留下的坑：拼接模型遇到缺一路就崩。教师给出工程约束——“传感器是主通道，图像是备用通道，现场有 30% 的概率传感器卡死在饱和高位，系统不能停机”。这时还该用拼接吗？</p>
+<p><strong>讲解。</strong> 关键区别在 9.1.3 已经埋下：本案例是<strong>冗余</strong>任务。传感器响应曲线与图像块都携带同一个隐因子 a（标签 y = a），只是图像噪声明显更大（噪声 1.50 对 0.05）。既然两路说的是同一件事，就不必强求它们进同一个非线性函数；各训一个模型、再按可用性门控选择，既保住精度又保住可维护性。分析化学数据融合综述里，传感器与谱学信号的多路组合本就是常见的低成本冗余设计[6]。</p>
+<p>主通道的响应曲线由 <code>ch09/9_4_cases.py</code> 生成：</p>
+<pre class="python"><code>def sensor_of_a(a: int, rng, noise: float = 0.05) -&gt; np.ndarray:
+    t = np.linspace(0.0, 1.0, N_SENSOR)
+    curve = (np.exp(-((t - 0.35) ** 2) / 0.01)
+             + (0.9 if a == 1 else 0.2) * np.exp(-((t - 0.70) ** 2) / 0.008))
+    return curve + rng.normal(0, noise, N_SENSOR)</code></pre>
+<p>故障不是“干净地消失”，而是标准化空间里把 32 个传感器点全部置为 8.0（卡死在饱和高位）——这类分布外输入才真正考验系统。门控规则很朴素：传感器正常时用传感器模型，故障时改用图像模型。</p>
+<p><strong>表 9-16 案例 9.4.3：30% 传感器卡死下的系统表现（测试集 n=150）</strong></p>
+<table>
+<thead>
+<tr>
+<th>系统配置</th>
+<th>测试准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅传感器（主通道）</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>仅图像（备用通道）</td>
+<td>0.8867</td>
+</tr>
+<tr>
+<td>拼接模型 / 全部正常</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>拼接模型 / 30% 传感器卡死</td>
+<td>0.8467</td>
+</tr>
+<tr>
+<td>双路模型 + 可用性门控 / 30% 故障</td>
+<td>0.9733</td>
+</tr>
+</tbody>
+</table>
+<p>竖读第四行，拼接模型从 1.0000 掉到 0.8467，说明它没有“这一路不可信”的概念；末行 0.9733 说明门控把大部分损失找回来了。横读前两行，备用通道单独只有 0.8867，所以门控也到不了 1.0000——<strong>冗余的代价是备份质量，收益是不停机</strong>。故障样本共 45 条，门控在这 45 条上的准确率为 0.9111。图 9-10(c) 中红色“fused 30% stuck”柱明显低于紫色 gated 柱，是这张表的图形化。</p>
+<p><strong>示例 9-12</strong> 请为一套在线检测系统写出“能不能用晚期融合”的三条判据，并说明何时必须改中期融合。</p>
+<p>解：一，标签是否只依赖单一因子或由两路冗余观测支持？若是，晚期融合可行（本案例 0.9733）；若需要交互（如 9.2.1 的 XOR、9.4.2 的候选合取），必须让两路在决策前相遇，改中期融合。二，是否存在明确的可用性信号（心跳、量程、饱和标志）？没有可靠门控，晚期融合的故障隔离优势就不成立。三，备份通道单独性能是否可接受？本案例 0.8867 可以接受，若只有 0.6，则门控后的整体指标会被故障率直接拖垮。三条都过才选晚期融合。</p>
+<p><strong>课堂练习 9-12</strong> 若把故障模式从“卡死在 8.0”改回“整块置零”，9.2.2 表 9-9 与本节表 9-16 会分别发生什么变化？请解释为什么置零在标准化空间里等于填均值，以及为什么这种“温和失效”反而容易让系统在验收时被漏过。最后回看章首的问题：把几路信号一起用，究竟多得到了什么？</p>
+<p><strong>本节小结</strong> 冗余模态适合晚期融合 + 可用性门控：本章在 30% 传感器卡死下，拼接模型 0.8467、门控系统 0.9733，备用通道 0.8867 决定了上限。这也回收了 9.2.1 留下的判断——晚期融合不是“落后方案”，而是有明确适用条件的工程选择。全章的结论因而可以收成一句：<strong>先看信息关系（互补还是冗余），再选融合层次，最后才挑具体模型。</strong></p>
+</section>
+</section>
+<section id="本章小结" class="level2">
+<h2>本章小结</h2>
+<p>9.1 建立了模态的判据与信息视角。模态按观测机制和数据形态划分，拼接前要核对量纲、采样与维度、稀疏性、配准四项。在生成规则已知的双因子任务上，单模态理论上限是 0.5，实测 0.4467～0.5933，而隐因子探针 1.0000——这证明限制来自信息而非模型。融合仅在标签互补时产生价值（+0.3867），在冗余对照任务上增益为 0.0000。</p>
+<p>9.2 指出融合层次决定信息何时第一次相遇。早期 0.9889、中期 0.9867、晚期 0.5933（3 种子），断崖来自晚期概率平均的可加性，而不是参数预算（晚期参数最多）。拼接要处理量纲、维度不均衡与缺失；本章实测原始拼接 1.0000、逐列标准化 0.9800、块缩放 1.0000，说明前处理必须做对照。交叉注意力在等容量对照下 0.5600～0.9067 均未超过拼接基线 0.9800，消融定位到 Query 缺直通路径与均值读出抹掉位置；注意力热图是软对齐证据，不是化学机理解释。</p>
+<p>9.3 的结论比方法更重要。跨模态 mixup 在 60 条小样本上把 0.8378 拉到 0.6756；模态不均衡的四种处置里，最朴素的“只用成对样本”0.9133 最优，伪质谱补全 0.5733 最差，因为整体 r=0.6588 被公共峰抬高而碎片区 r 只有 0.2019。三查法从真值一致性、分布保真度、下游效用三个独立角度同时判定本章这批伪样本不可用；其中“伪样本比真实样本彼此更近”恰恰暴露了多样性不足。</p>
+<p>9.4 把三条主线落到系统：互补的光谱+成像 0.5000/0.5400 → 1.0000；联合候选排序 0.5263/0.5197 → 1.0000；冗余的传感器+图像在 30% 卡死故障下由 0.8467 经门控回到 0.9733。</p>
+<p><strong>边界条件必须和结论一起记住</strong>：以上全部数字来自 600 条固定种子的教学构造模拟数据、固定分层划分（seed=42）、80 或 120 epoch 的 CPU 训练，以及本章特定的 8 token / 6 token 切分与噪声水平。它们既不是任何真实仪器的实测结果，也不构成对 mixup、交叉注意力、伪样本补全或晚期融合的一般性评价。任何迁移都要重新标定并重新做同源对照。</p>
+</section>
+<section id="习题与思考" class="level2">
+<h2>习题与思考</h2>
+<section id="一概念辨析" class="level3">
+<h3>一、概念辨析</h3>
+<ol type="1">
+<li>“模态”与“特征通道”有什么区别？把一张 RGB 图像拆成 R、G、B 三个通道，算不算三个模态？把同一条拉曼谱做一阶导与二阶导后拼接呢？</li>
+<li>早期融合、中期融合、晚期融合分别在哪一步让两路信息第一次相遇？为什么说“看公式里有没有加号”不能判断融合层次？</li>
+<li>单模态准确率 0.5933 与隐因子探针 1.0000 同时出现，说明哪一类问题？若探针也只有 0.55，诊断结论应当怎么改？</li>
+<li>类别不均衡与模态不均衡的对策为什么不能照搬？SMOTE 与伪质谱补全各自隐含了什么假设？</li>
+<li>注意力权重集中在某个 token 上，能否直接写成“模型学到了化学对应关系”？请给出三条限定。</li>
+</ol>
+</section>
+<section id="二计算与推导" class="level3">
+<h3>二、计算与推导</h3>
+<ol start="6" type="1">
+<li>设等权晚期融合 <span class="math inline">\(p=\tfrac12 p_s(a)+\tfrac12 p_m(b)\)</span>。用表 9-2 的四组取值证明：不存在 <span class="math inline">\(p_s,p_m\)</span> 使 <span class="math inline">\(p\)</span> 对全部四组都正确给出 <span class="math inline">\(y=a\oplus b\)</span>。若允许学习权重 <span class="math inline">\(w\)</span>，结论变不变？</li>
+<li>本章拼接维度 280，其中光谱 160 列、质谱 120 列。逐列标准化后两块方差和各是多少？各除以 <span class="math inline">\(\sqrt d\)</span> 后是多少？写出 <span class="math inline">\(k_s=1/\sqrt{160}\)</span>、<span class="math inline">\(k_m=1/\sqrt{120}\)</span> 的推导。</li>
+<li>交叉注意力把光谱切 8 个 token、质谱切 6 个 token。注意力矩阵有多少个元素？若改成 40 与 30，<span class="math inline">\(QK^\top\)</span> 的乘加量按什么量级增长？</li>
+<li>表 9-11 中不增强 3 种子为 0.8800 / 0.8133 / 0.8200，mixup 为 0.7467 / 0.6067 / 0.6733。分别计算均值与标准差，并判断 −0.1622 是否可能由种子波动解释。</li>
+<li>表 9-16 中 45 条故障样本上门控准确率 0.9111，其余 105 条用主通道模型准确率 1.0000。请由这两项算出整体 0.9733，并说明四舍五入的来源。</li>
+</ol>
+</section>
+<section id="三实验设计" class="level3">
+<h3>三、实验设计</h3>
+<ol start="11" type="1">
+<li>设计一个对照实验，判定某新任务“需要互补融合”还是“单模态已足够”。写清划分、基线、指标与判定阈值。</li>
+<li>复现 9.2.3 时，若把注意力模型的分类头换成单层线性层，会同时看到训练准确率 1.0000 与测试准确率 0.5133。请设计两步诊断区分“欠拟合”“过拟合”“容量不对等”。</li>
+<li>为 9.3.2 的补全器设计一份验收清单，要求能在“整体相关系数 0.66”这种看起来不错的指标下仍发现判别信息丢失。</li>
+<li>现场系统准备采用可用性门控。请列出至少三种必须纳入验收的故障模式，并说明为什么“整块置零”不能代表全部故障。</li>
+</ol>
+</section>
+<section id="四综合与思辨" class="level3">
+<h3>四、综合与思辨</h3>
+<ol start="15" type="1">
+<li>本章多处出现负结果：mixup 掉点、伪质谱补全最差、注意力不如拼接、晚期融合停在随机水平。请说明为什么教材要照实写出这些结果，而不是换一组让方法“看起来有效”的参数。若你在论文里只报告有利结果，会怎样损害后续研究？</li>
+<li>本章所有数据都是模拟的，正文每个数字都能由脚本跑出，但章首仍反复声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么情况下，一份完全可复现的模拟结果仍会误导读者？结合数据标注、来源溯源与检测责任谈谈你的看法。</li>
+<li>有观点认为“多模态是必然趋势，仪器越多、模型越复杂越好”。请结合 9.1.3 的冗余对照任务、9.3.2 的补全反例与 9.4.3 的门控案例，写一段面向实验室采购论证的反驳意见，要求给出可检验的判据而非价值判断。</li>
+</ol>
+</section>
+</section>
+<section id="参考文献" class="level2">
+<h2>参考文献</h2>
+<ul>
+<li><p>[1] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
+<li><p>[2] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine Learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p></li>
+<li><p>[3] Paszke A, Gross S, Massa F, et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library[C]//Advances in Neural Information Processing Systems 32 (NeurIPS 2019). 2019: 8024-8035. arXiv: 1912.01703.</p></li>
+<li><p>[4] Hunter J D. Matplotlib: A 2D Graphics Environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
+<li><p>[5] Baltrusaitis T, Ahuja C, Morency L-P. Multimodal Machine Learning: A Survey and Taxonomy[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2019, 41(2): 423-443. DOI: 10.1109/TPAMI.2018.2798607.</p></li>
+<li><p>[6] Huang R, Ma S, Dai S, Zheng J. Application of Data Fusion in Traditional Chinese Medicine: A Review[J]. Sensors, 2023, 24(1): 106. DOI: 10.3390/s24010106.</p></li>
+<li><p>[7] Ngiam J, Khosla A, Kim M, et al. Multimodal Deep Learning[C]//Proceedings of the 28th International Conference on Machine Learning (ICML 2011). Bellevue, WA, USA, 2011: 689-696.</p></li>
+<li><p>[8] Doeswijk T G, Smilde A K, Hageman J A, et al. On the increase of predictive performance with high-level data fusion[J]. Analytica Chimica Acta, 2011, 705(1-2): 41-47. DOI: 10.1016/j.aca.2011.03.025.</p></li>
+<li><p>[9] Vaswani A, Shazeer N, Parmar N, et al. Attention Is All You Need[C]//Advances in Neural Information Processing Systems 30 (NIPS 2017). 2017: 5998-6008. arXiv: 1706.03762.</p></li>
+<li><p>[10] Tsai Y-H H, Bai S, Liang P P, et al. Multimodal Transformer for Unaligned Multimodal Language Sequences[C]//Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL 2019). 2019: 6558-6569. arXiv: 1906.00295.</p></li>
+<li><p>[11] Lu J, Batra D, Parikh D, et al. ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks[C]//Advances in Neural Information Processing Systems 32 (NeurIPS 2019). 2019. arXiv: 1908.02265.</p></li>
+<li><p>[12] Radford A, Kim J W, Hallacy C, et al. Learning Transferable Visual Models From Natural Language Supervision[C]//Proceedings of the 38th International Conference on Machine Learning (ICML 2021). PMLR 139: 8748-8763. arXiv: 2103.00020.</p></li>
+<li><p>[13] Zhang H, Cisse M, Dauphin Y N, Lopez-Paz D. mixup: Beyond Empirical Risk Minimization[C]//International Conference on Learning Representations (ICLR 2018). 2018. arXiv: 1710.09412.</p></li>
+<li><p>[14] Chawla N V, Bowyer K W, Hall L O, et al. SMOTE: Synthetic Minority Over-sampling Technique[J]. Journal of Artificial Intelligence Research, 2002, 16: 321-357. DOI: 10.1613/jair.953.</p></li>
+<li><p>[15] Xie Q, Luong M-T, Hovy E, Le Q V. Self-Training With Noisy Student Improves ImageNet Classification[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2020). 2020: 10684-10695. arXiv: 1911.04252.</p></li>
+<li><p>[16] Chen T, Kornblith S, Norouzi M, Hinton G. A Simple Framework for Contrastive Learning of Visual Representations[C]//Proceedings of the 37th International Conference on Machine Learning (ICML 2020). PMLR 119: 1597-1607. arXiv: 2002.05709.</p></li>
+<li><p>[17] Wu P, Wu X, Huang Q, et al. Mass spectrometry-based multimodal approaches for the identification and quantification analysis of microplastics in food matrix[J]. Frontiers in Nutrition, 2023, 10: 1163823. DOI: 10.3389/fnut.2023.1163823.</p></li>
+<li><p>[18] Akbari B, Huber B R, Sherman J H. Unlocking the Hidden Depths: Multi-Modal Integration of Imaging Mass Spectrometry-Based and Molecular Imaging Techniques[J]. Critical Reviews in Analytical Chemistry, 2023, 55(1): 109-138. DOI: 10.1080/10408347.2023.2266838.</p></li>
+<li><p>[19] Hu G, Qiu M. Machine learning-assisted structure annotation of natural products based on MS and NMR data[J]. Natural Product Reports, 2023, 40(11): 1735-1753. DOI: 10.1039/D3NP00025G.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="pager">
+<a href="ch08.html">← 第 8 章 大语言模型 (LLM) 与化学</a>
+<a href="ch10.html">第 10 章 AI 在光谱分析中的应用 →</a>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/highlight.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('ai4ac-theme') || 'dark'; }
+  catch (e) { root.dataset.theme = 'dark'; }
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('pre code').forEach(function (block) {
+    if (!/language-/.test(block.className)) {
+      var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
+      if (m) block.classList.add('language-' + m[1]);
+    }
+    if (window.hljs) { try { hljs.highlightElement(block); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>
