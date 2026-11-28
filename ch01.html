@@ -123,7 +123,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
 <li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a></li>
 <li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
-<li><a href="#附导出说明" id="toc-附导出说明">附：导出说明</a></li>
 </ul></li>
 </ul></nav>
 </aside>
@@ -427,23 +426,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p>[14] Das S, Khalaf K, Micera S, et al. Ten questions on the future of sensing[J]. Nature Sensors, 2026, 1(7): 561-566. DOI: 10.1038/s44460-026-00093-5.</p></li>
 <li><p>[15] Damir S, Delgado-Licona F, deMello A, et al. Autonomous microfluidic labs: progress and prospects[J]. Lab on a Chip, 2026, 26(5): 1014-1024. DOI: 10.1039/D5LC00908A.</p></li>
 <li><p>[16] Li J, Delgado-Licona F, Liu Z, et al. Autonomous microfluidic experimentation for exploring reaction inference and synthesizing double perovskite nanoplatelets[J]. Nature Communications, 2026, 17(1): 4514. DOI: 10.1038/s41467-026-72765-2.</p></li>
-</ul>
-<hr />
-</section>
-<section id="附导出说明" class="level2">
-<h2>附：导出说明</h2>
-<blockquote>
-<p>本节为导出记录，不属于教材正文。</p>
-</blockquote>
-<ul>
-<li><strong>来源</strong>：<code>E:/CH/书/绪论 20260828  终版.docx</code>（370 段、6 张内嵌图、无表格）。标题层级按 Word 的 heading 1/2/3 样式映射为 <code>#</code> / <code>##</code> / <code>###</code>；正文文字、引文标记、加粗与斜体均按原件保留，未改写内容。</li>
-<li><strong>章标题</strong>：一级标题采用全书目录 <code>书终版(带3级标题) 0828.docx</code> 中的正式题名「第 1 章 绪论：人工智能与分析化学」；Word 原件标题为「绪论：人工智能与分析化学」。</li>
-<li><strong>1.1 节编号</strong>：Word 中「人工智能概述」使用自动编号，文本层不含编号，导出时按目录补为 <code>1.1</code>，其余二、三级标题编号沿用原件手写编号。</li>
-<li><strong>插图</strong>：6 张图从 docx 的 <code>word/media/</code> 原样导出后，已按 R19 改名迁入 <code>插图/第01章/</code>（原名对应：<code>fig1_1</code>→图1-1、<code>fig1_2</code>→图1-2、<code>fig1_3a</code>/<code>fig1_3b</code>→图1-3（a）（b）、<code>fig1_4</code>→图1-4、<code>fig1_5</code>→图1-5），按 Word 出现顺序插入。图 1-3 在原件中是两幅独立图（学科增长面积图、A/B 热力图），共用一个图注，故连续放置。图注文字与图号体例已按全书统一为「图 N-M」连字符写法。</li>
-<li><strong>参考文献去重</strong>：Word 原件在「参考文献」标题之后存有多份逐条累加的历史副本（第 187–368 段，含若干引文格式试写与一段摘要文字），系编辑过程残留。本文件只保留最完整的最终一份共 16 条；<strong>未经删减的逐段原文见 <code>_archive/ch01_word_raw_370paras.txt</code></strong>。</li>
-<li><strong>参考文献体例与校订（2026-11-14）</strong>：原转换稿用 <code>1.</code> 有序列表加 APA 变体著录，现统一为 <code>教材写作规范.md</code> R8 要求的 <code>[n]</code> 顺序编码制（GB/T 7714）：作者姓加名缩写、题名、文献类型标识 <code>[J]</code> 或 <code>[EB/OL]</code>、期刊名、年、卷(期): 起止页、DOI；网络资源注明发布日期与访问日期。编号沿用正文原有的 <code>[1]</code>–<code>[16]</code>，实测首次引用顺序本就严格递增（<code>renumber_refs.py --dry-run</code> 报「无需改动」），故正文引文标记一字未动。15 条 DOI 经 Crossref 逐条核对题名、作者、期刊、年、卷期页，修正 3 处年份：[2] 2002 改为 <strong>1986</strong>（<code>10.1021/ac00296a020</code>，58(5): 294-315）；[4] 2012 改为 <strong>2013</strong>（<code>10.1021/ac303193j</code>，2013-01-15）；[11] 2025 改为 <strong>2026</strong>（<code>10.1021/acs.accounts.5c00677</code>，2026-01-06，59(1): 138-150，与正文 1.6.2 原写「2026 年的综述」一致）。[12] Anthropic 白皮书补发布日期 2026-06-05、官方研究页与白皮书 PDF 直链、访问日期 2026-11-14。</li>
-<li><strong>体例提示</strong>：本文件仍是格式转换稿，除参考文献外尚未按 <code>教材写作规范.md</code> 改造（三级节字数、五段式、示例/练习栏目、表图编号体例、中文引号统一，以及 1.6.6 的 <code>DMTA-L</code> 与第 17 章术语口径统一等均待专门一轮）。</li>
-<li><strong>自检状态</strong>：<code>python tools/check_chapter.py 第1章_绪论：人工智能与分析化学.md --num 1</code> 于 2026-11-14 实测<strong>失败 1 项、警告 5 项、正文 26,626 字（去空白）</strong>。失败项只剩 8 个三级节低于现行 500 字下限（239～489 字）；文献相关的 6 项（编号升序、不重复、全被引、无悬空引用、占位不得被引、按首次出现升序）<strong>全部通过</strong>。警告项为无 <code>####</code> 级标题，以及表/示例/练习/图编号「未出现」（图号沿用 Word 的「图1.N」，脚本按「图 1-N」识别）。这些是转换稿与教材体例的预期差异，不是内容丢失，需专门一轮处理。</li>
 </ul>
 </section>
 </section>

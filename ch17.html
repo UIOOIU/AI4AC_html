@@ -192,7 +192,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="本章代码与运行环境" class="level2">
 <h2>本章代码与运行环境</h2>
 <p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
-<p>本章代码位于配套仓库 <code>ch17/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch17</code>），15 个可运行脚本加一个 <code>common.py</code> 全部可在 2 线程 CPU 上跑完，不需要 GPU，也不联网。每个脚本在 <code>main()</code> 开头固定随机种子，同一环境下数值可逐位复现。全章不使用预训练模型，不下载外部数据集。</p>
+<p>本章代码位于配套仓库 <code>ch17/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch17</code>），15 个可运行脚本加一个 <code>common.py</code> 全部可在 2 线程 CPU 上跑完，不需要 GPU，也不联网。每个脚本在 <code>main()</code> 开头固定随机种子，同一环境下数值可逐位复现。全章不使用预训练模型，不下载外部数据集。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch17/nb_notes.md</code>。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -219,7 +219,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
 <pre class="python"><code>def cumulative_success(rates) -&gt; np.ndarray:
     &quot;&quot;&quot;串联系统：任一层失败则整次实验作废，返回逐层累计成功率。&quot;&quot;&quot;
     return np.cumprod(1.0 - np.asarray(rates, dtype=float))</code></pre>
-<p><strong>示例 17-1</strong> 五层硬件的耗时与可靠性。</p>
+<p><strong>示例 17-1</strong> 五层硬件的耗时与可靠性（<code>ch17/hardware_stack.ipynb</code>）。</p>
 <pre><code>python ch17/hardware_stack.py</code></pre>
 <p><strong>表 17-1 五层耗时与累计成功率</strong></p>
 <table>
@@ -342,7 +342,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
         if not is_legal(a, b):
             return False, f&quot;{a}-&gt;{b}&quot;
     return True, None</code></pre>
-<p><strong>示例 17-2</strong> 状态机、非法转移与故障恢复。</p>
+<p><strong>示例 17-2</strong> 状态机、非法转移与故障恢复（<code>ch17/execution_flow.ipynb</code>）。</p>
 <pre><code>python ch17/execution_flow.py</code></pre>
 <p>正常周期有 8 次状态转移、113.0 s，合法性检查通过。表 17-3 给出逐步累计耗时与每个状态允许的下一状态；注意 <code>validate</code> 那一行的允许集合是 <code>record/load</code>，<code>record</code> 是 <code>idle/prime</code>，这两处分支正是重试与连续批量的入口。</p>
 <p><strong>表 17-3 正常周期的状态与耗时</strong></p>
@@ -514,7 +514,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     dm = Counter(c[3] for c in cases)
     n_open = sum(c[4] for c in cases)
     return lv, dm, n_open</code></pre>
-<p><strong>示例 17-3</strong> 八个公开工作案例的结构对照。</p>
+<p><strong>示例 17-3</strong> 八个公开工作案例的结构对照（<code>ch17/case_survey.ipynb</code>）。</p>
 <pre><code>python ch17/case_survey.py</code></pre>
 <p><strong>表 17-6 八个案例的结构对照（按公开论文任务的人工编码）</strong></p>
 <table>
@@ -674,7 +674,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     best, reg = C.sequential_history(X, y)
     hits = np.where(reg &lt; THRESHOLD)[0]
     return reg, C.coverage(X), int(hits[0] + 1) if len(hits) else -1</code></pre>
-<p><strong>示例 17-4</strong> 开环一次性设计与闭环序贯决策的对照。</p>
+<p><strong>示例 17-4</strong> 开环一次性设计与闭环序贯决策的对照（<code>ch17/dmtal_loop.ipynb</code>）。</p>
 <pre><code>python ch17/dmtal_loop.py</code></pre>
 <p><strong>表 17-8 不同实验预算下的最终 regret（5 种子均值）</strong></p>
 <table style="width:100%;">
@@ -809,7 +809,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     near = np.mean([np.linalg.norm(np.asarray(v) - np.array([0.72, 0.35, 0.62])) &lt; 0.30
                     for v in X])
     return reg, C.coverage(X), (int(hits[0] + 1) if len(hits) else -1), near</code></pre>
-<p><strong>示例 17-5</strong> 四种采集函数的同源对照。</p>
+<p><strong>示例 17-5</strong> 四种采集函数的同源对照（<code>ch17/decision_module.ipynb</code>）。</p>
 <pre><code>python ch17/decision_module.py</code></pre>
 <p><strong>表 17-10 四种决策规则（5 种子）</strong></p>
 <table style="width:100%;">
@@ -940,7 +940,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
         best = float(np.max(y)) if y else 0.0
         reg_curve.append(C.regret(best))
     return np.array(reg_curve), valid, attempts, elapsed</code></pre>
-<p><strong>示例 17-6</strong> 噪声、延迟与失败的十二种组合。</p>
+<p><strong>示例 17-6</strong> 噪声、延迟与失败的十二种组合（<code>ch17/feedback_iter.ipynb</code>）。</p>
 <pre><code>python ch17/feedback_iter.py</code></pre>
 <p><strong>表 17-12 十二种反馈条件（3 种子均值）</strong></p>
 <table style="width:100%;">
@@ -1155,7 +1155,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     else:
         final_true = C.global_optimum()[1]
     return final, valid, elapsed, final_true</code></pre>
-<p><strong>示例 17-7</strong> 相同相对预算下三档配置的对照。</p>
+<p><strong>示例 17-7</strong> 相同相对预算下三档配置的对照（<code>ch17/lowcost_retrofit.ipynb</code>）。</p>
 <pre><code>python ch17/lowcost_retrofit.py</code></pre>
 <p><strong>表 17-14 相对预算相同，三档配置能买到什么</strong></p>
 <table style="width:100%;">
@@ -1308,7 +1308,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
         if abs(y2 - float(r[&quot;y&quot;])) &lt; 1e-6:
             ok += 1
     return ok, (float(np.mean(errs)) if errs else float(&quot;nan&quot;))</code></pre>
-<p><strong>示例 17-8</strong> 三种架构的改动代价与日志重放。</p>
+<p><strong>示例 17-8</strong> 三种架构的改动代价与日志重放（<code>ch17/open_framework.ipynb</code>）。</p>
 <pre><code>python ch17/open_framework.py</code></pre>
 <p><strong>表 17-16 三种架构换检测器时的代价</strong></p>
 <table>
@@ -1433,7 +1433,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
                      &quot;start&quot;: start, &quot;finish&quot;: finish, &quot;dur&quot;: dur,
                      &quot;deadline&quot;: deadline})
     return plan</code></pre>
-<p><strong>示例 17-9</strong> 三种排队策略的共享排程。</p>
+<p><strong>示例 17-9</strong> 三种排队策略的共享排程（<code>ch17/lab_scheduling.ipynb</code>）。</p>
 <pre><code>python ch17/lab_scheduling.py</code></pre>
 <p><strong>表 17-18 三种排队策略的指标</strong></p>
 <table style="width:100%;">
@@ -1591,7 +1591,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     cog = 100.0 * M[:, COGNITIVE].sum(axis=1) / total
     oper = 100.0 * M[:, OPERATIONAL].sum(axis=1) / total
     return cog, oper</code></pre>
-<p><strong>示例 17-10</strong> 三档自动化等级下的时间结构。</p>
+<p><strong>示例 17-10</strong> 三档自动化等级下的时间结构（<code>ch17/role_shift.ipynb</code>）。</p>
 <pre><code>python ch17/role_shift.py</code></pre>
 <p><strong>表 17-20 三档自动化等级下的时间占比 / %</strong></p>
 <table style="width:100%;">
@@ -1726,7 +1726,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
             X.append(x)
             y.append(obs)
             valid += 1</code></pre>
-<p><strong>示例 17-11</strong> 五项能力逐项消融的代价。</p>
+<p><strong>示例 17-11</strong> 五项能力逐项消融的代价（<code>ch17/rd_agenda.ipynb</code>）。</p>
 <pre><code>python ch17/rd_agenda.py</code></pre>
 <p><strong>表 17-22 五项能力消融的结果（3 种子均值）</strong></p>
 <table>
@@ -1878,7 +1878,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
             break
         chosen.append(best)
     return chosen</code></pre>
-<p><strong>示例 17-12</strong> 任务—能力覆盖矩阵与最少能力组合。</p>
+<p><strong>示例 17-12</strong> 任务—能力覆盖矩阵与最少能力组合（<code>ch17/competency.ipynb</code>）。</p>
 <pre><code>python ch17/competency.py</code></pre>
 <p><strong>表 17-24 每项能力覆盖的项目任务</strong></p>
 <table>
@@ -1995,7 +1995,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
 <pre class="python"><code>def lod(sigma: float, slope: float) -&gt; float:
     &quot;&quot;&quot;IUPAC 口径：检出限 = 3σ_blank / S（第 16 章 16.2.3）。&quot;&quot;&quot;
     return 3.0 * sigma / slope</code></pre>
-<p><strong>示例 17-13</strong> 三套方案对三条验收线的逐条判定。</p>
+<p><strong>示例 17-13</strong> 三套方案对三条验收线的逐条判定（<code>ch17/project_hardware.ipynb</code>）。</p>
 <pre><code>python ch17/project_hardware.py</code></pre>
 <p><strong>表 17-26 三套方案对三条验收线的逐条判定</strong></p>
 <table style="width:100%;">
@@ -2143,7 +2143,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     else:
         final_true = C.global_optimum()[1]
     return reg, valid, elapsed, hit_at, final_true</code></pre>
-<p><strong>示例 17-14</strong> 三种闭环配置的整章对照。</p>
+<p><strong>示例 17-14</strong> 三种闭环配置的整章对照（<code>ch17/project_loop.ipynb</code>）。</p>
 <pre><code>python ch17/project_loop.py</code></pre>
 <p><strong>表 17-28 三种配置的最终结果（4 种子）</strong></p>
 <table style="width:100%;">
@@ -2274,7 +2274,7 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
     p = 100.0 * len(WRITTEN_META) / len(REQUIRED_META)
     miss = [k for k in REQUIRED_META if k not in WRITTEN_META]
     return p &gt;= 100.0, p, f&quot;缺 {len(miss)} 项：&quot; + &quot;、&quot;.join(miss)</code></pre>
-<p><strong>示例 17-15</strong> 全书项目的八项验收与整改口径。</p>
+<p><strong>示例 17-15</strong> 全书项目的八项验收与整改口径（<code>ch17/project_acceptance.ipynb</code>）。</p>
 <pre><code>python ch17/project_acceptance.py</code></pre>
 <p><strong>表 17-30 八项验收的判据与实测</strong></p>
 <table>

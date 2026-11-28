@@ -129,7 +129,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>本章讨论人工智能（artificial intelligence，AI）在这条链上的位置。按任务方向可分为四类：<strong>谱图处理</strong>（峰拾取、去卷积、相位与基线校正、降噪与加速采集）、<strong>正向预测</strong>（由分子结构给出化学位移或谱图）、<strong>逆向预测</strong>（由谱图反推结构或候选排序）、<strong>信息解析</strong>（峰归属、混合物拆分、端到端推导）。这四类任务共用同一套评价语言：位移用 ppm 的 MAE/RMSE，峰用精确率与召回率，结构用 top-1/top-k 准确率，浓度用相对误差。评价口径不统一，跨论文比较就没有意义。</p>
 <p>本章的全部谱图、分子与位移都是<strong>固定种子现场生成的教学构造数据</strong>。分子由简化的图生成器拼出（链状、环状、芳香环、含 O/N/Cl 取代基），位移由一套写明系数的加和规则给出，再叠加固定幅度的高斯噪声当作测量误差。它们不对应任何一次真实谱仪采集，不是 nmrshiftdb2、BMRB、CHESHIRE 等公开数据集的节选，<strong>不得作为实测化学位移、预测精度或结构鉴定准确率引用</strong>。这样做的目的，是把“重叠到什么程度分不开”“标签噪声多大时排序失效”“峰拾取漏一个峰会传递到哪一级”变成可复算的量；结论中的趋势与失效边界可以迁移到真实问题，具体数值不能。</p>
 <p>全章沿三条模拟线展开。第一条是<strong>小分子一维谱线</strong>：洛伦兹线型加一级裂分，用来讨论谱线重叠、去卷积与预处理（12.1、12.2）。第二条是<strong>结构—位移分子库</strong>：每个碳原子带原子级 ¹³C 标签，用来讨论定量结构—波谱关系、正向预测与逆向检索（12.3—12.5）。第三条是<strong>二维与混合物</strong>：HSQC 峰图与多组分一维谱，用来讨论峰归属、混合物拆分与端到端流程（12.6）。三条线共用 <code>common.py</code>，但解决的问题不同，读者不必按顺序读完全部脚本才能理解某一节。</p>
-<p>教学代码位于 <code>AI4AC/ch12/</code>，共 15 个文件：<code>common.py</code> 提供数据生成与评价函数，14 个 <code>12_*.py</code> 承担本章实验，其中部分脚本同时服务相邻两节。每个脚本都打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。运行环境见本章末“本章代码与运行环境”。</p>
+<p>教学代码位于 <code>AI4AC/ch12/</code>，共 15 个文件：<code>common.py</code> 提供数据生成与评价函数，14 个 <code>12_*.py</code> 承担本章实验，其中部分脚本同时服务相邻两节。每个脚本都打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch12/nb_notes.md</code>。运行环境见本章末“本章代码与运行环境”。</p>
 <section id="本章学习目标" class="level2">
 <h2>本章学习目标</h2>
 <p>学完本章，应当能够：</p>
@@ -222,7 +222,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <figcaption aria-hidden="true">图12-1 模拟¹H与¹³C谱</figcaption>
 </figure>
 <p><strong>图 12-1 模拟 ¹H 与 ¹³C 谱。（a）600 MHz 下的 ¹H 谱，线宽 0.012 ppm，1.26 与 4.12 ppm 处互为裂分来源，积分比 3∶2；（b）质子去耦的 ¹³C 谱，线宽 0.45 ppm，四个单峰跨越 14.2–171.0 ppm。</strong></p>
-<p><strong>示例 12-1。</strong> <code>12_1_basics.py</code> 先由核常数算相对灵敏度，再用同一套线型模拟乙酸乙酯的 ¹H 与 ¹³C 谱。脚本把峰表显式写出，便于核对积分比与裂分来源；图 12-1 的两个面板来自同一次运行。</p>
+<p><strong>示例 12-1。</strong> <code>12_1_basics.py</code> 先由核常数算相对灵敏度，再用同一套线型模拟乙酸乙酯的 ¹H 与 ¹³C 谱。脚本把峰表显式写出，便于核对积分比与裂分来源；图 12-1 的两个面板来自同一次运行（<code>ch12/12_1_basics.ipynb</code>）。</p>
 <pre class="python"><code>h_peaks = [(1.26, 3, 3, 7.1), (4.12, 2, 4, 7.1), (2.04, 3, 1, 0.0)]
 spec_h = C.simulate_1h(h_peaks, xh, mhz=600.0, fwhm=0.012)
 xc = np.linspace(0.0, 200.0, 8001)
@@ -286,7 +286,7 @@ spec_c = C.simulate_13c(c_peaks, xc, fwhm=0.45)</code></pre>
 <figcaption aria-hidden="true">图12-2 三个场强下同一组五重峰</figcaption>
 </figure>
 <p><strong>图 12-2 间隔 0.004 ppm 的五重峰在 400/600/900 MHz 下的谱形。线宽固定 1.2 Hz，场强越高，线宽换算成 ppm 越窄，相邻峰之间的谷越深。</strong></p>
-<p><strong>示例 12-2。</strong> <code>12_1_basics.py</code> 的 <code>resolved_count</code> 用“谷深低于 0.50 倍峰高”作为可分辨判据，逐个检查相邻峰；<code>valley_ratio</code> 则量第一对峰的谷深。判据写死在函数里，换判据就要重跑，不能凭肉眼改结论。</p>
+<p><strong>示例 12-2。</strong> <code>12_1_basics.py</code> 的 <code>resolved_count</code> 用“谷深低于 0.50 倍峰高”作为可分辨判据，逐个检查相邻峰；<code>valley_ratio</code> 则量第一对峰的谷深。判据写死在函数里，换判据就要重跑，不能凭肉眼改结论（<code>ch12/12_1_basics.ipynb</code>）。</p>
 <pre class="python"><code>def resolved_count(x: np.ndarray, centers: list, fwhm: float, dip: float = 0.50) -&gt; int:
     &quot;&quot;&quot;按「谷深低于 0.50 倍峰高」判相邻两峰是否分开，返回连续可分辨的峰簇大小。&quot;&quot;&quot;
     spec = np.zeros_like(x)
@@ -306,7 +306,7 @@ spec_c = C.simulate_13c(c_peaks, xc, fwhm=0.45)</code></pre>
 <p>AI 在核磁中的优势可以分成三层，而不是一个笼统的“端到端”。第一层是<strong>表示层</strong>：把谱图从“峰表”变成“张量”或“图”。一维谱可以当作序列，二维谱可以当作图像，分子可以当作图（原子为节点、键为边），位移表可以当作带权重的集合。表示方式决定了模型能利用哪类先验：卷积网络利用局部线型，消息传递网络利用化学键的连接关系，Transformer 利用长程相关与集合置换不变性。第二层是<strong>任务层</strong>：把“解析”拆成可评价的子任务——峰拾取、去卷积、正向预测、候选排序、峰归属、混合物拆分。每个子任务都有明确的输入输出与指标，误差可以在子任务之间追踪。第三层是<strong>决策层</strong>：把多个子任务的输出组合成“候选列表 + 置信度”，而不是只给一个结构。结构鉴定本质上是排序问题，输出 top-k 与校准后的概率，比输出单一答案更符合化学实践。</p>
 <p>这三层对应不同的数据需求。表示层与任务层可以在中等规模的模拟或公开数据上训练；决策层需要“错误样本”才能校准，因为真实失败往往发生在分布边缘（罕见官能团、强重叠、低信噪比）。本章后续各节会反复出现同一个结论：<strong>模拟数据上的高准确率，只有在分布内才成立</strong>。12.4.3 会用人为的仿射偏移演示“模拟→实验”的系统偏差，12.5.3 会说明一维位移与 HMBC 连接性都无法区分立体异构体。</p>
 <p>AI 并不能替代物理约束。化学位移的范围、积分比、裂分间距、二维相关的连接性，都是硬约束；把这它们写进模型（例如把位移预测限制在合理区间、把候选排序限制在同分子式内），比单纯加大网络更有效。反过来，物理方法也不必排斥学习：DFT 计算加机器学习校正、加和规则加残差网络、峰拟合加神经网络初值，都是常见的混合路线。评价时应把“物理项”和“学习项”分开报告，否则无法判断收益来自哪一部分。</p>
-<p><strong>示例 12-3。</strong> 以灵敏度为例，<code>12_1_basics.py</code> 由 γ³ 与天然丰度算出 ¹H/¹³C 的灵敏度比，并进一步给出“靠累加补偿需要多少次扫描”。这个数不是装饰：它说明为什么 ¹³C 的降噪与加速采集值得用模型，而 ¹H 的同类任务收益相对有限。</p>
+<p><strong>示例 12-3。</strong> 以灵敏度为例，<code>12_1_basics.py</code> 由 γ³ 与天然丰度算出 ¹H/¹³C 的灵敏度比，并进一步给出“靠累加补偿需要多少次扫描”。这个数不是装饰：它说明为什么 ¹³C 的降噪与加速采集值得用模型，而 ¹H 的同类任务收益相对有限（<code>ch12/12_1_basics.ipynb</code>）。</p>
 <pre class="python"><code>print(f&quot;\n  ¹H 与 ¹³C 的灵敏度比约 1 : {ratio:.0f}。&quot;)
 print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e} 次扫描&quot;
       f&quot;（信噪比按扫描次数的平方根增长）。&quot;)</code></pre>
@@ -439,7 +439,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <figcaption aria-hidden="true">图12-3 Karplus曲线与AB系统谱形</figcaption>
 </figure>
 <p><strong>图 12-3 （a）Karplus 关系（教学系数）；（b）AB 系统在 Δν/J = 30、6、1.5 时的精确谱形。纵轴为叠加偏移，便于比较四条线的相对强度。</strong></p>
-<p><strong>示例 12-4。</strong> <code>12_2_shift_coupling.py</code> 不调用近似公式，而是直接构造两自旋 1/2 的 4×4 哈密顿量并对角化，再由本征态之间的跃迁矩算强度。这样得到的谱线位置与强度是精确解，可以直接检验一级近似的误差。</p>
+<p><strong>示例 12-4。</strong> <code>12_2_shift_coupling.py</code> 不调用近似公式，而是直接构造两自旋 1/2 的 4×4 哈密顿量并对角化，再由本征态之间的跃迁矩算强度。这样得到的谱线位置与强度是精确解，可以直接检验一级近似的误差（<code>ch12/12_2_shift_coupling.ipynb</code>）。</p>
 <pre class="python"><code>def ab_transitions(nu_a: float, nu_b: float, j_hz: float) -&gt; list:
     &quot;&quot;&quot;两自旋 1/2 系统的精确跃迁：返回 [(频率/Hz, 相对强度), ...]。&quot;&quot;&quot;
     iz = np.diag([0.5, -0.5])
@@ -526,7 +526,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <figcaption aria-hidden="true">图12-4 三档重叠下的峰拾取与去卷积</figcaption>
 </figure>
 <p><strong>图 12-4 三档重叠下的含噪谱（灰）、去卷积拟合（红）与真值峰位（蓝虚线）。间距缩放 0.30 时，局部极大值只剩两个，拟合随之漏掉四个峰。</strong></p>
-<p><strong>示例 12-5。</strong> <code>12_3_overlap.py</code> 先把谱做轻度高斯平滑，再按显著度取局部极大值；拟合阶段以拾取峰为初值，同时优化中心、峰高与线宽。参数顺序写错会把峰高当线宽，脚本用 <code>p[k]</code>、<code>p[n_peak + k]</code>、<code>p[2*n_peak + k]</code> 三个位置显式区分。</p>
+<p><strong>示例 12-5。</strong> <code>12_3_overlap.py</code> 先把谱做轻度高斯平滑，再按显著度取局部极大值；拟合阶段以拾取峰为初值，同时优化中心、峰高与线宽。参数顺序写错会把峰高当线宽，脚本用 <code>p[k]</code>、<code>p[n_peak + k]</code>、<code>p[2*n_peak + k]</code> 三个位置显式区分（<code>ch12/12_3_overlap.ipynb</code>）。</p>
 <pre class="python"><code>def pick_peaks(x: np.ndarray, y: np.ndarray, prominence: float = 0.05,
                min_dist_ppm: float = 0.010, smooth_pts: int = 3) -&gt; np.ndarray:
     &quot;&quot;&quot;轻度平滑后取显著局部极大值；prominence 相对峰高，抑制噪声毛刺。&quot;&quot;&quot;
@@ -644,7 +644,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <figcaption aria-hidden="true">图12-5 从FID到谱图的预处理链</figcaption>
 </figure>
 <p><strong>图 12-5 从 FID 到谱图的预处理链。（a）复 FID 实部；（b）未加窗的原始谱；（c）LB = 1 Hz 与 8 Hz 的指数窗对比；（d）45° 相位误差与校正后的 7.30 ppm 峰。</strong></p>
-<p><strong>示例 12-6。</strong> <code>12_4_preprocess.py</code> 用复指数叠加生成 FID，再按“指数窗 → 补零 → FFT”处理；频域轴由 <code>fid_axis</code> 单独给出，避免把“补零后的点数”当成“采集时间变长”。</p>
+<p><strong>示例 12-6。</strong> <code>12_4_preprocess.py</code> 用复指数叠加生成 FID，再按“指数窗 → 补零 → FFT”处理；频域轴由 <code>fid_axis</code> 单独给出，避免把“补零后的点数”当成“采集时间变长”（<code>ch12/12_4_preprocess.ipynb</code>）。</p>
 <pre class="python"><code>def process_fid(fid: np.ndarray, sw: float, lb_hz: float = 0.0,
                 zero_fill: int = 1) -&gt; np.ndarray:
     &quot;&quot;&quot;指数窗 + 补零 + FFT，返回按频率升序排列的实谱（未做相位与基线）。&quot;&quot;&quot;
@@ -729,7 +729,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <figcaption aria-hidden="true">图12-6 QSSR预测与真值对照</figcaption>
 </figure>
 <p><strong>图 12-6 定量结构—波谱关系的预测—真值对照。（a）测试集 200 个分子的碳原子预测值与规则值，虚线为 y = x；（b）按杂化类型分组的绝对误差箱线图，芳香碳的离散度最大。</strong></p>
-<p><strong>示例 12-7。</strong> <code>12_5_qssr.py</code> 的 C 档特征由 <code>add_interactions</code> 构造。它把前 5 列杂化 one-hot 分别与 O1、N1、Cl1、环四个指示列相乘，再与原特征横向拼接，使线性模型能够表达“同样的取代基，接在不同杂化碳上增量不同”这一类条件效应。</p>
+<p><strong>示例 12-7。</strong> <code>12_5_qssr.py</code> 的 C 档特征由 <code>add_interactions</code> 构造。它把前 5 列杂化 one-hot 分别与 O1、N1、Cl1、环四个指示列相乘，再与原特征横向拼接，使线性模型能够表达“同样的取代基，接在不同杂化碳上增量不同”这一类条件效应（<code>ch12/12_5_qssr.ipynb</code>）。</p>
 <pre class="python"><code>def add_interactions(X: np.ndarray) -&gt; np.ndarray:
     &quot;&quot;&quot;杂化（前 5 列）× [O1, N1, Cl1, 环] 的交互项。&quot;&quot;&quot;
     hyb = X[:, :5]
@@ -815,7 +815,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <figcaption aria-hidden="true">图12-7 构象能量与表观位移随温度变化</figcaption>
 </figure>
 <p><strong>图 12-7 三构象片段的能量与温度效应。（a）三个交错构象的相对能量；（b）Boltzmann 加权的表观 δC 随温度变化，灰虚线为等权平均（高温极限），红点线为 298 K 参考值。</strong></p>
-<p><strong>示例 12-8。</strong> <code>12_6_conformer.py</code> 用 <code>boltzmann</code> 计算布居，用 <code>karplus</code> 计算 ³J。两个函数都不含可调参数，换温度只需改 <code>temp</code>，换构象只需改 <code>THETA</code> 与 <code>ENERGY</code>，便于课堂上现场演示。</p>
+<p><strong>示例 12-8。</strong> <code>12_6_conformer.py</code> 用 <code>boltzmann</code> 计算布居，用 <code>karplus</code> 计算 ³J。两个函数都不含可调参数，换温度只需改 <code>temp</code>，换构象只需改 <code>THETA</code> 与 <code>ENERGY</code>，便于课堂上现场演示（<code>ch12/12_6_conformer.ipynb</code>）。</p>
 <pre class="python"><code>def boltzmann(temp: float) -&gt; np.ndarray:
     w = np.exp(-(ENERGY - ENERGY.min()) / (R_GAS * temp))
     return w / w.sum()
@@ -995,7 +995,7 @@ def karplus(theta_deg: np.ndarray) -&gt; np.ndarray:
 <figcaption aria-hidden="true">图12-8 DP4式后验与准确率噪声曲线</figcaption>
 </figure>
 <p><strong>图 12-8 DP4 式后验的排序表现。（a）单次示例中五个候选的后验概率，正确候选为候选 1；（b）四种打分函数的 top-1 准确率随观测噪声的变化。</strong></p>
-<p><strong>示例 12-9。</strong> <code>common.dp4_posterior</code> 是本章所有 DP4 式打分的公共实现。它先对每个候选累加逐原子 Student-t 对数似然，再减去最大值后取指数并归一化，避免多个小概率连乘造成的下溢。</p>
+<p><strong>示例 12-9。</strong> <code>common.dp4_posterior</code> 是本章所有 DP4 式打分的公共实现。它先对每个候选累加逐原子 Student-t 对数似然，再减去最大值后取指数并归一化，避免多个小概率连乘造成的下溢（本节运行入口：<code>ch12/12_7_dp4.ipynb</code>）。</p>
 <pre class="python"><code>def dp4_posterior(obs: np.ndarray, cand_preds: list, sigma: float = 2.0,
                   nu: float = 5.0) -&gt; np.ndarray:
     &quot;&quot;&quot;DP4 式后验：每个候选按原子级误差的 Student-t 似然累乘后归一化。&quot;&quot;&quot;
@@ -1063,7 +1063,7 @@ def karplus(theta_deg: np.ndarray) -&gt; np.ndarray:
 </tbody>
 </table>
 <p>表 12-12 给出三个层面的信息。第一，岭回归与 MPNN 的总 MAE 只差 0.198 ppm，R² 都在 0.992 以上，说明手工描述符已经覆盖了大部分可解释方差。第二，两者都远高于 0.629 ppm 的噪声地板，误差来自未见的局部环境。第三，最大误差的量级差别很大：岭回归 27.8 ppm、MPNN 36.4 ppm，均远高于各自的 MAE，说明误差分布存在长尾，少数样本贡献了大部分平方误差。训练成本方面，岭回归是闭式解，耗时不足 0.01 s；MPNN 在 CPU 上训练 100 个 epoch 约 40.2 s；推断时一次前向处理 150 个分子、1383 个原子，耗时 66 ms，约 21049 原子/秒。这个吞吐量足以支撑中等规模库的批量预测，但不足以支撑逐分子实时交互。四个预测器中，只有 MPNN 直接利用分子图的连接关系[10]，其消息传递细节见 12.4.2。若需要给出预测区间，可用集成或分位数回归报告不确定性[11]；不同模型族的系统比较见[12]。</p>
-<p><strong>示例 12-10。</strong> <code>12_8_forward.py</code> 把四个预测器放进同一个字典，用同一组指标函数计算，保证比较口径一致。下面的循环是表 12-12 的直接来源：MAE、RMSE、R² 与最大绝对误差都取自 <code>common</code> 的公共实现。</p>
+<p><strong>示例 12-10。</strong> <code>12_8_forward.py</code> 把四个预测器放进同一个字典，用同一组指标函数计算，保证比较口径一致。下面的循环是表 12-12 的直接来源：MAE、RMSE、R² 与最大绝对误差都取自 <code>common</code> 的公共实现（<code>ch12/12_8_forward.ipynb</code>）。</p>
 <pre class="python"><code>preds = {&quot;全局均值&quot;: p_mean, &quot;岭回归&quot;: p_ridge, &quot;MPNN&quot;: p_mpnn, &quot;规则值上限&quot;: t_te}
 rows = []
 for name, p in preds.items():
@@ -1122,7 +1122,7 @@ for name, p in preds.items():
 <figcaption aria-hidden="true">图12-9 MPNN预测对照与分类型误差</figcaption>
 </figure>
 <p><strong>图 12-9 MPNN 的预测对照与分类型误差。（a）测试集预测值与规则值的 parity 图，按杂化类型着色，虚线为 y = x；（b）岭回归与 MPNN 在四类碳上的 MAE 柱状对比。</strong></p>
-<p><strong>示例 12-11。</strong> <code>common.MPNN.forward</code> 是消息传递的核心。它用 <code>index_add_</code> 把每条边的消息累加到目标节点，再除以入度做均值聚合；三层 <code>GRUCell</code> 依次更新节点状态，最后由一个两层前馈头输出每个原子的标量位移。实现不依赖 PyG，便于逐行核对聚合方向。</p>
+<p><strong>示例 12-11。</strong> <code>common.MPNN.forward</code> 是消息传递的核心。它用 <code>index_add_</code> 把每条边的消息累加到目标节点，再除以入度做均值聚合；三层 <code>GRUCell</code> 依次更新节点状态，最后由一个两层前馈头输出每个原子的标量位移。实现不依赖 PyG，便于逐行核对聚合方向（运行入口：<code>ch12/12_8_forward.ipynb</code>）。</p>
 <pre class="python"><code>def forward(self, g: dict):
     torch = self.torch
     x = torch.as_tensor(g[&quot;x&quot;])
@@ -1251,7 +1251,7 @@ for name, p in preds.items():
 <figcaption aria-hidden="true">图12-10 学习曲线与模拟实验偏移</figcaption>
 </figure>
 <p><strong>图 12-10 数据规模与模拟—实验偏移。（a）岭回归与 MPNN 的测试 MAE 随训练分子数的变化；（b）未校准的模拟预测值与带偏移的实验值散点，虚线为 y = x。</strong></p>
-<p><strong>示例 12-12。</strong> <code>12_9_scaling.py</code> 用最小二乘拟合仿射校准系数。<code>affine</code> 只在给定索引上求解，<code>cal</code> 与 <code>ev</code> 按分子边界分开，避免校准点与评估点重叠；分组校准对 O1 与非 O1 各调用一次，再把系数分别作用到对应子群。</p>
+<p><strong>示例 12-12。</strong> <code>12_9_scaling.py</code> 用最小二乘拟合仿射校准系数。<code>affine</code> 只在给定索引上求解，<code>cal</code> 与 <code>ev</code> 按分子边界分开，避免校准点与评估点重叠；分组校准对 O1 与非 O1 各调用一次，再把系数分别作用到对应子群（<code>ch12/12_9_scaling.ipynb</code>）。</p>
 <pre class="python"><code>def affine(p, y, idx):
     A = np.c_[p[idx], np.ones(idx.size)]
     coef = np.linalg.lstsq(A, y[idx], rcond=None)[0]
@@ -1371,7 +1371,7 @@ p_global = a_g * pred + b_g</code></pre>
 </tbody>
 </table>
 <p>表 12-16 给出两条操作建议。第一，候选池应尽量用分子式、碳数、官能团等硬约束先缩小，再交给打分函数；把 1500 个分子直接排序，等价于反复落入池 200 的高噪声格子。第二，必须同时报告 top-1 与 top-3：池 200、σ = 4 ppm 时 top-1 只有 27.5%，top-3 仍有 42.5%，说明排序保留了部分信号，只是不足以支撑自动定构。</p>
-<p><strong>示例 12-13。</strong> <code>12_10_inverse.py</code> 的 <code>dp4_matched</code> 先做最优一一匹配，再对匹配误差取 Student-t 似然并归一化。与直接对未匹配的位移表计似然相比，它先解决“哪个观测峰对应哪个预测碳”的排列问题，避免把缺失峰造成的错位计入误差。</p>
+<p><strong>示例 12-13。</strong> <code>12_10_inverse.py</code> 的 <code>dp4_matched</code> 先做最优一一匹配，再对匹配误差取 Student-t 似然并归一化。与直接对未匹配的位移表计似然相比，它先解决“哪个观测峰对应哪个预测碳”的排列问题，避免把缺失峰造成的错位计入误差（<code>ch12/12_10_inverse.ipynb</code>）。</p>
 <pre class="python"><code>def dp4_matched(obs: np.ndarray, preds: list, sigma: float = 2.0, nu: float = 5.0) -&gt; np.ndarray:
     &quot;&quot;&quot;先做最优匹配，再按匹配误差的 Student-t 似然给候选打分。&quot;&quot;&quot;
     logp = []
@@ -1437,7 +1437,7 @@ p_global = a_g * pred + b_g</code></pre>
 <figcaption aria-hidden="true">图12-11 候选池噪声与组合爆炸</figcaption>
 </figure>
 <p><strong>图 12-11 候选池、噪声与组合空间。（a）最优匹配的 top-1 准确率随候选池大小与噪声的变化；（b）峰归属的全排列数 N! 与匈牙利算法的 O(N³) 在双对数坐标下的对比。</strong></p>
-<p><strong>示例 12-14。</strong> <code>12_10_inverse.py</code> 的 <code>count_score</code> 实现容差计数。它对每个观测峰找最近的预测碳，只有距离在 2 ppm 内且该预测碳未被占用时才计一次命中，最后除以观测峰数。实现简单、可解释，但它把所有 2 ppm 内的误差视为等价，遇到大噪声会饱和。</p>
+<p><strong>示例 12-14。</strong> <code>12_10_inverse.py</code> 的 <code>count_score</code> 实现容差计数。它对每个观测峰找最近的预测碳，只有距离在 2 ppm 内且该预测碳未被占用时才计一次命中，最后除以观测峰数。实现简单、可解释，但它把所有 2 ppm 内的误差视为等价，遇到大噪声会饱和（<code>ch12/12_10_inverse.ipynb</code>）。</p>
 <pre class="python"><code>def count_score(obs: np.ndarray, preds: list, tol: float = 2.0) -&gt; np.ndarray:
     out = []
     for p in preds:
@@ -1510,7 +1510,7 @@ p_global = a_g * pred + b_g</code></pre>
 <figcaption aria-hidden="true">图12-12 天然产物候选漏斗与立体盲区</figcaption>
 </figure>
 <p><strong>图 12-12 天然产物的候选漏斗与立体盲区。（a）逐级筛选后的平均候选数（对数轴）；（b）两个二维图相同、立体构型不同的候选，DP4 后验固定在 0.500/0.500。</strong></p>
-<p><strong>示例 12-15。</strong> <code>12_11_natural.py</code> 的 <code>hmbc_pairs</code> 用广度优先搜索统计每个碳到其他碳的最短键数，保留距离为 2 或 3 的碳对，作为 HMBC 连接性集合。打分时用 Jaccard 距离比较观测集合与候选集合，再与位移代价加权。</p>
+<p><strong>示例 12-15。</strong> <code>12_11_natural.py</code> 的 <code>hmbc_pairs</code> 用广度优先搜索统计每个碳到其他碳的最短键数，保留距离为 2 或 3 的碳对，作为 HMBC 连接性集合。打分时用 Jaccard 距离比较观测集合与候选集合，再与位移代价加权（<code>ch12/12_11_natural.ipynb</code>）。</p>
 <pre class="python"><code>def hmbc_pairs(mol: dict) -&gt; set:
     &quot;&quot;&quot;相隔 2 或 3 根键的碳对集合（教学用 HMBC 连接性）。&quot;&quot;&quot;
     carbons = [i for i, a in enumerate(mol[&quot;atoms&quot;]) if a[&quot;z&quot;] == &quot;C&quot;]
@@ -1586,7 +1586,7 @@ p_global = a_g * pred + b_g</code></pre>
 <figcaption aria-hidden="true">图12-13 HSQC峰图与自动归属</figcaption>
 </figure>
 <p><strong>图 12-13 模拟 HSQC 峰图与自动归属。圆圈为真值峰位，叉号为拾取峰位；重叠区的峰在拾取阶段被合并，随后在归属阶段表现为漏归属。</strong></p>
-<p><strong>示例 12-16。</strong> <code>12_12_assignment.py</code> 的 <code>pick</code> 实现两种拾取。<code>mode="matched"</code> 时先做 σ = 1.5 的高斯平滑，再取 3×3 邻域极大值；阈值统一取平滑后最大值的 0.30 倍。阈值与邻域大小写死在函数里，换参数必须重跑，便于在课堂上对照表 12-19 的精确率与召回率。</p>
+<p><strong>示例 12-16。</strong> <code>12_12_assignment.py</code> 的 <code>pick</code> 实现两种拾取。<code>mode="matched"</code> 时先做 σ = 1.5 的高斯平滑，再取 3×3 邻域极大值；阈值统一取平滑后最大值的 0.30 倍。阈值与邻域大小写死在函数里，换参数必须重跑，便于在课堂上对照表 12-19 的精确率与召回率（<code>ch12/12_12_assignment.ipynb</code>）。</p>
 <pre class="python"><code>def pick(img: np.ndarray, h_axis: np.ndarray, c_axis: np.ndarray, mode: str) -&gt; np.ndarray:
     &quot;&quot;&quot;返回拾取峰的 (δH, δC) 数组。&quot;&quot;&quot;
     if mode == &quot;matched&quot;:
@@ -1656,7 +1656,7 @@ p_global = a_g * pred + b_g</code></pre>
 <figcaption aria-hidden="true">图12-14 混合物谱与浓度估计</figcaption>
 </figure>
 <p><strong>图 12-14 三组分混合物的浓度拆分。（a）中重叠示例的混合谱与三条组分谱，平均相关 0.442；（b）中重叠档下 NNLS、独立峰积分与 NMF 的归一化浓度估计与真值对比。</strong></p>
-<p><strong>示例 12-17。</strong> <code>12_13_mixture.py</code> 的 <code>nnls_concentrations</code> 把三条组分谱拼成设计矩阵，调用 <code>scipy.optimize.nnls</code> 解非负系数，再按总和归一化。实现只有三行，前提却很强：组分谱必须与混合物在同一频率轴上，且库中不能有重复或近似共线的谱。</p>
+<p><strong>示例 12-17。</strong> <code>12_13_mixture.py</code> 的 <code>nnls_concentrations</code> 把三条组分谱拼成设计矩阵，调用 <code>scipy.optimize.nnls</code> 解非负系数，再按总和归一化。实现只有三行，前提却很强：组分谱必须与混合物在同一频率轴上，且库中不能有重复或近似共线的谱（<code>ch12/12_13_mixture.ipynb</code>）。</p>
 <pre class="python"><code>def nnls_concentrations(mix: np.ndarray, comps: list) -&gt; np.ndarray:
     A = np.c_[tuple(comps)]
     c, _ = optimize.nnls(A, mix)
@@ -1721,7 +1721,7 @@ p_global = a_g * pred + b_g</code></pre>
 <figcaption aria-hidden="true">图12-15 一键推导各流程与失败原因</figcaption>
 </figure>
 <p><strong>图 12-15 一键结构推导的流程对照与失败分解。（a）四个流程的 top-1 准确率；（b）最终流程的失败原因计数，峰位误差与虚检 16 次、排序错误 23 次。</strong></p>
-<p><strong>示例 12-18。</strong> <code>12_14_onestep.py</code> 的 <code>pick_13c</code> 先做高斯平滑，再按显著度 0.20 与最小间距 0.06 ppm 取峰；随后合并间距小于 0.08 ppm 的峰，模拟“两个太近的峰被当成一个”的实际情况。显著度与间距都写死在函数里，便于复现表 12-21 的虚检数。</p>
+<p><strong>示例 12-18。</strong> <code>12_14_onestep.py</code> 的 <code>pick_13c</code> 先做高斯平滑，再按显著度 0.20 与最小间距 0.06 ppm 取峰；随后合并间距小于 0.08 ppm 的峰，模拟“两个太近的峰被当成一个”的实际情况。显著度与间距都写死在函数里，便于复现表 12-21 的虚检数（<code>ch12/12_14_onestep.ipynb</code>）。</p>
 <pre class="python"><code>def pick_13c(spec: np.ndarray, x: np.ndarray) -&gt; np.ndarray:
     sm = ndi.gaussian_filter1d(spec, 2)
     idx, _ = signal.find_peaks(sm, prominence=0.20,
@@ -1793,6 +1793,7 @@ p_global = a_g * pred + b_g</code></pre>
 <section id="本章代码与运行环境" class="level2">
 <h2>本章代码与运行环境</h2>
 <p>本章代码位于 <code>AI4AC/ch12/</code>，入口为 <code>common.py</code> 与 14 个 <code>12_*.py</code>。运行环境为 Python 3.12，依赖 numpy[24]、scipy[25]、matplotlib[26]、scikit-learn 与 torch。除 torch 外均为第 3 章起使用的库；torch 只用于 12.4 的三层 MPNN（隐藏维 96），CPU 上 100 个 epoch 约 40.2 s，1200 个分子、80 个 epoch 约 67.2 s。所有脚本使用固定种子，直接运行 <code>python 12_x_xxx.py</code> 即可复现正文数字；图输出到 <code>figs/</code>，正文图版复制到 <code>插图/第12章/</code>。脚本不写 <code>results/</code>，运行记录可重定向到任意日志文件。</p>
+<p>每个脚本配一份同名 notebook（如 <code>ch12/12_1_basics.ipynb</code>），由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出；逐格讲解、运行顺序与预期输出见 <code>ch12/nb_notes.md</code>。<code>.py</code> 是唯一权威，改数值后须重新生成 notebook 并跑 <code>python tools/py2nb.py --chapter 12 --check</code>。</p>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>

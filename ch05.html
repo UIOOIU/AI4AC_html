@@ -195,6 +195,9 @@ y = \mathbb{1}\left(\sum_i w_i x_i + b &gt; 0\right)
 <p>本章代码把这件事跑成了两个数字。</p>
 <p><strong>示例 5-1</strong> 单层感知机 vs 加一个隐层。</p>
 <pre><code>python ch05/mlp_basics.py</code></pre>
+<blockquote>
+<p>本节与 5.1.2 同用 <code>ch05/mlp_basics.ipynb</code>：逐格讲解、宽度扫描的完整输出都在该 notebook 里。</p>
+</blockquote>
 <p>脚本的第一段训练一个单层感知机（<code>Linear(2,1) + Sigmoid</code>）去做 XOR，训练 3000 轮，结果如下：</p>
 <table>
 <thead>
@@ -243,7 +246,7 @@ h^{(1)} = \sigma(W_1 x + b_1), \quad h^{(2)} = \sigma(W_2 h^{(1)} + b_2), \quad 
 <p>理解这三点，就不会被”神经网络可以拟合任何东西”这句话误导。</p>
 <p>那么隐层到底做了什么？用本章的第一个回归任务看：三元混合物的浓度预测。</p>
 <p><strong>示例 5-2</strong> 隐层宽度对误差的影响。</p>
-<p><code>mlp_basics.py</code> 的第三段在 701 维光谱上训练 MLP，只改隐层宽度，结果如表 5-1。</p>
+<p><code>mlp_basics.py</code> 的第三段在 701 维光谱上训练 MLP，只改隐层宽度，结果如表 5-1。逐格运行与完整输出见 <code>ch05/mlp_basics.ipynb</code>。</p>
 <p><strong>表 5-1 隐层宽度与回归误差（三元混合物浓度，测试集 150 条）</strong></p>
 <table>
 <thead>
@@ -337,7 +340,7 @@ h^{(1)} = \sigma(W_1 x + b_1), \quad h^{(2)} = \sigma(W_2 h^{(1)} + b_2), \quad 
 <p>有两处新手最常写错，值得单独说。</p>
 <p><strong>第一，回归的输出层不能加 Sigmoid。</strong> Sigmoid 把输出压到 (0,1)，如果标签恰好在这个范围（比如浓度），看起来”很合适”，但梯度会在两端饱和，高浓度与低浓度样本几乎学不动。若确实需要限定范围，用 ReLU 系或干脆不加，靠损失函数约束。</p>
 <p><strong>第二，标签要标准化。</strong> 三个组分的浓度量级可能差很多，直接回归会让损失被大量级的组分主导。本章统一做法是先减均值、除标准差，预测时再反变换回去。这一步漏掉，损失曲线会难看得莫名其妙。</p>
-<p>代码骨架如下（完整版见 <code>ch05/common.py</code> 与 <code>ch05/mlp_concentration.py</code>）：</p>
+<p>代码骨架如下（完整版见 <code>ch05/common.py</code> 与 <code>ch05/mlp_concentration.py</code>，逐格讲解见 <code>ch05/mlp_concentration.ipynb</code>）：</p>
 <pre class="python"><code>class MLP(nn.Module):
     def __init__(self, n_in, hidden=64, n_out=3, layers=2):
         super().__init__()
@@ -423,6 +426,9 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>理论如此，实测如何？本章脚本给了两组数据。</p>
 <p><strong>示例 5-4</strong> 同一结构只换激活函数。</p>
 <pre><code>python ch05/activations.py</code></pre>
+<blockquote>
+<p>逐格讲解与两部分完整输出见 <code>ch05/activations.ipynb</code>。</p>
+</blockquote>
 <p>第一部分固定 2 层 × 64 神经元、同一初始化种子、150 轮，只换激活函数：</p>
 <p><strong>表 5-4 激活函数对收敛速度与精度的影响（三元混合物回归，测试集 150 条）</strong></p>
 <table>
@@ -578,7 +584,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>Huber 损失由 Huber 在 1964 年提出[8]，原本是稳健统计里估计位置参数的工具。它的思路很朴素：<strong>小误差照平方算（保持可导、收敛快），大误差按线性算（不让离谱样本主导梯度）</strong>，两者用一个阈值 <span class="math inline">\(\delta\)</span> 接起来。这个”在哪切换”的阈值就是它的唯一超参数，也是它比 MAE 好用的原因——MAE 是”一律线性”，Huber 是”平时平方、出事才线性”。</p>
 <p>回归任务的选择，本质是”你要不要为个别离谱的样本买单”。本章做了一个直接实验。</p>
 <p><strong>示例 5-5</strong> 标签被污染时，三种损失的差别。</p>
-<p><code>losses.py</code> 的第一段在训练集里掺入 10% 的”记录错误”标签（浓度被记成实际值的 1.4 倍），测试集保持干净，结果如表 5-7。</p>
+<p><code>losses.py</code> 的第一段在训练集里掺入 10% 的”记录错误”标签（浓度被记成实际值的 1.4 倍），测试集保持干净，结果如表 5-7。逐格运行与三段完整输出见 <code>ch05/losses.ipynb</code>。</p>
 <p><strong>表 5-7 训练标签含 10% 错误时三种损失的表现（干净测试集 150 条）</strong></p>
 <table>
 <thead>
@@ -716,7 +722,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 </table>
 <p>本章实测了第一条路径。</p>
 <p><strong>示例 5-7</strong> 直接回归浓度 vs 回归浓度的对数。</p>
-<p><code>losses.py</code> 的第三段保持模型结构不变，只改目标：</p>
+<p><code>losses.py</code> 的第三段保持模型结构不变，只改目标（逐格运行见 <code>ch05/losses.ipynb</code>）：</p>
 <p><strong>表 5-10 目标变换对低浓度与高浓度的影响（三元混合物，测试集 150 条）</strong></p>
 <table>
 <thead>
@@ -805,6 +811,9 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>学习率的影响有多大？本章做了一个直接扫描。</p>
 <p><strong>示例 5-8</strong> 学习率从 <span class="math inline">\(10^{-5}\)</span> 扫到 <span class="math inline">\(10^{-1}\)</span>。</p>
 <pre><code>python ch05/backprop.py</code></pre>
+<blockquote>
+<p>逐格讲解与三段完整输出（手算梯度、学习率、调度）见 <code>ch05/backprop.ipynb</code>。</p>
+</blockquote>
 <p>第二部分固定模型与初始化，只改学习率，训练 120 轮，结果如表 5-12。</p>
 <p><strong>表 5-12 学习率对训练结果的影响（三元混合物回归，Adam）</strong></p>
 <table>
@@ -863,7 +872,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>这个算法不是深度学习发明的。Rumelhart、Hinton 与 Williams 在 1986 年发表于《Nature》的短文把它讲清楚并推广开来[10]，直接推动了 1980 年代末神经网络的第一轮热潮；此前的类似想法散见于更早的文献，但没有形成可复用的训练流程。读这段历史有一个好处：<strong>反向传播是”链式法则 + 复用中间结果”，不是某种神秘的学习机制。</strong> 理解这一点，后面所有关于梯度消失、学习率、优化器的讨论才有落脚处。</p>
 <p>本章用一个最小网络把这件事手算一遍，再与 PyTorch 的自动微分对照。</p>
 <p><strong>示例 5-9</strong> 手算两层网络的梯度。</p>
-<p><code>backprop.py</code> 的第一部分构造 <span class="math inline">\(x \to \text{Linear}(12,8) \to \text{ReLU} \to \text{Linear}(8,1)\)</span>，损失是均方误差。手算过程按链式法则倒着写：</p>
+<p><code>backprop.py</code> 的第一部分构造 <span class="math inline">\(x \to \text{Linear}(12,8) \to \text{ReLU} \to \text{Linear}(8,1)\)</span>，损失是均方误差。逐格运行与参数级对比见 <code>ch05/backprop.ipynb</code>。手算过程按链式法则倒着写：</p>
 <p><span class="math display">\[
 \frac{\partial L}{\partial \hat y} = \frac{2(\hat y - y)}{n}, \quad
 \frac{\partial L}{\partial W_2} = h^\top \frac{\partial L}{\partial \hat y}, \quad
@@ -963,7 +972,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 </tbody>
 </table>
 <p><strong>示例 5-10</strong> 三种调度方式对比。</p>
-<p><code>backprop.py</code> 的第三部分用同一基准学习率 <span class="math inline">\(3\times10^{-3}\)</span>，训练 200 轮，结果如表 5-15。</p>
+<p><code>backprop.py</code> 的第三部分用同一基准学习率 <span class="math inline">\(3\times10^{-3}\)</span>，训练 200 轮，结果如表 5-15（逐格运行见 <code>ch05/backprop.ipynb</code>）。</p>
 <p><strong>表 5-15 学习率调度对收敛的影响（三元混合物回归，Adam）</strong></p>
 <table>
 <thead>
@@ -1064,6 +1073,9 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>另一类常被一起使用的预处理是平滑，最经典的是 Savitzky–Golay 卷积平滑[13]：用一个低阶多项式在滑动窗口内做最小二乘拟合，取拟合值作为平滑结果，还能顺带求导。它和 SNV 解决的是不同问题——<strong>平滑压噪声，SNV 压散射</strong>——两者可以叠加，但都不能改变”数据的哪一部分被当作信号”这个根本判断。</p>
 <p><strong>示例 5-11</strong> 同一模型，四种归一化。</p>
 <pre><code>python ch05/mlp_concentration.py</code></pre>
+<blockquote>
+<p>逐格讲解与四种归一化的完整输出见 <code>ch05/mlp_concentration.ipynb</code>。</p>
+</blockquote>
 <p>模型、划分、初始化种子完全相同，只改归一化方式，结果如表 5-17。</p>
 <p><strong>表 5-17 归一化方式对定量结果的影响（三元混合物浓度，测试集 150 条）</strong></p>
 <table>
@@ -1171,7 +1183,7 @@ with torch.no_grad():              # 同时关掉梯度记录，省显存也防�
     ...</code></pre>
 <p>反过来的错误同样常见：验证完忘了切回 <code>model.train()</code>，下一轮训练就在推理态下进行，Dropout 失效、BN 不更新统计量，训练损失会突然变得”平滑”但泛化更差。<strong>养成习惯：进训练循环先写 <code>train()</code>，出循环立刻写 <code>eval()</code>，两边成对出现。</strong></p>
 <p><strong>示例 5-12</strong> 完整流程跑通。</p>
-<p><code>mlp_concentration.py</code> 输出的核心段落如下（按列标准化、2 层 64 神经元、250 轮、带早停）：</p>
+<p><code>mlp_concentration.py</code> 输出的核心段落如下（按列标准化、2 层 64 神经元、250 轮、带早停；逐格运行见 <code>ch05/mlp_concentration.ipynb</code>）：</p>
 <pre><code>测试集 RMSE = 0.0365，MAE = 0.0286，R² = 0.985
 分组分：组分 A 0.0396、组分 B 0.0332、组分 C 0.0363</code></pre>
 <p>三个组分的误差接近，说明模型没有偏袒某一个组分——这是”标签标准化”起了作用。若跳过标准化，通常会出现”含量高的组分误差大、含量低的组分误差更大”的畸形分布。</p>
@@ -1185,7 +1197,7 @@ with torch.no_grad():              # 同时关掉梯度记录，省显存也防�
 </blockquote>
 <p><strong>残差分析（residual analysis）</strong> 是模型交付前的最后一道工序：不是看”平均误差多大”，而是看”误差怎么分布”。它能把”随机误差”和”系统偏差”分开，而这两者的处理方式完全不同。</p>
 <p><strong>示例 5-13</strong> 残差随浓度的变化。</p>
-<p><code>mlp_concentration.py</code> 的第三段把测试集残差按浓度分箱统计：</p>
+<p><code>mlp_concentration.py</code> 的第三段把测试集残差按浓度分箱统计（逐格运行见 <code>ch05/mlp_concentration.ipynb</code>）：</p>
 <p><strong>表 5-19 残差随浓度的分布（测试集 450 个”样本-组分”对）</strong></p>
 <table>
 <thead>
@@ -1310,6 +1322,9 @@ y[i] = \sum_{k=0}^{K-1} w[k] \cdot x[i + k] + b
 <p>第二条约的重要性可以用实验直接量出来。</p>
 <p><strong>示例 5-15</strong> 三种方法在同一任务上的对比。</p>
 <pre><code>python ch05/cnn_spectra.py</code></pre>
+<blockquote>
+<p>逐格讲解与四段完整输出（模型对比、核宽、池化、平移）见 <code>ch05/cnn_spectra.ipynb</code>。</p>
+</blockquote>
 <p><strong>表 5-21 PLS、全连接与一维 CNN 的对比（三元混合物浓度，测试集 150 条）</strong></p>
 <table>
 <thead>
@@ -1396,7 +1411,7 @@ y[i] = \sum_{k=0}^{K-1} w[k] \cdot x[i + k] + b
 <p><strong>但在光谱定量任务里，位置恰恰是最重要的信息之一。</strong> “峰在 1003 还是 1520”决定它是核酸还是类胡萝卜素；“压得太狠”就等于把化学信息抹掉。</p>
 <p>本章把这个问题做成了一个对照实验，结果相当触目。</p>
 <p><strong>示例 5-17</strong> 池化方式与压缩程度。</p>
-<p><code>cnn_spectra.py</code> 的第三段固定其他所有设置，只改最后把长度压成几段（<code>n_seg</code>）：</p>
+<p><code>cnn_spectra.py</code> 的第三段固定其他所有设置，只改最后把长度压成几段（<code>n_seg</code>；逐格运行见 <code>ch05/cnn_spectra.ipynb</code>）：</p>
 <p><strong>表 5-23 池化方式与压缩程度对回归误差的影响</strong></p>
 <table>
 <thead>
@@ -1544,7 +1559,7 @@ y[i] = \sum_{k=0}^{K-1} w[k] \cdot x[i + k] + b
 </table>
 <p>这张表不是教条，而是一份”提问清单”。真正的选型应该从”跑一个基线”开始：先训 PLS，再训 CNN，比较两者在<strong>独立测试集</strong>上的表现，而不是先入为主地选一个。</p>
 <p><strong>示例 5-19</strong> 用 1/5 的数据重跑对比。</p>
-<p>把训练集从 450 条减到 90 条，重跑表 5-21 的三个模型。预期 PLS 的性能下降有限（它参数少），CNN 会明显变差。这个实验能让学生直观感受到”数据量决定方法”。</p>
+<p>把训练集从 450 条减到 90 条，重跑表 5-21 的三个模型。预期 PLS 的性能下降有限（它参数少），CNN 会明显变差。这个实验能让学生直观感受到”数据量决定方法”（数据准备与模型定义见 <code>ch05/cnn_spectra.ipynb</code>，改 <code>tr</code> 长度即可重跑）。</p>
 <p><strong>课堂练习 5-15</strong> 基础：把表 5-21 的实验重复 3 个随机种子，报告均值与标准差，判断”CNN 优于全连接”这个结论是否稳健。提高：给全连接网络也加训练时平移增强，重跑表 5-24，验证”平移容忍来自数据与结构两方面”。思考：如果老板要求”必须用深度学习”，而数据只有 80 条，你会怎么回答？请写一段不超过 200 字的说明，包含你会给出的替代方案与理由。</p>
 <p><strong>本节小结</strong> CNN 的优势不是”更准”，而是”在特定条件下更稳”。选型应该从基线开始，用独立测试集说话。把”必须用深度学习”当成需求，是一种需要被专业地说服的偏好。</p>
 </section>
@@ -1624,6 +1639,9 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 <p>顺带交代一个与 5.4 呼应的细节：本节的标准化是<strong>用训练集所有点的全局均值／标准差</strong>，不是逐条做 SNV。原因和 5.4.1 说的一致——本节的标签就是”主峰的绝对高度”，逐条标准化会把这个信息除掉。</p>
 <p><strong>示例 5-20</strong> 运行色谱序列实验。</p>
 <pre><code>python ch05/rnn_chrom.py</code></pre>
+<blockquote>
+<p>逐格讲解与四段完整输出见 <code>ch05/rnn_chrom.ipynb</code>。</p>
+</blockquote>
 <p>脚本第一部分给一个”不深度学习”的对手：手工提取 6 个色谱工作者熟悉的特征（峰高、峰位、总面积、前段均值、后段均值、峰均比），交给一个两层全连接网络。</p>
 <pre><code>[1] 统计特征基线（峰高、峰位、总面积、前/后段均值、峰均比）
   测试 RMSE = 0.2545，R² = 0.231</code></pre>
@@ -1720,7 +1738,7 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
         out, _ = rnn(torch.randn(1, length, 1), h0.unsqueeze(0))
     g, = torch.autograd.grad(out[0, -1].sum(), h0)
     return float(g.abs().mean())</code></pre>
-<p>运行结果见下方表 5-28（<code>python ch05/rnn_chrom.py</code> 第四段）。</p>
+<p>运行结果见下方表 5-28（<code>python ch05/rnn_chrom.py</code> 第四段；逐格运行见 <code>ch05/rnn_chrom.ipynb</code>）。</p>
 <p><strong>表 5-28 三种循环单元在长序列上的梯度衰减（3 个种子平均，隐层 32 维）</strong></p>
 <table>
 <colgroup>
@@ -1779,15 +1797,8 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 </table>
 <p>这张表要竖着读，也要横着读，两个方向各有一个结论。</p>
 <p><strong>竖着读（看长度）</strong>：RNN 从 <span class="math inline">\(2.44\times10^{-6}\)</span> 一路掉到数值下溢，中间只隔了 375 步。每 25 步衰减约五个数量级，正是 5.6.2 开头那个连乘在起作用。</p>
-<p><strong>横着读（比结构）</strong>：这是本节最反直觉的一行事实——<strong>默认初始化下，LSTM 与 RNN 的梯度衰减几乎一样快</strong>（第 1、2 列始终落在同一数量级，最大相差不到 3 倍）。也就是说，<strong>“换成 LSTM 就不会梯度消失”这个流行说法，至少在初始化那一刻是不成立的。</strong></p>
-<p>原因在遗忘门的默认值。PyTorch 把门的偏置初始化成 0，于是 <span class="math inline">\(\mathbf{f}=\sigma(0)=0.5\)</span>，细胞状态每走一步就被砍掉一半，<span class="math inline">\(0.5^{400}\)</span> 同样等于 0。<strong>LSTM 的加法通路存在，但门是关着的。</strong></p>
-<p>把偏置推到 1（<span class="math inline">\(\mathbf{f}=\sigma(1)\approx0.73\)</span>），同一结构、同一数据、只改一个初始化值：400 步后梯度是 <span class="math inline">\(5.00\times10^{-26}\)</span>，而 RNN 与默认初始化的 LSTM 早已下溢为 0。<strong>从”数值上归零”到”还有值”，这一步是天壤之别。</strong></p>
-<p>把偏置推到 3（<span class="math inline">\(\mathbf{f}=\sigma(3)\approx0.95\)</span>）：400 步后仍有 <span class="math inline">\(4.48\times10^{-3}\)</span>，整个 25→400 的过程只衰减约一个半数量级。</p>
-<p><strong>但这里必须补一句，否则会得出过于乐观的结论。</strong> 即便是 <span class="math inline">\(\mathbf{f}\approx0.73\)</span>，400 步后 <span class="math inline">\(5.00\times10^{-26}\)</span> 在实际训练中也已经等于 0（float32 的精度远不够用）。也就是说：</p>
-<blockquote>
-<p><strong>要让梯度真正传过 400 步，遗忘门得长期维持在 0.95 以上，而不是”稍微打开一点”。</strong></p>
-</blockquote>
-<p>这也解释了为什么在很长的序列上，LSTM 仍然会失效——门控只是把”梯度消失的临界长度”往后推，并没有把它取消。</p>
+<p><strong>横着读（比结构）</strong>：<strong>默认初始化下，LSTM 与 RNN 的梯度衰减几乎一样快</strong>——“换成 LSTM 就不会梯度消失”在初始化那一刻并不成立。原因是门偏置初始化为 0，<span class="math inline">\(\mathbf{f}=\sigma(0)=0.5\)</span>，细胞状态每步被砍一半，加法通路存在但门是关着的。把偏置推到 1（<span class="math inline">\(\mathbf{f}\approx0.73\)</span>），400 步后梯度才留下 <span class="math inline">\(5.00\times10^{-26}\)</span>；推到 3（<span class="math inline">\(\mathbf{f}\approx0.95\)</span>）则有 <span class="math inline">\(4.48\times10^{-3}\)</span>。</p>
+<p>必须补一句：<span class="math inline">\(\mathbf{f}\approx0.73\)</span> 时的 <span class="math inline">\(5.00\times10^{-26}\)</span> 在实际训练中仍等于 0。<strong>要让梯度真正传过 400 步，遗忘门得长期维持在 0.95 以上</strong>；门控只是把”梯度消失的临界长度”往后推，并没有取消它。</p>
 <p>那为什么本章 5.6.3 的 GRU 还能在 200～500 步的曲线上拿到 <span class="math inline">\(R^2=0.571\)</span>？因为那里用的<strong>不是”把第 1 步的信息存到第 400 步”</strong>，而是 5.6.1 讲的<strong>掩码平均池化</strong>：每个时间步的隐状态都直接连到输出，梯度到最近几十步的路径是短的。<strong>长程依赖之所以能学到，一半靠门控，一半靠池化让”远”变得不必那么远。</strong></p>
 <p>所以 LSTM 的机制应当这样表述：<strong>它把”梯度衰减多快”从一个由 <span class="math inline">\(\mathbf{W}_{hh}\)</span> 决定的固定属性，变成了一个由遗忘门控制的、可学习的量。</strong> 结构提供的是”可调”，不是”已调好”。</p>
 <p>图 5-1（<code>figs/rnn_gradient.png</code>）把这张表画成对数坐标。RNN 与”遗忘门偏置 0”的 LSTM 是<strong>两条几乎重叠的陡降直线</strong>（在对数坐标里是直线，就意味着指数衰减）；偏置 1 的那条明显平缓；偏置 3 的那条最平，400 步内只下降约一个半数量级。四条线的形状差异，就是”门开多大”的直接可视化。</p>
@@ -1811,6 +1822,9 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 <p><strong>先给深度学习立一个”不深度学习”的对手。</strong> 本章提取 6 个色谱工作者熟悉的量——峰高、峰位、总面积、前段均值、后段均值、峰均比——交给一个两层全连接网络。这是工业现场最常用的做法，也是”值不值得上深度学习”的比较基准。</p>
 <p><strong>示例 5-22</strong> 三种循环单元与统计特征的对比。</p>
 <pre><code>python ch05/rnn_chrom.py</code></pre>
+<blockquote>
+<p>逐格讲解与分组误差、梯度回溯的完整输出见 <code>ch05/rnn_chrom.ipynb</code>。</p>
+</blockquote>
 <p>结果如表 5-29。</p>
 <p><strong>表 5-29 统计特征与三种循环单元在同一色谱任务上的对比（测试集 80 条）</strong></p>
 <table>
@@ -1850,17 +1864,9 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 </tbody>
 </table>
 <p>这张表有四行，每一行都要读出来。</p>
-<p><strong>第一行给出上限。</strong> 手工特征只能到 R² = 0.231。原因不是特征选得不好，而是<strong>“先找峰、再量高”这条路径在严重重叠时就断了</strong>——峰高量的是”最高点”，而最高点可能是杂质峰。这条限制靠换模型解决不了，只能靠”不先找峰”，也就是直接看整条曲线。</p>
-<p><strong>第二行是本节最重要的反面教材。</strong> RNN 的 R² 是 <strong>−0.006</strong>，比”全部预测训练集均值”还差。它有 2497 个参数、训了 25 轮，结果一无所获。这不是”RNN 这个想法错了”，而是 5.6.2 那个连乘在起作用：<strong>梯度根本传不回曲线的前半段，模型只能记住最近几步。</strong> 一条 346 点的曲线，在 RNN 眼里只有最后十几个点。</p>
-<p><strong>第三、四行给出对比。</strong> 换成门控单元后，R² 从 −0.006 提到 0.122（LSTM）与 0.571（GRU）。这才是循环网络应有的表现。</p>
-<p><strong>但这里有一件事必须诚实说明：LSTM 比 GRU 差，而且参数还更多。</strong> 9841 对 7393，参数多了 33%，R² 却只有 GRU 的五分之一。这和”LSTM 比 GRU 强”的常见说法相反。</p>
-<p>原因有三条，都值得记住：</p>
-<ul>
-<li><strong>这是单次运行、固定 25 轮、240 条训练样本的结果</strong>，不是多次重复的统计结论；</li>
-<li><strong>参数量不解释性能</strong>——多出来的参数如果不能被有效训练，只是负担；</li>
-<li><strong>“哪个门控更好”没有普适答案</strong>，它依赖任务长度、数据量、初始化与训练预算。</li>
-</ul>
-<p>所以正确的结论不是”GRU 比 LSTM 好”，而是：<strong>在这个长度（200～500 点）、这个数据量（240 条训练）、这个训练预算（25 轮）的组合下，参数更少的 GRU 反而更容易训起来。</strong> 课堂练习 5-18 会让你去验证这句话。</p>
+<p><strong>第一行给出上限。</strong> 手工特征只能到 R² = 0.231。原因不是特征选得不好，而是<strong>“先找峰、再量高”在严重重叠时就断了</strong>——峰高量的是”最高点”，而它可能是杂质峰。这条限制靠换模型解决不了，只能直接看整条曲线。</p>
+<p><strong>第二行是本节最重要的反面教材。</strong> RNN 的 R² 是 <strong>−0.006</strong>，比”全部预测训练集均值”还差：2497 个参数、训 25 轮，结果一无所获。原因是 5.6.2 的连乘——<strong>梯度传不回曲线前半段，模型只能记住最近几步</strong>；一条 346 点的曲线，在 RNN 眼里只有最后十几个点。</p>
+<p><strong>第三、四行给出对比。</strong> 门控单元把 R² 提到 0.122（LSTM）与 0.571（GRU）。<strong>但 LSTM 比 GRU 差，参数还更多</strong>（9841 对 7393），与”LSTM 更强”的常见说法相反。这是单次运行、固定 25 轮、240 条训练样本的结果，不能当统计结论；参数多但训不好只是负担，“哪个门控更好”依赖长度、数据量与训练预算。<strong>在这个组合下，参数更少的 GRU 反而更容易训起来</strong>（课堂练习 5-18 去验证）。</p>
 <p><strong>再看长度的影响。</strong> 表 5-30 把测试集按序列长度四等分。</p>
 <p><strong>表 5-30 按序列长度分组的测试 RMSE（测试集 80 条，每组约 20 条）</strong></p>
 <table>
@@ -1984,6 +1990,9 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 <p><strong>第三，训练时要加数据增强。</strong> 光谱最现实的两类变异是”横向漂移”与”整体增益变化”，所以本章在训练时随机横移 ±4 个采样点、随机乘 0.92～1.08 的增益。这两条增强不是”技巧”，而是对测量过程的模拟——真实仪器每天都在产生这两类差异。</p>
 <p><strong>示例 5-23</strong> 数据准备。</p>
 <pre><code>python ch05/cnn_raman.py</code></pre>
+<blockquote>
+<p>逐格讲解与五段完整输出见 <code>ch05/cnn_raman.ipynb</code>。</p>
+</blockquote>
 <p>脚本第一部分打印数据集概况：</p>
 <pre><code>原始形状 (1000, 701)，送入卷积前要变成 (1000, 1, 701)
 类别分布：{&#39;菌种 I&#39;: 280, &#39;菌种 II&#39;: 240, &#39;菌种 III&#39;: 210, &#39;菌种 IV&#39;: 170, &#39;菌种 V&#39;: 100}
@@ -2012,7 +2021,7 @@ self.head = nn.Sequential(
 )</code></pre>
 <p>批归一化（BatchNorm）在这里是必需的，不是可选的：光谱各波数点的强度量级差异很大，不加 BN 时训练很容易卡住。它在 5.5.2 已经介绍过[16]，这里补一句现场经验——<strong>BN 放在卷积之后、激活之前</strong>（本章代码就是 <code>Conv1d → BatchNorm1d → ReLU</code>），如果放到激活之后，被 ReLU 截掉的那部分信息就没机会被归一化回来。</p>
 <p><strong><code>n_seg</code> 是把最后剩下的 175 个位置压成几段。</strong> 教科书上这一步通常写 <code>AdaptiveAvgPool1d(1)</code>（全局池化），本章的默认值却是 16。原因在下面的实测里。</p>
-<p><strong>示例 5-24</strong> 只改 <code>n_seg</code>。</p>
+<p><strong>示例 5-24</strong> 只改 <code>n_seg</code>（逐格运行见 <code>ch05/cnn_raman.ipynb</code>）。</p>
 <p><strong>表 5-32 最后压缩段数对分类准确率的影响（五类菌种，验证集 200 条）</strong></p>
 <table>
 <thead>
@@ -2077,7 +2086,7 @@ self.head = nn.Sequential(
 </blockquote>
 <p>模型训好了，接下来是本节最容易被跳过、但对实际应用最关键的一步：<strong>在有分布偏移的数据上测试。</strong></p>
 <p><strong>示例 5-25</strong> 干净数据与漂移数据的对比。</p>
-<p><code>cnn_raman.py</code> 的第三部分把测试集分成两份：一份原样，一份整体平移 8 个采样点（16 cm⁻¹），模拟”换了台仪器”或”标定偏了”。</p>
+<p><code>cnn_raman.py</code> 的第三部分把测试集分成两份：一份原样，一份整体平移 8 个采样点（16 cm⁻¹），模拟”换了台仪器”或”标定偏了”。逐格运行见 <code>ch05/cnn_raman.ipynb</code>。</p>
 <p><strong>表 5-33 三种方法在干净数据与漂移数据上的准确率</strong></p>
 <table>
 <thead>
@@ -2258,6 +2267,9 @@ tok = self.embed(self.patchify(x)) + self.pos</code></pre>
 <p>这段代码里有本节的第四个坑：<strong>尾部补零</strong>。701 不能被 10 整除，最后那个 patch 只有 1 个真实点、9 个零。它与 5.6.1 的 padding 是同一类问题的不同形态——补出来的东西会被模型当成真实数据。</p>
 <p><strong>示例 5-27</strong> 运行 Transformer 实验。</p>
 <pre><code>python ch05/transformer_spectra.py</code></pre>
+<blockquote>
+<p>逐格讲解与四段完整输出见 <code>ch05/transformer_spectra.ipynb</code>。</p>
+</blockquote>
 <p>脚本第一部分交代 token 化的过程：</p>
 <pre><code>[1] 从采样点到 token
   输入：1000 条谱，每条 701 个波数点（间隔 2 cm⁻¹）
@@ -2292,8 +2304,7 @@ layer = nn.TransformerEncoderLayer(d_model=64, nhead=4,
 self.encoder = nn.TransformerEncoder(layer, num_layers=2)
 self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))</code></pre>
 <p>这段代码里有两个细节与 5.4、5.5 直接呼应。</p>
-<p><strong>第一，这个分类头做了一次全局平均。</strong> forward 的最后一行是 <code>self.head(h.mean(1))</code>——对 71 个 token 的 64 维向量求平均，再送进线性层。<strong>这与 5.7.2 表 5-32 里 <code>n_seg=1</code> 的做法是同一件事</strong>，而那张表已经证明：在一维谱分类上，全局平均会让验证准确率从 0.975 掉到 0.315。</p>
-<p>这给 Transformer 的表现提供了一个可疑点，但<strong>这是”可疑”而非”已证实”</strong>：每个 token 进分类头前已经过自注意力，理论上吸收过全局信息，所以平均池化的损害可能小于纯卷积网络；但”求平均”仍抹掉了”哪个区间强”的差异。要判断它占多少责任，只能做对照实验——换掉 <code>h.mean(1)</code>，其余不动，重跑（见课堂练习 5-23）。</p>
+<p><strong>第一，这个分类头做了一次全局平均。</strong> forward 的最后一行 <code>self.head(h.mean(1))</code> 把 71 个 token 的 64 维向量求平均，<strong>与 5.7.2 表 5-32 里 <code>n_seg=1</code> 是同一件事</strong>——那张表已证明它会让验证准确率从 0.975 掉到 0.315。对 Transformer 而言这只是一个<strong>可疑点而非已证实</strong>：token 进分类头前已经过自注意力，理论上吸收过全局信息，损害可能小于纯卷积网络。要判断它占多少责任，只能换掉 <code>h.mean(1)</code> 做对照（见课堂练习 5-23）。</p>
 <p><strong>第二，<code>dropout=0.1</code> 与 <code>weight_decay=1e-4</code> 同时用。</strong> 7 万多个参数配 600 条训练样本，不加正则几乎必然过拟合。Dropout 由 Srivastava 等人系统总结[17]，做法是训练时随机把一部分神经元的输出置零，逼网络不依赖某几个特定单元。</p>
 <p>同一任务上两个模型的对比见表 5-36。</p>
 <p><strong>表 5-36 逻辑回归与 Patch Transformer 在同一拉曼分类任务上的对比（测试集 200 条）</strong></p>
@@ -2328,8 +2339,8 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 <li><strong>Transformer 的收益来自”长程关系”与”大数据”</strong>，而本章的 1000 条样本、71 个 token 两样都不占；</li>
 <li><strong>这不构成”Transformer 不适合光谱”的证据</strong>，只说明<strong>结构必须匹配数据规模</strong>。</li>
 </ul>
-<p>这里必须交代清楚，否则这张表会被过度解读。<strong>本章没有为 Transformer 做系统调参</strong>，只做了两处必要修正：加上与 5.7 一致的训练增强、把训练轮数从 120 提到 150。就这两处，测试准确率从 0.635 拉到 0.840——<strong>结构比较有多容易被训练配置污染，这 20 个百分点是最好的说明。</strong> 因此”哪个模型更好”的判断，必须在同等强度的调参之后才能下；给一个调参、给另一个不调，结论没有意义。这条要求与 5.7.3 的”只报最好的一次结果按不合格处理”是同一类规范。</p>
-<p><strong>再看注意力落在哪里。</strong> <code>transformer_spectra.py</code> 的第三段取一个测试样本，把第一层、第一个头的注意力权重取出来，对”每个 token 被关注的程度”求平均，然后找出被关注最多的 5 个 patch。</p>
+<p>这里必须交代清楚，否则这张表会被过度解读。<strong>本章没有为 Transformer 系统调参</strong>，只做了两处必要修正：加上与 5.7 一致的训练增强、训练轮数从 120 提到 150。就这两处，测试准确率从 0.635 拉到 0.840——<strong>结构比较有多容易被训练配置污染，这 20 个百分点是最好的说明。</strong> 因此”哪个更好”必须在同等强度的调参之后才谈；这条与 5.7.3 的”只报最好的一次按不合格处理”同类。</p>
+<p><strong>再看注意力落在哪里。</strong> <code>transformer_spectra.py</code> 的第三段取一个测试样本，把第一层、第一个头的注意力权重取出来，对”每个 token 被关注的程度”求平均，然后找出被关注最多的 5 个 patch（逐格运行见 <code>ch05/transformer_spectra.ipynb</code>）。</p>
 <p><strong>表 5-37 被关注最多的 5 个 patch（第一层第一个头，单个测试样本）</strong></p>
 <table>
 <colgroup>
@@ -2387,9 +2398,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 </tbody>
 </table>
 <p>这是本书里少数几个”可以直接检查模型有没有看对地方”的实验，值得逐条对照。本章数据的已知判别峰在 1003、1150、1520、1655 cm⁻¹ 附近（四个 patch 的中心分别为 1000、1140、1520、1660 cm⁻¹），其余区间只有共享峰、噪声与基线。</p>
-<p><strong>这张表的结果比”完全乱”要好，但也远不到”模型学会了化学”。</strong> 两点必须同时看到：</p>
-<p><strong>好的一面</strong>：第 1 名 patch 中心 1,000 cm⁻¹ 正对判别峰 1,003 cm⁻¹，第 2 名的 1,640 cm⁻¹ 也紧邻 1,655 cm⁻¹。<strong>前两名都落在化学上有意义的区间</strong>，随机分布做不到这一点。</p>
-<p><strong>要克制的一面</strong>：其余三个（620、520、1,420 cm⁻¹）都在非判别区；更要紧的是<strong>权重几乎是平的</strong>——最高 0.0212、第五 0.0187，只差 13%，而 71 个 token 的均匀分摊值是 <span class="math inline">\(1/71\approx0.0141\)</span>。<strong>最受关注的那个 token 也只比”平均分摊”高 50%。</strong> 真正”抓住关键峰”的注意力图会出现明显尖峰，而不是这样一片接近均匀的浅丘。</p>
+<p><strong>这张表的结果比”完全乱”要好，但远不到”模型学会了化学”。</strong> 好的一面是前两名（1,000、1,640 cm⁻¹）都落在判别峰 1,003、1,655 cm⁻¹ 附近，随机分布做不到。要克制的一面是：其余三个都在非判别区，而且<strong>权重几乎是平的</strong>——最高 0.0212、第五 0.0187，只差 13%，71 个 token 的均匀分摊值是 <span class="math inline">\(1/71\approx0.0141\)</span>，<strong>最受关注的 token 也只比”平均分摊”高 50%</strong>。真正”抓住关键峰”的注意力图会出现明显尖峰，而不是一片接近均匀的浅丘。</p>
 <p>所以准确的表述是：<strong>模型给了判别峰一点额外关注，但没有形成”只看关键峰”的偏好。</strong> 三条原因可以解释，且都不必假设模型很笨：</p>
 <ul>
 <li><strong>注意力权重不等于重要性。</strong> 它反映”信息流向”，不是”贡献大小”。一个 patch 可以很重要但权重很低（信息已被前层吸收），也可以不重要但权重很高（被当作背景参照反复读取）。</li>
@@ -2456,7 +2465,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 <p>第三种就是质谱领域的通行做法。它的思路与自然语言处理把句子切成”词”完全一致：<strong>一个峰像一个词，峰与峰之间的关系像词与词之间的关系。</strong> Huber 等人的 Spec2Vec 把这件事推得更彻底[24]——它借用 Word2Vec 的思路，让”经常在同一个谱里共同出现的碎片峰”在向量空间里彼此靠近，用这个学出来的相似度代替传统的余弦相似度，在库匹配与分子网络分析上都优于余弦。</p>
 <p>这里要说明一件与本章其他小节不同的事：<strong>本节没有做质谱建模实验。</strong> 原因很实际——本章的数据全部是程序生成的模拟谱（红外、拉曼、色谱），没有公开的质谱数据集接入，硬造一份”模拟质谱”再报一个准确率，会把”代理数据”包装成”实测结果”，这正是本章开头禁止的做法。所以本节只做一件可以严格测量的工作：<strong>量化”序列变长”本身的代价。</strong></p>
 <p><strong>示例 5-29</strong> token 数翻倍的代价。</p>
-<p><code>transformer_spectra.py</code> 的第四段把输入长度从 701 点人为拉到 1401、2801 点（相当于把谱的采样间隔减半、再减半），token 数随之变成 71、141、281，测量单次前向 + 反向的耗时。</p>
+<p><code>transformer_spectra.py</code> 的第四段把输入长度从 701 点人为拉到 1401、2801 点（相当于把谱的采样间隔减半、再减半），token 数随之变成 71、141、281，测量单次前向 + 反向的耗时。逐格运行见 <code>ch05/transformer_spectra.ipynb</code>。</p>
 <p><strong>表 5-39 token 数与注意力代价（单次前向 + 反向，批大小 8）</strong></p>
 <table>
 <thead>
@@ -2488,9 +2497,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 </tr>
 </tbody>
 </table>
-<p><strong>这张表要按两列分别读，结论不同，而且都重要。</strong></p>
-<p><strong>“注意力矩阵元素”这一列严格按平方增长</strong>：<span class="math inline">\(71^2=5041\)</span>，<span class="math inline">\(141^2=19881\)</span>（3.94 倍），<span class="math inline">\(281^2=78961\)</span>（15.7 倍）。这是自注意力的定义决定的，绕不过去。</p>
-<p><strong>“耗时”这一列的增长介于线性与平方之间，而且更靠近线性</strong>（token 涨 1.99 倍时耗时涨 2.53 倍，token 涨 3.96 倍时耗时涨 6.40 倍；若严格按平方，对应的应该是 3.94 倍与 15.7 倍）。原因不是 <span class="math inline">\(O(n^2)\)</span> 失效了，而是<strong>在这个规模上，Python 与算子调度的固定开销占了主导</strong>，真正的矩阵乘法还没成为瓶颈。这个现象值得单独讲一句：<strong>理论复杂度告诉你”长到哪里会出事”，但不告诉你”现在出没出事”。</strong> 在 281 个 token 这个量级上，Transformer 一点都不慢；真正的问题出现在 token 到几千、上万的时候——那时 <span class="math inline">\(n^2\)</span> 会从背景里走到台前。</p>
+<p><strong>这张表要按两列分别读。</strong> “注意力矩阵元素”严格按平方增长（<span class="math inline">\(71^2\to141^2\to281^2\)</span>，即 1→3.94→15.7 倍），这是自注意力的定义决定的。<strong>“耗时”只涨到 2.53 倍与 6.40 倍，更靠近线性</strong>——不是 <span class="math inline">\(O(n^2)\)</span> 失效，而是这个规模上 Python 与算子调度的固定开销占主导。<strong>理论复杂度告诉你”长到哪里会出事”，但不告诉你”现在出没出事”</strong>；到几千、上万 token 时 <span class="math inline">\(n^2\)</span> 才会接管。</p>
 <p>图 5-7（<code>figs/transformer_cost.png</code>）把实测耗时与”按 <span class="math inline">\(n^2\)</span> 缩放”的预测曲线画在一起。两条线在这个区间是分离的——<strong>实测值低于平方预测</strong>，直观地说明了”固定开销占主导”这件事。若把 token 数继续加大，两条线会逐渐靠近，最终实测会被平方项接管。</p>
 <figure>
 <img src="插图/第05章/图5-7%20Transformer%20实测耗时与平方缩放预测.png" alt="图5-7 Transformer 实测耗时与平方缩放预测" />

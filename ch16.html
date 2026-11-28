@@ -163,7 +163,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="本章代码与运行环境" class="level2">
 <h2>本章代码与运行环境</h2>
 <p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
-<p>本章代码位于配套仓库 <code>ch16/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch16</code>），12 个脚本全部可在 2 线程 CPU 上跑完，不需要 GPU，也不联网。每个脚本在 <code>main()</code> 开头固定随机种子，同一环境下数值可逐位复现；<strong>凡涉及时间的指标（推理微秒数、读写毫秒数、更新耗时）都是本机一次实测，会随机器负载波动，正文只引用留档输出并讨论相对趋势，不要求学生复现到同一位小数</strong>。</p>
+<p>本章代码位于配套仓库 <code>ch16/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch16</code>），12 个脚本全部可在 2 线程 CPU 上跑完，不需要 GPU，也不联网。每个脚本在 <code>main()</code> 开头固定随机种子，同一环境下数值可逐位复现；<strong>凡涉及时间的指标（推理微秒数、读写毫秒数、更新耗时）都是本机一次实测，会随机器负载波动，正文只引用留档输出并讨论相对趋势，不要求学生复现到同一位小数</strong>。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch16/nb_notes.md</code>。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -195,7 +195,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
         scale = 1e-12
     q = np.clip(np.round(coef / scale), -127, 127).astype(np.int8)
     return np.r_[q.astype(float) * scale, bias], len(q), 8</code></pre>
-<p><strong>示例 16-1</strong> 模型规模、量化与推理代价。</p>
+<p><strong>示例 16-1</strong> 模型规模、量化与推理代价（<code>ch16/deploy_edge.ipynb</code>）。</p>
 <pre><code>python ch16/deploy_edge.py</code></pre>
 <p>脚本用模拟数据流的前 500 点训练、后 700 点测试（<strong>时序划分，不打乱</strong>），特征由 <code>feat8()</code> 从谱上直接算出：两个吸收带的均值、全谱最大值、两端基线、右左斜率、全谱标准差、全谱积分、两带之比。扫描特征数 <span class="math inline">\(k=2,4,6,8\)</span>，结果如下。</p>
 <p><strong>表 16-1 模型规模 × 精度 × 存储（float64 权重 vs int8 权重，偏置 float64）</strong></p>
@@ -321,7 +321,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
     for i in range(win - 1, len(y)):
         out[i] = np.sqrt(np.mean((y[i - win + 1:i + 1] - p[i - win + 1:i + 1]) ** 2))
     return out</code></pre>
-<p><strong>示例 16-2</strong> 四种更新策略在同一条漂移流上的对照。</p>
+<p><strong>示例 16-2</strong> 四种更新策略在同一条漂移流上的对照（<code>ch16/online_learning.ipynb</code>）。</p>
 <pre><code>python ch16/online_learning.py</code></pre>
 <p>模拟器在 <span class="math inline">\(t\ge600\)</span> s 把灵敏度整体乘 0.85（人为设定，不是实测老化曲线）。四种策略并行跑同一条流：静态模型不更新、RLS(<span class="math inline">\(\lambda=0.99\)</span>)、RLS(<span class="math inline">\(\lambda=0.999\)</span>)、每 100 点用最近 200 点全量重训。所有策略都在<strong>预测之后才拿到当前标签</strong>，不存在用未来数据预测过去。</p>
 <p><strong>表 16-3 四种策略 · 全段 RMSE（漂移前 200–599 s / 漂移后 600–1199 s）</strong></p>
@@ -487,7 +487,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
             fh.write(payload)
         acc[4] += (time.perf_counter() - t0) * 1000
     return acc / len(specs)</code></pre>
-<p><strong>示例 16-3</strong> 两种实现的逐阶段计时。</p>
+<p><strong>示例 16-3</strong> 两种实现的逐阶段计时（<code>ch16/pipeline_latency.ipynb</code>）。</p>
 <pre><code>python ch16/pipeline_latency.py</code></pre>
 <p><strong>表 16-6 每阶段耗时（ms/条，200 条谱 × 3 轮取中位数）</strong></p>
 <table>
@@ -626,7 +626,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>这类「每次评估都很贵、只能试几十次」的问题正是<strong>贝叶斯优化（Bayesian optimization）</strong> 的典型场景：用高斯过程给目标函数建代理模型，再用采集函数决定下一组参数[7]。自驱动实验室把这一思路推到极致——机器人按贝叶斯搜索的结果自主执行下一轮实验[8]。本节把尺度缩小到一台仪器的两个旋钮，让学生看清「优化算法有没有用」取决于什么。</p>
 <section id="先把响应面算出来" class="level4">
 <h4>（1）先把响应面算出来</h4>
-<p><strong>示例 16-4</strong> 40 组参数的响应面与三种搜索策略。</p>
+<p><strong>示例 16-4</strong> 40 组参数的响应面与三种搜索策略（<code>ch16/acq_optim.ipynb</code>）。</p>
 <pre><code>python ch16/acq_optim.py</code></pre>
 <p>脚本的 <code>evaluate()</code> 直接由模拟谱估计 SNR（残差用 11 点 Savitzky–Golay 平滑后相减得到），代码如下：</p>
 <pre class="python"><code>def evaluate(t_int, n_avg):
@@ -793,7 +793,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
                      for j in range(Xtr.shape[1])])
     return np.sort(np.argsort(-corr)[:m])</code></pre>
 <p>注意这段代码的教学含义：相关系数是<strong>在训练集上算的</strong>，测试集与漂移集都不参与选点，否则就是第 4 章讲过的选择泄漏。每种选点各训练一个岭回归，分别在正常测试集与「波长标定漂移 +6 nm」的测试集上评估。</p>
-<p><strong>示例 16-5</strong> 点数、选点策略与扫描耗时。</p>
+<p><strong>示例 16-5</strong> 点数、选点策略与扫描耗时（<code>ch16/adaptive_scan.ipynb</code>）。</p>
 <pre><code>python ch16/adaptive_scan.py</code></pre>
 <p><strong>表 16-10 选点策略 × 点数（正常测试集 / 峰位漂移 +6 nm 测试集 RMSE）</strong></p>
 <table>
@@ -914,7 +914,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>作为对照，还要引入两类常被称作「信号增强」的处理：<strong>Savitzky–Golay 平滑（SG 平滑）</strong>，用局部多项式最小二乘拟合实现平滑与求导，是 1964 年的经典方法[15]；以及<strong>匹配滤波（matched filter）</strong>，把整条谱投影到已知峰形上，在高斯白噪声假设下是最优线性估计。三者加上累加平均，凑成本节的五种处理。</p>
 <section id="分子分母一起看" class="level4">
 <h4>（1）分子分母一起看</h4>
-<p><strong>示例 16-6</strong> 五种信号处理的检出限。</p>
+<p><strong>示例 16-6</strong> 五种信号处理的检出限（<code>ch16/weak_signal.ipynb</code>）。</p>
 <pre><code>python ch16/weak_signal.py</code></pre>
 <p>模拟器生成 16 个浓度 × 64 次重复的校准系列（浓度 0～0.30，单位任意，噪声标准差 0.020）。每种处理各自拟合校准直线、各自用空白样本算 <span class="math inline">\(\sigma_{\text{blank}}\)</span>。五种处理的响应量由同一个函数给出，原样如下（<code>matched</code> 分支即匹配滤波）：</p>
 <pre class="python"><code>def signal_of(spec, wl, shape, method):
@@ -1061,7 +1061,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p><strong>事件时间（event time）</strong> 是样本被采集的时刻，<strong>处理时间（processing time）</strong> 是系统看到它的时刻。离线批处理里两者相等；在线系统里它们会分叉。若不区分，迟到的旧样本会被塞进当前窗口，形成一条并不存在的趋势。<strong>水位线（watermark）</strong> 是对「最晚还要等多久」的承诺：等到某一时刻，系统认定此前的数据已经齐了，才输出该窗口的结果。等待时间 <span class="math inline">\(L\)</span> 是延迟，换来的是窗口归属的正确性。</p>
 <p>本节用非重叠批次（tumbling window）把这件事量化。模拟流里有 5% 的样本被设定为迟到 1～5 个采样间隔；策略 A 按到达顺序每 <span class="math inline">\(w\)</span> 个事件切一批，策略 B 按逻辑批次收集、最多等 <span class="math inline">\(L=3\)</span> 个点。</p>
-<p><strong>示例 16-7</strong> 迟到数据、水位线与窗口宽度。</p>
+<p><strong>示例 16-7</strong> 迟到数据、水位线与窗口宽度（<code>ch16/stream_pipeline.ipynb</code>）。</p>
 <pre><code>python ch16/stream_pipeline.py</code></pre>
 <p>脚本的 <code>evaluate()</code> 把两种策略并排算出来，原样如下：</p>
 <pre class="python"><code>def evaluate(s, w):
@@ -1191,7 +1191,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p>FDA 的 PAT 文件按测量与过程的关系区分 in-line（探头直接在物流中）、on-line（旁路自动取样）与 at-line（取样后就近测量）[5]；这一分类至今仍是选架构的第一问。近年关于 AI 在分析化学中应用的综述，也把「从离线建模走向实时流程优化」列为主要趋势[17]。本节把三种架构放在同一条模拟流上比较：<strong>离线批量</strong>（每 100 点集中处理）、<strong>云端流式</strong>（每点上传、云端 EWMA 判定）、<strong>边缘快判 + 云端复核</strong>（本地单点阈值快判，只把可疑点上传，云端用状态保持条件确认）。</p>
 <p>模拟流含两段正常工艺阶跃（<span class="math inline">\(t=400\)</span> 与 <span class="math inline">\(t=800\)</span>），每条上传记录按 96 字节估算，采样间隔 1 s——这两个都是本章设定值，不是实测带宽。</p>
-<p><strong>示例 16-8</strong> 三种架构的延迟、报警与上传量。</p>
+<p><strong>示例 16-8</strong> 三种架构的延迟、报警与上传量（<code>ch16/process_arch.ipynb</code>）。</p>
 <pre><code>python ch16/process_arch.py</code></pre>
 <p>峰值带宽的计算函数原样如下（把每条上传按 10 点窗口分桶，取最大桶）：</p>
 <pre class="python"><code>def peak_bandwidth(uploads):
@@ -1318,7 +1318,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>本章的模拟流注入了 6 段仪器异常（尖峰、基线跳变、断流、灯老化、基线漂移）与 2 段<strong>正常工艺阶跃</strong>，后者标为「不应触发仪器报警」。有了真值，就能同时对报警系统算精确率、召回率、检出延迟和工艺段误报。</p>
 <section id="四种检测器" class="level4">
 <h4>（1）四种检测器</h4>
-<p><strong>示例 16-9</strong> 阈值 / EWMA / 孤立森林 / 融合规则。</p>
+<p><strong>示例 16-9</strong> 阈值 / EWMA / 孤立森林 / 融合规则（<code>ch16/anomaly_alert.ipynb</code>）。</p>
 <pre><code>python ch16/anomaly_alert.py</code></pre>
 <p>从每条谱提取 5 个在线特征：浓度读数、基线段均值、平滑残差噪声、与单位峰形的相关系数、尖峰计数。EWMA 控制图这一支的实现原样如下：</p>
 <pre class="python"><code>def detector_ewma(F):
@@ -1515,7 +1515,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </tr>
 </tbody>
 </table>
-<p><strong>示例 16-10</strong> 五种存储格式的体积、耗时、精度与元数据完整性。</p>
+<p><strong>示例 16-10</strong> 五种存储格式的体积、耗时、精度与元数据完整性（<code>ch16/data_standard.ipynb</code>）。</p>
 <pre><code>python ch16/data_standard.py</code></pre>
 <p>脚本把同一批 1200×128 谱写成裸 CSV、CSV + JSON sidecar、float64 npy + sidecar、float32 npy + sidecar、内嵌元数据的压缩 npz，全部写在系统临时目录，体积含 sidecar。</p>
 <p><strong>表 16-20 五种存储格式（体积含 sidecar；误差为读回值与原始 float64 之差）</strong></p>
@@ -1595,7 +1595,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>师：库里存了 400 条带浓度标签的谱，来了一条新谱，怎么用这 400 条？ 生：拿全部 400 条训一个模型，预测一下。 师：那如果新谱来自另一台仪器、峰位偏了 12 nm 呢？模型该说「我不认识」吗？</p>
 </blockquote>
 <p><strong>检索—建模一体化</strong> 的思路是：先用相似度从库里找出最接近的若干条谱，再用这些邻居做局部建模。它把 FAIR 的「可发现」[19] 与 mzML 那类受控词表支撑的「可查询」[21] 变成了建模步骤的一部分；对分析化学家更实际的好处是<strong>可解释</strong>——预测之外还能给出「这条谱最像库里的哪几条」。</p>
-<p><strong>示例 16-11</strong> 全局模型、局部模型与分布外拒识。</p>
+<p><strong>示例 16-11</strong> 全局模型、局部模型与分布外拒识（<code>ch16/retrieval_model.ipynb</code>）。</p>
 <pre><code>python ch16/retrieval_model.py</code></pre>
 <p>谱库取模拟流的前 400 条，库内查询取后 400 条；库外查询由另一台「峰位平移 12 nm」的模拟仪器给出。检索用 <code>feat8()</code> 向量的余弦相似度，局部建模用 top-<span class="math inline">\(k\)</span> 邻居做加权岭回归：</p>
 <pre class="python"><code>def local_model(Fl, yl, Fq, sims, k):
@@ -1705,7 +1705,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p><strong>联邦学习（federated learning）</strong> 让数据留在本地、只交换模型参数或梯度，由 McMahan 等人在 2017 年提出 FedAvg 并系统定义了这一范式[24]。<strong>差分隐私（differential privacy）</strong> 则给出可证明的隐私定义：通过随机化机制，使单条记录是否参与数据集对输出分布的影响有严格上界[25]。二者常被组合使用，但组合不等于自动满足：隐私—效用权衡、通信成本、非独立同分布数据都是开放问题[26]。</p>
 <p>本节把 4 个模拟实验室各自生成 80 条校准谱，每个站点有自己的基线偏置 <span class="math inline">\(b_i\)</span>（视为不愿公开的专有标定参数）。比较三种共享方式：集中共享原始谱、只共享模型参数（3 轮 FedAvg）、共享加高斯噪声的参数。</p>
-<p><strong>示例 16-12</strong> 共享粒度、模型效用与可反推性。</p>
+<p><strong>示例 16-12</strong> 共享粒度、模型效用与可反推性（<code>ch16/sharing_safety.ipynb</code>）。</p>
 <pre><code>python ch16/sharing_safety.py</code></pre>
 <p>各站点的本地更新函数原样如下（FedAvg 循环里对它反复调用并取平均）：</p>
 <pre class="python"><code>def local_gd(A, y, w, steps=200, lr=0.05):

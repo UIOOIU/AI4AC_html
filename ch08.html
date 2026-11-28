@@ -206,7 +206,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </section>
 <section id="本章代码与运行环境" class="level2">
 <h2>本章代码与运行环境</h2>
-<p>本章代码以 PyTorch、NumPy、pandas、scikit-learn、SciPy、RDKit 与 Matplotlib 为核心，<strong>不调用任何外部大模型</strong>；各库版本下限汇总于书末附录《运行环境》，PyTorch[1]、NumPy[2]、pandas[3]、scikit-learn[4]、SciPy[5]、RDKit[6] 与 Matplotlib[7] 的软件文献见本章参考文献表。全章只有 8.2.1 一个脚本用到 PyTorch（双塔模型），其余都是纯 NumPy 计算。配套代码位于本书代码仓库 <code>ch08/</code> 目录，八个脚本合计约 139 s（本机 2 线程 CPU），全部离线可跑。</p>
+<p>本章代码以 PyTorch、NumPy、pandas、scikit-learn、SciPy、RDKit 与 Matplotlib 为核心，<strong>不调用任何外部大模型</strong>；各库版本下限汇总于书末附录《运行环境》，PyTorch[1]、NumPy[2]、pandas[3]、scikit-learn[4]、SciPy[5]、RDKit[6] 与 Matplotlib[7] 的软件文献见本章参考文献表。全章只有 8.2.1 一个脚本用到 PyTorch（双塔模型），其余都是纯 NumPy 计算。配套代码位于本书代码仓库 <code>ch08/</code> 目录，九个脚本合计约 142 s（本机 2 线程 CPU），全部离线可跑。</p>
+<p>本章采用“正文 + 配套 notebook”的分工：正文给出任务、方法、关键数字与一句话结论；逐格运行、完整预期输出、参数改法、常见报错与结果细读放在与脚本同名的 notebook 中（如 <code>basics.py</code> 对应 <code>basics.ipynb</code>）。正文标注“完整输出见 …”的段落，均可在对应 notebook 中逐格复现。notebook 由作者侧工具 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成并随代码发布，读者无需自行生成；它<strong>不保存执行输出</strong>，运行时以本机结果为准，两者不一致时以 <code>.py</code> 与脚本实际输出为准。</p>
 <p><strong>这里有一条贯穿全章的边界，必须最先讲清：本章的代码不调用任何外部大模型，不联网，不需要 API key。</strong> 凡正文里标为“模型输出”的东西，都由 <code>ch08/</code> 里的<strong>本地规则模拟器</strong>产生——正则、模板、最近邻、小型闭式解。它们唯一的用途是：<strong>让“评测方法”本身可运行、可复现、能算出数。</strong></p>
 <p>所以本章所有的分数都要按这个前提读：</p>
 <blockquote>
@@ -287,6 +288,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <td><code>agent_tools.py</code></td>
 <td>8.5 / 8.7</td>
 <td>7 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>mol_risk.py</code></td>
+<td>8.6</td>
+<td>3 s</td>
 <td>是</td>
 </tr>
 <tr>
@@ -424,9 +431,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读三列</strong>。留出 PPL 那一列先降后升，最低点在 4 阶（3.99）；上下文数那一列从 1 涨到 17 215；平均出现次数那一列从 49 033 掉到 2.8。</p>
-<p><strong>三条曲线讲的是同一个故事。</strong> 阶数从 1 涨到 4，模型能看到越来越长的片段，于是“预测下一格”越来越准——这是收益。但从 4 阶往上，不同上下文的数量指数增长，而训练数据只有 4.9 万个字符，于是每个上下文平均只能看到几次样本；到 8 阶时每个上下文平均出现 2.8 次，加一平滑（<span class="math inline">\(\alpha=0.5\)</span>）的修正项开始盖过真实计数，留出 PPL 掉头向上到 9.07。</p>
-<p>注意 4 阶处的训练与留出几乎相同（3.74 对 3.99），而 8 阶时训练 5.65、留出 9.07——<strong>训练 PPL 在 4 阶之后也是升的</strong>。这说明它不是过拟合，而是<strong>参数估计本身失效了</strong>：数据不足以支撑这么细的划分。这个现象在第 4 章叫“欠拟合”，在这里的成因更具体：<strong>不是模型太简单，是样本密度太低。</strong></p>
+<p>这张表要<strong>竖着读三列</strong>。留出 PPL 先降后升，最低点在 4 阶（3.99）；上下文数从 1 涨到 17 215，每个上下文的平均出现次数从 49 033 掉到 2.8。成因是同一条：阶数越高，可区分的上下文越多，而训练集只有 4.9 万个字符，到 8 阶时每个上下文平均只出现 2.8 次，加一平滑（<span class="math inline">\(\alpha=0.5\)</span>）的修正项开始盖过真实计数。注意 8 阶时<strong>训练 PPL 也是升的</strong>（5.65），所以这不是过拟合，而是<strong>参数估计本身失效</strong>：数据不足以支撑这么细的划分。逐行输出与阶数扫描的改法见 <code>ch08/basics.ipynb</code>。</p>
 <p><strong>接下来是温度采样。</strong> 模型输出的是一组概率，怎么从里面挑字符，由一个叫<strong>温度（temperature）</strong> 的参数控制：</p>
 <p><span class="math display">\[p_i(T)=\frac{\exp(z_i/T)}{\sum_j \exp(z_j/T)},\]</span></p>
 <p>其中 <span class="math inline">\(z_i\)</span> 是未归一化的打分（logits）。<span class="math inline">\(T\to 0\)</span> 时分布趋向“只挑最大的那个”（贪心），<span class="math inline">\(T\)</span> 变大时分布趋向均匀（乱抽）。表 8-3 是同一模型、五个温度下的结果。</p>
@@ -479,17 +484,16 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>三列的含义先交代：<strong>合法率</strong>是用 RDKit 解析成功的比例；<strong>语法平衡率</strong>是“左右括号数相等、环闭合数字成对”的比例——一个比“能被 RDKit 解析”宽松得多的语法检查；<strong>distinct-2</strong> 是不重复的二元组数占总二元组数的比例，衡量输出发散程度。</p>
-<p>三列读下来：合法率<strong>整列为 0</strong>；语法平衡率在 0.067–0.100 之间随机波动；distinct-2 从 0.170 涨到 0.257 又回落到 0.242。</p>
-<p><strong>温度是一个“多样性旋钮”，不是“正确性旋钮”。</strong> 它能把输出调得更花哨（distinct-2 上升，平均长度下降），但不会让模型多懂一点语法。合法率之所以恒为 0，是因为 4 阶字符模型只能记住“<code>cc</code> 常连在一起”这类局部搭配，它没有“环要闭合”这个概念——<strong>这个概念在它的参数里根本不存在，不是被调坏了。</strong></p>
+<p>三列的含义：<strong>合法率</strong>是用 RDKit 解析成功的比例；<strong>语法平衡率</strong>是“左右括号数相等、环闭合数字成对”的比例，比“能被 RDKit 解析”宽松得多；<strong>distinct-2</strong> 是不重复的二元组占总二元组数的比例，衡量输出发散程度。读下来，合法率<strong>整列为 0</strong>，语法平衡率在 0.067–0.100 之间随机波动，distinct-2 从 0.170 升到 0.257 又回落到 0.242。</p>
+<p><strong>温度是一个“多样性旋钮”，不是“正确性旋钮”。</strong> 它能把输出调得更发散，却不会让模型多懂一点语法。合法率恒为 0，是因为 4 阶字符模型只记住了“<code>cc</code> 常连在一起”这类局部搭配，<strong>“环要闭合”这个概念在它的参数里根本不存在</strong>。完整输出见 <code>ch08/basics.ipynb</code>。</p>
 <p>图 8-1 的 (a)(b) 两个面板就是表 8-2 与表 8-3 的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-1%20语言模型的三个机制，各测一遍.png" alt="图8-1 语言模型的三个机制，各测一遍" />
 <figcaption aria-hidden="true">图8-1 语言模型的三个机制，各测一遍</figcaption>
 </figure>
 <p><strong>图 8-1 语言模型的三个机制，各测一遍</strong></p>
-<p>图 8-1 分四个面板。<strong>(a)</strong> 横轴是 n-gram 阶数 1–8，纵轴是对数刻度的困惑度，蓝方块是训练集（12.8 降到 3.7 再升到 5.7），橙方块是留出集（12.8 降到 4.0 再升到 9.1），两条线在 4 阶处最接近、之后橙线迅速抬头。<strong>(b)</strong> 横轴是采样温度 0.3–2.0，双纵轴：左轴是合法率，红色圆点全部压在 0.00 上成一条水平线；右轴是 distinct-2（蓝方块，0.13–0.17）与语法平衡率（绿三角，约 0.10），两者都只有轻微起伏。<strong>(c)</strong> 横轴是上下文示例数 <span class="math inline">\(k\)</span>（对数刻度，0 到 ~40），纵轴是新样本预测的 MAE，<span class="math inline">\(k=0\)</span> 时 11.7，<span class="math inline">\(k=3\)</span> 时已降到 0.3，<span class="math inline">\(k\ge 10\)</span> 后贴着 0 附近的灰色虚线。<strong>(d)</strong> 是两条叠加的直方图：横轴是每条 SMILES 的 token 数，蓝色是字符级（峰在 50 附近、长尾到 260），橙色是 BPE（峰在 14 附近、几乎不超过 40）。</p>
-<p><strong>读 (b) 要知道一件事</strong>：那条红点压在 0.00 上不是画错了，是真的全 0。<strong>一条水平线是本节最有力的证据</strong>——它说明“调温度”这个动作对语法完全无效。</p>
+<p>图 8-1 分四个面板。<strong>(a)</strong> 横轴是 n-gram 阶数 1–8，纵轴是对数刻度的困惑度，蓝方块是训练集（12.8 降到 3.7 再升到 5.7），橙方块是留出集（12.8 降到 4.0 再升到 9.1），两条线在 4 阶处最接近、之后橙线迅速抬头。<strong>(b)</strong> 横轴是采样温度 0.3–2.0，双纵轴：左轴是合法率，红色圆点全部压在 0.00 上成一条水平线；右轴是 distinct-2 与语法平衡率，两者都只有轻微起伏。<strong>(c)</strong> 横轴是上下文示例数 <span class="math inline">\(k\)</span>（对数刻度），纵轴是新样本预测的 MAE，<span class="math inline">\(k=0\)</span> 时 11.7，<span class="math inline">\(k=3\)</span> 时已降到 0.3。<strong>(d)</strong> 是两条叠加的直方图：横轴是每条 SMILES 的 token 数，蓝色是字符级（峰在 50 附近、长尾到 260），橙色是 BPE（峰在 14 附近、几乎不超过 40）。</p>
+<p><strong>读 (b) 要知道一件事</strong>：那条红点压在 0.00 上不是画错了，是真的全 0。<strong>一条水平线是本节最有力的证据</strong>——它说明“调温度”这个动作对语法完全无效。各面板的生成代码见 <code>ch08/basics.ipynb</code>。</p>
 <p><strong>第三个机制是上下文学习（in-context learning）。</strong> GPT-3 那篇论文的标题就叫“语言模型是少样本学习者”[3]：在提示词里给 <span class="math inline">\(k\)</span> 个示例，模型就能在新输入上做对，<strong>不需要更新任何参数</strong>。这个能力对化学特别有用——实验室的规矩往往是“我们组就这么算”，写在提示词里比训一个模型便宜得多。</p>
 <p><code>basics.py</code> 用一个可算的方式演示它：真值是直线 <span class="math inline">\(y=2.5x-1\)</span>，观测带 <span class="math inline">\(\sigma=0.3\)</span> 的噪声。给定 <span class="math inline">\(k\)</span> 个 <span class="math inline">\((x,y)\)</span> 样本，用最小二乘恢复参数，然后在一个新 <span class="math inline">\(x\)</span> 上预测，看 MAE 怎么随 <span class="math inline">\(k\)</span> 下降。表 8-4 是结果。</p>
 <p><strong>表 8-4 上下文示例数 <span class="math inline">\(k\)</span> 与预测误差</strong></p>
@@ -532,8 +536,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>从 <span class="math inline">\(k=0\)</span> 到 <span class="math inline">\(k=3\)</span> 掉了近 40 倍，<span class="math inline">\(k=3\)</span> 之后进入缓慢改善区，<span class="math inline">\(k=40\)</span> 时 MAE 0.054——已经低于噪声水平 <span class="math inline">\(\sigma=0.3\)</span> 的一个数量级，说明参数被恢复得相当准。</p>
-<p>这张表给出一条实用的操作结论：<strong>示例的“第一口”最值钱。</strong> 从 0 个到 3 个，误差降两个数量级；从 10 个到 40 个，只降了一半。所以写少样本提示词时，前三个示例要挑最有代表性的，第 20 个示例带来的边际收益已经很小。</p>
+<p>从 <span class="math inline">\(k=0\)</span> 到 <span class="math inline">\(k=3\)</span> 掉了近 40 倍，之后进入缓慢改善区，<span class="math inline">\(k=40\)</span> 时 MAE 0.054，已低于噪声 <span class="math inline">\(\sigma=0.3\)</span> 一个数量级。由此得到一条操作结论：<strong>示例的“第一口”最值钱。</strong> 从 0 个到 3 个降两个数量级，从 10 个到 40 个只降一半，所以前三个示例要挑最有代表性的，第 20 个的边际收益已经很小。完整曲线与改法见 <code>ch08/basics.ipynb</code>。</p>
 <p><strong>示例 8-1</strong> 采样函数的接口错误——它让“合法率 = 0”这个结论一度是假的。</p>
 <p><code>ch08/basics.py</code> 里 <code>CharNGram.sample</code> 的抬头（摘自仓库，仅去掉一层缩进以便排版，字符未改动）：</p>
 <pre class="python"><code>def sample(self, n_chars: int, rng: np.random.Generator, temperature: float = 1.0,
@@ -716,10 +719,8 @@ c1ccc(OC(=O)C)c(C(=O)O)c1
 </tr>
 </tbody>
 </table>
-<p>压缩到 28.7% 这个数很关键：<strong>它直接决定了上下文窗口能装下多少分子。</strong> 如果窗口是 8192 token，字符级只能装约 160 条 SMILES，BPE 能装约 570 条。8.3 的文献抽取任务里，一篇论文要切成若干段喂进去，这个差别就是“一次能读几段”的差别。</p>
-<p><strong>但压缩是有代价的。</strong> 表 8-6 最后一行是本节的核心：同一个分子的不同写法，token 数不一样，极差平均 5.9——<strong>也就是说，模型读阿司匹林的某一种写法时，要比读另一种多花 40% 的 token。</strong> 更要紧的是，切出来的 token 序列不同，模型内部算出来的表示也不同。同一个分子，在模型眼里是六个不同的输入。</p>
-<p>图 8-1(d) 把这个分布画了出来。</p>
-<p><strong>读图 8-1(d)</strong>：蓝色（字符级）的峰在 50 附近，长尾一直拖到 260 以上；橙色（BPE）的峰在 14 附近，几乎不超过 40。两条直方图之间的横向距离，就是“分词带来的压缩”；蓝色那条长尾，就是“有些分子特别贵”的来源。</p>
+<p>压缩到 28.7% 直接决定了上下文窗口能装下多少分子：窗口 8192 token 时，字符级约装 160 条 SMILES，BPE 约装 570 条。8.3 的文献抽取要切段喂入，这个差别就是“一次能读几段”。</p>
+<p><strong>但压缩是有代价的。</strong> 表 8-6 最后一行是本节的核心：同一分子的不同写法 token 数极差平均 5.9，模型读某种写法要比另一种多花约 40% 的 token；切出的 token 序列不同，内部表示也不同——<strong>同一个分子在模型眼里是六个不同的输入</strong>。图 8-1(d) 是这两个分布的图形版：蓝色字符级峰在 50 附近、长尾拖到 260 以上，橙色 BPE 峰在 14 附近、几乎不超过 40。完整统计见 <code>ch08/basics.ipynb</code>。</p>
 <p><strong>这就引出一条工程上的硬规矩：喂给模型之前，先用 RDKit 归一化。</strong></p>
 <pre class="python"><code>from rdkit import Chem
 
@@ -879,10 +880,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读、横着读</strong>。</p>
-<p><strong>竖着读第一列</strong>：未训练的测试 Recall@1 是 0.050，而随机猜的期望正是 1/20 = 0.050。<strong>随机初始化恰好等于随机基线</strong>——这是好事，说明这个实验没有隐藏的“偷看”，两侧确实没有共同的坐标系。</p>
-<p><strong>竖着读第二列</strong>：训练后测试集到 0.475，是基线的 9.5 倍。Recall@5 到 0.975——<strong>给五个候选，几乎总能找对。</strong></p>
-<p><strong>横着读要注意一件事</strong>：训练集 0.400 比测试集 0.475 还低，看上去违反直觉。原因是<strong>两个集合的候选集大小不同</strong>（训练 60 个候选、测试 20 个候选），随机基线分别是 1/60 与 1/20。<strong>不同候选集上的 Recall 不能直接比，要比就比“比基线高多少倍”。</strong> 同一个坑在 4.4.1 讲 <span class="math inline">\(R^2\)</span> 时出现过（分母变了，指标就不可比）。</p>
+<p>这张表要<strong>竖着读、横着读</strong>。竖着读：未训练的测试 Recall@1 = 0.050，恰等于随机猜的期望 1/20，说明实验没有隐藏的“偷看”；训练后到 0.475，是基线的 9.5 倍，Recall@5 到 0.975，<strong>给五个候选几乎总能找对</strong>。横着读要注意：训练集 0.400 比测试集 0.475 还低，原因是两个集合的候选集大小不同（训练 60、测试 20），随机基线分别是 1/60 与 1/20。<strong>不同候选集上的 Recall 不能直接比，要比就比“比基线高多少倍”</strong>——同一个坑在 4.4.1 讲 <span class="math inline">\(R^2\)</span> 时出现过。完整输出见 <code>ch08/vlm_align.ipynb</code>。</p>
 <p>图 8-2 是这三件事的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-2%20对齐是训练出来的，而且样本越多越准.png" alt="图8-2 对齐是训练出来的，而且样本越多越准" />
@@ -923,9 +921,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要讲两件事。</p>
-<p><strong>第一，损失不能当指标用。</strong> 末步损失从 0.95 涨到 3.21（几乎三倍），而 Recall 从 0.550 到 0.625——<strong>损失差三倍，效果差 0.075。</strong> 原因在 <span class="math inline">\(\tau\)</span> 本身就缩放损失：<span class="math inline">\(\tau\)</span> 大，logits 被压平，交叉熵的绝对值自然变大。<strong>不同 <span class="math inline">\(\tau\)</span> 之间的损失不可比</strong>，这就是为什么表里必须同时列指标。</p>
-<p><strong>第二，这张表其实什么也没证明。</strong> 测试集只有 20 个化合物，<strong>错一个就是 0.05</strong>；五个 <span class="math inline">\(\tau\)</span> 落在 0.50–0.625，跨度 0.125 只相当于“错两个半”。所以正确结论不是“<span class="math inline">\(\tau=0.2\)</span> 最好”，而是：<strong>这个规模上读不出 <span class="math inline">\(\tau\)</span> 的影响，要读它得把测试集扩大十倍。</strong>（同 4.4.1：小样本上不要读方法差异。）</p>
+<p>这张表要讲两件事。<strong>第一，损失不能当指标用</strong>：末步损失从 0.95 涨到 3.21，而 Recall 只从 0.550 到 0.625——原因是 <span class="math inline">\(\tau\)</span> 本身就缩放损失，<span class="math inline">\(\tau\)</span> 大则 logits 被压平、交叉熵绝对值变大，<strong>不同 <span class="math inline">\(\tau\)</span> 之间的损失不可比</strong>。<strong>第二，这张表其实什么也没证明</strong>：测试集只有 20 个化合物，<strong>错一个就是 0.05</strong>，五个 <span class="math inline">\(\tau\)</span> 的跨度 0.125 只相当于“错两个半”。正确结论不是“<span class="math inline">\(\tau=0.2\)</span> 最好”，而是<strong>这个规模上读不出 <span class="math inline">\(\tau\)</span> 的影响</strong>（同 4.4.1：小样本上不要读方法差异）。完整输出见 <code>ch08/vlm_align.ipynb</code>。</p>
 <p><strong>表 8-10 训练对数量对对齐效果的影响（测试集固定 20 个化合物）</strong></p>
 <table>
 <thead>
@@ -945,7 +941,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这一列的单调性比表 8-9 可信得多：0.300 → 0.500 → 0.625，<strong>每加 20 对提升 0.2 与 0.125，是“数据越多越好”的直接证据。</strong> 这条给出一条工程判断：<strong>这类任务的瓶颈通常在配对数据量，不在模型结构。</strong> 实验室要自建“谱图—描述”检索，最该投入的是攒数据。</p>
+<p>这一列的单调性比表 8-9 可信：0.300 → 0.500 → 0.625，<strong>每加 20 对提升 0.2 与 0.125</strong>，是“数据越多越好”的直接证据。由此得到一条工程判断：<strong>这类任务的瓶颈通常在配对数据量，不在模型结构。</strong> 实验室要自建“谱图—描述”检索，最该投入的是攒数据。</p>
 <p><strong>示例 8-4</strong> 对称 InfoNCE 的全部实现——二十几行。</p>
 <p><code>ch08/vlm_align.py</code> 的核心训练循环（摘自仓库，未作改动）：</p>
 <pre class="python"><code>def train_pair(X, T, tau: float = 0.2, epochs: int = 300, lr: float = 3e-3,
@@ -1049,12 +1045,8 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表有三层信息。</p>
-<p><strong>第一层，误差随 dpi 单调下降</strong>：宽峰 8.7 → 2.7，尖峰 8.0 → 2.0。这是预期的——像素越细，峰顶定位越准。</p>
-<p><strong>第二层，300 dpi 之后走平了</strong>：300 与 600 的数完全一样（2.7/4.0 与 2.0/2.0）。这不是巧合，是<strong>误差已经不再由分辨率决定</strong>——曲线本身的线宽（以像素计）在 300 dpi 时已经细到一个像素以内，再提高分辨率也不会让峰的“像素质心”更精确。<strong>继续加 dpi 只是让文件变大。</strong> 这条给出一条实用建议：<strong>拍谱图、截图谱图，300 dpi 是够的入门线，再高是浪费。</strong></p>
-<p><strong>第三层，也是最反直觉的一层：尖峰并不比宽峰差。</strong> 宽峰 FWHM 22 cm⁻¹、尖峰 FWHM 2 cm⁻¹，相差 11 倍，按“峰越窄越难定位”的直觉，尖峰应该误差大得多。但表里尖峰的误差每一档都比宽峰小（8.0 对 8.7、2.0 对 2.7）。</p>
-<p><strong>原因在读法上。</strong> “每列取最暗像素”这个办法，误差来源是<strong>平坦峰顶上的抖动</strong>：一座宽峰的峰顶是平的，相邻几列的最暗像素可能落在不同行，取谁都有理，于是峰位在两三列之间摇摆。而尖峰的峰顶是尖的，最暗像素几乎唯一确定，<strong>陡峭反而帮它定位更稳。</strong></p>
-<p>这条结论不能写成“尖峰更准”，只能写成：<strong>误差取决于“读法”与“峰形”的配合，分辨率只是其中一项。</strong> 换成“对整条曲线拟合洛伦兹峰再求峰位”的读法，宽峰的误差会大幅下降（因为用上了整座峰的形状），而尖峰可能反而吃亏（少数几个点拟合不稳）。<strong>换读法，结论就会变</strong>——这正是 8.2.1 那条“先测基线”的另一种形态。</p>
+<p>这张表有三层信息。<strong>第一层，误差随 dpi 单调下降</strong>（宽峰 8.7 → 2.7，尖峰 8.0 → 2.0），像素越细、峰顶定位越准。<strong>第二层，300 dpi 之后走平</strong>：300 与 600 的数完全一样，说明误差已不再由分辨率决定——曲线线宽在 300 dpi 时已细到一个像素以内，继续加 dpi 只是让文件变大；<strong>拍谱图、截图谱图，300 dpi 是够用的入门线</strong>。</p>
+<p><strong>第三层最反直觉：尖峰并不比宽峰差。</strong> 宽峰 FWHM 22 cm⁻¹、尖峰 2 cm⁻¹，相差 11 倍，但尖峰的误差每一档都更小。原因在读法上：“每列取最暗像素”的误差来自<strong>平坦峰顶上的抖动</strong>——宽峰峰顶是平的，相邻几列的最暗像素可能落在不同行；尖峰峰顶唯一，陡峭反而帮它定位更稳。所以结论只能写成：<strong>误差取决于“读法”与“峰形”的配合，分辨率只是其中一项。</strong> 换成整峰拟合，宽峰会更准、尖峰可能反而吃亏——<strong>换读法，结论就会变</strong>（8.2.1“先测基线”的另一种形态）。完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
 <p>图 8-3 的 (a)(b) 两个面板把这件事画了出来。</p>
 <figure>
 <img src="插图/第08章/图8-3%20图片有损的三种形态：细节、分辨率、压缩.png" alt="图8-3 图片有损的三种形态：细节、分辨率、压缩" />
@@ -1091,9 +1083,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>这张表最值得讲的是“它没有趋势”。</strong> 质量从 90 降到 30，峰位误差 4.7 → 4.0 → 4.7，形状偏差 0.0087 → 0.0087 → 0.0089——<strong>全都在噪声里，没有单调关系。</strong></p>
-<p>为什么？因为 JPEG 丢的是<strong>高频</strong>，而在这条谱上，高频集中在峰的两侧（陡沿），峰顶附近相对平缓。<strong>丢掉陡沿会改变峰形，但不太改变峰顶的横向位置。</strong> 所以“峰位”这个指标对压缩不敏感，而“形状”这个指标（表里是整条曲线的归一化偏差）也只是微微动了千分位。</p>
-<p><strong>这一条对验收有直接含义</strong>：如果你只关心峰位，一张 Q=30 的截图是可用的；如果你要做峰面积积分或基线校正，那它不可用。<strong>指标要按用途选，不是按“看起来差不差”选。</strong></p>
+<p><strong>这张表最值得讲的是“它没有趋势”。</strong> 质量从 90 降到 30，峰位误差 4.7 → 4.0 → 4.7，形状偏差 0.0087 → 0.0087 → 0.0089，<strong>全都在噪声里</strong>。原因是 JPEG 丢的是<strong>高频</strong>，而这条谱的高频集中在峰两侧的陡沿，峰顶附近相对平缓；丢掉陡沿会改变峰形，却不太改变峰顶的横向位置。<strong>这一条对验收有直接含义</strong>：只关心峰位时，Q=30 的截图可用；要做峰面积积分或基线校正，它不可用——<strong>指标要按用途选，不是按“看起来差不差”选。</strong> 完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
 <p><strong>示例 8-5</strong> 读回曲线的两个致命细节。</p>
 <p><code>ch08/common.py</code> 里 <code>read_png_gray</code> 的核心片断（摘自仓库，未作改动）：</p>
 <pre class="python"><code>def read_png_gray(path: str, n_target: int = 701, bbox: tuple | None = None
@@ -1193,22 +1183,12 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读两列</strong>，因为它们讲的是两件不同的事。</p>
-<p><strong>第一列（整行全对率）是“验收视角”</strong>：一个 5 位读数要么全对、要么作废。理想条件 1.00、半分辨率 1.00、低分辨率 0.00、倾斜 3° 0.20、倾斜 7° 0.00、噪声 1.00、复合 0.00。</p>
-<p><strong>第二列（字符错误率）是“平均视角”</strong>：低分辨率下 0.20，意思是平均 5 位错 1 位；倾斜 7° 下 0.52，平均错一半以上。</p>
-<p><strong>两列放在一起看，会发现一个残酷的不对称</strong>：字符错误率 0.20 听起来“八成字符是对的”，但整行全对率是 <strong>0.00</strong>——<strong>一个都对不了。</strong> 因为 5 位里错 1 位，整行就废。</p>
-<p>这个不对称给出一条验收上的硬规矩：</p>
+<p>这张表要<strong>竖着读两列</strong>：第一列（整行全对率）是“验收视角”，一个 5 位读数要么全对、要么作废；第二列（字符错误率）是“平均视角”，低分辨率下 0.20 即平均 5 位错 1 位。<strong>两列放在一起，会发现一个残酷的不对称</strong>：字符错误率 0.20 听起来“八成字符是对的”，整行全对率却是 0.00——<strong>一个都对不了</strong>。</p>
 <blockquote>
 <p><strong>凡是“整行才算一条记录”的任务，验收指标必须是整行准确率，不能是字符准确率。</strong> 报字符准确率会把一个完全不可用的系统说成“80% 正确”。</p>
 </blockquote>
-<p><strong>再看“什么条件最伤”。</strong> 三档最伤的条件是：低分辨率（0.00）、倾斜 7°（0.00）、复合（0.00）；而<strong>噪声 σ=0.15 完全无损（1.00）</strong>。这个结果有明确的机理解释：</p>
-<ul>
-<li><strong>噪声</strong>是随机的、零均值的，判“某段中心是否够亮”时，取的是区域均值，噪声被平均掉了；</li>
-<li><strong>低分辨率</strong>把笔画糊成一片，段与段之间的间隙消失，判不出哪段亮；</li>
-<li><strong>倾斜</strong>让“按固定格宽切分”这个前提失效——格子歪了，切出来的每格都偏，七段的相对位置全错。</li>
-</ul>
-<p><strong>所以拍照要点不是“拍清楚”，而是“拍正、拍满”。</strong> 这条建议在实验室里经常被忽略：学生拍面板时喜欢“把仪器也拍进去一点”，结果面板只占画面三分之一，等效于低分辨率；或者站在旁边斜着拍，等效于倾斜。<strong>正确的做法是正对面板、让面板充满画面。</strong></p>
-<p>图 8-3(d) 就是表 8-13 第一列的图形版：横条形图，从下到上依次是理想 1.00、远拍 1.00、低分辨率 0.00、轻微倾斜 3° 0.20、倾斜 7° 0.00、噪声 1.00、复合 0.00。<strong>三根满格（理想、远拍、噪声）与三根空条（低分辨率、倾斜 7°、复合）对比强烈</strong>，中间夹着一根 0.20（倾斜 3°）——倾斜只要到 3°，就已经废掉八成了。</p>
+<p><strong>什么条件最伤？</strong> 低分辨率、倾斜、复合三种情况整行全对率都归零；而噪声 σ=0.15 完全无损。机理很清楚：<strong>噪声</strong>是零均值的，判“某段中心是否够亮”时取区域均值，噪声被平均掉；<strong>低分辨率</strong>把笔画糊成一片，段间间隙消失；<strong>倾斜</strong>让“按固定格宽切分”的前提失效，七段的相对位置全错。</p>
+<p><strong>所以拍照要点不是“拍清楚”，而是“拍正、拍满”。</strong> 学生拍面板时喜欢“把仪器也拍进去一点”，等效于低分辨率；斜着拍，等效于倾斜。图 8-3(d) 是表 8-13 第一列的图形版：三根满格（理想、远拍、噪声）与三根空条（低分辨率、倾斜 7°、复合）对比强烈，中间夹着 0.20（倾斜 3°）。完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
 <p><strong>示例 8-6</strong> 读数识别里两个“看起来能跑、其实错了”的地方。</p>
 <p><code>ch08/image_loss.py</code> 里 <code>read_reading</code> 的核心片断（摘自仓库，未作改动）：</p>
 <pre class="python"><code>def read_reading(img: np.ndarray, n_chars: int, h: int = 48, w: int = 30,
@@ -1321,16 +1301,8 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>横着读一行、竖着读一列</strong>。</p>
-<p><strong>横着读第一行</strong>：窄正则的精确率是满分 1.000——它抽出来的每一个都是对的，一个没错。<strong>但它的召回只有 0.216，也就是五分之四的真值它根本没看见。</strong></p>
-<p><strong>这一行是本节最重要的教学点。</strong> 因为人在读一段抽取结果时，天然会按“精确率”去感受：抽出来的十条里九条对，感觉很好。而实际是<strong>有一百条真值，它只抽了二十条。</strong> 精确率高不代表能用，它只代表“抽出来的可信”。</p>
-<p><strong>竖着读召回那一列</strong>：0.216 → 0.874 → 0.980。放宽口径把召回从两成提到九成八，代价是精确率从 1.000 掉到 0.934（单位锚定掉到 0.778）。<strong>这就是取舍的形状。</strong></p>
-<p>这个取舍<strong>不是技术选择，是业务选择</strong>，取决于两件事：</p>
-<ul>
-<li><strong>漏检的代价</strong>：如果漏掉一条检出限会导致后续实验做错，那必须高召回，宁可人工复核多。</li>
-<li><strong>人工复核的成本</strong>：如果复核一条要五分钟，抽出 2000 条里错 130 条（精确率 0.934）意味着 11 小时的复核；抽出 400 条里错 0 条意味着 0 小时复核，但漏了 1200 条。</li>
-</ul>
-<p><strong>没有“最好的口径”，只有“对这批数据、这个用途最合适的口径”。</strong> 表 8-14 的作用不是评出冠军，是让这个取舍变成可算的。</p>
+<p>这张表要<strong>横着读一行、竖着读一列</strong>。横着读第一行：窄正则的精确率是满分 1.000——抽出来的每一个都对，<strong>但召回只有 0.216，五分之四的真值它根本没看见</strong>。这是本节最重要的教学点：人在读抽取结果时天然按“精确率”感受（抽十条九条对，感觉很好），而实际是一百条真值只抽了二十条。<strong>精确率高不代表能用，它只代表“抽出来的可信”。</strong></p>
+<p>竖着读召回：0.216 → 0.874 → 0.980，放宽口径把召回从两成提到九成八，代价是精确率从 1.000 掉到 0.934。<strong>这个取舍不是技术选择，是业务选择</strong>——取决于漏检的代价（漏一条检出限会不会让后续实验做错）与人工复核的成本（核对 2000 条里错 130 条约需 11 小时）。<strong>没有“最好的口径”，只有“对这批数据、这个用途最合适的口径”。</strong> 完整输出见 <code>ch08/literature.ipynb</code>。</p>
 <p>表 8-15 是逐实体的 F1，图 8-4(a) 是它的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-4%20抽取的精度与召回，以及建库之后还剩什么.png" alt="图8-4 抽取的精度与召回，以及建库之后还剩什么" />
@@ -1397,10 +1369,8 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表里有两处要专门讲。</p>
-<p><strong>第一处，单位锚定的 lod 0.638 与 linearity 0.147。</strong> 这两类用的是<strong>同一个单位</strong>（µg/L）：检出限是“0.05 µg/L”，线性范围是“0.5–50 µg/L”。单位锚定只能看到“两个 µg/L 数字”，<strong>它只能猜</strong>——代码里的猜法是“最后一个当检出限，前两个当线性范围”。这个猜法在语料中的一部分句子上对、一部分错，于是两类都掉分。</p>
-<p><strong>这类错在人工复核时最费时间，因为它看起来像对的。</strong> 一条 <code>lod = 50</code> 的记录，格式正确、单位正确、数值也在合理区间，只有把它和原文对照才发现“50 是线性范围的上限”。</p>
-<p><strong>第二处，字段锚定的 linearity = 1.000，而单位锚定只有 0.147。</strong> 差别只有一个词：<strong>“范围内线性良好”这个字段词。</strong> 有了它，抽取器知道“这个区间是线性范围”，不需要靠位置猜。<strong>一个字段词把 F1 从 0.147 提到 1.000</strong>——这就是“领域词表”在抽取任务里的价值。</p>
+<p>这张表里有两处要专门讲。<strong>第一处，单位锚定的 lod 0.638 与 linearity 0.147。</strong> 这两类用同一个单位（µg/L）：检出限写“0.05 µg/L”，线性范围写“0.5–50 µg/L”，单位锚定只能看到“两个 µg/L 数字”，只能靠位置猜（代码里的猜法是“最后一个当检出限”），于是两类都掉分。<strong>这类错在人工复核时最费时间，因为它看起来像对的</strong>——格式、单位、数值区间都正常，只有与原文对照才发现“50 是线性范围的上限”。</p>
+<p><strong>第二处，字段锚定的 linearity = 1.000，而单位锚定只有 0.147。</strong> 差别只有一个词：“范围内线性良好”这个<strong>字段词</strong>。有了它，抽取器知道“这个区间是线性范围”，不必靠位置猜——<strong>一个字段词把 F1 从 0.147 提到 1.000</strong>，这就是领域词表在抽取任务里的价值。</p>
 <p>图 8-4(a) 把表 8-15 画成 8 组三色柱。</p>
 <p><strong>图 8-4 抽取的精度与召回，以及建库之后还剩什么</strong></p>
 <p>图 8-4 分两个面板。<strong>(a)</strong> 横轴是 8 类实体（instrument、column、temperature、flow、wavelength、lod、recovery、linearity，标签旋转 30°），纵轴是 F1（0–1.05），每组三根柱：蓝色窄正则、橙色单位锚定、绿色字段锚定。<strong>蓝柱在每一组里都最矮</strong>（0.18–0.50），绿柱除 temperature/flow/wavelength 三组外都接近 1.00。<strong>(b)</strong> 是横向条形图，纵轴是 8 个字段名，横轴是字段填充率（0–1.0），条形长度在 0.55–0.69 之间，另有一条红色虚线标在 0.93 处，标注「文档级召回 93.0%」。</p>
@@ -1560,16 +1530,12 @@ UNIT_RULES = [
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读 FP 与 FN 两列</strong>，它们的分工非常清楚。</p>
-<p><strong>temperature 的 54 个 FP、0 个 FN。</strong> 也就是说：<strong>只要句子里有温度，它几乎都能抽到一个</strong>——问题是抽到的那个不一定是“本实验的柱温”。第①类（两段控温）里它抽走第一个，第③类（条件句）里它抽走“若…则…”里的那个，第④类（他文条件）里它抽走“文献[21]报道的 45 ℃”。</p>
-<p><strong>这三类错的共同点是：句子里确实有一个温度，也确实在“柱温”这个词附近。</strong> 唯一的区别在<strong>语义</strong>——“若…则…”是假设，“与文献一致”是引用，“先…再…”是过程。<strong>规则看不到这些，因为它只看窗口里有没有数字。</strong></p>
-<p><strong>flow 的 0 个 FP、32 个 FN。</strong> 方向正好相反：因为 <code>mL/min</code> 这个单位锚得很死，<code>mL/h</code> 根本匹配不上——<strong>不是抽错，是压根抽不到。</strong></p>
-<p>这 32 条漏检比 54 条多抽<strong>更危险</strong>，因为多抽出来的错值至少在表里“长得可疑”（柱温 60 而其他记录是 30），而漏抽的那 32 条会让统计里少掉一个批次的全部数据，<strong>而你在表里看不到任何异常。</strong> 用统计学术语说：FP 会抬高噪声，FN 会<strong>引入系统性缺失</strong>，后者更难发现。</p>
-<p><strong>这给出一条工程规矩</strong>：</p>
+<p>这张表要<strong>竖着读 FP 与 FN 两列</strong>，它们的分工非常清楚。<strong>temperature 有 54 个 FP、0 个 FN</strong>：只要句子里有温度，它几乎都能抽到一个，但抽到的不一定是“本实验的柱温”——两段控温时抽第一个，条件句里抽“若…则…”里的那个，他文条件里抽“文献报道的 45 ℃”。这三类错的共同点是句子里确实有个温度、也确实在“柱温”附近，区别只在<strong>语义</strong>（假设、引用、过程），而规则只看窗口里有没有数字。</p>
+<p><strong>flow 是 0 个 FP、32 个 FN</strong>，方向正好相反：<code>mL/min</code> 锚得很死，<code>mL/h</code> 压根匹配不上——<strong>不是抽错，是抽不到</strong>。这 32 条漏检比 54 条多抽更危险：多抽的错值在表里“长得可疑”，漏抽的那批数据则<strong>安静地消失</strong>，用统计术语说，FP 抬高噪声，FN 引入<strong>系统性缺失</strong>。</p>
 <blockquote>
-<p>抽取完成后，必须报两个数：<strong>字段填充率</strong>（有多少条记录抽到了值）与<strong>该字段的取值分布</strong>（抽到的值集中在哪几个数上）。 填充率异常低 → 说明有系统性漏抽（如 <code>mL/h</code>）；分布出现不该有的峰 → 说明有系统性多抽（如把条件句的阈值抽成了真值）。</p>
+<p>抽取完成后必须报两个数：<strong>字段填充率</strong>与<strong>该字段的取值分布</strong>。填充率异常低 → 系统性漏抽；分布出现不该有的峰 → 系统性多抽。</p>
 </blockquote>
-<p>这两条检查不用对原文，只看抽出来的表就能做，<strong>成本极低、命中率很高。</strong> 8.3.3 的建库环节会用到。</p>
+<p>这两条不用对原文，只看抽出来的表就能做，成本极低、命中率很高。完整输出见 <code>ch08/literature.ipynb</code>。</p>
 <p><strong>示例 8-8</strong> 字段锚定的双向窗口——它为什么要往前看 30 个字符。</p>
 <p><code>ch08/literature.py</code> 的第三档抽取器（摘自仓库，未作改动）：</p>
 <pre class="python"><code>def field_rules(text: str, window: int = 45, back: int = 30) -&gt; dict[str, str]:
@@ -1679,16 +1645,8 @@ UNIT_RULES = [
 </tr>
 </tbody>
 </table>
-<p><strong>“填充率”这一列要读成“覆盖了多少篇”，不是“抽得多准”。</strong> 55% 的意思是：300 篇里有 135 篇的流速没抽到（或抽错被判为无）。<strong>在用它做统计之前，必须先想清楚“剩下的 45% 是什么”——如果是随机缺失，统计还勉强可用；如果是系统性缺失（全是用 <code>mL/h</code> 的那批文献），结论就会偏。</strong></p>
-<p>这正是表 8-16 里 flow 那 32 个 FN 的影响所在：<strong>它不是随机丢的，是按“写法”丢的。</strong></p>
-<p><strong>接下来是建库的整体质量。</strong> 单条记录的 P/R 已经算过了（表 8-14），但建库要看的是“一篇文献抽对了几类”：</p>
-<ul>
-<li><strong>文档级召回 93.0%</strong>：该篇的真值类数里，抽对的比例；</li>
-<li><strong>文档级精度 93.2%</strong>：抽出来的类里，对的比例。</li>
-</ul>
-<p>两个数都在 93% 附近，比单条抽取的宏平均 F1 0.952 略低——因为<strong>文档级统计会把“某一类整篇都抽错”的惩罚放大</strong>（一篇文献抽错 temperature，这一篇的召回就掉 1/5）。</p>
-<p>图 8-4(b) 是填充率的图形版。</p>
-<p><strong>读图 8-4(b)</strong>：八根横条从下往上依次是 temperature（0.69）到 flow（0.55），<strong>它们之间的差距很小（0.55–0.69），说明“字段之间有难度差，但都不算难”</strong>；而那条红色虚线（文档级召回 93.0%）远在所有条形之外——<strong>这条距离就是“字段填充”与“整篇抽全”的差别：单个字段能抽到六成，但一篇文献的五六类字段里只要有一类没抽到，这一篇就不算抽全。</strong></p>
+<p><strong>“填充率”这一列要读成“覆盖了多少篇”，不是“抽得多准”。</strong> 55% 的意思是 300 篇里有 135 篇的流速没抽到（或抽错被判为无）。用它做统计之前必须先问“剩下的 45% 是什么”：随机缺失时统计勉强可用，系统性缺失（全是用 <code>mL/h</code> 的那批文献）时结论就会偏——<strong>flow 的 32 个 FN 正是按“写法”丢的，不是随机丢的。</strong></p>
+<p>建库的整体质量要看“一篇文献抽对了几类”：<strong>文档级召回 93.0%、文档级精度 93.2%</strong>，都略低于单条抽取的宏平均 F1 0.952，因为文档级统计会把“某一类整篇都抽错”的惩罚放大。图 8-4(b) 是填充率的图形版：八根横条在 0.55–0.69 之间，差距不大；红色虚线（文档级召回 93.0%）远在条形之外——<strong>单个字段能抽到六成，但一篇文献的五六类字段里只要有一类没抽到，这一篇就不算抽全。</strong></p>
 <p><strong>接下来是最难处理的一件事：冲突。</strong> 语料里有 80 个化合物出现在多篇文献里，其中 <strong>33 个的仪器取值不一致。</strong></p>
 <p>33/80 = 41%。这个比例看起来高得可疑，但它反映的是真实情况：同一个化合物在不同实验室用不同仪器做，本来就会不一样。<strong>问题在于，“不一样”有两种完全不同的原因：</strong></p>
 <ul>
@@ -1733,9 +1691,8 @@ UNIT_RULES = [
 </tr>
 </tbody>
 </table>
-<p><strong>P@10 = 0.975 这个数要高看一眼它的来源。</strong> 这里的关键词打分是“统计关键词在文中出现次数”，而 gold 的定义是“文中含任一关键词”——<strong>两者用的是同一份信息，所以 P@10 高几乎是必然的。</strong> 这不是自吹，是口径决定的。</p>
-<p><strong>真正有信息量的是 R@10 = 0.285。</strong> 它说明：<strong>关键词打分在“找全”这件事上做不到。</strong> 48.5 篇相关的文献，取前 10 篇只能覆盖 28.5%。</p>
-<p>这条差异给出一条实用判断：<strong>检索有两种用途，“找几条看看”和“穷尽所有”。</strong> 前者用关键词打分就够（P@10 0.975），后者必须用<strong>结构化查询</strong>——而结构化查询的前提，正是前面建的那张表。</p>
+<p><strong>P@10 = 0.975 要高看一眼它的来源。</strong> 关键词打分统计“关键词在文中出现次数”，而 gold 的定义是“文中含任一关键词”——<strong>两者用的是同一份信息，P@10 高几乎是必然的</strong>，这不是自吹，是口径决定的。<strong>真正有信息量的是 R@10 = 0.285</strong>：48.5 篇相关文献，取前 10 篇只覆盖 28.5%。</p>
+<p>这条差异给出一条实用判断：<strong>检索有两种用途，“找几条看看”与“穷尽所有”。</strong> 前者靠关键词打分就够，后者必须用<strong>结构化查询</strong>——而结构化查询的前提，正是前面建的那张表。完整输出见 <code>ch08/literature.ipynb</code>。</p>
 <p><strong>回到开头三个问题</strong>：第 1、2 个（“哪些文献用了 C18”“检出限低于 0.1”）可以用结构化查询精确回答；第 3 个（“三篇文献柱温不一致，哪篇对”）机器答不了，<strong>这是“文献数据挖掘”的边界，不是它的缺陷</strong>——它把“找齐”这件事自动化了，“判断哪条对”仍要人来做。</p>
 <p><strong>示例 8-9</strong> 检索打分只有四行——它的简单，正是它“找不全”的原因。</p>
 <p><code>ch08/literature.py</code> 里检索的核心循环（摘自仓库，仅去掉一层缩进）：</p>
@@ -1821,11 +1778,8 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>这张表要竖着读最后一列</strong>，因为四种做法的失效方式完全不同，<strong>而失效方式决定了你该怎么验收</strong>。</p>
-<p><strong>RAG 失效在“检索”上</strong>：文档库里没有那段、或检索没排到前面，模型就用参数里的记忆去补——<strong>补出来的东西和检索到的看起来一模一样。</strong> 所以 RAG 必须能输出“这条答案来自哪一段”，否则无法验收。</p>
-<p><strong>微调失效在“形似而神不似”</strong>：500 条问答微调之后，模型学会了报告的<strong>格式与口吻</strong>，但数字仍可能错。<strong>格式对、事实错，是最难被发现的一种错。继续预训练失效在“忘掉别的”</strong>，术语叫<strong>灾难性遗忘（catastrophic forgetting）</strong>：化学语料学透了，通用推理与算术能力下降。这不是理论担忧，是常规代价。</p>
-<p><strong>给本科教学的一条提醒</strong>：四种做法里<strong>最该先试前两种，不是微调。</strong> 前两种的错误<strong>可以定位</strong>（“提示词写窄了”“文档没进库”），后两种只能表现为“模型就是答错了”——<strong>可定位的错误远比高一点分数有价值</strong>。</p>
-<p>全参数微调还有个现实问题：几亿到几十亿参数的模型，实验室显存往往不够。<strong>LoRA</strong>[25] 冻结原权重，只在旁边挂一对小矩阵做低秩修正，可训练参数常只有原来的千分之一量级——这使“在教学实验室的显卡上微调”成为可能。</p>
+<p><strong>这张表要竖着读最后一列</strong>，因为四种做法的失效方式完全不同，<strong>而失效方式决定了你该怎么验收</strong>。<strong>RAG 失效在“检索”上</strong>：文档库里没有那段、或检索没排到前面，模型就用参数里的记忆去补——补出来的东西和检索到的看起来一模一样，所以 RAG 必须能输出“这条答案来自哪一段”。<strong>微调失效在“形似而神不似”</strong>：模型学会了报告的格式与口吻，数字仍可能错，<strong>格式对、事实错是最难发现的一种错</strong>。<strong>继续预训练失效在“忘掉别的”</strong>，即<strong>灾难性遗忘（catastrophic forgetting）</strong>：化学语料学透了，通用推理与算术能力下降。</p>
+<p><strong>给本科教学的一条提醒</strong>：四种做法里<strong>最该先试前两种</strong>。前两种的错误<strong>可以定位</strong>（“提示词写窄了”“文档没进库”），后两种只能表现为“模型就是答错了”——<strong>可定位的错误远比高一点分数有价值</strong>。全参数微调的显存门槛则由 <strong>LoRA</strong>[25] 绕开：冻结原权重，只挂一对小矩阵做低秩修正，可训练参数常只有原来的千分之一量级。</p>
 <p><strong>本节不训练任何模型</strong>（本章的边界），所以微调这段只讲口径与失效方式，<strong>不给分数</strong>——没做过就不报数，编一个“提升 12%”比不给数坏得多。</p>
 </section>
 <section id="分子谱图自然语言转换" class="level4">
@@ -1847,8 +1801,8 @@ top = [d for _, d in scored[:K]]</code></pre>
 <tr>
 <td>0</td>
 <td>5</td>
-<td><strong>0.49</strong></td>
-<td>0.38</td>
+<td><strong>0.34</strong></td>
+<td>0.46</td>
 </tr>
 <tr>
 <td>1</td>
@@ -1870,9 +1824,8 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>0 位小数（只写整数波数）时峰位最大误差只有 0.49 cm⁻¹</strong>——半个波数，小于红外谱峰位移通常要求的分辨。<strong>所以只关心峰位时，写成“1713 cm⁻¹”就够了。</strong></p>
-<p><strong>但整条曲线不一样。</strong> 用 5 座峰的文字描述重建曲线，归一化 RMSE 是 <strong>0.097</strong>——平均近一成的强度信息对不上。原因很直接：<strong>文字里只有“峰在哪、多高”，没有“峰多宽、基线什么样、噪声多大”。</strong></p>
-<p>所以一条实用规矩是：<strong>文字描述适合“检索与初筛”，不适合“复算”——复现必须给数字。</strong></p>
+<p><strong>0 位小数（只写整数波数）时峰位最大误差只有 0.34 cm⁻¹</strong>——不到半个波数，小于红外谱峰位移通常要求的分辨。<strong>所以只关心峰位时，写成“1713 cm⁻¹”就够了。</strong></p>
+<p><strong>但整条曲线不一样。</strong> 用 5 座峰的文字描述重建曲线，归一化 RMSE 是 <strong>0.111</strong>——平均一成的强度信息对不上。原因很直接：<strong>文字里只有“峰在哪、多高”，没有“峰多宽、基线什么样、噪声多大”。</strong> 所以一条实用规矩是：<strong>文字描述适合“检索与初筛”，不适合“复算”——复现必须给数字。</strong> 完整输出见 <code>ch08/spectra_llm.ipynb</code>。</p>
 </section>
 <section id="复杂化学问题分步推理机制" class="level4">
 <h4>（3）复杂化学问题分步推理机制</h4>
@@ -1960,7 +1913,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 </figure>
 <p><strong>图 8-5 提示词的两处改动，各改变了什么</strong></p>
 <p>图 8-5 分两个面板。<strong>(a)</strong> 横轴是“直答式”“分步式”，纵轴是“8 道题中答对的数量”（0–8）；直答式是红色柱、高度 1，分步式是蓝色柱、高度 8。<strong>(b)</strong> 四组双柱：横轴 free、list、table、json，纵轴 0–1.0；蓝柱“可解析率”四组都是 1.0，橙柱“字段正确率”在 free 这组只有 0.67，其余三组都是 1.00。</p>
-<p><strong>读 (a)</strong>：1 对 8，<strong>没有中间地带</strong>。对比之所以干净，是因为两组用同一个求解器、同一批题、同一条判分标准——<strong>唯一变的是提示词</strong>。“只改一个变量”是本章所有实验的共同要求。</p>
+<p><strong>读 (a)</strong>：1 对 8，<strong>没有中间地带</strong>。对比之所以干净，是因为两组用同一个求解器、同一批题、同一条判分标准——<strong>唯一变的是提示词</strong>，“只改一个变量”是本章所有实验的共同要求。逐题输出与直答式求解器的全部代码见 <code>ch08/prompt_chain.ipynb</code>。</p>
 <p><strong>第二层：为什么分步有效？</strong> 因为它把“隐式中间量”变成了“显式命名量”。求解器不再需要猜“哪个数是体积”，提示词里写着 <code>V = 0.2500</code>。</p>
 <p>对应到真实用法，这就是<strong>思维链（chain-of-thought, CoT）提示</strong>[26]：要求模型“先写推理步骤，再给答案”。它的效果在多步推理任务上被反复验证，原理被解释为“把计算摊到更多 token 上”——每一步输出都成为下一步输入。</p>
 <p><strong>但要提醒一个陷阱</strong>：CoT 让模型<strong>写出</strong>步骤，不等于它<strong>按写出的步骤算</strong>。模型给出的推理链可能只是“事后编的解释”。<strong>分步能提高正确率，但推理过程本身不能作为“它为什么对”的证据</strong>——要验证只能像本节这样，用已知答案的题去测。</p>
@@ -1991,7 +1944,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>练习 8-10</strong> 亲手把直答式“修好”一次。</p>
 <p>（1）跑 <code>python ch08/prompt_chain.py</code>，记下直答与分步的答对数。 （2）修改 <code>solve_direct</code>，让它按单位匹配中间量（找出带 <code>mL</code> 的数就配给体积，且除以 1000），重跑，看答对数变成几。 （3）再加一条“识别化学计量比”的规则，看能否到 8/8。 （4）回答：修好之后，它与 <code>solve_stepwise</code> 还有什么区别？这对“提示词该怎么写”有什么启示？</p>
 <p>提示：修完之后 <code>solve_direct</code> 会越来越像 <code>solve_stepwise</code>——<strong>因为你在用代码硬编码“中间量的识别”</strong>，这正是提示词工程做的事：<strong>把本来要靠模型猜的东西明确出来</strong>，一步写清楚比事后打补丁省事。</p>
-<p><strong>导入小结</strong> 三句话。<strong>微调</strong>：先试提示词与 RAG（错误可定位）；LoRA 让微调可行，但不解决“事实是否可靠”。<strong>自然语言转换</strong>：峰位可无损写成文字（0.49 cm⁻¹），曲线不行（RMSE 0.097）——<strong>文字用于检索，数字用于复算</strong>。<strong>分步推理</strong>：1/8 与 8/8 的差别全在“中间量有没有被显式命名”，<strong>不是让模型变聪明，是让它不必猜</strong>。</p>
+<p><strong>导入小结</strong> 三句话。<strong>微调</strong>：先试提示词与 RAG（错误可定位）；LoRA 让微调可行，但不解决“事实是否可靠”。<strong>自然语言转换</strong>：峰位可无损写成文字（0.34 cm⁻¹），曲线不行（RMSE 0.111）——<strong>文字用于检索，数字用于复算</strong>。<strong>分步推理</strong>：1/8 与 8/8 的差别全在“中间量有没有被显式命名”，<strong>不是让模型变聪明，是让它不必猜</strong>。</p>
 </section>
 </section>
 <section id="llm-辅助谱图解析" class="level3">
@@ -1999,7 +1952,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>三件可分别验收的事：<strong>把峰读对</strong>、<strong>由峰推官能团</strong>、<strong>判断谱有没有异常</strong>。三件事的真值来源不同，必须分清：峰位有真值（谱是合成的）、官能团有真值（RDKit 子结构匹配）、异常有真值（异常是注入的）。<strong>这正是本节能把“读谱准不准”变成数字的原因。</strong></p>
 <section id="质谱核磁谱峰文字解读" class="level4">
 <h4>（1）质谱、核磁谱峰文字解读</h4>
-<p><strong>导入</strong> 一张质谱图或一段核磁峰表交给模型：“请判断这是什么类型的化合物”。要让它可验收，第一步不是问模型，而是问自己：<strong>把谱写成文字时，写进去了什么、漏掉了什么？</strong>（8.4.1 已算过：0 位小数峰位误差 0.49 cm⁻¹、重建 RMSE 0.097。）</p>
+<p><strong>导入</strong> 一张质谱图或一段核磁峰表交给模型：“请判断这是什么类型的化合物”。要让它可验收，第一步不是问模型，而是问自己：<strong>把谱写成文字时，写进去了什么、漏掉了什么？</strong>（8.4.1 已算过：0 位小数峰位误差 0.34 cm⁻¹、重建 RMSE 0.111。）</p>
 <p><strong>讲解</strong> 峰表写成文字有三种常见格式，各有毛病：<strong>并列三元组</strong>（<code>(1713, 100), (1601, 76)</code>，紧凑但单位要另说，且顺序隐含“重要性排序”）、<strong>自然语言句</strong>（<code>在 1713 cm⁻¹ 处有强吸收</code>，“强/中/弱”是定性词，不同人写出来差别很大）、<strong>表格</strong>（信息最全，也最贵）。</p>
 <p><strong>三者的差别不只是好看不好看，而是“模型能不能对齐”。</strong> 三元组里模型要自己推断“第一个数是峰位”；自然语言句里要把“强”映射回数值区间。<strong>每多一次推断，就多一次出错机会。</strong></p>
 <p>所以有一条硬规矩：<strong>给模型的峰表必须带单位、带量纲。</strong> <code>1713</code> 是一个数，<code>1713 cm⁻¹</code> 是一个峰位——<strong>差三个字符，少一次推断。</strong> 不写单位的风险不在表 8-20 里（那里只量化了位数），而在<strong>歧义</strong>：它可能是 cm⁻¹，也可能是 nm，还可能是 m/z。位数则取决于用途：峰位比对整数够，峰形拟合要 2 位以上，定量由仪器有效数字决定（同 8.2.2：从截图读出的峰位，给到整数已是极限）。</p>
@@ -2010,7 +1963,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>判据很清楚：谱是按官能团合成的（每个官能团贡献一组特征峰），真值由 RDKit 子结构匹配给出。<strong>于是“读得准不准”第一次变成能算 P/R/F1 的数，而不是“看着挺像”。</strong></p>
 <p><strong>讲解</strong> 200 个真实分子（SMILES 来自 Lipophilicity），RDKit 判定含哪些官能团（真值），按官能团合成谱（输入），再用规则反推（“模型输出”）。规则很朴素：<strong>每类官能团给一个特征峰窗口，窗口内有峰就判“有”</strong>。这不是 LLM，但做的事与“LLM 读谱判官能团”同构——<strong>看到某位置有峰就下判断</strong>，区别只在判据是“窗口”还是“训练出来的模式”。</p>
 <p>表 8-22 是结果。</p>
-<p><strong>表 8-22 官能团推理：宏平均 F1 0.681，酯的 F1 为 0</strong></p>
+<p><strong>表 8-22 官能团推理：宏平均 F1 0.670，酯的 F1 为 0</strong></p>
 <table>
 <thead>
 <tr>
@@ -2026,10 +1979,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <tbody>
 <tr>
 <td>carbonyl</td>
-<td>91</td>
-<td>5</td>
-<td>38</td>
-<td>0.95</td>
+<td>92</td>
+<td>6</td>
+<td>37</td>
+<td>0.94</td>
 <td>0.71</td>
 <td>0.81</td>
 </tr>
@@ -2044,12 +1997,12 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 <tr>
 <td>aromatic</td>
-<td>144</td>
+<td>145</td>
 <td>0</td>
-<td>53</td>
+<td>52</td>
 <td>1.00</td>
-<td>0.73</td>
-<td>0.84</td>
+<td>0.74</td>
+<td>0.85</td>
 </tr>
 <tr>
 <td>amine</td>
@@ -2062,21 +2015,21 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 <tr>
 <td>ether</td>
-<td>51</td>
+<td>50</td>
 <td>0</td>
-<td>28</td>
+<td>29</td>
 <td>1.00</td>
-<td>0.65</td>
+<td>0.63</td>
 <td>0.78</td>
 </tr>
 <tr>
 <td>nitrile</td>
-<td>14</td>
+<td>12</td>
 <td>0</td>
-<td>4</td>
+<td>6</td>
 <td>1.00</td>
-<td>0.78</td>
-<td>0.88</td>
+<td>0.67</td>
+<td>0.80</td>
 </tr>
 <tr>
 <td><strong>ester</strong></td>
@@ -2094,22 +2047,19 @@ top = [d for _, d in scored[:K]]</code></pre>
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>0.681</strong></td>
+<td><strong>0.670</strong></td>
 </tr>
 </tbody>
 </table>
-<p>分三类读。<strong>召回低而精度高的一类（carbonyl 0.71、aromatic 0.73、ether 0.65）</strong>：判据是“窗口内有峰”，而实际谱里峰位有重叠、有位移，<strong>窗口一窄就漏</strong>；漏检不产生错值，只少判，<strong>比较安全</strong>。</p>
-<p><strong>第二类，精度低而召回满（hydroxyl 0.50、amine 0.65）</strong>：FP 特别多（65 与 46）。它们的特征峰（O–H 宽峰、N–H 弯曲）<strong>与水的吸收、羰基倍频重叠</strong>，窗口一宽就误报。<strong>误报比漏报危险</strong>，因为它给出的是“看起来合理但化学上不对”的结论。</p>
-<p><strong>第三类，F1 = 0（ester）</strong>：0 个 TP、0 个 FP、12 个 FN——<strong>一个酯都没判出来，也一个都没误判</strong>。这个“干净的 0”比乱猜更值得讲。</p>
-<p><strong>为什么判不出酯？</strong> 酯基 <code>C(=O)O–</code> 的羰基伸缩与普通羰基<strong>落在同一个窗口</strong>（约 1715–1740 cm⁻¹），酯的峰全落进 carbonyl 的窗口，于是<strong>每个酯都被判成 carbonyl，它自己的判据永远不触发</strong>。这不是参数没调好，是<strong>“按峰位窗口判类别”表达力不够</strong>——它无法表达“这里同时还有 C–O–C 的 1200”。</p>
-<p>图 8-6(b) 是图形版：<strong>ester 那一行是空的</strong>。</p>
+<p>分三类读。<strong>第一类召回低、精度高（carbonyl 0.71、aromatic 0.74、ether 0.63）</strong>：判据是“窗口内有峰”，而实际谱里峰位有重叠、有位移，窗口一窄就漏；漏检不产生错值，只少判，<strong>比较安全</strong>。<strong>第二类精度低、召回满（hydroxyl 0.50、amine 0.65）</strong>：FP 多达 65 与 46，因为 O–H 宽峰、N–H 弯曲<strong>与水的吸收、羰基倍频重叠</strong>，窗口一宽就误报；误报比漏报危险，它给出的是“看起来合理但化学上不对”的结论。</p>
+<p><strong>第三类，F1 = 0（ester）</strong>：0 个 TP、0 个 FP、12 个 FN，一个酯都没判出来，也一个都没误判。原因在判据：酯基 <code>C(=O)O–</code> 的羰基伸缩与普通羰基<strong>落在同一个窗口</strong>（约 1715–1740 cm⁻¹），酯的峰全落进 carbonyl 的窗口，<strong>它自己的判据永远不触发</strong>。这不是参数没调好，而是<strong>“按峰位窗口判类别”表达力不够</strong>——它无法表达“这里同时还有 C–O–C 的 1200”。图 8-6(b) 是图形版：<strong>ester 那一行是空的</strong>。</p>
 <figure>
 <img src="插图/第08章/图8-6%20谱图解析的三件事.png" alt="图8-6 谱图解析的三件事" />
 <figcaption aria-hidden="true">图8-6 谱图解析的三件事</figcaption>
 </figure>
 <p><strong>图 8-6 谱图解析的三件事：文字能否代表曲线、官能团能不能读、异常能不能诊断</strong></p>
-<p>图 8-6 分三个面板。<strong>(a)</strong> 横轴波数约 800–2500 cm⁻¹，纵轴相对强度 0–1；蓝色实线是原始谱（三座主峰约 1100、1600、1710 cm⁻¹，1710 那座最高，接近 1.0），橙色虚线是按文字重建的曲线——<strong>峰位对齐，但峰脚与基线是平的，蓝线的基线起伏与噪声完全没有被复制</strong>。<strong>(b)</strong> 是 7 个官能团的 F1 横条，从下到上依次是 carbonyl 0.81、hydroxyl 0.67、aromatic 0.84、amine 0.79、ether 0.78、nitrile 0.88、<strong>ester 0.00</strong>（该行没有可见条形）。<strong>(c)</strong> 是 6×6 混淆矩阵，横轴预测、纵轴真值；对角线上五个 20，最后一行 mixed 全部落在 baseline 列（20）。</p>
-<p><strong>读图 8-6(b)</strong>：<strong>nitrile 最高不是因为它最重要，而是它的特征峰（2200 附近）在整条谱里最“孤”</strong>——没人和它抢位置，判得最干净。</p>
+<p>图 8-6 分三个面板。<strong>(a)</strong> 横轴波数约 800–2500 cm⁻¹，纵轴相对强度 0–1；蓝色实线是原始谱（三座主峰约 1100、1600、1710 cm⁻¹，1710 那座最高，接近 1.0），橙色虚线是按文字重建的曲线——<strong>峰位对齐，但峰脚与基线是平的，蓝线的基线起伏与噪声完全没有被复制</strong>。<strong>(b)</strong> 是 7 个官能团的 F1 横条，从下到上依次是 carbonyl 0.81、hydroxyl 0.67、aromatic 0.85、amine 0.79、ether 0.78、nitrile 0.80、<strong>ester 0.00</strong>（该行没有可见条形）。<strong>(c)</strong> 是 6×6 混淆矩阵，横轴预测、纵轴真值；对角线上五个 20，最后一行 mixed 全部落在 baseline 列（20）。</p>
+<p><strong>读图 8-6(b)</strong>：<strong>aromatic 最高不是因为它最重要，而是它的特征峰（1600 附近）在整条谱里最“孤”</strong>——窗口内没有别的官能团来抢位置，判得最干净。nitrile 的特征峰（2200 附近）同样孤，但正例只有 18 个，召回的波动更大，F1 落到 0.80。</p>
 <p><strong>“判得准”往往不是方法强，而是该特征“没人和它抢位置”</strong>——特征峰重叠的（酯与羰基、羟基与水）都会掉分。<strong>评估必须分类别看，宏平均会把“酯 F1 = 0”这种硬伤平均掉。</strong></p>
 </section>
 <section id="谱图异常原因智能分析" class="level4">
@@ -2188,14 +2138,12 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>这张表的形状非常特别：对角线上五个 20，然后整个 mixed 行全部落到 baseline 列。</strong> 100/120 = 0.83，0.17 的错全来自同一个原因。</p>
-<p><strong>为什么 mixed 全判成 baseline？</strong> 因为 mixed 是“基线漂移 + 杂峰同时出现”，而判据是<strong>顺序 if-else</strong>：先看基线漂移，超过阈值就返回 <code>baseline</code> 并结束，<strong>后面所有判据都不会执行</strong>。</p>
+<p><strong>这张表的形状非常特别：对角线上五个 20，然后整个 mixed 行全部落到 baseline 列。</strong> 100/120 = 0.83，0.17 的错全来自同一个原因：mixed 是“基线漂移 + 杂峰同时出现”，而判据是<strong>顺序 if-else</strong>——先看基线漂移，超过阈值就返回 <code>baseline</code> 并结束，后面所有判据都不执行。</p>
 <p><strong>这不是“没学到”，是“结构上只能说一个原因”</strong>：if-else 链天生只能单因诊断，而现实里的异常常是多因共存，换参数换阈值都改不掉：</p>
 <blockquote>
 <p><strong>单因诊断器在多因场景下，会把“全部原因”压成“第一个命中的原因”。</strong> 它不会说“我看到两个问题”，只会说“我看到基线漂移”——<strong>而这个回答看起来完全正常。</strong></p>
 </blockquote>
-<p>图 8-6(c) 是这张矩阵的图形版：<strong>对角线五个深色 20，末行错位一格</strong>——一眼能看出错在哪。</p>
-<p><strong>LLM 在这类任务上的真实优势不是判得更准，而是能同时说几件事</strong>（把“基线漂移”与“杂峰”两段建议都调出来、由人合并），代价是也可能会说不相干的原因（过度诊断）。</p>
+<p>图 8-6(c) 是这张矩阵的图形版：对角线五个深色 20，末行错位一格。<strong>LLM 在这类任务上的真实优势不是判得更准，而是能同时说几件事</strong>，代价是也可能会说不相干的原因（过度诊断）。完整输出见 <code>ch08/spectra_llm.ipynb</code>。</p>
 <p><strong>示例 8-11</strong> 诊断器的 if-else 结构——它的局限写在第一行。</p>
 <p><code>ch08/spectra_llm.py</code> 里 <code>diagnose</code> 的抬头与分流（摘自仓库，未作改动）：</p>
 <pre class="python"><code>def diagnose(x, y) -&gt; str:
@@ -2236,7 +2184,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>练习 8-11</strong> 把“单因诊断”这个局限动手做出来。</p>
 <p>（1）跑 <code>python ch08/spectra_llm.py</code>，记下总体准确率与 mixed 那一行的预测分布。 （2）调换 <code>diagnose</code> 的判据顺序（先判 spike），重跑，看那 20 例变成什么。 （3）改造 <code>diagnose</code> 让它返回<strong>一个集合</strong>（可多因），判据改为“集合与真值集合相等”，重算准确率。 （4）第（3）步之后准确率会怎么变？为什么不能与 0.83 直接比？</p>
 <p>提示：准确率会<strong>下降</strong>（要求更高：两个原因都对才算对），但这不代表方法变差——<strong>它只是换了评价口径</strong>。同 4.4.1 的 LOD 三口径：<strong>换个口径数就变，不写口径数就没意义。</strong></p>
-<p><strong>导入小结</strong> 三句话。<strong>峰表解读</strong>：峰位可无损写成文字（0.49 cm⁻¹），但必须带单位。<strong>结构推理</strong>：宏平均 F1 0.681 而<strong>酯的 F1 = 0</strong>——不是参数问题，是“按窗口判类别”表达力不够，<strong>评估必须分类别看</strong>。<strong>异常诊断</strong>：总体 0.83、mixed 全错，<strong>单因诊断器处理不了多因场景</strong>。</p>
+<p><strong>导入小结</strong> 三句话。<strong>峰表解读</strong>：峰位可无损写成文字（0.34 cm⁻¹），但必须带单位。<strong>结构推理</strong>：宏平均 F1 0.670 而<strong>酯的 F1 = 0</strong>——不是参数问题，是“按窗口判类别”表达力不够，<strong>评估必须分类别看</strong>。<strong>异常诊断</strong>：总体 0.83、mixed 全错，<strong>单因诊断器处理不了多因场景</strong>。</p>
 </section>
 </section>
 <section id="llm-辅助实验设计与代码生成" class="level3">
@@ -2385,7 +2333,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>最后一行是本节的核心。</strong> <code>leak</code> 的 3 段代码：静态检查<strong>没抓到</strong>（三条规则“有划分、有 <code>.fit</code>、有种子”全都满足）；运行检查<strong>不报错</strong>（语法正确、逻辑通顺）；合理性检查<strong>不报警</strong>（<span class="math inline">\(R^2=0.736\)</span>，不高不低）。</p>
+<p><strong>最后一行是本节的核心。</strong> <code>leak</code> 的 3 段代码：静态检查<strong>没抓到</strong>（“有划分、有 <code>.fit</code>、有种子”三条规则全都满足）；运行检查<strong>不报错</strong>；合理性检查<strong>不报警</strong>（<span class="math inline">\(R^2=0.736\)</span>，不高不低）。</p>
 <p><strong>表 8-26 各类缺陷把 <span class="math inline">\(R^2\)</span> 变成什么样</strong></p>
 <table>
 <thead>
@@ -2441,11 +2389,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong><code>leak</code> 与 <code>clean</code> 的 <span class="math inline">\(R^2\)</span> 完全相同（0.736 对 0.736）——在这份数据上，泄漏不产生任何可见后果。</strong> 原因可以讲清：这份数据只有 400 行、两个特征，标准化用的是全量 400 行的均值与标准差，而训练集与测试集分布几乎一样，用全量均值标准化与用训练集均值标准化得到的数只差一点点。</p>
-<p><strong>所以结论必须写成两句，缺一句都会误导</strong>：</p>
+<p><strong><code>leak</code> 与 <code>clean</code> 的 <span class="math inline">\(R^2\)</span> 完全相同——在这份数据上，泄漏不产生任何可见后果。</strong> 原因可以讲清：数据只有 400 行、两个特征，标准化用的是全量 400 行的均值与标准差，而训练集与测试集分布几乎一样。<strong>所以结论必须写成两句，缺一句都会误导</strong>：</p>
 <ol type="1">
-<li><strong>“指标不涨”不等于“代码没错”。</strong> 泄漏有没有后果取决于数据（样本量、特征数、划分比例）。这份数据上没后果，换成 12 个描述符、4200 行的 Lipophilicity 就可能很明显（第 3 章 3.3.4 的选择泄漏让纯噪声虚高了 +0.294）。</li>
-<li><strong>“有没有泄漏”只能靠读代码判定，不能靠看指标。</strong></li>
+<li><strong>“指标不涨”不等于“代码没错”。</strong> 泄漏有没有后果取决于数据；换成 12 个描述符、4200 行的 Lipophilicity 就可能很明显（第 3 章 3.3.4 的选择泄漏让纯噪声虚高了 +0.294）。</li>
+<li><strong>“有没有泄漏”只能靠读代码判定，不能靠看指标。</strong> 完整输出见 <code>ch08/codegen.ipynb</code>。</li>
 </ol>
 <p>图 8-7 是这两张表的图形版。</p>
 <figure>
@@ -2585,14 +2532,11 @@ top = [d for _, d in scored[:K]]</code></pre>
 </table>
 <p>第三类是全部问题的来源。模板要求“每一节都要有内容”，模型于是会给“人的判断”那一栏也写上一段像样的文字——<strong>它并不是想骗人，是任务形式要求它把空位填满</strong>。</p>
 <p>于是规避办法不是“提醒它别编”，而是在模板里给它一个<strong>合法的空位</strong>：报告最后一节写成 <code>## 4 待人工确认</code>，把“本报告未涉及”的事一条条列出来。<strong>留白是设计，不是缺陷。</strong></p>
-<p>有了这个结构，就可以统计了：8 个关键字段、报告正文 257 字符、7/8 被写进报告。</p>
-<p><strong>7/8 缺的那一个是“判定标准”。</strong> 有意思的是，它的值（<code>STD-02 水质 检出限与定量限的估算</code>）确实写进了正文的“参照……”一句，缺的只是“判定标准”这四个字。覆盖率的判据是 <code>k in report</code>——<strong>键名是不是报告的子串</strong>，于是“值进去了、键名没进去”被算成没写。</p>
+<p>有了这个结构就可以统计：8 个关键字段、正文 257 字符、7/8 被写进报告；缺的那一个是“判定标准”——它的值（<code>STD-02 水质 检出限与定量限的估算</code>）写进了“参照……”一句，缺的只是这四个字的键名。覆盖率判据 <code>k in report</code> 量的正是键名，于是“值进去了、键名没进去”被算成没写。逐格运行与报告全文见 <code>ch08/agent_tools.ipynb</code>。</p>
 </section>
 <section id="覆盖率口径78-是怎么算出来的" class="level4">
 <h4>（2）覆盖率口径：7/8 是怎么算出来的</h4>
-<p>统计只有一行代码：<code>filled = sum(1 for k in fields if k in report)</code>。它数的是“<code>fields</code> 的 8 个键名，有几个作为子串出现在报告全文里”。</p>
-<p>这一行同时埋了两个偏差方向：<strong>键名“波长”能匹配到“检测波长”，这是白捡的一分；键名“判定标准”在正文里被改写成“参照……”，这是白丢的一分。</strong> 白捡与白丢都来自“用子串匹配代替语义匹配”，而这个替代在工程上又几乎不可避免——<strong>你没法让程序判断“这句话里说的就是判定标准”。</strong></p>
-<p>于是报告与指标之间有一个落差：<strong>报告是给人读的，指标是给机器算的，两者对“写进去了”的定义不一样。</strong> 处理办法不是把指标做得多精确，而是<strong>把口径写在数字旁边</strong>（“按字段名统计为 7/8，按值统计为 8/8”），让读的人知道该信哪一半。</p>
+<p>统计只有一行代码：<code>filled = sum(1 for k in fields if k in report)</code>，数的是“<code>fields</code> 的 8 个键名，有几个作为子串出现在报告全文里”。这一行同时埋了两个偏差方向：<strong>键名“波长”能匹配到“检测波长”，这是白捡的一分；键名“判定标准”被改写成“参照……”，这是白丢的一分。</strong> 两者都来自“用子串匹配代替语义匹配”，而这个替代在工程上几乎不可避免——<strong>你没法让程序判断“这句话里说的就是判定标准”。</strong> 处理办法不是把指标做得多精确，而是<strong>把口径写在数字旁边</strong>（“按字段名统计为 7/8，按值统计为 8/8”）。</p>
 <p>表 8-29 把这 8 个字段逐个摊开，看它们的值各自从哪儿来。</p>
 <p><strong>表 8-29 八个字段的来源与两种“写进去了没有”</strong></p>
 <table>
@@ -2744,12 +2688,8 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 </section>
 <section id="两类未命中与一次静默降级" class="level4">
 <h4>（2）两类未命中与一次静默降级</h4>
-<p>两次未命中的原因不同，恰好是中文检索的两类典型故障。</p>
-<p><strong>第一类：术语不一致。</strong> <code>LOD 怎么算</code> 里用的是英文缩写，而库里的关键词是中文“检出限”。切出来的 token <code>LOD</code> 与任何标准的关键词都没有交集，得分全为 0。<strong>这不是模型笨，是词表没对齐</strong>——正因如此，全书要求“术语首次出现给中英文”（硬性要求 2）不只是行文规范，它是检索能不能工作的前提条件。</p>
-<p><strong>第二类：没有分词。</strong> <code>3 倍信噪比对应的标准</code> 里，数字 <code>3</code> 不匹配 <code>[\u4e00-\u9fa5A-Za-z]+</code>，剩下的连续汉字被切成<strong>一个</strong> token <code>倍信噪比对应的标准</code>；而库里的关键词是“信噪比”。<strong>一个更长的词包含着更短的词，集合求交却是空集。</strong> 这是中文检索的经典失败模式：<strong>没有分词，就没有召回。</strong></p>
-<p>两次未命中都指向同一件事：<strong>检索器的召回率取决于“提问方式和库的写法有多像”，而不是取决于“问题有多清楚”。</strong></p>
-<p>比未命中更值得讲的是<strong>零命中之后它做了什么</strong>：它在 <code>or</code> 后面留了个兜底，查不到就返回第一条，<strong>不报错、不返回空</strong>。于是 <code>LOD 怎么算</code> 得到了“水质 有机物的液相色谱测定 通则”：一句语法完美、语义毫不相干的答案。</p>
-<p><strong>静默降级比报错危险。</strong> 报错会让人换一个问法；静默降级会让人拿着错的编号往下走，而且他没有任何线索去怀疑。这与 8.6.1 要讲的判分器漏洞是同一类错误：<strong>系统的失败被它自己的“兜底”藏起来了。</strong></p>
+<p>两次未命中的原因不同，恰好是中文检索的两类典型故障。<strong>第一类：术语不一致。</strong> <code>LOD 怎么算</code> 用的是英文缩写，而库里的关键词是中文“检出限”，切出的 token 与任何标准都没有交集。<strong>这不是模型笨，是词表没对齐</strong>——正因如此，全书要求“术语首次出现给中英文”（硬性要求 2）不只是行文规范，它是检索能不能工作的前提。<strong>第二类：没有分词。</strong> <code>3 倍信噪比对应的标准</code> 里数字不匹配汉字/字母类，剩下的连续汉字被切成<strong>一个</strong> token <code>倍信噪比对应的标准</code>，而库里的关键词是“信噪比”；<strong>长词包含短词，集合求交却是空集</strong>。<strong>没有分词，就没有召回。</strong></p>
+<p>比未命中更值得讲的是<strong>零命中之后它做了什么</strong>：<code>or</code> 后面留了兜底，查不到就返回第一条，不报错、不返回空。于是 <code>LOD 怎么算</code> 得到了“水质 有机物的液相色谱测定 通则”：语法完美、语义毫不相干。<strong>静默降级比报错危险</strong>——报错会让人换一个问法，静默降级会让人拿着错编号往下走，而且没有任何线索去怀疑。完整输出见 <code>ch08/agent_tools.ipynb</code>。</p>
 <p><strong>表 8-31 标准检索的三类失败模式与检验手段</strong></p>
 <table>
 <colgroup>
@@ -2866,9 +2806,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 </tr>
 </tbody>
 </table>
-<p>横向读：答对数从 1 涨到 6，调用次数从 0 涨到 1.33——<strong>每多答对一道题，平均多花 0.2 次工具调用</strong>，这就是“工具”的价格。</p>
-<p>纵向读更值得停一下：<strong>宽松与严格，每一档都正好差 1 分，差的是同一道题</strong>（标准检索题）。原因在 8.5.2：检索器的兜底让它对所有问法都返回 STD-01，而判分器写的是 <code>“STD-02” in ans or “STD-01” in ans</code>——<strong>答错编号也判对</strong>。</p>
-<p><strong>于是“6/6”这个数字，是检索器的兜底和判分器的宽松合起来给的。</strong> 两个“松”各自都不起眼，叠起来就造出一个满分。这条经验在 8.6 会反复出现：<strong>评估的可信度不高于它最松的那一环。</strong></p>
+<p>横向读：答对数从 1 涨到 6，调用次数从 0 涨到 1.33——<strong>每多答对一道题，平均多花 0.2 次工具调用</strong>，这就是“工具”的价格。纵向读更值得停一下：<strong>宽松与严格每一档都正好差 1 分，差的是同一道题</strong>（标准检索题）。原因在 8.5.2：检索器的兜底让它对所有问法都返回 STD-01，而判分器写的是 <code>“STD-02” in ans or “STD-01” in ans</code>——<strong>答错编号也判对</strong>。于是“6/6”是检索器的兜底和判分器的宽松合起来给的；<strong>评估的可信度不高于它最松的那一环</strong>。完整输出见 <code>ch08/agent_tools.ipynb</code>。</p>
 </section>
 <section id="四种错要分清" class="level4">
 <h4>（2）四种“错”要分清</h4>
@@ -3236,7 +3174,7 @@ MEMORY = {
 <p><strong>图 8-9 三个口径给出三张名单，而阈值决定名单的大小</strong></p>
 <p>图 8-9 分两个面板。<strong>(a)</strong> 横轴是三个口径（A、B、C），纵轴是“200 个分子中判为高风险的个数”（0–100 左右）；三根柱依次高 1（红）、88（蓝）、72（绿），柱顶标着数字。<strong>(b)</strong> 是 200 个分子的 <span class="math inline">\(\log P\)</span> 直方图，横轴约 0–6.5，纵轴是分子数（最高约 18）；三条红色竖线分别画在 3、4、5 处，<strong>实线在 4（B 口径用的阈值），两条虚线在 3 与 5（敏感性实验用的两个值）</strong>。</p>
 <p><strong>读 (a)</strong>：柱高差得很远，但要注意——<strong>它们量的不是“危险的多少”，而是“三种定义各自圈住了多少人”。</strong> 换个定义，柱高就换。</p>
-<p><strong>读 (b)</strong>：<span class="math inline">\(\log P\)</span> 的分布是连续的单峰，右侧有拖尾。<strong>在这条连续曲线上，没有任何一个位置天然是“高”与“低”的分界</strong>；红线画在哪，纯粹是人为约定的。这就是为什么阈值必须写进结论，而不能藏在代码里。</p>
+<p><strong>读 (b)</strong>：<span class="math inline">\(\log P\)</span> 的分布是连续的单峰，右侧有拖尾。<strong>在这条连续曲线上，没有任何一个位置天然是“高”与“低”的分界</strong>；红线画在哪，纯粹是人为约定的。这就是为什么阈值必须写进结论，而不能藏在代码里。8 类红旗的逐类命中数与 9 格阈值扫描的完整输出见 <code>ch08/mol_risk.ipynb</code>。</p>
 </section>
 <section id="规范里该写什么" class="level4">
 <h4>（3）规范里该写什么</h4>
@@ -3737,7 +3675,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 </table>
 <p><strong>可解析率 1.00 而字段正确率 0.67</strong>，这个组合本身就是结论：<strong>“能读出来”与“读对了”是两件事。</strong> 自由文本不是解析不了，是解析出来的东西不可靠——正则 <code>字段名[是为约：]*值</code> 能从“温度 30 ℃”里抓出 30，但它不知道这是不是柱温。</p>
 <p><strong>为什么自由文本必然掉分？</strong> 本章的模拟器故意给了三种<strong>同样合理</strong>的写法：一种按原字段名写，一种换词（柱温→温度、检出限→LOD），一种省掉一个字段。<strong>这三种写法在人类读者眼里都对</strong>，而解析器的规则是写死的。<strong>真实模型的输出就是这么漂移的</strong>——它每次换的词还不一样。</p>
-<p>所以“结构化提示词”的第一条不是“写得更客气”，而是<strong>把输出格式固定到程序能验的程度</strong>。</p>
+<p>所以“结构化提示词”的第一条不是“写得更客气”，而是<strong>把输出格式固定到程序能验的程度</strong>。四种格式的逐条解析结果与模拟器代码见 <code>ch08/prompt_chain.ipynb</code>。</p>
 </section>
 <section id="五要素模板" class="level4">
 <h4>（2）五要素模板</h4>
@@ -3827,7 +3765,7 @@ return out</code></pre>
 <p><strong>8.1 基本机制。</strong> 一个困惑度 3.99 的字符模型能把 <code>c1ccccc1</code> 写得像模像样，而“生成物合法率”是 0.000——<strong>它学的是局部搭配的统计规律，不是全局合法的生成规则</strong>。温度只调节多样性，修不了语法；上下文示例能在不训练的情况下把误差降两个数量级，但只在“任务形式固定、示例足够”时有效。三个机制各管一段，谁也不能替代谁。选型的第一问不是“哪个模型强”，而是“我的约束里有哪几条不能动”：数据出不去、结论要复现，这两条一立，可选项就只剩开放权重的本地部署。而在模型眼里，化学文本是“一串 token”——同一分子有六种写法、长文本被平方复杂度卡住、片段边界与官能团边界不重合，这三个后果贯穿全章。</p>
 <p><strong>8.2 多模态。</strong> 图文对齐可以拆成三个可测的量：基线 0.050（等于随机）、增益 0.475（基线的 9.5 倍）、上限 Recall@5 0.975。中间那次失败值得记住：任务被做没了（未训练就 1.000），改成精确波数哈希后训练 1.000 而测试 0.10——<strong>“太容易”与“没泛化”都不是好消息。</strong> 图片是有损的：72 dpi 峰位误差 8.7 cm⁻¹、300 dpi 降到 2.7 cm⁻¹、300 与 600 dpi 走平；JPEG 对峰位几乎无影响（0.0087）却在改形状。<strong>峰位能从图里读出来，细节不能。</strong> 七段管识别在理想条件下 1.00，拍摄条件一差就归零——<strong>大多数“AI 落地失败”死在输入条件的流程管理上，不在模型。</strong></p>
 <p><strong>8.3 文献挖掘。</strong> 三档抽取器（窄正则 0.349、单位锚定 0.810、字段锚定 0.952）说明一件事：<strong>先问“漏一条的代价”与“核一条的成本”，再选口径。</strong> 窄正则的精确率 1.000 而召回率 0.216——<strong>精确率高不代表能用，它只是“少说少错”。</strong> 错误要分方向：FP 让表里出现可疑值，FN 让表里安静地少掉一批数据。知识库那一节最有用的数是 <strong>33/80</strong>：从文献里挖出来的数据天生带着“条件不可比”的问题，<strong>库能把差异摆出来，不能替你判断哪一条是你要的</strong>。</p>
-<p><strong>8.4 做事。</strong> 计算题：同一求解器，直答 1/8、分步 8/8，差别全在“中间量有没有被显式命名”。谱图解析：宏平均 F1 0.681 而<strong>酯的 F1 = 0</strong>——不是参数问题，是“按窗口判类别”表达力不够；异常诊断 0.83、mixed 全错，因为 if-else 只能单因诊断。方案与代码：三道关卡（可执行、合规、可追溯）都太松，<code>leak</code> 全过而 <span class="math inline">\(R^2\)</span> 0.736 与干净版相同——<strong>不报错的错最难抓。</strong></p>
+<p><strong>8.4 做事。</strong> 计算题：同一求解器，直答 1/8、分步 8/8，差别全在“中间量有没有被显式命名”。谱图解析：宏平均 F1 0.670 而<strong>酯的 F1 = 0</strong>——不是参数问题，是“按窗口判类别”表达力不够；异常诊断 0.83、mixed 全错，因为 if-else 只能单因诊断。方案与代码：三道关卡（可执行、合规、可追溯）都太松，<code>leak</code> 全过而 <span class="math inline">\(R^2\)</span> 0.736 与干净版相同——<strong>不报错的错最难抓。</strong></p>
 <p><strong>8.5 日常任务。</strong> 报告：硬事实必须调工具、体例文字可以生成、人的判断必须留白；8 个字段被写进 7 个，缺的那个是口径造成的（键名 vs 值）。检索：四种问法命中 2/4，两次失败分别是术语未对齐与缺少分词——<strong>瓶颈在词表，不在模型</strong>；零命中返回第一条，<strong>静默降级比报错危险</strong>。问答：1/6 → 4/6 → 6/6，严格口径 0/3/5，每题 1.33 次调用；<strong>“每一次答对都要问它查了什么”。</strong></p>
 <p><strong>8.6 局限与伦理。</strong> 幻觉分五种（事实替换、数值漂移、静默降级、碰巧对、越界断言），<strong>判分器是共犯</strong>——检索器兜底加判分器 <code>or</code>，合成了一个 6/6。生成分子的风险：同一批 200 个分子，三个口径给出 1、88、72 三张几乎不重叠的名单，阈值挪一格名单从 38 到 151——<strong>“高风险”必须先被定义，阈值是结论的一部分。</strong> 核验：四层（输入、过程、输出、结论）都要人走一遍；口径选择、冲突裁决、危害判断永远属于人——<strong>“AI 说可以”在签字栏里不成立。</strong></p>
 <p><strong>8.7 工具。</strong> 智能体五部件（角色、工具、状态、边界、评测），<strong>省掉状态就退化成更贵的单次问答</strong>；“化学专用”专用在工具、术语、验收三样，全在模型之外。工具设计六条，分水岭是“返回结构化”：<strong>把判断压进字符串，就是把错误压进字符串。</strong> 提示词：可解析率四档都是 1.00，字段正确率自由文本 0.67、其余 1.00——<strong>自由文本掉分是格式问题不是能力问题，等模型变强不是策略。</strong></p>

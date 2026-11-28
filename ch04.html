@@ -150,7 +150,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="本章代码与运行环境" class="level2">
 <h2>本章代码与运行环境</h2>
 <p>本章代码以 scikit-learn 为核心，配套 NumPy、pandas、SciPy、RDKit 与 Matplotlib；各库版本下限汇总于书末附录《运行环境》，NumPy[1]、pandas[2]、scikit-learn[3]、SciPy[4]、RDKit[5] 与 Matplotlib[6] 的软件文献见本章参考文献表。与前几章不同，本章不使用 PyTorch——第 4 章的任务是把“传统机器学习”的地基打牢，第 5 章才进入神经网络。</p>
-<p>配套代码位于本书代码仓库 <code>ch04/</code> 目录。除 <code>fetch_lipo.py</code> 需要联网下载一次公开数据集外，其余脚本均可离线运行；模拟数据由 <code>make_nir.py</code> 用固定随机种子现场生成。</p>
+<p>配套代码位于本书代码仓库 <code>ch04/</code> 目录。除 <code>fetch_lipo.py</code> 需要联网下载一次公开数据集外，其余脚本均可离线运行；模拟数据由 <code>make_nir.py</code> 用固定随机种子现场生成。每个可运行脚本都配有一份同名 notebook（如 <code>concepts.py</code> 与 <code>concepts.ipynb</code>），notebook 由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、<strong>不要手改</strong>；正文凡标注“notebook：<code>ch04/xxx.ipynb</code>”之处，逐格运行即可复现该处的表格与图，详细的运行结果与逐格讲解见 notebook，正文只留关键数字与结论。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -448,17 +448,16 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表要竖着读、再横着读。</p>
-<p><strong>竖着读</strong>，一条清晰的下降线：0.466 → 0.361 → −17.061。每往下走一行，“测试集与训练集的相似度”就低一档，分数就掉一档。<strong>掉了多少，就是泄漏贡献了多少。</strong> 具体说，骨架泄漏贡献了 0.466 − 0.361 = 0.105，外推则把模型彻底打垮。</p>
-<p><strong>横着读</strong>，注意 <span class="math inline">\(R^2\)</span> 与 RMSE 的走势不一致：外推的 <span class="math inline">\(R^2\)</span> 是 <span class="math inline">\(-17.061\)</span>，RMSE 却只有 1.47；反向外推的 <span class="math inline">\(R^2\)</span> 是 <span class="math inline">\(-3.027\)</span>，RMSE 是 2.04。为什么 <span class="math inline">\(R^2\)</span> 差了两个数量级、RMSE 只差 40%？</p>
-<p>因为 <span class="math inline">\(R^2\)</span> 的分母是<strong>测试集自身的方差</strong>。外推那个测试集只含 logD ≥ 3.10 的化合物，全挤在 3.1–4.5 这一段，方差很小；模型把它们的 logD 一律预测在 2.7 附近（随机森林的输出是叶节点均值，无法超出训练标签的范围），偏差被这个小方差一除，就成了 −17。<strong>这不是程序错误，而是 <span class="math inline">\(R^2\)</span> 的一个固有性质：它衡量“相对于这批样本自身的离散程度，残差有多大”。</strong> 4.4.1 会用一组实验把这条性质彻底讲透。眼前只要记住一条操作规则：<strong>外推场景必须同时报告 RMSE 或平均偏差，只看 <span class="math inline">\(R^2\)</span> 会得出“模型彻底失败”的错误结论，而它其实只是“不会外推”。</strong></p>
-<p>图 4-1 把这件事画了出来。</p>
+<p><strong>竖着读</strong>是一条下降线：0.466 → 0.361 → −17.061。每往下走一行，“测试集与训练集有多像”就低一档，分数就掉一档；掉了多少，就是泄漏贡献了多少——骨架泄漏一项就贡献 0.466 − 0.361 = 0.105。</p>
+<p><strong>横着读</strong>要注意 <span class="math inline">\(R^2\)</span> 与 RMSE 的走势不一致：外推的 <span class="math inline">\(R^2\)</span> 是 <span class="math inline">\(-17.061\)</span>，RMSE 却只有 1.47。原因是 <span class="math inline">\(R^2\)</span> 的分母是<strong>测试集自身的方差</strong>：外推测试集全挤在 logD 3.1–4.5，方差很小，而模型把值一律预测在 2.7 附近（随机森林输出是叶节点均值，无法超出训练标签范围），偏差被小方差一除就成了 −17。<strong>这不是程序错误，是 <span class="math inline">\(R^2\)</span> 的固有性质。</strong> 操作规则只有一条：<strong>外推场景必须同时报告 RMSE 或平均偏差，只看 <span class="math inline">\(R^2\)</span> 会误判为“模型彻底失败”。</strong></p>
+<p>图 4-1 把这件事画了出来（脚本 <code>ch04/concepts.py</code>，notebook：<code>ch04/concepts.ipynb</code>）。</p>
 <figure>
 <img src="插图/第04章/图4-1%20只换划分方式，验证%20R²%20从%200.36%20变到%200.87.png" alt="图4-1 只换划分方式，验证 R² 从 0.36 变到 0.87" />
 <figcaption aria-hidden="true">图4-1 只换划分方式，验证 R² 从 0.36 变到 0.87</figcaption>
 </figure>
 <p><strong>图 4-1 只换划分方式，验证 <span class="math inline">\(R^2\)</span> 从 0.36 变到 0.87</strong></p>
-<p>图 4-1 分两个面板。<strong>(a)</strong> 是外推划分的预测—实测散点图：横轴是真实 logD（3.1–4.5），纵轴是模型预测的 logD，虚线是理想线 <span class="math inline">\(y=x\)</span>，点线是训练集的上界 logD = 3.10，图右上角标注了“预测上限 2.98”。可以看到所有红点都压在 1.5–2.9 的横带里，与理想线平行地偏离着——模型把所有高亲脂化合物都预测成中等亲脂。<strong>(b)</strong> 是四种划分下的验证 <span class="math inline">\(R^2\)</span> 柱状图，从左到右依次为 0.466（随机划分）、0.361（按骨架分组）、0.871（NIR 随机划分）、0.731（NIR 按批次划分）。后两根柱子明显更高，因为它们换了一份数据（模拟 NIR），数据更干净、任务更容易——<strong>柱子的高度不能跨任务比较，只能在同一组内部比较。</strong></p>
-<p>图 4-1(a) 那条“平台”是本节最值得讲的一幅画面。随机森林的每一个叶子给出的是落在该叶子里的训练样本的<strong>平均值</strong>，所以它的输出天然被夹在训练标签的最小值与最大值之间。这不是 bug，是树模型的结构性限制。要在外推区域取得合理预测，得换模型（线性模型、带外推能力的核方法），或者——更常见的做法——<strong>老实承认“本模型适用区间是 logD ≤ 3.1”</strong>，并把这句话写进报告。</p>
+<p>图 4-1(a) 是外推划分的预测—实测散点：横轴真实 logD（3.1–4.5），纵轴预测值，虚线是 <span class="math inline">\(y=x\)</span>，点线是训练集上界 logD = 3.10。红点全部压在 1.5–2.9 的横带里，与理想线平行偏离——模型把高亲脂化合物都预测成中等亲脂。<strong>(b)</strong> 是四种划分的验证 <span class="math inline">\(R^2\)</span> 柱状图：0.466、0.361、0.871、0.731，后两根用的是模拟 NIR，数据更干净、任务更容易，<strong>柱子高度不能跨任务比较</strong>。</p>
+<p>图 4-1(a) 那条“平台”值得单独说明：随机森林的叶子输出是训练样本的<strong>平均值</strong>，天生被夹在训练标签的最小值与最大值之间。这是树模型的结构性限制，不是 bug。要在外推区取得合理预测，得换线性模型或核方法；更常见的做法是<strong>老实承认“本模型适用区间是 logD ≤ 3.1”，并写进报告。</strong></p>
 <p>再看批次效应。NIR 数据分 3 批测，每批 100 条，仪器状态逐批漂移（<code>make_nir.py</code> 用 0.02 AU/批的线性趋势模拟，是便携式 NIR 的常见量级）。两种划分的结果见表 4-4。</p>
 <p><strong>表 4-4 批次漂移下两种划分的差异（模拟 NIR 定量）</strong></p>
 <table>
@@ -491,8 +490,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>随机划分给出的 0.871 比按批次划分的 0.731 高了 0.141。这 0.141 不是模型的本事，而是<strong>信息泄漏的价钱</strong>：随机划分下，测试集里第三批的样本，其“同批兄弟”大量出现在训练集里，模型见过了这批的仪器状态，等于用同一批的样本互相校准。而真实场景是“模型上线后用在新测样品上”，那些样品属于模型从没见过的批次。</p>
-<p>这里有一个容易被说反的说法需要纠正：随机划分不是“让模型用未来预测过去”，恰恰相反，<strong>它让模型用“同一时刻的其他样品”预测这批样品</strong>。真正的时序场景（比如连续监测一个反应过程）里，按时间划分才是唯一诚实的做法：用前 70% 的时间段训练、后 30% 验证，中间绝不打乱[10]。<code>common.py</code> 里的 <code>time_split()</code> 就是干这个的，它的 docstring 只写了一句话：「<strong>不打乱</strong>」。</p>
+<p>随机划分给出的 0.871 比按批次划分的 0.731 高了 0.141。这 0.141 不是模型的本事，而是<strong>信息泄漏的价钱</strong>：随机划分下，测试集里第三批的样本，其“同批兄弟”大量出现在训练集里，模型见过这批的仪器状态，等于用同批样品互相校准。真实场景是模型上线后用在新测样品上，而那些样品属于模型没见过的批次。</p>
+<p>这里有一个容易被说反的说法需要纠正：随机划分不是“让模型用未来预测过去”，恰恰相反，<strong>它让模型用“同一时刻的其他样品”预测这批样品</strong>。真正的时序场景（如连续监测一个反应过程）里，按时间划分才是唯一诚实的做法：用前 70% 的时间段训练、后 30% 验证，中间绝不打乱[10]。<code>common.py</code> 的 <code>time_split()</code> 只写了一句话：「<strong>不打乱</strong>」。</p>
 <p>骨架分组与批次分组在实现上是同一件事：给每个样本一个组号，保证同一组不跨越训练/测试边界。scikit-learn 提供 <code>GroupShuffleSplit</code>，本章把它封成了 <code>group_split()</code>（摘自仓库 <code>ch04/common.py</code>，未作改动）：</p>
 <pre class="python"><code>def group_split(groups, test_ratio: float = 0.25, seed: int = 0):
     &quot;&quot;&quot;按组划分（同一分子/同一批次/同一骨架不出现在两边）。&quot;&quot;&quot;
@@ -535,21 +534,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><span class="math display">\[\mathbb{E}\left[(y-\hat{f}(\mathbf{x}))^2\right]=\underbrace{\sigma^2}_{\text{噪声}}+\underbrace{\left(\mathbb{E}[\hat{f}(\mathbf{x})]-f(\mathbf{x})\right)^2}_{\text{偏差}^2}+\underbrace{\mathbb{V}\left[\hat{f}(\mathbf{x})\right]}_{\text{方差}}\]</span></p>
 <p>三块的含义：噪声是数据本身的下限，任何模型都消不掉；偏差是“模型的假设与真实规律差多远”，模型太简单就偏差大；方差是“换一批训练数据，模型输出会变多少”，模型太复杂就方差大[11]。</p>
 <p>这条公式最有用的地方是它给了一个<strong>取舍</strong>的解释：复杂度上升，偏差下降、方差上升，总误差先降后升，最低点就是“最优复杂度”。决策树的深度正是这样一个旋钮——深度 1 只有一刀，偏差极大；深度 20 时每个叶子平均只剩几个样本，换一批训练数据，切分条件全变，方差极大。</p>
-<p>图 4-2 用两个面板把这件事画出来。</p>
+<p>图 4-2 用两个面板把这件事画出来（脚本 <code>ch04/concepts.py</code>，notebook：<code>ch04/concepts.ipynb</code>）。</p>
 <figure>
 <img src="插图/第04章/图4-2%20学习曲线与复杂度曲线：数据不够还是模型太复杂.png" alt="图4-2 学习曲线与复杂度曲线：数据不够还是模型太复杂" />
 <figcaption aria-hidden="true">图4-2 学习曲线与复杂度曲线：数据不够还是模型太复杂</figcaption>
 </figure>
 <p><strong>图 4-2 学习曲线与复杂度曲线：数据不够，还是模型太复杂</strong></p>
 <p>图 4-2 分两个面板。<strong>(a)</strong> 是学习曲线：横轴是训练样本数（84 到 2240，3 折交叉验证的均值），纵轴是 <span class="math inline">\(R^2\)</span>，蓝圆点是训练集分数、橙方块是验证集分数，浅色带是 3 折之间的标准差。<strong>(b)</strong> 是复杂度曲线：横轴是决策树最大深度（1 到 20），纵轴是 <span class="math inline">\(R^2\)</span>，两条曲线分别是训练集与验证集，灰色点线标出验证最优的深度 6，并有箭头注出“最优深度 6”。</p>
-<p><strong>先读 (a)。</strong> 三条信息：</p>
-<p>第一，训练曲线从 0.817 缓升到 0.880，几乎平。它一开始就很高，说明这个模型（随机森林 150 棵）对 84 个样本也能拟合得不错——<strong>训练分数高不稀奇，模型越复杂越容易做到</strong>。</p>
-<p>第二，验证曲线从 0.172 一路爬到 0.465，最后一点仍在缓升。两条曲线之间的差距从 0.645 缩到 0.415，一直没合拢。<strong>没合拢意味着“数据还不够”，但斜率已经很小——再加一倍数据，估计也就多零点零几。</strong> 这就是学习曲线的实际用法：它不告诉你“要多少数据”，它告诉你“加数据还值不值”。本例的判断是：不值，应该先换特征或换模型。</p>
-<p>第三，84 个样本那一点的验证分数标准差特别大（浅橙色带很宽）。样本越少，验证分数越依赖“恰好抽到哪几个样本”。<strong>少于 200 个样本时，验证分数的第二位小数没有意义。</strong></p>
-<p><strong>再读 (b)。</strong> 这里有一个必须讲清的现象：验证曲线<strong>不是单调的</strong>。</p>
-<p>深度 1 到 6，训练与验证一起上升（0.161→0.410，0.136→0.295），差距从 0.025 拉到 0.115，但两边都在涨——<strong>这段是欠拟合区，加复杂度有百利而无一害</strong>。</p>
-<p>深度 7 到 13，训练继续涨（0.463→0.818），验证开始跌（0.280→0.132）——<strong>这段是过拟合区，加复杂度只有坏处</strong>。</p>
-<p>深度 14 到 20，验证分数在 0 附近乱跳（0.120、0.039、0.007、−0.012、−0.021、0.033、−0.015）——<strong>这段连“过拟合”都算不上了，模型已经退化成噪声</strong>。请注意 19 那个点的 0.033：验证分数在 0 附近来回跳，说明此时模型对这个测试集的预测能力与“直接猜均值”没有区别，<strong>跳动的正负只是抽样噪声</strong>。看到这种锯齿，不要再去找“哪个深度最好”，那是在噪声里挑冠军。</p>
+<p><strong>先读 (a)。</strong> 训练曲线从 0.817 缓升到 0.880，几乎平——训练分数高不稀奇，模型越复杂越容易做到。验证曲线从 0.172 爬到 0.465，最后一点仍在缓升；两条曲线的差距从 0.645 缩到 0.415，一直没合拢，说明数据仍然不够，但斜率已经很小，再加一倍的收益只有零点零几。84 个样本那一点的浅色带特别宽，样本越少分数越依赖抽到谁：<strong>少于 200 个样本时，验证分数的第二位小数没有意义。</strong></p>
+<p><strong>再读 (b)。</strong> 验证曲线不是单调的，分三段：深度 1–6 两边一起涨（0.161→0.410、0.136→0.295），是欠拟合区，加复杂度只有好处；深度 7–13 训练继续涨（0.463→0.818）而验证跌（0.280→0.132），是过拟合区；深度 14–20 验证在 0 附近乱跳（0.120、0.039、0.007、−0.012……−0.015），模型已退化成噪声，此时不要再找“哪个深度最好”，那是噪声里挑冠军。</p>
 <p>三段读完，回到导入的问题：深度 6 是“两者都不高”的状态——训练 0.410、验证 0.295，差距只有 0.115（三者中最小）。它是<strong>偏差主导</strong>的欠拟合偏优模型，不是过拟合。<strong>判断依据不是“验证分数低”，而是“训练分数与验证分数都低且贴得很近”。</strong> 判据见表 4-5。</p>
 <p><strong>表 4-5 两种病的鉴别与处方</strong></p>
 <table>
@@ -781,22 +774,22 @@ best = depths[int(np.argmax(va))]</code></pre>
 <p><span class="math display">\[\text{LOD}=\frac{k\sigma}{S},\qquad \text{LOQ}=\frac{10\sigma}{S}\]</span></p>
 <p>其中 <span class="math inline">\(\sigma\)</span> 是响应的标准差，<span class="math inline">\(S\)</span> 是<strong>校准曲线的斜率（灵敏度）</strong>，<span class="math inline">\(k\)</span> 常取 3。这里的 <span class="math inline">\(S\)</span> 必须是 <span class="math inline">\(\mathrm{d}A/\mathrm{d}c\)</span>（每 1% 浓度带来多少吸光度），而不是拟合出来的 <span class="math inline">\(\mathrm{d}c/\mathrm{d}A\)</span>——两者互为倒数，写反了 LOD 会差两个数量级。这条提醒不是多余的：本章脚本的第一版就写反了，算出的 LOD 是 0.0007%，比真值小三个数量级，而<strong>屏幕上没有任何报错</strong>。</p>
 <p>关于系数 <span class="math inline">\(k\)</span> 还有一处必须交代：国际人用药品注册技术协调会（ICH）的 Q2(R2) 指导原则用的是 <span class="math inline">\(3.3\sigma/S\)</span>[11]，国内教材与文献常用 <span class="math inline">\(3\sigma/S\)</span>。本章统一用 3，若按 ICH 口径，正文所有 LOD 要乘 1.1（1.094% 变成 1.20%）。<strong>报告 LOD 时不写清用哪个系数、<span class="math inline">\(\sigma\)</span> 怎么算的，这个数就没有意义。</strong> 这句话在 4.4.1 会用三组数据证明。</p>
-<p>图 4-3 是这一整节的三个画面。</p>
+<p>图 4-3 是这一整节的三个画面（脚本 <code>ch04/std_curve.py</code>，notebook：<code>ch04/std_curve.ipynb</code>）。</p>
 <figure>
 <img src="插图/第04章/图4-3%20标准曲线很漂亮，可惜只管一个基质一个波长.png" alt="图4-3 标准曲线很漂亮，可惜只管一个基质一个波长" />
 <figcaption aria-hidden="true">图4-3 标准曲线很漂亮，可惜只管一个基质一个波长</figcaption>
 </figure>
 <p><strong>图 4-3 标准曲线很漂亮，可惜只管一个基质、一个波长</strong></p>
-<p>图 4-3 分三个面板。<strong>(a)</strong> 标准曲线：横轴是 2180 nm 处的吸光度（0.625–0.825），纵轴是蛋白含量（%），灰点是 300 条真实样品、红点是 9 个标准水平的均值（每档 4 次重复）、红线是一元回归，图例标注 <span class="math inline">\(R^2=0.99244\)</span>。<strong>(b)</strong> 逐波长扫描：横轴是波长（1100–2500 nm），纵轴是单波长一元回归在测试集上的 <span class="math inline">\(R^2\)</span>（−0.2 到 1.2），蓝线是 701 个波长各自的成绩；三条竖虚线分别标出 1450 nm（水带，橙）、2180 nm（蛋白带，红）与最优单波长 1366 nm（绿），一条水平虚线标出全谱 PLS 的 0.999。<strong>(c)</strong> 把 (a) 的曲线套到真实样品上：横轴是实测蛋白含量、纵轴是预测值，灰点是“单波长 + 原曲线”，蓝点是“全谱 PLS”，黑虚线是 <span class="math inline">\(y=x\)</span>。</p>
-<p><strong>先读 (a)。</strong> 红线穿过 9 个红点，几乎完美。灰点（真实样品）则散得多，而且<strong>整体偏在红线右侧</strong>——同样吸光度下，真实样品的蛋白更高。这个偏移就是 (c) 里那 0.55 的来源。</p>
-<p><strong>再读 (b)。</strong> 这条曲线信息量最大：701 个波长的单波长成绩在 <span class="math inline">\(-0.118\)</span> 到 <span class="math inline">\(0.650\)</span> 之间大幅起伏，中位数只有 0.413。三个标出来的位置值得逐一交代：</p>
+<p>图 4-3 分三个面板。<strong>(a)</strong> 标准曲线：横轴 2180 nm 吸光度，纵轴蛋白含量，灰点是 300 条真实样品、红点是 9 个标准水平均值、红线是一元回归（<span class="math inline">\(R^2=0.99244\)</span>）。<strong>(b)</strong> 逐波长扫描：701 个波长的单波长回归在测试集上的 <span class="math inline">\(R^2\)</span>，三条竖线标出 1450 nm（水带）、2180 nm（蛋白带）与最优单波长 1366 nm，水平虚线是全谱 PLS 的 0.999。<strong>(c)</strong> 把 (a) 的曲线套到真实样品上：灰点是“单波长 + 原曲线”，蓝点是“全谱 PLS”，黑虚线是 <span class="math inline">\(y=x\)</span>。</p>
+<p><strong>先读 (a)。</strong> 红线穿过 9 个红点，几乎完美；灰点（真实样品）散得多，而且<strong>整体偏在红线右侧</strong>——同样吸光度下真实样品的蛋白更高。这个偏移就是 (c) 里那 0.55 的来源。</p>
+<p><strong>再读 (b)。</strong> 701 个波长的单波长成绩在 <span class="math inline">\(-0.118\)</span> 到 <span class="math inline">\(0.650\)</span> 之间大幅起伏，中位数只有 0.413。三个标出的位置值得逐一交代：</p>
 <ul>
-<li><strong>2180 nm</strong>（蛋白的 N–H 合频带）得 0.573，与蛋白的相关系数 +0.803——正相关，符合预期，但成绩一般。</li>
-<li><strong>1366 nm</strong> 得 0.650，是全谱最优的单波长，可它离蛋白带很远。它与 1450 nm 水带的相关系数是 <strong>0.994</strong>，也就是说<strong>它测的其实是水</strong>。为什么测水反而更准？因为样品里水与干物质是此消彼长的（配方约束），水少则蛋白占比高。模型学到的是“水少”，不是“蛋白多”。</li>
-<li><strong>1450 nm</strong>（水的一级倍频）与蛋白的相关系数是 −0.789，负相关，与上一条互为印证。</li>
+<li><strong>2180 nm</strong>（蛋白 N–H 合频带）得 0.573，与蛋白相关系数 +0.803，方向符合预期，成绩一般。</li>
+<li><strong>1366 nm</strong> 得 0.650，是全谱最优的单波长，却离蛋白带很远；它与 1450 nm 水带的相关系数是 <strong>0.994</strong>，<strong>测的其实是水</strong>。样品里水与干物质此消彼长，水少则蛋白占比高，模型学到的是“水少”。</li>
+<li><strong>1450 nm</strong>（水的一级倍频）与蛋白相关系数 −0.789，与上一条互为印证。</li>
 </ul>
-<p>这三条合起来说明一件事：<strong>单波长方法的“最好结果”可能来自一条完全不相干的带</strong>，而只看 <span class="math inline">\(R^2\)</span> 是发现不了的。要看它跟谁相关。</p>
-<p><strong>最后读 (c)。</strong> 灰点（标准曲线直接反解）在低端明显高估、高端明显低估，整体是“S 形”偏离。蓝点（全谱 PLS）几乎贴住 <span class="math inline">\(y=x\)</span>。两者的差距见表 4-8。</p>
+<p>三条合起来说明：<strong>单波长方法的“最好结果”可能来自一条完全不相干的带</strong>，只看 <span class="math inline">\(R^2\)</span> 发现不了，要看它跟谁相关。</p>
+<p><strong>最后读 (c)。</strong> 灰点在低端高估、高端低估，整体呈“S 形”偏离；蓝点几乎贴住 <span class="math inline">\(y=x\)</span>。两者的差距见表 4-8。</p>
 <p><strong>表 4-8 同一批真实样品上，四种做法的成绩</strong></p>
 <table style="width:100%;">
 <colgroup>
@@ -852,9 +845,8 @@ best = depths[int(np.argmax(va))]</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表竖着读，能看到一条“用更多点换更好精度”的线；横着读，最后两行藏着一个必须讲的陷阱。</p>
-<p><strong>陷阱是：701 个波长直接做多元线性回归，样本只有 225 条。</strong> 方程个数少于未知数个数，正规方程欠定，最小二乘有<strong>无穷多个解</strong>，<code>np.linalg.lstsq</code> 给的是其中范数最小的那个。它的精度可以非常高（测试 0.999），代价是 701 个系数里 <strong>320 个正、381 个负</strong>，最大绝对值 2.2。这样的系数<strong>无法回答“模型用的是哪条带”</strong>，也就无法判断“换一批样品还灵不灵”。</p>
-<p>这正是“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”的典型处境：<strong>精度与可解释性分家了。</strong> 常规解法有两条——正则化（岭回归，4.2.2 会顺带提到）与降维（PLS 或 PCA）。PLS 的做法是先把 701 维压成少数几个“潜变量”，每个潜变量是全部波长的线性组合，再对潜变量回归[12]。10 个成分就够了，<span class="math inline">\(R^2\)</span> 0.999、RPD 35.16，LOD 降到 0.270%——比标准曲线的 1.094% 低了 4.1 倍。</p>
+<p>这张表竖着读，是一条“用更多点换更好精度”的线；横着读，最后两行藏着一个必须讲的陷阱。</p>
+<p><strong>陷阱是：701 个波长直接做多元线性回归，样本只有 225 条。</strong> 方程个数少于未知数，正规方程欠定，最小二乘有<strong>无穷多个解</strong>，<code>np.linalg.lstsq</code> 给的是范数最小的那个。精度可以很高（测试 0.999），代价是 701 个系数里 <strong>320 个正、381 个负</strong>，最大绝对值 2.2——这样的系数<strong>无法回答“模型用的是哪条带”</strong>，也就无法判断换一批样品还灵不灵。这正是“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”的典型处境：<strong>精度与可解释性分家。</strong> 常规解法有两条：正则化与降维。PLS 先把 701 维压成少数潜变量再回归[12]，10 个成分就到 <span class="math inline">\(R^2\)</span> 0.999、RPD 35.16，LOD 0.270%，比标准曲线的 1.094% 低 4.1 倍。</p>
 <p><strong>RPD（relative percent difference，相对分析误差）</strong> 是近红外领域的通用判据：<span class="math inline">\(\text{RPD}=\text{标准差}/\text{RMSE}\)</span>，大于 3 可用于质量控制，2–3 只能粗筛，小于 2 不可用[13]。标准曲线的 RPD 只有 1.50，按这个惯例是“不可用”——这与它的 <span class="math inline">\(R^2=0.9924\)</span> 形成了刺眼的反差，也把本节的核心结论摆了出来。</p>
 <p><strong>表 4-9 标准曲线的参数（2180 nm，9 水平 × 4 次）</strong></p>
 <table>
@@ -903,7 +895,7 @@ best = depths[int(np.argmax(va))]</code></pre>
 </tr>
 </tbody>
 </table>
-<p>表 4-9 里最该盯住的是最后两行与第三行的关系：<span class="math inline">\(\sigma_A=0.0074\)</span>，而灵敏度只有 0.0204，<strong>噪声相当于 0.36 个百分点的浓度</strong>；乘 3 就是 1.09 个百分点。换句话说，这条曲线的 LOD 之所以高，根子在“蛋白在 2180 nm 的吸光太弱”，而不在测量精度。想把 LOD 降下来，靠的不是多测几次，而是<strong>换一条更强的带、或者多用几个波长</strong>——后者正是全谱方法的物理依据。</p>
+<p>表 4-9 里最该盯住的是最后两行与第三行的关系：<span class="math inline">\(\sigma_A=0.0074\)</span>，灵敏度只有 0.0204，<strong>噪声相当于 0.36 个百分点的浓度</strong>，乘 3 就是 1.09 个百分点。这条曲线的 LOD 高，根子在“蛋白在 2180 nm 的吸光太弱”，不在测量精度。想降 LOD，靠的不是多测几次，而是<strong>换一条更强的带、或多用几个波长</strong>——后者正是全谱方法的物理依据。</p>
 <p><strong>示例 4-4</strong> 一行代码里藏着本节最容易写错的方向。</p>
 <p><code>ch04/std_curve.py</code> 计算灵敏度与 LOD 的那几行（摘自仓库 <code>ch04/std_curve.py</code>，未作改动）：</p>
 <pre class="python"><code>slope, intercept = np.polyfit(xbar, ybar, 1)     # c = slope·A + intercept
@@ -998,8 +990,8 @@ sens = 1.0 / slope</code></pre>
 <figcaption aria-hidden="true">图4-4 四个算法各自的照妖镜</figcaption>
 </figure>
 <p><strong>图 4-4 四个算法各自的“照妖镜”</strong></p>
-<p>图 4-4 有四个面板，分别对应本节与后面三节（本节先看 (a)）。<strong>(a)</strong> 逻辑回归的概率分布：横轴是模型输出的“高亲脂概率”（0–1），纵轴是样本数，灰色直方图是实际 logD &lt; 3 的分子、红色是实际 logD ≥ 3 的分子，两条竖线分别标出阈值 0.25（橙虚线，注“F1 0.57”）与 0.50（黑虚线，注“F1 0.39”）。<strong>(b)</strong> 是 RBF 核 SVM 的 <span class="math inline">\(C\times\gamma\)</span> 网格（4.2.3 用）。<strong>(c)</strong> 是 KNN 的 <span class="math inline">\(k\)</span> 曲线（4.2.6 用）。<strong>(d)</strong> 是随机森林的特征重要性排序（4.2.5 用）。</p>
-<p><strong>读 (a)。</strong> 两个直方图有大量重叠：概率在 0.2–0.4 区间，红灰两色几乎一样高。这说明<strong>模型对多数分子没有把握</strong>，它给出的不是“是/否”，而是“大概三成可能是”。两条竖线的位置造成了完全不同的行为：0.50 那条把大批红点划到了左边（漏判），0.25 那条把不少灰点划到了右边（误判）。<strong>同一个模型、同一组概率，只换切的位置，精确率与召回率的组合就完全不同。</strong></p>
+<p>图 4-4 有四个面板，分别对应本节与后面三节（本节先看 (a)；脚本 <code>ch04/algorithms.py</code>，notebook：<code>ch04/algorithms.ipynb</code>）。<strong>(a)</strong> 逻辑回归的概率分布：灰色直方图是实际 logD &lt; 3 的分子、红色是实际 logD ≥ 3 的分子，两条竖线标出阈值 0.25 与 0.50。<strong>(b)</strong> 是 RBF 核 SVM 的 <span class="math inline">\(C\times\gamma\)</span> 网格（4.2.3 用）。<strong>(c)</strong> 是 KNN 的 <span class="math inline">\(k\)</span> 曲线（4.2.6 用）。<strong>(d)</strong> 是随机森林的特征重要性排序（4.2.5 用）。</p>
+<p><strong>读 (a)。</strong> 两个直方图在 0.2–0.4 区间大量重叠，说明<strong>模型对多数分子没有把握</strong>，给出的不是“是/否”，而是“大概三成可能是”。0.50 那条把大批红点划到左边（漏判），0.25 那条把不少灰点划到右边（误判）。<strong>同一个模型、同一组概率，只换切的位置，精确率与召回率的组合就完全不同。</strong></p>
 <p>阈值该怎么定？表 4-11 给出三档。</p>
 <p><strong>表 4-11 同一模型的三个阈值（测试集）</strong></p>
 <table>
@@ -1066,7 +1058,7 @@ return [(C.FEATS[i], float(coef[i])) for i in order]</code></pre>
 <p>“映射到高维”这一步通过<strong>核函数</strong>完成，不必真的算高维坐标。最常用的是<strong>径向基核（radial basis function, RBF）</strong>：</p>
 <p><span class="math display">\[K(\mathbf{x},\mathbf{x}&#39;)=\exp\left(-\gamma\|\mathbf{x}-\mathbf{x}&#39;\|^2\right).\]</span></p>
 <p><span class="math inline">\(\gamma\)</span> 控制“一个样本的影响力能传多远”：<span class="math inline">\(\gamma\)</span> 大，影响力只及近邻，边界绕着每个样本画小圈；<span class="math inline">\(\gamma\)</span> 小，影响力很远，边界接近线性。</p>
-<p>于是 RBF-SVM 有两个超参数要调：<span class="math inline">\(C\)</span> 与 <span class="math inline">\(\gamma\)</span>。表 4-12 是网格结果。</p>
+<p>于是 RBF-SVM 有两个超参数要调：<span class="math inline">\(C\)</span> 与 <span class="math inline">\(\gamma\)</span>。表 4-12 是网格结果（脚本与 notebook 同 4.2.2）。</p>
 <p><strong>表 4-12 RBF 核 SVM 的 <span class="math inline">\(C\times\gamma\)</span>（指标为测试 AUC）</strong></p>
 <table>
 <thead>
@@ -1164,7 +1156,7 @@ return [(C.FEATS[i], float(coef[i])) for i in order]</code></pre>
 <figcaption aria-hidden="true">图4-5 深度 3 的回归树与节点切分条件</figcaption>
 </figure>
 <p><strong>图 4-5 一棵深度 3 的回归树，每个节点写着切分条件与样本均值</strong></p>
-<p>图 4-5 画的是回归树的前 3 层。每个方框里三行：切分条件、落在这个节点的样本数（<code>samples</code>）、以及落在该节点的样本 logD 平均值（<code>value</code>）。根节点是 <code>clogP &lt;= 2.441</code>，3150 个样本、均值 2.176；往左（clogP 低）的节点均值 1.347、809 个样本，往右（clogP 高）的节点均值 2.462、2341 个样本。最下面一层的八个叶节点从左到右 value 依次是 <span class="math inline">\(-0.392\)</span>、0.819、1.369、1.981、3.005、2.026、2.043、2.534。</p>
+<p>图 4-5 画的是回归树的前 3 层（脚本与 notebook 同 4.2.2）。每个方框里三行：切分条件、落在该节点的样本数（<code>samples</code>）、以及该节点样本 logD 的平均值（<code>value</code>）。根节点是 <code>clogP &lt;= 2.441</code>，3150 个样本、均值 2.176；最下面一层的八个叶节点 value 从 <span class="math inline">\(-0.392\)</span> 到 3.005。</p>
 <p>先看根节点：<strong>第一个切分用的是 clogP，阈值 2.441</strong>。这不是巧合——表 4-10 里 clogP 也是逻辑回归系数最大的特征，两种完全不同的算法指向同一个变量，这种“交叉印证”是判断模型是否学到真东西的实用手段。</p>
 <p>再看叶节点的 value 分布：最左的 <span class="math inline">\(-0.392\)</span>（19 个样本）与最右的 3.005（336 个样本）相差 3.4 个对数单位。<strong>从根走到叶，就是一条可读的规则链。</strong> 例如最左那条：<code>clogP ≤ 2.441</code> → <code>clogP ≤ 1.354</code> → <code>clogP ≤ −0.049</code> → 预测 logD = −0.392。翻译成人话：<strong>“计算亲脂性低于 −0.05 的分子，logD 平均是 −0.39”</strong>。这就是“可解释”的具体含义。</p>
 <p>表 4-13 抽出三条典型路径。</p>
@@ -1229,7 +1221,7 @@ return [(C.FEATS[i], float(coef[i])) for i in order]</code></pre>
 <p><strong>讲解</strong> <strong>Bagging（bootstrap aggregating）</strong> 的做法是：从 <span class="math inline">\(n\)</span> 个样本里有放回地抽 <span class="math inline">\(n\)</span> 个，组成一份新训练集；重复 <span class="math inline">\(B\)</span> 次，训 <span class="math inline">\(B\)</span> 个模型；预测时取平均（回归）或投票（分类）。有放回抽样意味着每份新训练集约含 63.2% 的原始样本，剩下的 36.8% 没被抽到——它们天然成了这棵树的“验证集”，可以用来算<strong>袋外评分（out-of-bag score, OOB）</strong>。</p>
 <p><strong>随机森林（random forest）</strong> 在 Bagging 上再加一条：每次切分时，<strong>只用随机抽的一部分特征</strong>（分类默认 <span class="math inline">\(\sqrt{p}\)</span> 个，回归默认 <span class="math inline">\(p/3\)</span> 个）。这一条让树之间的差异更大，平均之后方差降得更多[14]。</p>
 <p><strong>Stacking</strong> 是另一条路：训几个不同的模型（基学习器），再把它们的预测当作新特征，训一个“元学习器”来组合[15]。</p>
-<p>表 4-14 是三种集成与单棵树、单模型的对照。</p>
+<p>表 4-14 是三种集成与单棵树、单模型的对照（脚本与 notebook 同 4.2.2）。</p>
 <p><strong>表 4-14 集成方法与基模型的对照（Lipophilicity，训练 3150 / 测试 1050）</strong></p>
 <table>
 <thead>
@@ -1311,7 +1303,7 @@ rec(&quot;Bagging（50 棵树）&quot;, BaggingRegressor(
 <li><span class="math inline">\(k\)</span> 增大：邻居越来越多，预测趋于平滑，偏差上升、方差下降。</li>
 <li><span class="math inline">\(k=n\)</span>（全部样本）：不管输入是什么，都预测全体均值——<strong>极端欠拟合</strong>。</li>
 </ul>
-<p>表 4-15 是 <span class="math inline">\(k\)</span> 从 1 到 40 的实测。</p>
+<p>表 4-15 是 <span class="math inline">\(k\)</span> 从 1 到 40 的实测（脚本与 notebook 同 4.2.2）。</p>
 <p><strong>表 4-15 KNN 的 <span class="math inline">\(k\)</span> 与训练/测试 <span class="math inline">\(R^2\)</span>（标准化后，加权按距离倒数）</strong></p>
 <table>
 <thead>
@@ -1389,7 +1381,7 @@ rec(&quot;Bagging（50 棵树）&quot;, BaggingRegressor(
 <p>能，而且有两种截然不同的“少试”：一种是把网格变稀（每档只留 2–3 个值），另一种是<strong>干脆不摆网格，随机扔点</strong>。本节要说明，后者往往不比前者差——这与直觉相反。</p>
 <p><strong>讲解</strong> <strong>网格搜索（grid search）</strong> 是把候选值摆成一张表，一格一格试。它的承诺很硬：<strong>只要最优点落在网格上，一定能找到。</strong> 代价是组合数相乘，参数一多就爆炸。</p>
 <p><strong>随机搜索（random search）</strong> 是在同一个参数空间里随机采样。它没有“一定找到”的承诺，但 Bergstra 与 Bengio 在 2012 年给出了一个反直觉的结论：<strong>在同样的预算下，随机搜索通常不输网格搜索</strong>[16]。理由很干脆——真正重要的参数往往只有一两个，网格把大量预算浪费在“不重要参数的所有排列组合”上，而每一次随机采样都能给每个参数带来一个新的取值。</p>
-<p>本章的实测见表 4-16。</p>
+<p>本章的实测见表 4-16（脚本 <code>ch04/tuning.py</code>，notebook：<code>ch04/tuning.ipynb</code>）。</p>
 <p><strong>表 4-16 三种搜索策略（Lipophilicity，随机森林，3 折交叉验证）</strong></p>
 <table>
 <colgroup>
@@ -1459,14 +1451,14 @@ rec(&quot;Bagging（50 棵树）&quot;, BaggingRegressor(
 <figcaption aria-hidden="true">图4-6 同样的预算，谁先找到好参数</figcaption>
 </figure>
 <p><strong>图 4-6 同样的预算，谁先找到好参数</strong></p>
-<p>图 4-6 分两个面板。<strong>(a)</strong> 是“目前为止最好的 CV <span class="math inline">\(R^2\)</span>”随评估次数的变化：横轴是已评估的参数组合数（1–40），纵轴是当前最好成绩（0.27–0.49），三条阶梯线分别是网格（40 次，灰）、随机（20 次，蓝虚线）、贝叶斯（20 次，红点划线）。<strong>(b)</strong> 是“预处理 × PLS 成分数”的二维扫描（4.3.3 用）：横轴是主成分数（1–15），纵轴是 5 折交叉验证 <span class="math inline">\(R^2\)</span>，四条曲线对应四种预处理，星号标出各自的最优点。</p>
-<p><strong>读 (a)</strong>，三条线的形状差异比最终数值更有信息量：</p>
+<p>图 4-6 分两个面板。<strong>(a)</strong> “目前为止最好的 CV <span class="math inline">\(R^2\)</span>”随评估次数的变化：三条阶梯线分别是网格（40 次）、随机（20 次）与贝叶斯（20 次）。<strong>(b)</strong> “预处理 × PLS 成分数”的二维扫描（4.3.3 用）：四条曲线对应四种预处理，星号标出各自最优点。</p>
+<p><strong>读 (a)</strong>，三条线的形状比最终数值更有信息量：</p>
 <ul>
-<li><strong>灰线（网格）前期最差</strong>：前 10 次一直在 0.27–0.30，第 12 次才跳到 0.36，第 20 次才到 0.405，最后靠“试满 40 格”爬到 0.480。这条线的每一段平台都对应“同一层的参数没换”——它的进步是阶跃式的。</li>
-<li><strong>蓝线（随机）一开始就在 0.43 以上</strong>，第 6 次到 0.45 附近就基本平了。<strong>它的问题不是找不到好区域，而是找不到最好的那一点</strong>——20 次里一次也没追平 0.480。</li>
-<li><strong>红线（贝叶斯）与蓝线几乎重合</strong>，只在中段高一点点，最终 0.479。</li>
+<li><strong>网格（灰线）前期最差</strong>：前 10 次一直在 0.27–0.30，第 20 次才到 0.405，最后靠“试满 40 格”爬到 0.480；每一段平台都对应“同一层的参数没换”，进步是阶跃式的。</li>
+<li><strong>随机（蓝线）一开始就在 0.43 以上</strong>，第 6 次到 0.45 附近基本平了。<strong>它的问题不是找不到好区域，而是找不到最好的那一点</strong>——20 次里一次也没追平 0.480。</li>
+<li><strong>贝叶斯（红线）与蓝线几乎重合</strong>，中段略高，最终 0.479。</li>
 </ul>
-<p>所以真实结论要分两半说：<strong>在“尽早拿到一个能用的参数”这件事上，随机与贝叶斯明显优于网格；在“找到全局最优”这件事上，40 次网格的 0.480 仍然最高。</strong> 两句话都对，取决于你的预算和需求。</p>
+<p>所以真实结论要分两半：<strong>在“尽早拿到一个能用的参数”上，随机与贝叶斯明显优于网格；在“找到全局最优”上，40 次网格的 0.480 仍然最高。</strong> 两句话都对，取决于预算与需求。</p>
 <p>还有一处必须提醒：0.480 与 0.468 之间只差 0.012。<strong>这个差距落在交叉验证的噪声范围之内</strong>（4.6.1 会量：同一模型换划分种子，5 折 CV 的标准差是 0.005，极差 0.015）。也就是说，<strong>“网格最好”这个结论在统计上是站不住的</strong>——它可能只是抽到了运气好的那一格。报告时应该写“三种策略在 0.47–0.48 之间，差异不显著”，而不是“网格搜索最优”。</p>
 <p><strong>示例 4-10</strong> 随机搜索只有十行，关键在于它“每个参数单独采样”。</p>
 <p><code>ch04/tuning.py</code> 的随机搜索（摘自仓库 <code>ch04/tuning.py</code>，未作改动）：</p>
@@ -1507,7 +1499,7 @@ return configs, scores</code></pre>
 <li><strong>挑下一个点</strong>：在候选池里选 UCB 最大的那个，评估它，把结果加进历史，回到第 1 步。</li>
 </ol>
 <p>UCB 的两项正好对应<strong>利用（exploitation）与探索（exploration）</strong>：<span class="math inline">\(\mu\)</span> 大表示“这里有希望”，<span class="math inline">\(\sigma\)</span> 大表示“这里我没试过、不确定”。<span class="math inline">\(\kappa\)</span> 控制两者的权重——<span class="math inline">\(\kappa\)</span> 大偏探索，<span class="math inline">\(\kappa\)</span> 小偏利用。这套“探索—利用”的权衡，正是 4.1.1 提到的强化学习的核心思想。</p>
-<p>本章的实现刻意做得极简：代理模型用随机森林（能吃离散与连续的混合参数，不需要核函数），不确定度直接用森林里 200 棵树预测的标准差（一个粗糙但好用的估计），候选池 1500 个随机点，<span class="math inline">\(\kappa=1.5\)</span>。前 8 次纯随机（相当于“热身”），之后 12 次按 UCB 挑，合计 20 次。</p>
+<p>本章的实现刻意做得极简：代理模型用随机森林（能吃离散与连续的混合参数，不需要核函数），不确定度直接用森林里 200 棵树预测的标准差，候选池 1500 个随机点，<span class="math inline">\(\kappa=1.5\)</span>；前 8 次纯随机热身，之后 12 次按 UCB 挑，合计 20 次（脚本与 notebook 同 4.3.1）。</p>
 <p>20 次评估拿到 0.479，与 40 次网格的 0.480 几乎相同——<strong>预算减半，成绩一样。</strong> 这就是贝叶斯优化的卖点。</p>
 <p>但它有三个代价，教材里通常不提：</p>
 <p><strong>第一，代理模型本身要时间。</strong> 每次迭代要训一个 200 棵树的随机森林来预测“分数怎么变”，这在小数据上很快（毫秒级），但如果参数空间很大、历史点很多，代理模型的成本会长起来。<strong>它省的是“昂贵评估”的次数，花的是“便宜计算”的时间。</strong> 如果评估本身只要几十毫秒（本章就是这样），贝叶斯反而不划算。</p>
@@ -1543,7 +1535,7 @@ p = to_cfg(cand[int(np.argmax(mu + 1.5 * sd))])</code></pre>
 <li><strong>二阶导</strong>：求两次导，消掉线性基线，但噪声被放大两次。</li>
 </ul>
 <p><strong>PLS（partial least squares，偏最小二乘）</strong> 的做法是先把 701 维压成 <span class="math inline">\(k\)</span> 个“潜变量”（每个潜变量是全部波长的线性组合，且与 <span class="math inline">\(y\)</span> 的协方差最大），再对潜变量做回归。<span class="math inline">\(k\)</span> 太小则欠拟合，太大则把噪声学进去。</p>
-<p>表 4-18 是二维扫描的结果。</p>
+<p>表 4-18 是二维扫描的结果（脚本与 notebook 同 4.3.1）。</p>
 <p><strong>表 4-18 预处理 × 成分数（模拟 NIR 定量，5 折交叉验证）</strong></p>
 <table>
 <thead>
@@ -1591,8 +1583,7 @@ p = to_cfg(cand[int(np.argmax(mu + 1.5 * sd))])</code></pre>
 <p><strong>竖着读（同一列内比较）</strong>：最优成分数从 5 到 15 都有，<strong>同一份数据、同一个模型，只因为预处理不同，最优点就移动了三倍</strong>。这就是“两件事必须一起选”的证据。二阶导要 15 个成分才到 0.992，比原始谱的 8 个多得多——原因在求导这个操作：它放大高频噪声，模型需要更多成分去“接住”这些噪声，否则拟合不足。</p>
 <p><strong>横着读（同一行内比较）</strong>：四种预处理的最好成绩都在 0.986–0.999 之间，差距只有千分位。<strong>SNV 反而最低（0.989）。</strong></p>
 <p>第二行这个结果值得停一下，因为它是“预处理不是越复杂越好”的直接证据。SNV 的设计目的是消除乘性散射——在真实近红外里这是必需的步骤。可它同时把每条谱“归一化到单位方差”，<strong>浓度差异（也就是标签）有一部分就在这个总强度里</strong>。定量任务里用 SNV，等于先把信号的一部分抹掉再建模。<strong>分类可以用 SNV，定量要慎重</strong>，这条判断在第 5 章讲卷积网络时还会以另一种形式出现。</p>
-<p><strong>图 4-6(b)</strong> 画的就是表 4-18：横轴是 PLS 主成分数（1–15），纵轴是 5 折交叉验证 <span class="math inline">\(R^2\)</span>（0.55–1.0），四条曲线分别是原始谱（灰）、SNV（蓝）、一阶导（橙）、二阶导（红），星号标出各自最优点。四条曲线在 <span class="math inline">\(k\ge 4\)</span> 之后都挤在 0.98 以上的一小片区域里，肉眼几乎分不开——<strong>这本身就是一条结论：这份模拟谱太干净，预处理之间的差异被数据本身的质量盖住了。</strong></p>
-<p>图上唯一看得清的差异在 <span class="math inline">\(k=1\)</span> 那一端：SNV 起点最低（约 0.58），原始谱约 0.73。这个起点的差别说明 SNV 在信息量最少的时候损失最大——与前面“它抹掉了浓度信息”的解释一致。</p>
+<p><strong>图 4-6(b)</strong> 画的就是表 4-18：四条曲线在 <span class="math inline">\(k\ge 4\)</span> 之后都挤在 0.98 以上的一小片区域里，肉眼几乎分不开——<strong>这本身就是一条结论：这份模拟谱太干净，预处理之间的差异被数据本身的质量盖住了。</strong> 唯一看得清的差异在 <span class="math inline">\(k=1\)</span> 那一端：SNV 起点最低（约 0.58），原始谱约 0.73，说明 SNV 在信息量最少时损失最大，与“它抹掉了浓度信息”的解释一致。</p>
 <p><strong>关于这份数据的一句必须说的话</strong>：以上所有数字都来自 <code>ch04/make_nir.py</code> 生成的<strong>模拟谱</strong>。它的干扰项只有乘性散射、二次基线与随机噪声三项，而这三项都能由少数几个基函数张成，PLS 用 8 个成分就能全部吸收。真实近红外的干扰复杂得多（粒径分布、温度、含水量与散射的耦合），预处理之间的差异会大到 0.05 量级而不是千分位。<strong>本节的教学价值在方法（怎么设计二维网格、怎么读这张表），不在数值。</strong></p>
 <p><strong>示例 4-12</strong> 二维网格的写法——两个循环，一层预处理、一层成分数。</p>
 <p><code>ch04/tuning.py</code> 的 <code>pls_grid</code>（摘自仓库 <code>ch04/tuning.py</code>，未作改动）：</p>
@@ -1700,8 +1691,8 @@ return out</code></pre>
 <figcaption aria-hidden="true">图4-7 指标不是模型的属性</figcaption>
 </figure>
 <p><strong>图 4-7 指标不是模型的属性</strong></p>
-<p>图 4-7 分四个面板。<strong>(a)</strong> 是表 4-19 的图形版：横轴是测试子集的 logD 标准差（1.2 降到 0.2，注意是<strong>递减</strong>的），左纵轴是 <span class="math inline">\(R^2\)</span>（红实线，0 到 −20），右纵轴是 RMSE（蓝虚线，0 到 1.0）。<strong>(b)</strong> 是三种 <span class="math inline">\(\sigma\)</span> 口径下的 LOD 条形图：横轴是 LOD（蛋白含量 %），三根柱子分别是重复测量 1.094%、整体残差 0.227%、低浓度端残差 0.270%。<strong>(c)</strong> 是阈值 0.50 时的混淆矩阵：左上 675、右上 72、左下 212、右下 91。<strong>(d)</strong> 是精确率（蓝）、召回率（红）、F1（绿）随阈值变化的曲线，两条竖线标出 0.25 与 0.50。</p>
-<p><strong>读 (a)</strong>：红线在横轴左端（标准差大）时贴着 0，往右走到标准差 0.4 附近已经掉到 −5，最右端直插 −23；蓝虚线则基本水平，只在末端微微抬起。<strong>两条线的形状差异，就是“分母变”与“分子不变”的图形表达。</strong></p>
+<p>图 4-7 分四个面板（脚本 <code>ch04/metrics.py</code>，notebook：<code>ch04/metrics.ipynb</code>）。<strong>(a)</strong> 是表 4-19 的图形版：横轴是测试子集的 logD 标准差（递减），左纵轴 <span class="math inline">\(R^2\)</span>、右纵轴 RMSE。<strong>(b)</strong> 是三种 <span class="math inline">\(\sigma\)</span> 口径下的 LOD 条形图。<strong>(c)</strong> 是阈值 0.50 时的混淆矩阵。<strong>(d)</strong> 是精确率、召回率、F1 随阈值变化的曲线。</p>
+<p><strong>读 (a)</strong>：红线在横轴左端（标准差大）时贴着 0，往右到标准差 0.4 附近已掉到 −5，最右端直插 −23；蓝虚线基本水平，只在末端微微抬起。<strong>两条线的形状差异，就是“分母变”与“分子不变”的图形表达。</strong></p>
 <p>这条现象给出一条操作规则：<strong>报 <span class="math inline">\(R^2\)</span> 必须同时报 RMSE，报 RMSE 必须同时报样本的分布范围。</strong> 单独一个 <span class="math inline">\(R^2=-23\)</span> 会让读者以为模型彻底失败，而实际数据是“这批样本全都挤在均值附近，本来就没有多少可解释的方差”。</p>
 <p><strong>再说 LOD。</strong> 4.2.1 已经给过公式 <span class="math inline">\(\text{LOD}=3\sigma/S\)</span>，当时留了一个问题没答：<span class="math inline">\(\sigma\)</span> 到底怎么取？表 4-20 是三种取法的对照——同一个组分、同一台仪器、同一批数据。</p>
 <p><strong>表 4-20 同一个组分、三种 <span class="math inline">\(\sigma\)</span>、三个 LOD</strong></p>
@@ -1823,13 +1814,12 @@ for frac in (1.0, 0.8, 0.6, 0.45, 0.3, 0.2, 0.15):
 </tr>
 </tbody>
 </table>
-<p>竖着读（对比两个阈值），能看清“调阈值”到底在做什么：阈值从 0.50 降到 0.25，模型多抓了 150 个正类（TP 91→241），代价是多误报了 231 个负类（FP 72→303）。召回率从 0.300 跳到 0.795，精确率从 0.558 掉到 0.443，F1 从 0.391 升到 0.569。</p>
-<p><strong>没有一个阈值是“正确”的，只有“适合用途”的。</strong> 如果这是新药筛选的第一道关卡，漏掉一个活性化合物的代价远大于多测几十个无活性的，就该选 0.25 甚至更低；如果这是最终的确证实验，误报会浪费大量资源，就该选 0.5 甚至更高。</p>
-<p>横着读（看两行的总量），还有一个必须注意的数：阈值 0.25 时判为正类的总数是 241 + 303 = 544，而实际正类只有 303。<strong>模型“宁滥勿缺”，把大量负类也判成了正类。</strong> 这在筛查场景可以接受，在定量报告里就是灾难。<strong>同一个 F1（0.569）背后可能是完全不同的两种模型行为</strong>，所以 F1 也不能单独看。</p>
-<p><strong>图 4-7(c)(d)</strong> 是这两个视角的图形版。</p>
-<p><strong>(c)</strong> 是阈值 0.50 时的混淆矩阵热图：横轴是“预测 logD &lt; 3”与“预测 logD ≥ 3”，纵轴是“实际 logD &lt; 3”与“实际 logD ≥ 3”，四格从左到右、从上到下依次是 675、72、212、91，颜色越深数值越大。<strong>最扎眼的是左下角那个 212</strong>——实际高亲脂、被判成低亲脂的分子有 212 个，比判对的 91 个还多一倍多。</p>
-<p><strong>(d)</strong> 是三个指标随阈值变化的曲线：横轴是判定为正类的阈值（0.1–0.9），纵轴是指标值（0–1），蓝线精确率、红线召回率、绿线 F1，两条竖线标出 0.25 与 0.50。<strong>红线单调下降、蓝线先升后降、绿线在中间某个位置取最大</strong>——这三条曲线的形状是固定的（任何模型都这样），变化的只是它们交叉的位置。看懂了这三条曲线的形状，就理解了“阈值调的是权衡，不是性能”。</p>
-<p>还有一处细节值得指出：<strong>蓝线（精确率）在阈值 0.85 之后突然跳到 1.0</strong>。那不是模型变强了，而是阈值太高、几乎没有样本被判为正类——<strong>精确率的分母（TP+FP）变得极小，随便判对一个就是 1.0。</strong> 这种“分母趋零导致的漂亮数字”在各种指标里都会出现，看到极端阈值处的指标突跳，先看分母。</p>
+<p>竖着读（对比两个阈值），就能看清“调阈值”在做什么：阈值从 0.50 降到 0.25，多抓 150 个正类（TP 91→241），代价是多误报 231 个负类（FP 72→303），召回率从 0.300 跳到 0.795、精确率从 0.558 掉到 0.443。<strong>没有一个阈值是“正确”的，只有“适合用途”的</strong>：作为新药筛选的第一道关卡，漏掉一个活性化合物的代价远大于多测几十个无活性的，应选 0.25 甚至更低；作为最终确证实验，误报会浪费大量资源，应选 0.5 甚至更高。</p>
+<p>横着读还要注意一个数：阈值 0.25 时判为正类的总数是 241 + 303 = 544，而实际正类只有 303。<strong>模型“宁滥勿缺”，把大量负类也判成了正类。</strong> 这在筛查场景可以接受，在定量报告里就是灾难。<strong>同一个 F1 背后可能是两种完全不同的模型行为</strong>，所以 F1 也不能单独看。</p>
+<p><strong>图 4-7(c)(d)</strong> 是这两个视角的图形版（脚本与 notebook 同 4.4.1）。</p>
+<p><strong>(c)</strong> 是阈值 0.50 时的混淆矩阵热图，四格即表 4-21 第一行；<strong>最扎眼的是 212 个漏判</strong>，比判对的 91 个还多一倍多。</p>
+<p><strong>(d)</strong> 是三个指标随阈值变化的曲线：<strong>召回率单调下降、精确率先升后降、F1 在中间取最大</strong>——三条曲线的形状是固定的，变化的只是交叉位置。看懂了形状，就理解了“阈值调的是权衡，不是性能”。</p>
+<p>还有一处细节：<strong>精确率在阈值 0.85 之后突然跳到 1.0</strong>。原因不是模型变强，而是几乎没样本被判为正类，分母（TP+FP）趋零，随便判对一个就是 1.0。<strong>看到极端阈值处的指标突跳，先看分母。</strong></p>
 <p><strong>表 4-22 五个分类模型的成绩（Lipophilicity，logD ≥ 3，测试集 1050）</strong></p>
 <table>
 <thead>
@@ -1886,8 +1876,8 @@ for frac in (1.0, 0.8, 0.6, 0.45, 0.3, 0.2, 0.15):
 </tr>
 </tbody>
 </table>
-<p>这张表竖着读，能看到一条“模型复杂度与成绩”的关系：从逻辑回归到随机森林，AUC 从 0.749 升到 0.850，涨了 0.101。但注意<strong>涨幅在变小</strong>：逻辑回归→SVM 涨 0.046，SVM→KNN 涨 0.028，KNN→随机森林涨 0.027。<strong>收益递减，说明接近这份特征能提供的上限了。</strong></p>
-<p>横着读，最该注意的是最后一列。<strong>随机森林的 AUC 最高（0.850）、准确率最高（0.792），可它只判了 237 个正类，仍然不到实际的 303。</strong> 这不是 bug，而是阈值 0.5 与类别不平衡共同作用的结果——正类只占 28.9%，模型输出概率天然偏低。<strong>任何用默认阈值 0.5 的不平衡分类，都值得把混淆矩阵打开看一眼。</strong></p>
+<p>这张表竖着读是一条递增线：逻辑回归→SVM 涨 0.046，SVM→KNN 涨 0.028，KNN→随机森林涨 0.027。<strong>收益递减，说明接近这份特征能提供的上限了。</strong></p>
+<p>横着读最该注意最后一列。<strong>随机森林 AUC 最高（0.850）、准确率最高（0.792），却只判了 237 个正类，仍不到实际的 303。</strong> 这是阈值 0.5 与类别不平衡共同作用的结果——正类只占 28.9%，模型输出概率天然偏低。<strong>用默认阈值 0.5 做不平衡分类，都该把混淆矩阵打开看一眼。</strong></p>
 <p><strong>再说 ROC 与 PR。</strong> <strong>ROC 曲线（receiver operating characteristic curve）</strong> 以假正率（FPR）为横轴、真正率（TPR，即召回率）为纵轴，扫遍所有阈值；曲线下的面积就是 <strong>AUC</strong>。<strong>PR 曲线（precision–recall curve）</strong> 以召回率为横轴、精确率为纵轴。</p>
 <p>同一个模型：<strong>ROC AUC 0.749，PR AUC 0.503</strong>。而 PR 的随机基线不是 0.5，而是正类比例 0.289——所以 0.503 只比“乱猜”好一点点。</p>
 <p>为什么两个数差这么多？因为 FPR 的分母是<strong>负类总数</strong>（这里是 747），负类多，FPR 涨得慢，ROC 看起来就乐观；而精确率的分母是“判为正类的总数”，正类稀缺时误报立刻把精确率拉下来[18]。<strong>类别不平衡时，PR 曲线比 ROC 更能反映“能不能挑出正类”</strong>，这一点在文献里被反复强调[18]。</p>
@@ -2013,7 +2003,7 @@ hi = [float(y[m.labels_ == c].mean()) for c in range(k)]</code></pre>
 <p><strong>第一，<span class="math inline">\(k\)</span> 要人给。</strong> 算法不会自己决定分几类。所谓“手肘法”是看惯量随 <span class="math inline">\(k\)</span> 的曲线在哪里“拐弯”——但表 4-24 显示，这条曲线在本数据上<strong>根本没有拐点</strong>，它一路平滑下降。</p>
 <p><strong>第二，结果对初值敏感。</strong> 不同的初始中心会收敛到不同的局部最优。缓解办法是 <code>n_init=10</code>（跑 10 次取最好）或 <code>k-means++</code> 初始化（sklearn 的默认值）。</p>
 <p><strong>第三，必须先标准化。</strong> 12 个描述符里 MW 的量级是几百、FracCsp3 是 0–1，不标准化的话距离完全被 MW 主导，聚类结果等于“按分子量分”。</p>
-<p>表 4-24 是 <span class="math inline">\(k=2\)</span> 到 8 的完整数据。</p>
+<p>表 4-24 是 <span class="math inline">\(k=2\)</span> 到 8 的完整数据（脚本 <code>ch04/unsup.py</code>，notebook：<code>ch04/unsup.ipynb</code>，4.5.3、4.5.4 同）。</p>
 <p><strong>表 4-24 <span class="math inline">\(k\)</span> 从 2 到 8：惯量与轮廓系数（Lipophilicity，标准化后）</strong></p>
 <table>
 <thead>
@@ -2108,7 +2098,7 @@ return {&quot;k&quot;: ks, &quot;inertia&quot;: inertia, &quot;sil&quot;: sil, &
 <li><strong>Ward</strong>：每次合并使“簇内平方和增量”最小[22]。它不直接算距离，而是优化与 K-均值相同的目标，因此结果通常与 K-均值接近。</li>
 </ul>
 <p>Ward 是本章的选择，因为它的目标函数与 K-均值一致，便于与 4.5.2 的结果对照。</p>
-<p><strong>图 4-8(d)</strong> 是树状图：在 60 个抽样分子上做 Ward 连接，横轴是样本（叶节点，标签已省略），纵轴是<strong>合并距离</strong>（0–18.9），三条主枝用不同颜色区分。最高的合并距离是 <strong>18.86</strong>，出现在最后一次合并（把两大枝并成一枝）；在那之前，最高的合并大约在 11.3 附近。</p>
+<p><strong>图 4-8(d)</strong> 是树状图：在 60 个抽样分子上做 Ward 连接，纵轴是<strong>合并距离</strong>（0–18.9），三条主枝用不同颜色区分。最高合并距离 <strong>18.86</strong> 出现在最后一次合并；在那之前，最高的大约在 11.3 附近。</p>
 <p><strong>怎么读这棵树。</strong> 看纵轴的“高度”：在某个高度横切一刀，刀口穿过几根竖线，就分几类。比如在高度 12 左右切，得到 3 类（图上看到的橙、绿两枝，加上更左边的一小枝）。<strong>切得越低，类越多；切得越高，类越少。</strong> 树本身不给“该切在哪”，它只把“各种切法的后果”一次列出来。</p>
 <p><strong>树状图有一个必须提醒的限制</strong>：这张树是在 <strong>60 个抽样分子</strong>上长的，不是从 4200 个里切出来的。<code>unsup.py</code> 的 <code>dendro</code> 函数 docstring 写得很直接：「<strong>抽样是为了能看见结构，但抽样会改变簇</strong>」。换一个随机种子抽 60 个，树的形状会变；把 60 个换成一个“包含各类代表”的子集，树会漂亮得多——但那种漂亮是选出来的，不是数据本身的样子。</p>
 <p><strong>层次聚类与 K-均值怎么选</strong>，可以按四件事判断：</p>
@@ -2140,7 +2130,7 @@ return linkage(Z, method=&quot;ward&quot;), idx</code></pre>
 <p>答案是：<strong>不是。</strong> 第一主成分与 logD 的相关系数只有 <strong>+0.132</strong>；真正与 logD 相关的是第二主成分（+0.427），而它只解释了 17.5% 的方差。</p>
 <p><strong>讲解</strong> PCA 的做法是找一组新的坐标轴[23]，使数据投影到第一根轴上时<strong>方差最大</strong>，第二根轴在与第一根正交的前提下方差最大，依此类推。这些新轴叫<strong>主成分（principal component）</strong>，每根轴对应的“方差占比”叫<strong>解释方差比（explained variance ratio）</strong>。每个原始变量在各主成分上的系数叫<strong>载荷（loading）</strong>。</p>
 <p>标准化是必需的：MW 的量级几百、FracCsp3 是 0–1，不标准化的话第一主成分就是“分子量”，与化学结构无关。</p>
-<p>表 4-25 是前三个主成分的载荷。</p>
+<p>表 4-25 是前三个主成分的载荷（脚本与 notebook 同 4.5.2）。</p>
 <p><strong>表 4-25 前三个主成分的载荷与它们跟 logD 的相关</strong></p>
 <table>
 <thead>
@@ -2179,10 +2169,9 @@ return linkage(Z, method=&quot;ward&quot;), idx</code></pre>
 <p><strong>PC3（12.6%）</strong>：FracCsp3 正、AromRings 负，是<strong>“脂肪 vs 芳香”轴</strong>，与 logD 几乎无关（−0.041）。</p>
 <p>这就是本节的核心结论：<strong>方差最大的方向不一定是你要找的那个变量。</strong> PCA 只按“谁最散”排序，并不知道你要预测什么。这份数据里“分子大小”的离散程度远大于“亲脂/极性”，所以它抢占了第一主成分，尽管它与 logD 关系很弱。</p>
 <p><strong>图 4-8(a)(b)</strong> 是两个视角。</p>
-<p><strong>(a)</strong> 是 PC1–PC2 的得分图：横轴 PC1（50.8%，−6 到 6），纵轴 PC2（17.5%，−5 到 4），每个点是一个分子，<strong>颜色是真实 logD</strong>（−1 蓝到 4 红），颜色条在右侧。图上能看到一条隐约的斜向渐变——<strong>左下偏蓝、右上偏红</strong>，说明 PC2 方向上确实有 logD 的梯度。但整张图红蓝交错，看不出清晰的分界。坐标轴按 0.5%–99.5% 分位裁剪，否则少数极端点会把整张图压扁。</p>
-<p><strong>(b)</strong> 是解释方差：横轴是主成分序号（1–8），左纵轴是单个成分的解释比例（柱状，0–0.52），右纵轴（同一刻度）上叠了一条红线表示<strong>累计</strong>解释比例，一条水平虚线标在 80% 处。<strong>第一根柱子 0.508，第二根 0.175，之后迅速衰减</strong>；累计曲线在第 5 个成分附近越过 0.93，在第 3 个成分处约 0.81。</p>
-<p><strong>(b)</strong> 的形状是所有 PCA 图的通用形状：<strong>一根高柱、几根矮柱、一条快速饱和的累计线。</strong> 越“低秩”的数据，第一根柱子越高。0.508 这个值说明这份数据的方差有近一半集中在“分子大小”这一个方向上——<strong>这本身就是一条化学结论：12 个描述符里，有大量信息是“尺寸”的重复表达。</strong></p>
-<p>这也解释了第 3 章的一个现象：12 个描述符删到 5 个，<span class="math inline">\(R^2\)</span> 几乎不变。因为前 5 个主成分已经覆盖 93.1% 的方差，剩下的信息本来就少。</p>
+<p><strong>(a)</strong> 是 PC1–PC2 得分图，每个点是一个分子，<strong>颜色是真实 logD</strong>（−1 蓝到 4 红）。图上能看到一条隐约的斜向渐变——左下偏蓝、右上偏红，说明 PC2 方向上确实有 logD 的梯度，但红蓝交错，没有清晰分界。坐标轴按 0.5%–99.5% 分位裁剪，否则少数极端点会把整张图压扁。</p>
+<p><strong>(b)</strong> 是解释方差：柱状是单个成分的解释比例，红线是累计比例，一条水平虚线标在 80% 处。<strong>第一根柱子 0.508，第二根 0.175，之后迅速衰减</strong>；累计曲线在第 5 个成分附近越过 0.93。</p>
+<p><strong>(b)</strong> 的形状是所有 PCA 图的通用形状：一根高柱、几根矮柱、一条快速饱和的累计线。0.508 说明这份数据的方差有近一半集中在“分子大小”这一个方向上——<strong>这本身就是一条化学结论：12 个描述符里有大量信息是“尺寸”的重复表达。</strong> 这也解释了第 3 章“12 个描述符删到 5 个、<span class="math inline">\(R^2\)</span> 几乎不变”：前 5 个主成分已覆盖 93.1% 的方差。</p>
 <p><strong>PCA 与建模的关系</strong>要说清，因为这里最容易误用。</p>
 <p><strong>PCA 不是为预测服务的。</strong> 它保的是“方差”，不是“与 <span class="math inline">\(y\)</span> 的关系”。用 PCA 降维后再建模（所谓 PCR，主成分回归），有可能把与 <span class="math inline">\(y\)</span> 相关但方差很小的方向丢掉——比如 PC3 之后某个只解释 2% 方差、却与 label 高度相关的方向。<strong>这是 PCR 通常打不过 PLS 的原因</strong>：PLS 在构造潜变量时同时考虑 <span class="math inline">\(X\)</span> 的方差与 <span class="math inline">\(X\)</span>–<span class="math inline">\(y\)</span> 的协方差，而 PCA 只看前者。</p>
 <p><strong>PCA 的正确用途</strong>是：看数据结构、去冗余、可视化、压缩存储。把这四件事做好，它已经很有价值了。</p>
@@ -2225,7 +2214,7 @@ return {&quot;pca&quot;: p, &quot;scores&quot;: scores, &quot;load&quot;: load, 
 </ol>
 <p>常用 <span class="math inline">\(K=5\)</span> 或 <span class="math inline">\(10\)</span>。<span class="math inline">\(K=5\)</span> 时每次用 80% 训练、20% 验证；<span class="math inline">\(K=10\)</span> 时用 90% / 10%。</p>
 <p>它比单次划分好在两点：<strong>每个样本都被评估了一次</strong>（数据不浪费），<strong><span class="math inline">\(K\)</span> 个分数平均之后偶然性被摊平</strong>（方差小）。导入里那组数就是证据：单次的极差 0.060，5 折 CV 的极差只有 0.015，<strong>小了四倍</strong>。</p>
-<p>表 4-26 是三种估计方式的对照。</p>
+<p>表 4-26 是三种估计方式的对照（脚本 <code>ch04/cv_select.py</code>，notebook：<code>ch04/cv_select.ipynb</code>，4.6.2、4.6.3 同）。</p>
 <p><strong>表 4-26 三种估计方式（400 样本子集，岭回归，指标 RMSE）</strong></p>
 <table>
 <thead>
@@ -2292,8 +2281,8 @@ return {&quot;pca&quot;: p, &quot;scores&quot;: scores, &quot;load&quot;: load, 
 <figcaption aria-hidden="true">图4-9 换种子重跑十二次，看分数怎么飘</figcaption>
 </figure>
 <p><strong>图 4-9 换种子重跑十二次，看分数怎么飘</strong></p>
-<p>图 4-9 分两个面板。<strong>(a)</strong> 是两种估计方式的箱线图：横轴两组（单次划分、5 折 CV），纵轴是 <span class="math inline">\(R^2\)</span>（0.435–0.505），箱体标出中位数与四分位，散点是 12 次的实测值，两组各有一条红线标均值，右侧标注“极差 0.015”。<strong>(b)</strong> 是四个候选模型的 CV 分与测试分对照：横轴四个模型（RF 深度 6、RF 不设深度、SVR、KNN），纵轴是 <span class="math inline">\(R^2\)</span>（0–0.5），蓝柱是训练集 5 折 CV 的平均分、红柱是测试分。</p>
-<p><strong>读 (a)</strong>：左边那组（单次划分）的箱体明显更高，上须顶到 0.498，下须伸到 0.438，还有一个 0.438 的离群点；右边那组（5 折）的箱体压得很扁，几乎是一条线。<strong>箱体的高度就是“结论的可靠性”</strong>——同样一份数据、同一个模型，用单次划分报出的 0.48 可能是 0.44 也可能是 0.50，用 5 折报出的 0.487 基本就在 0.48–0.49 之间。</p>
+<p>图 4-9 分两个面板。<strong>(a)</strong> 是两种估计方式的箱线图：两组（单次划分、5 折 CV），纵轴 <span class="math inline">\(R^2\)</span>（0.435–0.505），散点是 12 次实测值。<strong>(b)</strong> 是四个候选模型的 CV 分与测试分对照。</p>
+<p><strong>读 (a)</strong>：左边那组（单次划分）的箱体明显更高，上须顶到 0.498、下须伸到 0.438，还有一个离群点；右边那组（5 折）几乎压成一条线。<strong>箱体的高度就是“结论的可靠性”</strong>——同样一份数据、同一个模型，单次划分报出的 0.48 可能是 0.44 也可能是 0.50，5 折报出的 0.487 基本在 0.48–0.49 之间。</p>
 <p><strong>读 (b)</strong> 留到 4.6.3 讲。</p>
 <p><strong>K 折的两个变体</strong>要提一句，因为化学数据经常遇到：</p>
 <p><strong>分层 K 折（stratified K-fold）</strong>：分类任务里，保证每一折的正类比例与全体一致。类别不平衡时必须用，否则某一折可能只有几个正类，分数剧烈跳动。<code>common.py</code> 的 <code>stratified_split</code> 就是干这个的（用于单次划分）。</p>
@@ -2328,7 +2317,7 @@ for name, cv in ((&quot;5 折&quot;, KFold(5, shuffle=True, random_state=SEED)),
 <p><strong>讲解</strong> 留一法的两个性质要说清。</p>
 <p><strong>性质一：偏差小。</strong> 每次训练用 <span class="math inline">\(n-1\)</span> 个样本，几乎等于用全部数据训练。所以它估计的是“用 <span class="math inline">\(n-1\)</span> 个样本训练的模型在 1 个新样本上的误差”，与“用全部数据训练的模型在新样本上的误差”非常接近。这一点上它确实比 5 折好——5 折只用 80% 训练，模型偏弱，误差估计偏悲观。</p>
 <p><strong>性质二：方差未必小。</strong> 这一点最反直觉。留一法的 <span class="math inline">\(n\)</span> 个训练集之间<strong>高度相关</strong>——第 1 次与第 2 次的训练集只差 2 个样本。高度相关的估计值取平均，并不能把方差降下来（有效样本量远小于 <span class="math inline">\(n\)</span>）。所以“用了 <span class="math inline">\(n\)</span> 次评估，一定更稳”是错的。</p>
-<p>表 4-28 是完整对照。</p>
+<p>表 4-28 是完整对照（脚本与 notebook 同 4.6.1）。</p>
 <p><strong>表 4-28 留一法与 K 折：偏差、方差、成本（400 样本，岭回归，RMSE）</strong></p>
 <table>
 <thead>
@@ -2393,7 +2382,7 @@ for name, cv in ((&quot;5 折&quot;, KFold(5, shuffle=True, random_state=SEED)),
 <p>本节用 10 次重复实验量一量这两个偏差有多大。</p>
 <p><strong>讲解</strong> 实验设计如下：重复 10 次，每次换一个划分种子；每次在<strong>训练集</strong>上做 5 折 CV，从 4 个模型里挑一个；同时在<strong>测试集</strong>上评估全部 4 个，看“测试集上真正最好的是谁”。</p>
 <p>四个候选刻意选得水平接近：RF 深度 6、RF 不设深度、SVR、KNN。</p>
-<p>表 4-29 是结果。</p>
+<p>表 4-29 是结果（脚本与 notebook 同 4.6.1）。</p>
 <p><strong>表 4-29 四个候选的 CV 分与测试分（Lipophilicity，平均 10 次划分）</strong></p>
 <table>
 <thead>
@@ -2517,7 +2506,7 @@ for nm, m in models().items():
 </tr>
 </tbody>
 </table>
-<p>这张表的读法要特别注意一件事：<strong>它只用了训练集的前两批，测试批一次都没参与。</strong> 这是本节最重要的一条纪律，也是 4.3.3 与本节的分工差别——4.3.3 讲“怎么设计二维网格”，本节讲“网格在哪个数据上跑”。</p>
+<p>这张表的读法要特别注意一件事：<strong>它只用了训练集的前两批，测试批一次都没参与。</strong> 这是本节最重要的一条纪律（脚本 <code>ch04/nir_pipeline.py</code>，notebook：<code>ch04/nir_pipeline.ipynb</code>；4.7.2、4.7.3 同），也是 4.3.3 与本节的分工差别——4.3.3 讲“怎么设计二维网格”，本节讲“网格在哪个数据上跑”。</p>
 <p>如果拿测试批的表现去挑预处理，测试批就不再是“没见过的数据”，4.7.3 报出的所有指标都会偏乐观。第 3 章 3.3.4 讲过同一件事（特征选择泄漏），机制完全一样：<strong>任何“看了测试集再决定”的操作，都会让测试集失效。</strong></p>
 <figure>
 <img src="插图/第04章/图4-10%20三种预处理的交叉验证误差与预测残差.png" alt="图4-10 三种预处理的交叉验证误差与预测残差" />
@@ -2606,7 +2595,7 @@ for nm, m in models().items():
 <p>这张表竖着读，是“20 倍差距”；横着读，要问一句“这个差距可信吗”。</p>
 <p>可信，理由有三。<strong>第一，两边用的是同一个划分</strong>（前两批训练、第三批测试），同预处理（原始谱），同训练预算（一次拟合，没调参）。<strong>第二，随机森林这边不是没调好</strong>：300 棵树、<code>max_features=0.3</code>（每次切分看 210 个特征），已经是这份数据上合理的配置；4.2.5 讲过，<code>max_features</code> 在 12 维数据上影响很小，在 701 维上它会起作用，但实测调到 0.1 或 1.0 也救不回来。<strong>第三，<span class="math inline">\(R^2\)</span> 0.762 与 RPD 2.06 这两个数彼此吻合</strong>（RPD 是标准差除以 RMSE，两个数说的是同一件事），不是某个指标算错。</p>
 <p><strong>图 4-10(b)</strong> 把两串预测画在一起：横轴是实测蛋白含量（8%–18%），纵轴是预测值，蓝点是 PLS、红三角是随机森林，黑虚线是 <span class="math inline">\(y=x\)</span>。<strong>蓝点几乎压着虚线排成一条线；红三角则明显散开，且在两端偏离更大</strong>——两端（8% 与 18%）的红三角偏离虚线最远，说明随机森林在极端浓度上系统性偏中间，这与 4.2.4 讲过的“树的输出被夹在训练标签范围内”是同一个机制。</p>
-<p>这张图还暴露一个细节：<strong>红三角在低浓度端整体偏高、高浓度端整体偏低</strong>，是典型的“向均值收缩”。树模型的叶节点输出是样本均值，极端值被平均拉回中间，所以它天然不擅长预测极端。<strong>这与 4.1.2 里外推那个 <span class="math inline">\(-17.061\)</span> 是同一个病根。</strong></p>
+<p>这张图还暴露一个细节：<strong>红三角在低浓度端整体偏高、高浓度端整体偏低</strong>，是典型的“向均值收缩”——叶节点输出是样本均值，极端值被平均拉回中间。这与 4.1.2 外推那个 <span class="math inline">\(-17.061\)</span> 是同一个病根。</p>
 <p><strong>为什么最终交付用 PLS。</strong> 三个理由：</p>
 <p><strong>第一，成绩明显更好</strong>（RPD 41.14 对 2.06），这不是细微差别，是“能用”与“不能用”的差别。 <strong>第二，与数据形态匹配</strong>：潜变量是全谱的线性组合，符合光谱信息的结构。 <strong>第三，可解释</strong>：PLS 的回归系数可以对波长作图，能看出模型用了哪些带（4.7.3 会用它核对蛋白带）。</p>
 <p>随机森林并非一无是处——它的特征重要性在 4.7.3 里被用来做一次独立核对，结论与化学先验一致。<strong>但“用来交付”与“用来核对”是两件事，不能混。</strong></p>
@@ -2639,7 +2628,7 @@ for nm, m in models().items():
 <li>最大绝对残差 <strong>0.185%</strong>：是标准差的 2.8 倍，属于正常的尾部。</li>
 <li>残差与预测值的相关 <strong>+0.131</strong>：接近 0，说明没有明显的系统偏差。</li>
 </ul>
-<p>最后这个数最容易被忽略，但它最有诊断价值。<code>residual_check</code> 的 docstring 写得很清楚：「若明显不为 0，说明模型在某个浓度段系统性偏高或偏低，往往是“模型形式不对”或“该段没有标样”，不是随机误差。」+0.131 这个值偏小，可以接受；如果到 0.4 以上，就该回去看是不是整个高浓度段都缺标样。</p>
+<p>最后这个数最容易被忽略，但最有诊断价值。<code>residual_check</code> 的 docstring 写明：「若明显不为 0，说明模型在某个浓度段系统性偏高或偏低，往往是“模型形式不对”或“该段没有标样”，不是随机误差。」+0.131 偏小，可以接受；若到 0.4 以上，就该回去看是不是整个高浓度段都缺标样。</p>
 <p><strong>图 4-10(c)</strong> 是残差图：横轴是预测值（8%–18%），纵轴是残差（实测减预测，−0.15 到 0.20），每个点是一条谱，一条水平虚线在 0 处。<strong>点大致均匀地分布在零线两侧，没有明显的喇叭形（异方差）或弧形（非线性）。</strong> 这正是“残差合格”的样子。</p>
 <p><strong>第三项，LOD 与 LOQ。</strong> 与 4.4.1 一样，用低浓度端的残差作 <span class="math inline">\(\sigma\)</span>：</p>
 <ul>
@@ -2653,8 +2642,8 @@ for nm, m in models().items():
 <li>最重要的五个波长：<strong>2190 nm（0.132）、2202 nm（0.124）、2196 nm（0.111）、2192 nm（0.068）、2200 nm（0.047）</strong></li>
 <li>蛋白带 2150–2210 nm 的权重占全部重要性的 <strong>68.1%</strong></li>
 </ul>
-<p><strong>图 4-10(d)</strong> 是重要性对波长的曲线：横轴是波长（1100–2500 nm），纵轴是随机森林的特征重要性（0–0.12），一条红色竖虚线标在 2180 nm 处、注“蛋白 N–H 合频”。<strong>整条曲线在 2190–2202 nm 处有一根尖锐的高峰，其余波长几乎贴着零</strong>，1400–1500 nm（水带）与 2050 nm 附近有很小的鼓包。</p>
-<p>这张图的意义在于：<strong>模型学到的位置与化学先验一致。</strong> 蛋白的 N–H 合频带在 2180 nm 附近[28]，重要性峰落在 2190–2202 nm，两者相差 10–22 nm——在 2 nm 采样间隔、宽约 55 nm 的谱带下，这个偏差完全正常。<strong>如果重要性峰落在 1450 nm（水带）而标签是蛋白，那就该怀疑数据或标签出了问题。</strong> 这类核对不花时间，但能挡住很多“指标很好、结论是错的”的情况。</p>
+<p><strong>图 4-10(d)</strong> 是重要性对波长的曲线，红色竖虚线标在 2180 nm 处。<strong>整条曲线在 2190–2202 nm 处有一根尖锐的高峰，其余波长几乎贴着零</strong>，1400–1500 nm（水带）与 2050 nm 附近有很小的鼓包。</p>
+<p>这张图的意义是：<strong>模型学到的位置与化学先验一致。</strong> 蛋白的 N–H 合频带在 2180 nm 附近[28]，重要性峰落在 2190–2202 nm，相差 10–22 nm——在 2 nm 采样间隔、宽约 55 nm 的谱带下完全正常。<strong>如果重要性峰落在 1450 nm（水带）而标签是蛋白，就该怀疑数据或标签。</strong> 这类核对不花时间，却能挡住很多“指标很好、结论是错的”的情况。</p>
 <p><strong>第五项，交付文件。</strong> <code>results/nir_predictions.csv</code> 有 100 行，字段是：<code>sample_id</code>、<code>batch</code>、<code>protein_true</code>、<code>protein_pred_rf</code>、<code>protein_pred_pls</code>、<code>residual</code>。</p>
 <p><strong>表 4-32 一份定量报告的交付清单</strong></p>
 <table>
