@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -111,7 +122,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#跨成像特征融合深度学习架构" id="toc-跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
 <li><a href="#生物组织多组分精准空间定位" id="toc-生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
 </ul></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#本章小结" id="toc-本章小结">本章小结</a></li>
 <li><a href="#习题与思考" id="toc-习题与思考">习题与思考</a>
@@ -130,6 +140,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第三部分：应用篇 / 第 13 章 AI 在成像分析中的应用</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -2285,12 +2296,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>图 13-17 血管腔的定位结果与逐区域误差。(a) 血管腔的二值叠加，黄为真值与预测重合、红为漏判、绿为多判，漏判集中在带的两端与最细处；(b) 逐区域面积相对误差，红为少算、蓝为多算，血管腔少算 19.1%，基质多算 9.1%；(c) 逐区域质心定位误差，最优的脂肪为 6.1 µm、最差的血管腔为 11.8 µm，均以 10 µm/px 换算。</p>
 <p><strong>练习 13-21</strong> 在 <code>13_7_deep.py</code> 中把众数平滑的窗口改为按区域自适应（用开运算先估计区域宽度，窄区域跳过平滑），重跑表 13-32，看血管腔的 IoU 能否回到 0.787 以上。再把面积相对误差换成“绝对面积误差（像素数）”，回答：（1）哪一类区域对百分比最敏感、哪一类对绝对量最敏感？（2）如果只关心血管腔的位置而不关心它的面积，用哪个指标最合适？（3）要把质心误差压到 3 µm 以下，需要什么条件？结合 13.7.2 的对齐精度讨论。</p>
 <p><strong>小结</strong> 区域级定位要用面积、IoU、质心三把尺子同时量，三者对小区域的敏感度不同。空间约束对大块区域有利，对宽度与窗口同量级的窄条结构有害，窗口尺寸必须与目标尺度匹配。定位精度的上限由成像分辨率决定，最精细的算法也只能逼近它；用“精准”二字时必须写明定义与尺度。</p>
+<p>本章所用软件 NumPy[15]、SciPy[16]、scikit-image[17]、scikit-learn[18]、PyTorch[19]、Matplotlib[20] 的文献著录见本章参考文献表。</p>
 </section>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章以 NumPy 组织图像立方体与做数组运算，SciPy 承担滤波、形态学、距离变换与配准，scikit-image 提供相位相关、连通域与结构相似度等成像专用工具，scikit-learn 建立像素级判别基线，PyTorch 实现 U-Net 与块级卷积网络，Matplotlib 出图；各库版本下限汇总于书末附录《运行环境》，NumPy[15]、SciPy[16]、scikit-image[17]、scikit-learn[18]、PyTorch[19] 与 Matplotlib[20] 的软件文献见本章参考文献表。全部脚本在 CPU 上运行，不需要 GPU，也不联网。</p>
-<p>配套代码位于本书代码仓库 <code>ch13/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch13</code>），18 个脚本均可独立运行，成像数据由 <code>common.py</code> 按固定种子现场生成，无需下载任何外部数据集。脚本输出的完整终端记录留档于 <code>ch13/results/</code>，逐脚本结论与已知的坑见 <code>ch13/README.md</code>。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch13/nb_notes.md</code>。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -2384,6 +2391,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

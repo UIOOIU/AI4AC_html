@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-5-章-深度学习基础" id="toc-第-5-章-深度学习基础">第 5 章 深度学习基础</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#从感知机到人工神经网络" id="toc-从感知机到人工神经网络">5.1 从感知机到人工神经网络</a>
 <ul>
@@ -139,6 +149,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第二部分：核心方法篇 / 第 5 章 深度学习基础</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -155,13 +166,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>能独立完成”光谱 → 浓度”与”光谱 → 类别”两个建模任务，并正确选择归一化方式。</li>
 <li>理解卷积、循环、自注意力三种结构分别对应什么样的数据先验，能判断一个分析化学任务该用哪种。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
-<p>本章全部模型用 PyTorch 手写[1]，不调用现成的高层框架。原因不是它们不好用，而是本章的教学目标就是”看清一层网络在做什么”：一个 <code>nn.Linear</code> 加一个 <code>nn.ReLU</code> 只有两行，学生必须自己写过这两行，才知道后面那些”模块化”的写法省掉了什么。</p>
-<p>本章代码位于配套仓库 <code>ch05/</code> 目录（本地路径 <code>D:\Appdata\Workbuddy\代码\AI4AC\ch05</code>；公开仓库地址与访问二维码待核实），全部可在 CPU 上运行，不需要 GPU。<strong>运行耗时差别很大，需要在教学安排上留出余量</strong>：<code>mlp_basics.py</code>、<code>activations.py</code>、<code>losses.py</code>、<code>backprop.py</code>、<code>mlp_concentration.py</code> 一般 1～3 分钟；<code>cnn_spectra.py</code> 约 9 分钟（要顺序训练 12 个模型）；<code>cnn_raman.py</code> 约 6 分钟；<code>rnn_chrom.py</code> 约 12 分钟（三个循环模型各训 25 轮，另加梯度回溯的 60 次前向）；<code>transformer_spectra.py</code> 约 20 分钟。计时数据来自一台 2 线程 CPU 的笔记本，仅供估算。上机课时若不允许等待，建议教师提前跑好并把输出文本发给学生。</p>
-<p>所有脚本在 <code>main()</code> 开头固定随机种子，同一环境的同一版本下数值可逐位复现；换机器或换 PyTorch 版本后浮点累加顺序改变，末位仍可能不同。<strong>注意 <code>transformer_spectra.py</code> 与 <code>rnn_chrom.py</code> 的耗时测量数值会随机器负载波动</strong>，教材表格中给出的是本机实测值，学生复现时不必追求完全一致，只需验证”随规模的相对变化趋势”。</p>
+<p>本章所用软件 PyTorch[1] 的文献著录见本章参考文献表。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -2764,6 +2769,14 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

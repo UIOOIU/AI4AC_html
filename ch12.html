@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -113,7 +124,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
 <li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
 </ul></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
 </ul></li>
 </ul></nav>
@@ -123,6 +133,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第三部分：应用篇 / 第12章 AI在核磁共振波谱学中的应用</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -132,7 +143,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>本章讨论人工智能（artificial intelligence，AI）在这条链上的位置。按任务方向可分为四类：<strong>谱图处理</strong>（峰拾取、去卷积、相位与基线校正、降噪与加速采集）、<strong>正向预测</strong>（由分子结构给出化学位移或谱图）、<strong>逆向预测</strong>（由谱图反推结构或候选排序）、<strong>信息解析</strong>（峰归属、混合物拆分、端到端推导）。这四类任务共用同一套评价语言：位移用 ppm 的 MAE/RMSE，峰用精确率与召回率，结构用 top-1/top-k 准确率，浓度用相对误差。评价口径不统一，跨论文比较就没有意义。</p>
 <p>本章的全部谱图、分子与位移都是<strong>固定种子现场生成的教学构造数据</strong>。分子由简化的图生成器拼出（链状、环状、芳香环、含 O/N/Cl 取代基），位移由一套写明系数的加和规则给出，再叠加固定幅度的高斯噪声当作测量误差。它们不对应任何一次真实谱仪采集，不是 nmrshiftdb2、BMRB、CHESHIRE 等公开数据集的节选，<strong>不得作为实测化学位移、预测精度或结构鉴定准确率引用</strong>。这样做的目的，是把“重叠到什么程度分不开”“标签噪声多大时排序失效”“峰拾取漏一个峰会传递到哪一级”变成可复算的量；结论中的趋势与失效边界可以迁移到真实问题，具体数值不能。</p>
 <p>全章沿三条模拟线展开。第一条是<strong>小分子一维谱线</strong>：洛伦兹线型加一级裂分，用来讨论谱线重叠、去卷积与预处理（12.1、12.2）。第二条是<strong>结构—位移分子库</strong>：每个碳原子带原子级 ¹³C 标签，用来讨论定量结构—波谱关系、正向预测与逆向检索（12.3—12.5）。第三条是<strong>二维与混合物</strong>：HSQC 峰图与多组分一维谱，用来讨论峰归属、混合物拆分与端到端流程（12.6）。三条线共用 <code>common.py</code>，但解决的问题不同，读者不必按顺序读完全部脚本才能理解某一节。</p>
-<p>教学代码位于 <code>AI4AC/ch12/</code>，共 15 个文件：<code>common.py</code> 提供数据生成与评价函数，14 个 <code>12_*.py</code> 承担本章实验，其中部分脚本同时服务相邻两节。每个脚本都打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch12/nb_notes.md</code>。运行环境见本章末“本章代码与运行环境”。</p>
+<p>教学代码位于 <code>AI4AC/ch12/</code>，共 15 个文件：<code>common.py</code> 提供数据生成与评价函数，14 个 <code>12_*.py</code> 承担本章实验，其中部分脚本同时服务相邻两节。每个脚本都打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch12/nb_notes.md</code>。运行环境见书末《运行环境》。</p>
 <section id="本章学习目标" class="level2">
 <h2>本章学习目标</h2>
 <p>学完本章，应当能够：</p>
@@ -1921,12 +1932,8 @@ p_global = a_g * pred + b_g</code></pre>
 <p><strong>12-18</strong> 有观点认为“端到端模型会取代峰拾取、归属与候选排序”。请结合 12.6.1 的精确率—召回率权衡、12.6.3 的失败分解与 12.5.1 的候选池效应，写一段反驳意见，要求给出可检验的判据。</p>
 <p><strong>12-19</strong> 12.4.3 的学习曲线显示手工描述符在 100 个分子时已饱和，MPNN 到 1200 个分子才占优。请解释“数据规模”与“环境多样性”的区别，并设计一个能区分两者作用的实验。</p>
 <p><strong>12-20</strong> 12.5.3 的立体异构体后验固定在 0.500/0.500。请列举三种能打破这一对称性的正交实验，并分别说明它们提供的是空间接近、取向还是手性信息。</p>
+<p>本章所用软件 numpy[24]、scipy[25]、matplotlib[26] 的文献著录见本章参考文献表。</p>
 </section>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码位于 <code>AI4AC/ch12/</code>，入口为 <code>common.py</code> 与 14 个 <code>12_*.py</code>。运行环境为 Python 3.12，依赖 numpy[24]、scipy[25]、matplotlib[26]、scikit-learn 与 torch。除 torch 外均为第 3 章起使用的库；torch 只用于 12.4 的三层 MPNN（隐藏维 96），CPU 上 100 个 epoch 约 40.2 s，1200 个分子、80 个 epoch 约 67.2 s。所有脚本使用固定种子，直接运行 <code>python 12_x_xxx.py</code> 即可复现正文数字；图输出到 <code>figs/</code>，正文图版复制到 <code>插图/第12章/</code>。脚本不写 <code>results/</code>，运行记录可重定向到任意日志文件。</p>
-<p>每个脚本配一份同名 notebook（如 <code>ch12/12_1_basics.ipynb</code>），由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出；逐格讲解、运行顺序与预期输出见 <code>ch12/nb_notes.md</code>。<code>.py</code> 是唯一权威，改数值后须重新生成 notebook 并跑 <code>python tools/py2nb.py --chapter 12 --check</code>。</p>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
@@ -1975,6 +1982,14 @@ p_global = a_g * pred + b_g</code></pre>
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-4-章-机器学习基础" id="toc-第-4-章-机器学习基础">第 4 章 机器学习基础</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#机器学习的基本概念" id="toc-机器学习的基本概念">4.1 机器学习的基本概念</a>
 <ul>
@@ -132,6 +142,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第二部分：核心方法篇 / 第 4 章 机器学习基础</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -149,11 +160,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>掌握主成分分析、K-均值与层次聚类的做法与评价困难，能说明“无监督方法不知道你要找什么”这一局限的数学根源。</li>
 <li>能独立完成一条近红外定量建模流水线：训练集内部选预处理、建模、跨批次验证、残差诊断、LOD 报告与结果交付，并写清每一步的依据。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码以 scikit-learn 为核心，配套 NumPy、pandas、SciPy、RDKit 与 Matplotlib；各库版本下限汇总于书末附录《运行环境》，NumPy[1]、pandas[2]、scikit-learn[3]、SciPy[4]、RDKit[5] 与 Matplotlib[6] 的软件文献见本章参考文献表。与前几章不同，本章不使用 PyTorch——第 4 章的任务是把“传统机器学习”的地基打牢，第 5 章才进入神经网络。</p>
-<p>配套代码位于本书代码仓库 <code>ch04/</code> 目录。除 <code>fetch_lipo.py</code> 需要联网下载一次公开数据集外，其余脚本均可离线运行；模拟数据由 <code>make_nir.py</code> 用固定随机种子现场生成。每个可运行脚本都配有一份同名 notebook（如 <code>concepts.py</code> 与 <code>concepts.ipynb</code>），notebook 由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、<strong>不要手改</strong>；正文凡标注“notebook：<code>ch04/xxx.ipynb</code>”之处，逐格运行即可复现该处的表格与图，详细的运行结果与逐格讲解见 notebook，正文只留关键数字与结论。</p>
+<p>本章所用软件 NumPy[1]、pandas[2]、scikit-learn[3]、SciPy[4]、RDKit[5]、Matplotlib[6] 的文献著录见本章参考文献表。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -2987,6 +2994,14 @@ out.to_csv(path, index=False, float_format=&quot;%.4f&quot;)</code></pre>
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

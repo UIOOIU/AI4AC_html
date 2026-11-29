@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-3-章-数据预处理" id="toc-第-3-章-数据预处理">第 3 章 数据预处理</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#数据收集与分析化学中的数据类型" id="toc-数据收集与分析化学中的数据类型">3.1 数据收集与分析化学中的数据类型</a>
 <ul>
@@ -105,6 +115,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第二部分：核心方法篇 / 第 3 章 数据预处理</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -122,11 +133,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>掌握特征构建、编码、变换、选择、提取五步的做法与各自的泄漏风险，能识别目标编码泄漏、特征选择泄漏与尺度泄漏。</li>
 <li>树立”清洗结果必须可被审计”的意识：每个被删掉、被改动、被补上的值都要有记录，否则数据不可复现。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码以 pandas 与 scikit-learn 为核心，配套 RDKit、NumPy、SciPy 与 Matplotlib；各库版本下限汇总于书末附录《运行环境》，pandas[1]、NumPy[2]、scikit-learn[3]、SciPy[4]、RDKit[5] 与 Matplotlib[6] 的软件文献见本章参考文献表。</p>
-<p>配套代码位于本书代码仓库 <code>ch03/</code> 目录。除 <code>fetch_lipo.py</code> 需要联网下载一次公开数据集外，其余脚本均可离线运行。</p>
+<p>本章所用软件 pandas[1]、NumPy[2]、scikit-learn[3]、SciPy[4]、RDKit[5]、Matplotlib[6] 的文献著录见本章参考文献表。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -2792,6 +2799,14 @@ setups = [
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

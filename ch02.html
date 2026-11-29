@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-2-章-ai-辅助编程与化学信息表示" id="toc-第-2-章-ai-辅助编程与化学信息表示">第 2 章 AI 辅助编程与化学信息表示</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#python-快速入门面向化学任务" id="toc-python-快速入门面向化学任务">2.1 Python 快速入门（面向化学任务）</a>
 <ul>
@@ -111,6 +121,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第一部分：基础篇 / 第 2 章 AI 辅助编程与化学信息表示</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -130,13 +141,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>能在同一划分、同一指标下完成”指纹 + 传统机器学习”与”最小图神经网络”的对照实验，如实报告正负结果。</li>
 <li>树立”代码可复现、数据可追溯、结论需验证”的科研规范意识，理解负结果必须如实报告的理由。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章依赖的库与版本下限不再逐章列表，汇总见书末附录《运行环境》。</p>
-<p>本章所有示例均可在普通笔记本的 CPU 上运行，不需要 GPU。2.1—2.4 节不训练任何模型；2.5 节训练两个最小模型（随机森林与两层 GCN），均为 CPU 运行、固定随机种子、固定超参数，单次运行约数分钟。教材正文只给出版本下限，具体版本以课程环境清单为准；本章写作时核对于 2026-11-12 的当前稳定版本为 Python 3.15.2、NumPy 2.5.4、pandas 3.1.1、RDKit 2026.9.2、scikit-learn 1.9.1、PyTorch 2.15.0+cpu，授课前请复核。按第 1 章 1.8.2 的说明，本书实战案例配套可运行的 Python 代码、Jupyter Notebook 与数据集，在线运行环境基于 Jupyter Book 构建，本章代码位于仓库 <code>ch02/</code> 目录[待核实：仓库地址与访问二维码]。</p>
-<p>本章使用的 AI 编程工具以国产 TRAE 为主，所述产品形态核对于 2026-11-12 的官方网站；2.3 节的提示词方法可在第 1 章 1.8.2 列举的国产大模型上使用。教材不写死工具版本号，也不描述未经核实的产品功能。</p>
-<p>本章采用“正文 + 配套 notebook”的分工：正文给出任务、方法、关键数字与一句话结论；逐格运行、完整预期输出、参数改法、常见报错与结果细读放在与脚本同名的 notebook 中（如 <code>logs_to_concentration.py</code> 对应 <code>logs_to_concentration.ipynb</code>）。正文标注“完整输出见 …”的段落，均可在对应 notebook 中逐格复现。notebook 由作者侧工具 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成并随代码发布，读者无需自行生成；它<strong>不保存执行输出</strong>，运行时以本机结果为准，两者不一致时以 <code>.py</code> 与脚本实际输出为准。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -1577,6 +1581,14 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

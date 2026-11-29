@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -101,7 +112,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
 <li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
 </ul></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
 </ul></li>
 </ul></nav>
@@ -111,6 +121,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第三部分：应用篇 / 第15章 AI在微流控芯片中的应用</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -119,7 +130,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>微流控芯片把化学反应与生物检测安排到微米尺度的通道与液滴中：每一颗液滴是一只独立的反应器，每一个检测点是一次独立的观测，每一个细胞是一份待判的样本。高通量由此而来，误差也由此而来——液滴会粘连，通道会漂移，帧率不够会整颗漏掉，荧光强度会随批次改变，细胞会紧贴到分不开。AI 在这一章的作用，是把”芯片上发生了什么”变成可统计、可追溯、可复核的数字，并把它进一步变成可自动设计、可闭环控制、可现场判读的能力。</p>
 <p>本章按”总览—设计控制—检测分类—生物医学应用—展望”五节推进。15.1 建立芯片上实验室的量级感，说明微流控为何天然适合 AI；15.2 讨论怎样用代理模型替代反复仿真，怎样把设计自动化与闭环控制落到液滴生成与材料合成；15.3 把目标检测、单细胞分割与结果分类三条图像/信号路径分开讲，各自报告评价口径；15.4 用疾病诊断、药物筛选与红细胞变形性三个生物医学案例收束。全章的主线是：<strong>先确定真值与口径，再选择模型；先报告失效边界，再报告精度。</strong></p>
 <p>本章全部曲线、图像、荧光时序、通道流场、细胞团与检测记录都是<strong>固定种子现场生成的教学构造数据</strong>，由 <code>AI4AC/ch15/common.py</code> 与各节脚本产生。物理上合理的部分按已知标度关系计算（液滴尺寸随流量比与毛细数变化、频率由体积守恒给出、脉冲宽度由窗口宽度与流速决定、压力场用有限差分求解、荧光与细胞图像叠加散粒噪声与读出噪声）；教学设定的部分（标度系数、缺陷比例、批次漂移、饱和阈值、细胞形态参数）只用于把失效边界变成可计算的量。这些数据不对应任何一台真实装置的一次实验，不是公开数据集的节选，<strong>不得作为实测粒径、检出限、回收率、分类精度、变形性评分或器件性能引用</strong>。</p>
-<p>本章有三张文献原图，分别落在设计自动化闭环（15.2.1）、机器视觉”标注—单帧—视频计数”链路（15.3.1）与红细胞变形性全流程（15.4.3），其余图由 <code>ch15/</code> 脚本生成。文献原图只承担方法与流程的直观说明，页内数字不进入本章正文；本章凡涉及数字，均可由脚本原样跑出。教学代码位于 <code>AI4AC/ch15/</code>，运行环境见章末”本章代码与运行环境”。</p>
+<p>本章有三张文献原图，分别落在设计自动化闭环（15.2.1）、机器视觉”标注—单帧—视频计数”链路（15.3.1）与红细胞变形性全流程（15.4.3），其余图由 <code>ch15/</code> 脚本生成。文献原图只承担方法与流程的直观说明，页内数字不进入本章正文；本章凡涉及数字，均可由脚本原样跑出。教学代码位于 <code>AI4AC/ch15/</code>，运行环境见书末《运行环境》。</p>
 <section id="本章学习目标" class="level2">
 <h2>本章学习目标</h2>
 <p>学完本章，应当能够：</p>
@@ -1958,12 +1969,8 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
 <p><strong>15-12</strong> 综合本章，讨论”先确定真值与口径，再选择模型；先报告失效边界，再报告精度”这条主线在微流控场景下具体如何落地，举出至少三处”评价口径坏了”会导致结论反转的例子。</p>
 <p><strong>15-13</strong> 讨论数字免疫测定与红细胞变形性两个案例的共同点与差异：它们各自把什么”不可直接测量的量”变成了”可学习的目标”，真值分别从哪里来。</p>
 <p><strong>15-14</strong> 展望部分提出”可解释与可审计”是 AI 微流控的下一方向。结合本章的负结果（分水岭拆不开双滴、噪声扩增负迁移、深度可分离卷积延迟反升），说明”负结果”在建立可信 AI 中的作用。</p>
+<p>本章所用软件 NumPy[19]、SciPy[20]、scikit-learn[21]、PyTorch[22]、Matplotlib[23] 的文献著录见本章参考文献表。</p>
 </section>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章教学代码位于 <code>AI4AC/ch15/</code>，共 17 个脚本（含 <code>common.py</code> 公共模块与 16 个正文脚本），按节组织：<code>15_1_droplet.py</code>、<code>15_1_acq.py</code>、<code>15_1_data.py</code>（15.1）；<code>15_2_sim.py</code>、<code>15_2_opt.py</code>、<code>15_2_layout.py</code>、<code>15_2_predict.py</code>（15.2）；<code>15_3_segment.py</code>、<code>15_3_parallel.py</code>、<code>15_3_2_seg.py</code>、<code>15_3_signal.py</code>（15.3）；<code>15_4_1_poc.py</code>、<code>15_4_export.py</code>、<code>15_4_augment.py</code>、<code>15_4_cnn.py</code>、<code>15_4_rbc.py</code>（15.4）。每个脚本有同名 <code>.ipynb</code> 教学入口。</p>
-<p>运行环境：Python 3.12、NumPy[19]、SciPy[20]、scikit-learn[21]、PyTorch[22]、Matplotlib[23]。除含 CNN 训练的脚本（<code>15_3_segment.py</code>、<code>15_4_cnn.py</code>、<code>15_4_rbc.py</code>）外，其余脚本均可在 CPU 上数秒至数分钟内跑完；三个 CNN 脚本本机 CPU 单线程分别约 70 s、6 min、5 min。全部数据由 <code>common.py</code> 固定种子现场生成，无外部数据依赖。</p>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
@@ -2009,6 +2016,14 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

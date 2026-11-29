@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-9-章-多模态人工智能模型" id="toc-第-9-章-多模态人工智能模型">第 9 章 多模态人工智能模型</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#概述" id="toc-概述">9.1 概述</a>
 <ul>
@@ -135,6 +145,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第二部分：核心方法篇 / 第 9 章 多模态人工智能模型</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -151,11 +162,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>能构造跨模态混合伪样本，并用真值一致性、分布保真度、下游效用三查判定其是否可用。</li>
 <li>树立“模拟数据与伪样本不得冒充实测数据”“不利结果照实报告”的科研诚信底线。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章以 NumPy 与 scikit-learn 建立基线，用 PyTorch 实现可学习融合，Matplotlib 出图；各库版本下限汇总于书末附录《运行环境》，NumPy[1]、scikit-learn[2]、PyTorch[3] 与 Matplotlib[4] 的软件文献见本章参考文献表。全部脚本 CPU 可运行，不需要 GPU。</p>
-<p>配套代码位于本书代码仓库 <code>ch09/</code> 目录，10 个脚本均可独立运行，数据由 <code>common.py</code> 按固定种子现场生成，无需下载任何外部数据集。每个可运行脚本配有一份同名 notebook（如 <code>ch09/9_1_data_types.ipynb</code>），逐格讲解与预期输出见 <code>ch09/nb_notes.md</code>；<code>.py</code> 仍是唯一权威，notebook 由 <code>tools/py2nb.py</code> 生成，不保存执行输出。</p>
+<p>本章所用软件 NumPy[1]、scikit-learn[2]、PyTorch[3]、Matplotlib[4] 的文献著录见本章参考文献表。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -1191,6 +1198,14 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

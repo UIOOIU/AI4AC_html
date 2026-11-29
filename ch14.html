@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -117,7 +128,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#三实验设计" id="toc-三实验设计">三、实验设计</a></li>
 <li><a href="#四综合与思辨" id="toc-四综合与思辨">四、综合与思辨</a></li>
 </ul></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
 </ul></li>
 </ul></nav>
@@ -127,6 +137,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第三部分：应用篇 / 第14章 AI在生物与化学传感器中的应用</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -135,7 +146,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>化学传感器把“某一种分子是否存在、浓度是多少”转换成可测量的电学量或光学量。一条完整的传感链包含四段：识别元件（酶、抗体、适配体、分子印迹聚合物、纳米材料）、换能器（电极、场效应晶体管、光纤、比色卡）、信号调理（放大、滤波、基线校正）与标定决策（浓度换算、干扰排除、检出判定）。人工智能在这四段上都有落点：在识别端辅助蛋白质定向进化，在换能端做信号解卷积，在调理端做漂移与伪影校正，在决策端做多通道融合与阈值判定[1][2]。</p>
 <p>本章按“概述—电化学原理—方法基础—生物传感应用—电化学应用—新型多模型”推进。14.1 建立传感器与生物传感器的基本概念与分类；14.2 讲电化学传感器的原理与性能指标；14.3 讲 AI 与生化传感结合的方法基础；14.4 与 14.5 分别进入生物传感器与电化学传感器两个应用主战场；14.6 收束于集成学习、可解释 AI 与机器学习辅助材料设计等新型方向。全章的一条主线是：<strong>传感器误差会在“信号—特征—模型—判定”之间换形式</strong>，AI 的作用是让这种转换可计算、可验证，而不是自动消除误差。</p>
 <p>本章的全部曲线、阵列响应、酶电极日历数据、可穿戴时序与案例指纹都是<strong>固定种子现场生成的教学构造数据</strong>。物理层按分析化学的已知标度关系搭建：溶出峰电位顺序与半高宽、能斯特响应的 59.16 mV/decade、酶活性的指数衰减、可穿戴信号中运动伪影与温度漂移的叠加方式；教学层设定灵敏度、噪声、漂移速率与干扰峰位置。这些数据不对应任何一次真实测量，不是文献数据集的节选，<strong>不得作为实测检出限、回收率、预测精度或临床指标引用</strong>。本章引用的真实案例数字，一律以文献 <code>[n]</code> 标注，回查原文核实；脚本生成的教学数字则可由 <code>ch14/</code> 脚本原样跑出。</p>
-<p>教学代码位于 <code>AI4AC/ch14/</code>，共 20 个文件：<code>common.py</code> 提供数据生成、预处理与评价函数，19 个 <code>14_*.py</code> 承担本章实验。每个脚本打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。运行环境见本章末“本章代码与运行环境”。</p>
+<p>教学代码位于 <code>AI4AC/ch14/</code>，共 20 个文件：<code>common.py</code> 提供数据生成、预处理与评价函数，19 个 <code>14_*.py</code> 承担本章实验。每个脚本打印所用参数、真值账与指标，图落在 <code>figs/</code>，正文只引用脚本打印过的数字。运行环境见书末《运行环境》。</p>
 <section id="本章学习目标" class="level2">
 <h2>本章学习目标</h2>
 <p>学完本章，应当能够：</p>
@@ -1219,7 +1230,7 @@ acc = cross_val_score(KNeighborsClassifier(n_neighbors=3), Xs, cls, cv=cv).mean(
 <pre class="python"><code>lr = LogisticRegression(max_iter=1000).fit(Xs, y)
 prob = lr.predict_proba(Xs)[:, 1]
 fpr, tpr, _ = roc_curve(y, prob)</code></pre>
-<p>此外，酶电极漂移校正与原始信号预处理是诊断传感的两种基础操作。酶电极的响应由酶活性、电子传递与扩散共同决定，增益按日指数衰减、零点线性漂移；单点空白只能估计零点，每日两点才能同时估计零点与增益（见 14.2.3 的漂移分解）。原始电流曲线含尖峰、高频噪声、缓慢基线与被测峰，预处理按“去尖峰—平滑—扣基线—峰提取”四步进行，每一步都会改变峰高绝对值，必须重算标定。这两项操作的具体数字与脚本见“本章代码与运行环境”的 <code>14_5_enzyme.py</code> 与 <code>14_5_preprocess.py</code>[6][8]。</p>
+<p>此外，酶电极漂移校正与原始信号预处理是诊断传感的两种基础操作。酶电极的响应由酶活性、电子传递与扩散共同决定，增益按日指数衰减、零点线性漂移；单点空白只能估计零点，每日两点才能同时估计零点与增益（见 14.2.3 的漂移分解）。原始电流曲线含尖峰、高频噪声、缓慢基线与被测峰，预处理按“去尖峰—平滑—扣基线—峰提取”四步进行，每一步都会改变峰高绝对值，必须重算标定。这两项操作的具体数字与脚本见书末《运行环境》第 14 章的 <code>14_5_enzyme.py</code> 与 <code>14_5_preprocess.py</code>[6][8]。</p>
 <p><strong>练习 14-6</strong> 把 <code>C.METALS</code> 的半高宽从 0.046–0.061 V 改为 0.09–0.11 V，重跑 <code>14_5_voltammetry.py</code>，回答：单峰线性的 R² 会降到多少？四峰 SVR 与全曲线 SVR 是否反超？再解释“重叠程度”为什么是选择模型复杂度的首要变量。</p>
 <p><strong>小结</strong> 诊断传感的三条范式——伏安解卷积、磁控电位适配体、无标记 EIS——分别对应“曲线形状”“电位指纹”“阻抗谱”三种信号形式；模型复杂度要与重叠程度匹配，指纹可分性来自交叉选择性，小样本下特征冗余会稀释判别力。</p>
 </section>
@@ -1839,13 +1850,6 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
 <p><strong>14-28</strong> 本章的文献图与脚本图证据强度有何不同？文献图能提供什么、不能提供什么？脚本图能提供什么、不能提供什么？</p>
 </section>
 </section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码位于 <code>AI4AC/ch14/</code>，入口为 <code>common.py</code> 与 20 个 <code>14_*.py</code>。运行环境为 Python 3.12，依赖 numpy、scipy、scikit-learn、matplotlib。全部脚本可在 CPU 上运行，不需要 GPU，也不联网。所有脚本使用固定种子，直接运行 <code>python 14_x_xxx.py</code> 即可复现正文数字；图输出到 <code>figs/</code>，正文图版复制到 <code>插图/第14章/</code>。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch14/nb_notes.md</code>。</p>
-<p>本章 20 个脚本按节组织：<code>14_2_response.py</code>、<code>14_2_drift.py</code> 服务 14.2；<code>14_3_calibration.py</code>、<code>14_3_features.py</code>、<code>14_3_array.py</code>、<code>14_3_interference.py</code> 服务 14.3（<code>14_3_heavy.py</code> 为四峰严重重叠的补充演示，其结论并入 14.5.1 的伏安讨论，供上机对比）；<code>14_4_smartphone.py</code> 服务 14.4；<code>14_5_voltammetry.py</code>、<code>14_5_aptasensor.py</code>、<code>14_5_covid.py</code>、<code>14_5_enzyme.py</code>、<code>14_5_preprocess.py</code>、<code>14_5_denoise.py</code>、<code>14_5_predict.py</code>、<code>14_5_wound.py</code>、<code>14_5_gas.py</code>、<code>14_5_rf.py</code>、<code>14_5_deploy.py</code> 服务 14.5；<code>14_6_material.py</code> 服务 14.6。其中 <code>14_5_enzyme.py</code>（酶电极漂移校正）、<code>14_5_preprocess.py</code>（四步预处理）与 <code>14_5_deploy.py</code>（定点部署）的核心结论已分别在 14.5.1、14.2.3 与 14.5.4 概述，脚本本身供上机练习。</p>
-<p>公共模块 <code>common.py</code> 提供数据生成（<code>swasv_signal</code> 溶出曲线、<code>enzyme_daily</code> 酶日历、<code>array_response</code> 阵列、<code>wearable_signal</code> 可穿戴时序、<code>dynamic_response</code> 动态响应）、预处理（<code>hampel</code>、<code>als_baseline</code>、<code>reference_cancel</code>）、评价（<code>rmse</code>、<code>r2</code>、<code>macro_f1</code>、<code>confusion</code>）与量化（<code>quantize_int8</code>、<code>dequantize</code>）。正文展示的代码均从仓库文件原样复制，未做简化。</p>
-<p>所有模拟数据的免责声明写在 <code>common.py</code> 的模块 docstring、本章导语、14.5 开头等处。本章 17 张图全部由脚本生成，不使用文献原图；14.5.1 的磁控电位适配体（Mou）、活体脑内伏安解卷积（Xue）与 14.5.2 的伤口绷带（Kalasin）三类真实系统的原理，正文以文字 + 文献 <code>[n]</code> 说明，其示意图可按需回查原文献。</p>
-</section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
 <p>[1] Puthongkham P, et al. Machine learning and chemometrics for electrochemical sensors: moving forward to the future of analytical chemistry[J]. The Analyst, 2021, 146(21): 6351-6364. DOI: 10.1039/d1an01148k.</p>
@@ -1897,6 +1901,14 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

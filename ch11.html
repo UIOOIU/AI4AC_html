@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-11-章-ai-在色谱质谱和组学分析中的应用" id="toc-第-11-章-ai-在色谱质谱和组学分析中的应用">第 11 章 AI 在色谱、质谱和组学分析中的应用</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#色谱分析基础与-ai-应用" id="toc-色谱分析基础与-ai-应用">11.1 色谱分析基础与 AI 应用</a>
 <ul>
@@ -112,6 +122,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第三部分：应用篇 / 第 11 章 AI 在色谱、质谱和组学分析中的应用</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -139,11 +150,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>说明肽段碎裂“大体可预测、序列特异偏好要靠数据驱动捕捉”这一预测谱图库的核心思想。</li>
 <li>判断“训练集 AUC”与“独立验证集 AUC”的差别，知道标志物筛选中最常见的过拟合形态。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码位于 <code>AI4AC/ch11/</code>，入口为 <code>common.py</code> 与 19 个 <code>11_*.py</code>。运行环境为 Python 3.12，依赖 numpy、scipy、scikit-learn、matplotlib。全部脚本可在 CPU 上运行，不需要 GPU，也不联网。所有脚本使用固定种子，直接运行 <code>python 11_x_xxx.py</code> 即可复现正文数字；图输出到 <code>figs/</code>，正文图版复制到 <code>插图/第11章/</code>。每个脚本另配一份同名 <code>.ipynb</code>，由 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成、不保存执行输出，<code>.py</code> 是唯一权威；逐格讲解与预期输出见 <code>ch11/nb_notes.md</code>。</p>
-<p>本章 19 个脚本按节组织：<code>11_1_signal.py</code>、<code>11_1_overlap.py</code>、<code>11_1_retention.py</code>、<code>11_1_qsrr.py</code> 服务 11.1；<code>11_2_deconv.py</code>、<code>11_2_ion.py</code>、<code>11_2_frag.py</code>、<code>11_2_denoise.py</code>、<code>11_2_impurity.py</code> 服务 11.2 与 11.1.4；<code>11_3_library.py</code>、<code>11_3_maldi.py</code> 服务 11.3；<code>11_4_align.py</code>、<code>11_4_batch.py</code>、<code>11_4_marker.py</code>、<code>11_4_covid.py</code>、<code>11_4_end2end.py</code> 服务 11.4；<code>11_5_spectra.py</code>、<code>11_5_predict.py</code>、<code>11_5_structure.py</code> 服务 11.5。公共模块 <code>common.py</code> 提供数据生成（<code>emg</code> 色谱峰、<code>make_chrom</code>/<code>make_gc</code>、<code>isotope_pattern</code> 同位素包络、<code>peptide_mass</code>、<code>b_y_ions</code>）、信号处理（<code>snip_baseline</code>、<code>sg_smooth</code>、<code>pick_peaks</code>）与评价（<code>cosine</code>、<code>roc_curve</code>、<code>auc</code>、<code>r2</code>、<code>rmse</code>）。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -2143,6 +2149,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {

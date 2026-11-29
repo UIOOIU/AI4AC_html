@@ -52,6 +52,17 @@ html[data-theme="light"] .draft { background:#fff2d9; color:#7a4b06; }
 .content section[id="参考文献"] ul { list-style:none; padding-left:0; }
 .content section[id="参考文献"] li { margin-bottom:6px; padding-left:2em; text-indent:-2em; }
 nav#TOC ul { padding-left:14px; }
+html[data-view="book"] body { background:#2b2f36; }
+html[data-view="book"] .main { max-width:none; padding:0 24px 60px; }
+html[data-view="book"] #themeBtn { display:none; }
+html[data-view="book"] .content { width:210mm; min-height:297mm; margin:26px auto; padding:20mm 18mm 18mm; background:#fffdf7; color:#1d2430; box-shadow:0 3px 16px rgba(0,0,0,.28); font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; line-height:1.8; }
+html[data-view="book"] .content h1, html[data-view="book"] .content h2, html[data-view="book"] .content h3, html[data-view="book"] .content h4 { color:#1d2430; }
+html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
+html[data-view="book"] .content th { background:#f3efe6; }
+html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
+html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+@page { size:A4; margin:20mm 18mm; }
+@media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
 </style>
 <script>
@@ -68,7 +79,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="#第-8-章-大语言模型-llm-与化学" id="toc-第-8-章-大语言模型-llm-与化学">第 8 章 大语言模型 (LLM) 与化学</a>
 <ul>
 <li><a href="#本章学习目标" id="toc-本章学习目标">本章学习目标</a></li>
-<li><a href="#本章代码与运行环境" id="toc-本章代码与运行环境">本章代码与运行环境</a></li>
 <li><a href="#本章教学建议" id="toc-本章教学建议">本章教学建议</a></li>
 <li><a href="#大语言模型-llm-介绍" id="toc-大语言模型-llm-介绍">8.1 大语言模型 (LLM) 介绍</a>
 <ul>
@@ -188,6 +198,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <a href="index.html">总目录</a>
 <span class="crumb">第二部分：核心方法篇 / 第 8 章 大语言模型 (LLM) 与化学</span>
 <button id="themeBtn" type="button">切换深浅色</button>
+<button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
@@ -206,17 +217,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>能为一个分析化学任务搭建最小可用的智能体：定义工具签名、决定调用策略、记录审计日志，并用“凭记忆 / 单工具 / 多步 ReAct”的对照数据说明工具调用到底带来了多少提升。</li>
 <li>能列出 LLM 在化学场景下四类典型幻觉（编文献、编数值、编标准号、编软件接口），并给出对应的核验动作；能就“生成分子”的双用途风险写出一份三段式风险评估。</li>
 </ol>
-</section>
-<section id="本章代码与运行环境" class="level2">
-<h2>本章代码与运行环境</h2>
-<p>本章代码以 PyTorch、NumPy、pandas、scikit-learn、SciPy、RDKit 与 Matplotlib 为核心，<strong>不调用任何外部大模型</strong>；各库版本下限汇总于书末附录《运行环境》，PyTorch[1]、NumPy[2]、pandas[3]、scikit-learn[4]、SciPy[5]、RDKit[6] 与 Matplotlib[7] 的软件文献见本章参考文献表。全章只有 8.2.1 一个脚本用到 PyTorch（双塔模型），其余都是纯 NumPy 计算。配套代码位于本书代码仓库 <code>ch08/</code> 目录，九个脚本合计约 142 s（本机 2 线程 CPU），全部离线可跑。</p>
-<p>本章采用“正文 + 配套 notebook”的分工：正文给出任务、方法、关键数字与一句话结论；逐格运行、完整预期输出、参数改法、常见报错与结果细读放在与脚本同名的 notebook 中（如 <code>basics.py</code> 对应 <code>basics.ipynb</code>）。正文标注“完整输出见 …”的段落，均可在对应 notebook 中逐格复现。notebook 由作者侧工具 <code>tools/py2nb.py</code> 从 <code>.py</code> 生成并随代码发布，读者无需自行生成；它<strong>不保存执行输出</strong>，运行时以本机结果为准，两者不一致时以 <code>.py</code> 与脚本实际输出为准。</p>
-<p><strong>这里有一条贯穿全章的边界，必须最先讲清：本章的代码不调用任何外部大模型，不联网，不需要 API key。</strong> 凡正文里标为“模型输出”的东西，都由 <code>ch08/</code> 里的<strong>本地规则模拟器</strong>产生——正则、模板、最近邻、小型闭式解。它们唯一的用途是：<strong>让“评测方法”本身可运行、可复现、能算出数。</strong></p>
-<p>所以本章所有的分数都要按这个前提读：</p>
-<blockquote>
-<p>本章测的是“<strong>怎么量化</strong>”，不是“某个商用模型的水平”。 “抽取器 F1 = 0.952”的意思是“在这样构造的 300 篇语料、这样定义的真值、这样规范化之后，会得到 0.952”；换成别的口径，这个数就会变。</p>
-</blockquote>
-<p>这么设计有三条理由。第一，<strong>可复现</strong>：商用模型的输出会随版本滚动，今天写进教材的分数明年就不成立，而教材要用五年。第二，<strong>可教学</strong>：规则模拟器的每一条错误都能指出来是哪条规则写窄了或写宽了，而“模型答错了”只能作为现象描述，不能作为知识点。第三，<strong>公平</strong>：直接拿一个规则系统去和 GPT 类模型比分数是不公平的，而拿“三种口径”互相比是有意义的——这恰好是学生将来真正要做的判断：<strong>我该选高精度低召回的口径，还是高召回低精度的口径。</strong></p>
+<p>本章所用软件 PyTorch[1]、NumPy[2]、pandas[3]、scikit-learn[4]、SciPy[5]、RDKit[6]、Matplotlib[7] 的文献著录见本章参考文献表。</p>
 </section>
 <section id="本章教学建议" class="level2">
 <h2>本章教学建议</h2>
@@ -4026,6 +4027,14 @@ return out</code></pre>
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ai4ac-theme', next); } catch (e) {}
+  });
+  var viewBtn = document.getElementById('viewBtn');
+  try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
+  catch (e) { root.dataset.view = 'book'; }
+  viewBtn.addEventListener('click', function () {
+    var next = root.dataset.view === 'book' ? 'screen' : 'book';
+    root.dataset.view = next;
+    try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
   });
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {
