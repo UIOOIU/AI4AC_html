@@ -2312,45 +2312,59 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>13-1</strong> 像素尺寸与点扩散函数各自由什么决定？在什么条件下“缩小像素”能提高分辨率，在什么条件下不能？请用每半高宽采样点数给出判据。 <strong>13-2</strong> 同样的数据量，为什么行优先与列优先的取谱耗时差得比取图更多？把这个差别与缓存行、空间局部性联系起来解释。 <strong>13-3</strong> 宇宙射线的识别为什么要加“亮于两倍中位数”这一条绝对条件？只用“偏离中值滤波结果多少倍 MAD”会漏掉什么、误判什么？ <strong>13-4</strong> 低秩去噪假设了什么？为什么秩从 3 加到 5 之后 SSIM 会下降，这与“低秩等于平滑”的直觉矛盾吗？ <strong>13-5</strong> 追踪评价里“轨迹视角的纯度”与“粒子视角的主导轨迹覆盖率”分别回答什么问题？为什么前者在不关联时会给出 1.000 这个误导性的完美值？ <strong>13-6</strong> 标注一致性为什么是分割精度的天花板？“网络 Dice 超过标注一致性”这一现象应当怎样解释，而不应当怎样解释？</p>
+<p><strong>13-1</strong> 像素尺寸与点扩散函数各自由什么决定？在什么条件下“缩小像素”能提高分辨率，在什么条件下不能？请用每半高宽采样点数给出判据。</p>
+<p><strong>13-2</strong> 同样的数据量，为什么行优先与列优先的取谱耗时差得比取图更多？把这个差别与缓存行、空间局部性联系起来解释。</p>
+<p><strong>13-3</strong> 宇宙射线的识别为什么要加“亮于两倍中位数”这一条绝对条件？只用“偏离中值滤波结果多少倍 MAD”会漏掉什么、误判什么？</p>
+<p><strong>13-4</strong> 低秩去噪假设了什么？为什么秩从 3 加到 5 之后 SSIM 会下降，这与“低秩等于平滑”的直觉矛盾吗？</p>
+<p><strong>13-5</strong> 追踪评价里“轨迹视角的纯度”与“粒子视角的主导轨迹覆盖率”分别回答什么问题？为什么前者在不关联时会给出 1.000 这个误导性的完美值？</p>
+<p><strong>13-6</strong> 标注一致性为什么是分割精度的天花板？“网络 Dice 超过标注一致性”这一现象应当怎样解释，而不应当怎样解释？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>13-7</strong> 某成像系统点扩散函数半高宽 1.2 µm、像素 5 µm。每个半高宽内有几个采样点？若把像素改到 0.6 µm，分辨率提高几倍？若点扩散函数本身是 8 µm 呢？ <strong>13-8</strong> 一个 512×512×200 的成像立方体，float32 存储占多少字节？改用 uint16 后是多少？若每个像素只保留 5 个峰通道并以索引方式存储，压缩比是多少？把这三步的误差来源分别写出来。 <strong>13-9</strong> 光漂白模型 <span class="math inline">\(I(t)=f+(1-f)e^{-kt}\)</span>，<span class="math inline">\(f=0.35\)</span>、<span class="math inline">\(k=0.035\)</span>。求第 25 帧的相对强度，并解释为什么“只校正漂白”仍会把上升趋势读成 +0.11% 而非真值 +1.20%。 <strong>13-10</strong> 相位相关的互功率谱为什么要除以它的模？若不做归一化，峰值位置会偏向什么？结合 13.7.2 中 δ=0.25 时初值只给到整数像素的现象说明。 <strong>13-11</strong> 表 13-30 中块平均把核通道峰值压到 52.1%。设核为高斯斑、标准差 1.5 px（在 2.5 µm 网格上），4×4 块平均后峰值理论上衰减多少？与实测值是否一致？ <strong>13-12</strong> 表 13-32 中血管腔 89 个像素、面积误差 −19.1%。若边界上均匀错判 <span class="math inline">\(m\)</span> 个像素，面积误差约为多少？要使误差降到 −10% 以内，<span class="math inline">\(m\)</span> 应小于多少？</p>
+<p><strong>13-7</strong> 某成像系统点扩散函数半高宽 1.2 µm、像素 5 µm。每个半高宽内有几个采样点？若把像素改到 0.6 µm，分辨率提高几倍？若点扩散函数本身是 8 µm 呢？</p>
+<p><strong>13-8</strong> 一个 512×512×200 的成像立方体，float32 存储占多少字节？改用 uint16 后是多少？若每个像素只保留 5 个峰通道并以索引方式存储，压缩比是多少？把这三步的误差来源分别写出来。</p>
+<p><strong>13-9</strong> 光漂白模型 <span class="math inline">\(I(t)=f+(1-f)e^{-kt}\)</span>，<span class="math inline">\(f=0.35\)</span>、<span class="math inline">\(k=0.035\)</span>。求第 25 帧的相对强度，并解释为什么“只校正漂白”仍会把上升趋势读成 +0.11% 而非真值 +1.20%。</p>
+<p><strong>13-10</strong> 相位相关的互功率谱为什么要除以它的模？若不做归一化，峰值位置会偏向什么？结合 13.7.2 中 δ=0.25 时初值只给到整数像素的现象说明。</p>
+<p><strong>13-11</strong> 表 13-30 中块平均把核通道峰值压到 52.1%。设核为高斯斑、标准差 1.5 px（在 2.5 µm 网格上），4×4 块平均后峰值理论上衰减多少？与实测值是否一致？</p>
+<p><strong>13-12</strong> 表 13-32 中血管腔 89 个像素、面积误差 −19.1%。若边界上均匀错判 <span class="math inline">\(m\)</span> 个像素，面积误差约为多少？要使误差降到 −10% 以内，<span class="math inline">\(m\)</span> 应小于多少？</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>13-13</strong> 设计一个实验，判定某成像数据的“分辨率上限”是被仪器限住还是被采样限住。要求给出采集方案、判据与至少一条反例检验。 <strong>13-14</strong> 13.3.2 的计数误差全部落在“漏”这一侧。请设计两步诊断，区分“前景阈值过高”与“粘连未拆开”这两种成因，并写出各自的修正动作。 <strong>13-15</strong> 你要把质谱成像与荧光成像融合，但两者没有共享通道。请设计一套对齐质量评估方案，说明用什么量、需要什么额外采集、以及方案失效的条件。 <strong>13-16</strong> 13.7.3 的块级卷积网络输给了零参数的众数平滑。请设计一个实验，找出“网络开始赢过平滑”所需的最小标注量，并写清如何控制其他变量。 <strong>13-17</strong> 某实验室报告“细胞分割 Dice 0.98，面积统计误差小于 3%”。请列出至少四条你需要追问的信息，并说明每一条为什么会改变结论。</p>
+<p><strong>13-13</strong> 设计一个实验，判定某成像数据的“分辨率上限”是被仪器限住还是被采样限住。要求给出采集方案、判据与至少一条反例检验。</p>
+<p><strong>13-14</strong> 13.3.2 的计数误差全部落在“漏”这一侧。请设计两步诊断，区分“前景阈值过高”与“粘连未拆开”这两种成因，并写出各自的修正动作。</p>
+<p><strong>13-15</strong> 你要把质谱成像与荧光成像融合，但两者没有共享通道。请设计一套对齐质量评估方案，说明用什么量、需要什么额外采集、以及方案失效的条件。</p>
+<p><strong>13-16</strong> 13.7.3 的块级卷积网络输给了零参数的众数平滑。请设计一个实验，找出“网络开始赢过平滑”所需的最小标注量，并写清如何控制其他变量。</p>
+<p><strong>13-17</strong> 某实验室报告“细胞分割 Dice 0.98，面积统计误差小于 3%”。请列出至少四条你需要追问的信息，并说明每一条为什么会改变结论。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>13-18</strong> 本章多处出现负结果：先减背景再 Otsu 反而更差、局部极大值检出更多但假阳性爆炸、分水岭没能修正粒径偏差、块级卷积网络输给众数平滑、空间约束伤害窄条结构。请说明教材为什么要照实写出这些结果，而不是换一组让方法“看起来有效”的参数。若只报告有利结果，会怎样影响后续研究者对方法的判断？ <strong>13-19</strong> 本章全部数据都是模拟的，正文每个数字都能由脚本原样跑出，但章首与小结仍两次声明“不得作为实测值引用”。请讨论：可复现是否等于真实？一份完全可复现的模拟结果在什么情况下仍会误导读者？结合标注口径、仪器标定与检测责任谈谈你的看法。 <strong>13-20</strong> 有观点认为“成像分析迟早全部交给端到端深度网络，手工设计的阈值、分水岭、众数平滑都会被替代”。请结合 13.2.2 的局部阈值、13.6.2 的 U-Net、13.7.3 的负结果，写一段有条件的判断：在什么样的样本量与任务结构下这句话成立，在什么情况下不成立。要求给出可检验的判据，而不是价值判断。</p>
+<p><strong>13-18</strong> 本章多处出现负结果：先减背景再 Otsu 反而更差、局部极大值检出更多但假阳性爆炸、分水岭没能修正粒径偏差、块级卷积网络输给众数平滑、空间约束伤害窄条结构。请说明教材为什么要照实写出这些结果，而不是换一组让方法“看起来有效”的参数。若只报告有利结果，会怎样影响后续研究者对方法的判断？</p>
+<p><strong>13-19</strong> 本章全部数据都是模拟的，正文每个数字都能由脚本原样跑出，但章首与小结仍两次声明“不得作为实测值引用”。请讨论：可复现是否等于真实？一份完全可复现的模拟结果在什么情况下仍会误导读者？结合标注口径、仪器标定与检测责任谈谈你的看法。</p>
+<p><strong>13-20</strong> 有观点认为“成像分析迟早全部交给端到端深度网络，手工设计的阈值、分水岭、众数平滑都会被替代”。请结合 13.2.2 的局部阈值、13.6.2 的 U-Net、13.7.3 的负结果，写一段有条件的判断：在什么样的样本量与任务结构下这句话成立，在什么情况下不成立。要求给出可检验的判据，而不是价值判断。</p>
 </section>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Kalinichev A V, Zieger S E, Koren K. Optical sensors (optodes) for multiparameter chemical imaging: classification, challenges, and prospects[J]. Analyst, 2024, 149(1): 29-45. DOI: 10.1039/d3an01661g.</p></li>
-<li><p>[2] Jetybayeva A, Borodinov N, Ievlev A V, et al. A review on recent machine learning applications for imaging mass spectrometry studies[J]. Journal of Applied Physics, 2023, 133(2): 020702. DOI: 10.1063/5.0100948.</p></li>
-<li><p>[3] Li X, Hu X, Chen X, et al. Spatial redundancy transformer for self-supervised fluorescence image denoising[J]. Nature Computational Science, 2023, 3(12): 1067-1080. DOI: 10.1038/s43588-023-00568-2.</p></li>
-<li><p>[4] Stringer C, Wang T, Michaelos M, et al. Cellpose: a generalist algorithm for cellular segmentation[J]. Nature Methods, 2021, 18(1): 100-106. DOI: 10.1038/s41592-020-01018-x.</p></li>
-<li><p>[5] Tinevez J-Y, Perry N, Schindelin J, et al. TrackMate: An open and extensible platform for single-particle tracking[J]. Methods, 2017, 115: 80-90. DOI: 10.1016/j.ymeth.2016.09.016.</p></li>
-<li><p>[6] Zhao P, Zhu W, Zheng M, et al. Deep learning enhanced electrochemiluminescence microscopy[J]. Analytical Chemistry, 2023, 95(10): 4803-4809. DOI: 10.1021/acs.analchem.3c00274.</p></li>
-<li><p>[7] Xu J, Qin G, Luo F, et al. Automated stoichiometry analysis of single-molecule fluorescence imaging traces via deep learning[J]. Journal of the American Chemical Society, 2019, 141(17): 6976-6985. DOI: 10.1021/jacs.9b00688.</p></li>
-<li><p>[8] Chen M-M, Xu C-H, Zhao W, et al. Super-resolution electrogenerated chemiluminescence microscopy for single-nanocatalyst imaging[J]. Journal of the American Chemical Society, 2021, 143(44): 18511-18518. DOI: 10.1021/jacs.1c07827.</p></li>
-<li><p>[9] Zhou Y, Dong J, Zhao P, et al. Imaging of single bacteria with electrochemiluminescence microscopy[J]. Journal of the American Chemical Society, 2023, 145(16): 8947-8953. DOI: 10.1021/jacs.2c13369.</p></li>
-<li><p>[10] Zhang L, Cheng R, He Z, et al. Excitation-encoded single-emission shortwave infrared lanthanide fluorophore palette for real-time in vivo multispectral imaging[J]. Nature Photonics, 2025, 19(11): 1209-1218. DOI: 10.1038/s41566-025-01736-8.</p></li>
-<li><p>[11] Liu T, Li Y, Koydemir H C, et al. Rapid and stain-free quantification of viral plaque via lens-free holography and deep learning[J]. Nature Biomedical Engineering, 2023, 7(8): 1040-1052. DOI: 10.1038/s41551-023-01057-7.</p></li>
-<li><p>[12] Ma C, Tan W, He R, et al. Pretraining a foundation model for generalizable fluorescence microscopy-based image restoration[J]. Nature Methods, 2024, 21(8): 1558-1567. DOI: 10.1038/s41592-024-02244-3.</p></li>
-<li><p>[13] Ronneberger O, Fischer P, Brox T. U-Net: Convolutional networks for biomedical image segmentation[C]//Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015). Lecture Notes in Computer Science 9351. Cham: Springer, 2015: 234-241. DOI: 10.1007/978-3-319-24574-4_28.</p></li>
-<li><p>[14] Potthoff A, Schwenzfeier J, Niehaus M, et al. Spatial biology using single-cell mass spectrometry imaging and integrated microscopy[J]. Nature Communications, 2025, 16(1): 9129. DOI: 10.1038/s41467-025-64603-8.</p></li>
-<li><p>[15] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
-<li><p>[16] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p></li>
-<li><p>[17] van der Walt S, Schönberger J L, Nunez-Iglesias J, et al. scikit-image: image processing in Python[J]. PeerJ, 2014, 2: e453. DOI: 10.7717/peerj.453.</p></li>
-<li><p>[18] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p></li>
-<li><p>[19] Paszke A, Gross S, Massa F, et al. PyTorch: An imperative style, high-performance deep learning library[C]//Advances in Neural Information Processing Systems 32 (NeurIPS 2019). 2019: 8024-8035.</p></li>
-<li><p>[20] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
-</ul>
+<p>[1] Kalinichev A V, Zieger S E, Koren K. Optical sensors (optodes) for multiparameter chemical imaging: classification, challenges, and prospects[J]. Analyst, 2024, 149(1): 29-45. DOI: 10.1039/d3an01661g.</p>
+<p>[2] Jetybayeva A, Borodinov N, Ievlev A V, et al. A review on recent machine learning applications for imaging mass spectrometry studies[J]. Journal of Applied Physics, 2023, 133(2): 020702. DOI: 10.1063/5.0100948.</p>
+<p>[3] Li X, Hu X, Chen X, et al. Spatial redundancy transformer for self-supervised fluorescence image denoising[J]. Nature Computational Science, 2023, 3(12): 1067-1080. DOI: 10.1038/s43588-023-00568-2.</p>
+<p>[4] Stringer C, Wang T, Michaelos M, et al. Cellpose: a generalist algorithm for cellular segmentation[J]. Nature Methods, 2021, 18(1): 100-106. DOI: 10.1038/s41592-020-01018-x.</p>
+<p>[5] Tinevez J-Y, Perry N, Schindelin J, et al. TrackMate: An open and extensible platform for single-particle tracking[J]. Methods, 2017, 115: 80-90. DOI: 10.1016/j.ymeth.2016.09.016.</p>
+<p>[6] Zhao P, Zhu W, Zheng M, et al. Deep learning enhanced electrochemiluminescence microscopy[J]. Analytical Chemistry, 2023, 95(10): 4803-4809. DOI: 10.1021/acs.analchem.3c00274.</p>
+<p>[7] Xu J, Qin G, Luo F, et al. Automated stoichiometry analysis of single-molecule fluorescence imaging traces via deep learning[J]. Journal of the American Chemical Society, 2019, 141(17): 6976-6985. DOI: 10.1021/jacs.9b00688.</p>
+<p>[8] Chen M-M, Xu C-H, Zhao W, et al. Super-resolution electrogenerated chemiluminescence microscopy for single-nanocatalyst imaging[J]. Journal of the American Chemical Society, 2021, 143(44): 18511-18518. DOI: 10.1021/jacs.1c07827.</p>
+<p>[9] Zhou Y, Dong J, Zhao P, et al. Imaging of single bacteria with electrochemiluminescence microscopy[J]. Journal of the American Chemical Society, 2023, 145(16): 8947-8953. DOI: 10.1021/jacs.2c13369.</p>
+<p>[10] Zhang L, Cheng R, He Z, et al. Excitation-encoded single-emission shortwave infrared lanthanide fluorophore palette for real-time in vivo multispectral imaging[J]. Nature Photonics, 2025, 19(11): 1209-1218. DOI: 10.1038/s41566-025-01736-8.</p>
+<p>[11] Liu T, Li Y, Koydemir H C, et al. Rapid and stain-free quantification of viral plaque via lens-free holography and deep learning[J]. Nature Biomedical Engineering, 2023, 7(8): 1040-1052. DOI: 10.1038/s41551-023-01057-7.</p>
+<p>[12] Ma C, Tan W, He R, et al. Pretraining a foundation model for generalizable fluorescence microscopy-based image restoration[J]. Nature Methods, 2024, 21(8): 1558-1567. DOI: 10.1038/s41592-024-02244-3.</p>
+<p>[13] Ronneberger O, Fischer P, Brox T. U-Net: Convolutional networks for biomedical image segmentation[C]//Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015). Lecture Notes in Computer Science 9351. Cham: Springer, 2015: 234-241. DOI: 10.1007/978-3-319-24574-4_28.</p>
+<p>[14] Potthoff A, Schwenzfeier J, Niehaus M, et al. Spatial biology using single-cell mass spectrometry imaging and integrated microscopy[J]. Nature Communications, 2025, 16(1): 9129. DOI: 10.1038/s41467-025-64603-8.</p>
+<p>[15] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p>
+<p>[16] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p>
+<p>[17] van der Walt S, Schönberger J L, Nunez-Iglesias J, et al. scikit-image: image processing in Python[J]. PeerJ, 2014, 2: e453. DOI: 10.7717/peerj.453.</p>
+<p>[18] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p>
+<p>[19] Paszke A, Gross S, Massa F, et al. PyTorch: An imperative style, high-performance deep learning library[C]//Advances in Neural Information Processing Systems 32 (NeurIPS 2019). 2019: 8024-8035.</p>
+<p>[20] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p>
 </section>
 </section>
 </article>

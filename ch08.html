@@ -557,7 +557,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>这段注释记录了一次真实的返工。初版把 <code>seed_ctx</code> 默认设成 <code>"C"</code>——很自然的想法，“分子不都从碳开始吗”。问题是训练时每条序列前面补的是起始符 <code>\x02</code>，<strong><code>"C"</code> 这个起始上下文在训练集里从来没出现过</strong>；模型查不到这个上下文，只能退化成在词表上均匀乱抽。于是合法率恒为 0，这个 0 跟“模型学没学会语法”无关，纯粹是接口没对上。</p>
 <p>改对之后（从 <code>\x02</code> 起采），合法率<strong>仍然是 0.000</strong>。这时那个 0 才是真结论。<strong>同一个数字，改代码前后的含义完全不同。</strong> 这件事值得让学生亲手复现一遍：先把接口写错、看到 0、以为自己发现了“模型不行”，再把接口改对、发现还是 0，才明白哪个 0 是真的。</p>
 <p><strong>练习 8-1</strong> 自己动手把“困惑度”和“能用”之间的距离量出来。</p>
-<p>（1）跑 <code>python ch08/basics.py</code>，记下 4 阶模型的训练 PPL 与留出 PPL。 （2）把阶数改成 3 和 6，各跑一次，说明为什么留出 PPL 会先降后升。 （3）在 <code>CHAR</code> 词表里加一个不可能出现的字符（比如 <code>@</code>），重跑阶数扫描，看 PPL 怎么变。 （4）用 RDKit 检查 4 阶模型生成的 200 条字符串，统计合法率；然后回答：<strong>如果我把留出 PPL 从 3.99 降到 2.5，合法率会变成多少？</strong> 先说预测，再想理由。</p>
+<p>（1）跑 <code>python ch08/basics.py</code>，记下 4 阶模型的训练 PPL 与留出 PPL。</p>
+<p>（2）把阶数改成 3 和 6，各跑一次，说明为什么留出 PPL 会先降后升。</p>
+<p>（3）在 <code>CHAR</code> 词表里加一个不可能出现的字符（比如 <code>@</code>），重跑阶数扫描，看 PPL 怎么变。</p>
+<p>（4）用 RDKit 检查 4 阶模型生成的 200 条字符串，统计合法率；然后回答：<strong>如果我把留出 PPL 从 3.99 降到 2.5，合法率会变成多少？</strong> 先说预测，再想理由。</p>
 <p>提示：第（4）问的正确答案是“不知道，而且很可能还是 0”。PPL 与合法率之间没有函数关系——前者衡量字符级预测，后者要求全局化学约束。<strong>想提高合法率，要么换更强的模型（能记住长程结构），要么在解码时加约束（比如只保留 RDKit 能解析的候选）。</strong> 后者叫<strong>受约束解码（constrained decoding）</strong>，是化学 LLM 落地时最常用的一招。</p>
 <p><strong>导入小结</strong> 回到开头那个“合法率 0.000”：一个 PPL 3.99 的模型确实学到了很多——它知道 <code>cc</code>、<code>C(=O)</code>、<code>c1ccccc1</code> 这些片段常在一起——但它学到的是<strong>局部搭配的统计规律</strong>，不是<strong>全局合法的生成规则</strong>。困惑度只对前者敏感。</p>
 <p>温度采样和上下文学习这两个机制，一个能把多样性调起来（但修不了语法），一个能在不训练的情况下把误差降两个数量级（但只在“任务形式固定、示例足够”时有效）。<strong>三个机制各管一段，谁也不能替代谁。</strong></p>
@@ -675,7 +678,10 @@ print(&quot;=&quot; * 70)</code></pre>
 <p>同样的道理适用于实验室：<strong>任何模型的输出，都应该带着它的“适用条件”一起走。</strong> 这一条在 8.6 会写成清单。</p>
 <p><strong>练习 8-2</strong> 给一个真实任务做选型。</p>
 <p>任务是：从 500 篇未公开的企业内部检测报告（含仪器型号、色谱柱、检出限）里抽结构化字段，建一个可检索的库。要求写出一份不超过 400 字的选型说明，必须回答以下四问：</p>
-<p>（1）数据能不能出内网？由此排除哪一类？ （2）结论要不要可复现？由此对模型版本提出什么要求？ （3）这个任务属于“有确定答案”还是“没有唯一答案”？由此该优先领域小模型还是通用大模型？ （4）如果模型抽错了检出限，后果是什么？由此需要什么复核动作？</p>
+<p>（1）数据能不能出内网？由此排除哪一类？</p>
+<p>（2）结论要不要可复现？由此对模型版本提出什么要求？</p>
+<p>（3）这个任务属于“有确定答案”还是“没有唯一答案”？由此该优先领域小模型还是通用大模型？</p>
+<p>（4）如果模型抽错了检出限，后果是什么？由此需要什么复核动作？</p>
 <p>提示：这四问的答案会互相冲突（要可复现就要本地部署，本地部署就意味着模型能力可能弱一档），<strong>选型的工作就是把这些冲突摆到桌面上，让委托方选，而不是替他们假装没有冲突。</strong></p>
 <p><strong>导入小结</strong> 三个任务，三种约束，三个不同的答案。<strong>选型的第一问不是“哪个模型强”，而是“我的约束里有哪几条是不能动的”。</strong> 数据出不去、结论要复现，这两条一立，可选项就只剩开放权重的本地部署；剩下的问题才轮到“在可选项里挑哪个”。</p>
 <p>也要说清一件事：本章后面所有实验，用的都是<strong>规则模拟器</strong>，不是表 8-5 里的任何模型。表 8-5 的作用是给读者一张“地图”，让他在读到后面的分数时知道：<strong>这些方法换成真模型也成立，但具体数值会变。</strong></p>
@@ -824,7 +830,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>第二，<code>pairs.most_common(1)</code> 每次只合并一对，<code>cnt &lt; 2</code> 就停。</strong> 300 次合并意味着最多 300 轮全量扫描——这是 BPE 训练慢的原因，也是它“学出来的东西可解释”的原因：每一条规则都能打印出来看，<code>('c', '1')</code> 合并成 <code>c1</code>，<code>('c1', 'c')</code> 再合并成 <code>c1c</code>。<strong>这些规则就是模型眼里的“化学词根”。</strong> 而 <code>cnt &lt; 2</code> 那个提前退出很实在：当最常出现的组合只出现过一次，说明已经没有值得合并的规律了，再合并就是背例外。</p>
 <p><strong>第三，合并是按“字面”做的，与化学含义无关。</strong> <code>c1ccccc1</code> 会被切成 <code>c1</code> <code>cc</code> <code>ccc1</code> 这类片段，片段边界落在哪里纯粹取决于频率。<strong>这意味着模型眼里的“词”和化学家眼里的“官能团”并不是一回事</strong>——这就是为什么 8.4.2 里的规则推理会在“酯 vs 羰基”上翻车，而模型也未必更好：它看到的是 <code>OC(=O)</code> 这几个 token 的搭配频率，而不是“酯基”这个概念。</p>
 <p><strong>练习 8-3</strong> 亲手量一次“写法多样性”的代价。</p>
-<p>（1）跑 <code>python ch08/basics.py</code>，找到“同一分子的 6 种随机写法：token 数极差 平均 5.9、最大 11”这一行。 （2）用 RDKit 取 20 个分子，各生成 6 种随机写法（<code>Chem.MolToSmiles(mol, canonical=False, doRandom=True)</code>），统计每种写法的字符数与 BPE token 数。 （3）计算：如果按 token 计费，同一个分子的成本最多会差多少倍？如果一个批处理任务有 10 万条 SMILES，最坏情况下的费用区间是多少？ （4）回答：为什么“先 <code>MolToSmiles</code> 规范化”能同时降低成本和提高一致性？</p>
+<p>（1）跑 <code>python ch08/basics.py</code>，找到“同一分子的 6 种随机写法：token 数极差 平均 5.9、最大 11”这一行。</p>
+<p>（2）用 RDKit 取 20 个分子，各生成 6 种随机写法（<code>Chem.MolToSmiles(mol, canonical=False, doRandom=True)</code>），统计每种写法的字符数与 BPE token 数。</p>
+<p>（3）计算：如果按 token 计费，同一个分子的成本最多会差多少倍？如果一个批处理任务有 10 万条 SMILES，最坏情况下的费用区间是多少？</p>
+<p>（4）回答：为什么“先 <code>MolToSmiles</code> 规范化”能同时降低成本和提高一致性？</p>
 <p>提示：第（3）问的答案会让你重新审视“按 token 计费”这件事——<strong>在化学领域，成本不只取决于数据量，还取决于数据的写法。</strong> 而写法是可以被一行代码统一掉的，这是本章里性价比最高的一行代码。</p>
 <p><strong>导入小结</strong> 模型眼里的化学文本是“一串 token”，不是“一个分子”。这带来三个后果：<strong>同一分子有六种表示</strong>（靠规范化解决）、<strong>长文本被平方复杂度卡住</strong>（靠切段解决）、<strong>片段边界与官能团边界不重合</strong>（这一条没有便宜的解法，只能靠后处理与人工复核）。</p>
 <p>把这三个后果记住，后面两节的所有实验就都能对号入座：8.2 解决“图和文怎么对齐”，8.3 解决“长文献怎么切、怎么抽”。</p>
@@ -996,7 +1005,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>第二，<code>labels = torch.arange(n)</code> 假定 batch 内无重复样本</strong>——两条完全相同的配对会互为负样本，损失永远降不下去。真实数据里重复很常见，要先去掉。</p>
 <p><strong>第三，<code>0.5 * (... + ...)</code> 是对称化</strong>：前一项“给图找文”，后一项“给文找图”。只做一项会得到退化解（把所有文本映射到同一点），对称化堵住了这条路。</p>
 <p><strong>练习 8-4</strong> 复现“任务太容易”这个错误，然后修好它。</p>
-<p>（1）跑 <code>python ch08/vlm_align.py</code>，记下三行数：未训练测试 Recall@1、训练后测试 Recall@1、Recall@5。 （2）把文本侧改成“64 维峰位网格”（与图像侧同构），重跑。<strong>先预测再跑</strong>：你觉得未训练时的 Recall@1 会是多少？ （3）把文本侧改回谱区名，但把训练对减到 10 对，看测试 Recall@1 掉到多少。 （4）写一段 200 字的说明：为什么“未训练就 1.000”是一个<strong>坏消息</strong>，而不是好消息？</p>
+<p>（1）跑 <code>python ch08/vlm_align.py</code>，记下三行数：未训练测试 Recall@1、训练后测试 Recall@1、Recall@5。</p>
+<p>（2）把文本侧改成“64 维峰位网格”（与图像侧同构），重跑。<strong>先预测再跑</strong>：你觉得未训练时的 Recall@1 会是多少？</p>
+<p>（3）把文本侧改回谱区名，但把训练对减到 10 对，看测试 Recall@1 掉到多少。</p>
+<p>（4）写一段 200 字的说明：为什么“未训练就 1.000”是一个<strong>坏消息</strong>，而不是好消息？</p>
 <p>提示：第（2）问的答案接近 1.0；第（4）问的关键词是“基线”——<strong>先知道“什么都不学能做到多好”，才知道提升空间有多大。</strong> 基线 1.000 的任务没有提升空间。</p>
 <p><strong>导入小结</strong> 这一节把“对齐”拆成三个可测的量：<strong>基线</strong>（未训练 0.050 = 随机）、<strong>增益</strong>（0.475，基线的 9.5 倍）、<strong>上限</strong>（Recall@5 0.975，说明排序大体对）。</p>
 <p>最后那个“上限”很重要：Recall@5 0.975 意味着模型能把正确配对排进前五，问题只剩“怎么从五个里挑出一个”。8.2.2 会说明这个“挑”为什么永远不会完全成功：<strong>图是有损的，有些信息在像素里已经不存在了。</strong></p>
@@ -1149,7 +1161,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>第二处，<code>bbox</code> 参数。</strong> 代码默认 <code>bbox=None</code> 时按经验边距裁（<code>0.12, 0.12, 0.97, 0.92</code>），注释里写得很直白：<strong>误差会进到结果里，所以正式实验一律传 <code>bbox</code>。</strong> 边距猜错 1.5%，在 1400 cm⁻¹ 的跨度上就是 20 cm⁻¹ 的假峰位漂移——比表 8-11 里最高的 8.7 还大。<strong>也就是说，“坐标轴标定”这一步做不好，谈分辨率毫无意义。</strong></p>
 <p>这两个坑合起来给出一条工程规矩：<strong>从图片里读谱，第一步不是读像素，是定位坐标轴。</strong> 定位方法可以很朴素（找最长的那两条黑线），但必须显式做，且必须能把定位结果（四条边的像素坐标）打印出来核对。</p>
 <p><strong>练习 8-5</strong> 亲手量一次“截图代价”。</p>
-<p>（1）跑 <code>python ch08/image_loss.py</code>，记下 72、150、300 dpi 三档的宽峰平均误差。 （2）用手机拍一张自己的谱图（或屏幕截图），用 <code>read_png_gray</code> 读回，与仪器导出的数字曲线比较三座峰的峰位。 （3）把同一张图另存为 Q=30 的 JPEG，重复第（2）步，看峰位差多少、峰面积差多少。 （4）回答：如果一篇论文里的谱图数据是“从 PDF 里截的图读出来的”，你能接受它的峰位有效数字到几位？</p>
+<p>（1）跑 <code>python ch08/image_loss.py</code>，记下 72、150、300 dpi 三档的宽峰平均误差。</p>
+<p>（2）用手机拍一张自己的谱图（或屏幕截图），用 <code>read_png_gray</code> 读回，与仪器导出的数字曲线比较三座峰的峰位。</p>
+<p>（3）把同一张图另存为 Q=30 的 JPEG，重复第（2）步，看峰位差多少、峰面积差多少。</p>
+<p>（4）回答：如果一篇论文里的谱图数据是“从 PDF 里截的图读出来的”，你能接受它的峰位有效数字到几位？</p>
 <p>提示：第（4）问的答案取决于 dpi 与压缩，通常<strong>给到整数波数就已经是极限</strong>。论文里写“1713.5 cm⁻¹”而数据来自截图，这个小数位是假的。</p>
 <p><strong>导入小结</strong> 这一节的三个数——8.7（72 dpi 宽峰误差）、2.7（300 dpi）、0.0087（JPEG 形状偏差）——共同说明一件事：<strong>图片能传递峰位，但不能传递细节。</strong> 峰位误差在最好的情况下也有 2–3 cm⁻¹，这已经大于很多红外谱峰位移所携带的构象信息。</p>
 <p>而“尖峰不比宽峰差”这个反直觉的结果，给出一条更普遍的提醒：<strong>误差大小不只取决于数据，还取决于读法与数据形态的匹配。</strong> 换一种读法（整峰拟合、导数寻峰、卷积神经网络），这条结论会被重写。</p>
@@ -1250,7 +1265,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>第二处，<code>bits[seg] = patch.mean() &gt; 0.35</code> 里的 <code>0.35</code> 和 <code>patch</code> 的取法。</strong> 七段管每一段是一个矩形，代码取该矩形中心 <span class="math inline">\(5\times 5\)</span> 的平均亮度判亮灭。阈值 0.35 是“亮段中心接近纯白、灭段中心接近纯黑”之间的中点，对理想图很稳；但<strong>在低分辨率下，亮的段会被邻段“漏光”污染，灭的段中心也可能有亮度</strong>，于是阈值失效——这就是表 8-13 里低分辨率整行全对率 0.00 的机制。</p>
 <p>这两处合起来说明：<strong>这类“读图”任务的性能，几乎全部取决于“像素与字符位置的对应关系”还成不成立。</strong> 一旦这个对应关系被缩放或旋转破坏，后面所有精妙的判据都没用。</p>
 <p><strong>练习 8-6</strong> 设计一套“面板拍照规范”，并验证它。</p>
-<p>（1）跑 <code>python ch08/image_loss.py</code>，记下表 8-13 里三档最差条件的整行全对率。 （2）写一份不超过 300 字的面板拍照规范，必须包含：拍摄距离/角度、面板占画面比例、光照要求、是否允许截图代替拍照、原图如何留存。 （3）设计一个验证实验：按你的规范拍 20 张，按“随手拍”再拍 20 张，比较两组整行全对率。 （4）回答：如果读数错了但没人发现，最坏的后果是什么？由此是否需要双人复核或第二来源？</p>
+<p>（1）跑 <code>python ch08/image_loss.py</code>，记下表 8-13 里三档最差条件的整行全对率。</p>
+<p>（2）写一份不超过 300 字的面板拍照规范，必须包含：拍摄距离/角度、面板占画面比例、光照要求、是否允许截图代替拍照、原图如何留存。</p>
+<p>（3）设计一个验证实验：按你的规范拍 20 张，按“随手拍”再拍 20 张，比较两组整行全对率。</p>
+<p>（4）回答：如果读数错了但没人发现，最坏的后果是什么？由此是否需要双人复核或第二来源？</p>
 <p>提示：第（2）问的每一条都应能从表 8-13 找到对应——<strong>“正对”对应倾斜 7° 的 0.00，“充满画面”对应低分辨率的 0.00，“原图留存”对应可追溯。</strong> 规范不是凭空写的，是从失效模式反推出来的。</p>
 <p><strong>导入小结</strong> 回到开头那五个数：柱压、柱温、流速、进样量、运行时间。<strong>用七段管识别能做到理想条件下 1.00，但只要拍摄条件差一点就归零。</strong></p>
 <p>这个结论比“VLM 能识别仪器”更有用，因为它给出了<strong>边界</strong>：识别本身不难，难的是保证输入条件。而输入条件是<strong>流程问题</strong>（怎么拍、谁检查、留不留原图），不是算法问题。<strong>大多数“AI 落地失败”的案例，死在这一环，而不是模型不够强。</strong></p>
@@ -1459,7 +1477,10 @@ UNIT_RULES = [
 <p><strong>第二，<code>re.search</code> 只找第一个匹配。</strong> 一段话里出现两次“柱温”（程序升温），它返回第一个，不报警。<strong>“取第一个”这个默认动作，是这类抽取器最隐蔽的错误来源</strong>——它永远有输出，永远不会说“我拿不准”。</p>
 <p>这两点合起来解释了表 8-14 那一行：精确率 1.000（因为匹配得很死）、召回 0.216（因为匹配得很死）。<strong>同一件事的两面。</strong></p>
 <p><strong>练习 8-7</strong> 亲手体会“放宽口径”的代价。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下三档的宏平均 P/R/F1。 （2）把 <code>regex_narrow</code> 里 <code>flow</code> 那条规则的 <code>mL/min</code> 改成 <code>mL/min|mL·min-1|mL min-1</code>，重跑，看 flow 的召回涨到多少。 （3）再把它改成“只匹配 <code>\d+(\.\d+)?</code>，不管单位”，看 flow 的精确率掉到多少。 （4）回答：如果这批文献要用来建一个“方法可比性”数据库，你选哪一档？为什么？</p>
+<p>（1）跑 <code>python ch08/literature.py</code>，记下三档的宏平均 P/R/F1。</p>
+<p>（2）把 <code>regex_narrow</code> 里 <code>flow</code> 那条规则的 <code>mL/min</code> 改成 <code>mL/min|mL·min-1|mL min-1</code>，重跑，看 flow 的召回涨到多少。</p>
+<p>（3）再把它改成“只匹配 <code>\d+(\.\d+)?</code>，不管单位”，看 flow 的精确率掉到多少。</p>
+<p>（4）回答：如果这批文献要用来建一个“方法可比性”数据库，你选哪一档？为什么？</p>
 <p>提示：第（3）问会掉得很惨——因为流速、温度、波长都是数字，没有单位锚定之后，<code>30</code> 既可能是柱温也可能是流速。<strong>单位是这类抽取里唯一的“类型信息”</strong>；把单位去掉，等于把类型信息去掉。</p>
 <p><strong>导入小结</strong> 这一节把“抽取”变成了三个可数的量：精确率（抽出来的对不对）、召回率（该抽的抽了多少）、F1（两者的折中）。</p>
 <p>三档口径的对照给出一条判断规则：<strong>先问“漏一条的代价”和“核一条的成本”，再选口径。</strong> 这个顺序不能颠倒——先选口径再找理由，几乎总会选到“F1 最高”的那一档，而它未必是你需要的。</p>
@@ -1609,7 +1630,10 @@ UNIT_RULES = [
 <p><strong>第二，<code>out.setdefault(ent, got)</code> 而不是 <code>out[ent] = got</code>。</strong> <code>setdefault</code> 只在字段还空着时写入，也就是<strong>取第一个成功匹配</strong>。这与窄正则的 <code>re.search</code> 有同样的毛病——两段控温时取第一个（40 而不是 60），且不报警。<strong>要改成取最后一个，或返回列表，就得改这一行。</strong></p>
 <p><strong>第三，<code>back=30, window=45</code> 这两个数是超参数，而且是有代价的。</strong> 窗口太窄 → 字段词与数值隔得远时漏（FN）；窗口太宽 → 会把邻近字段的数值框进来（FP）。<strong>这两个数没有“正确值”，只有“在这批语料上调出来的值”</strong>——换一批文献就得重调。这是规则方法与模型方法的又一个差别：模型的“窗口”是学出来的，规则的窗口得人调。</p>
 <p><strong>练习 8-8</strong> 把四类难例逐个复现出来。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下 temperature 的 FP 数与 flow 的 FN 数。 （2）把 <code>back</code> 从 30 改到 100，重跑，看 temperature 的 FP 是涨还是降，并解释原因。 （3）给 <code>flow</code> 加一条 <code>mL/h</code> 规则，抽到之后乘以 60 转成 <code>mL/min</code>，重跑，看 FN 降到多少。 （4）回答：第②类（单位换算）与第①类（两段控温）哪一种更该由“后处理”解决，哪一种更该由“换模型”解决？</p>
+<p>（1）跑 <code>python ch08/literature.py</code>，记下 temperature 的 FP 数与 flow 的 FN 数。</p>
+<p>（2）把 <code>back</code> 从 30 改到 100，重跑，看 temperature 的 FP 是涨还是降，并解释原因。</p>
+<p>（3）给 <code>flow</code> 加一条 <code>mL/h</code> 规则，抽到之后乘以 60 转成 <code>mL/min</code>，重跑，看 FN 降到多少。</p>
+<p>（4）回答：第②类（单位换算）与第①类（两段控温）哪一种更该由“后处理”解决，哪一种更该由“换模型”解决？</p>
 <p>提示：第（4）问的判据是<strong>“这个错能不能用一条确定性规则修好”</strong>。单位换算是纯算术，一条规则就够；两段控温要判断“这是一段程序还是两个实验”，需要读懂句子——<strong>这类错只能靠更强的语义理解，或者靠人在环上复核。</strong></p>
 <p><strong>导入小结</strong> 这一节把“错”拆成了两个方向：<strong>多抽（FP）与漏抽（FN）</strong>。它们的修法完全不同，危害也不同——FP 让表里出现可疑值，FN 让表里<strong>安静地少掉一批数据</strong>。</p>
 <p>四类难例里，单位换算与数字格式是“规则能解”的；条件句、他文条件、两段控温是“规则解不了”的。<strong>分清哪些错该用规则修、哪些错必须换方法，是这一节最实用的收获。</strong></p>
@@ -1756,7 +1780,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>第三，它无法回答否定式与范围式查询。</strong> “不用 C18 柱的方法”“柱温在 30–40 之间的实验”，关键词打分会给出明显错误的结果。</p>
 <p>这三条正是<strong>结构化查询</strong>（SQL / pandas 的布尔索引）存在的理由：<strong>能比较、能算范围、能否定。</strong> 而知识库的价值，就是把这些查询变成可能。</p>
 <p><strong>练习 8-9</strong> 亲手做一次“检索 vs 结构化查询”的对照。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下 P@10 与 R@10。 （2）用 pandas 直接查知识库（<code>kb[kb.column.str.contains("C18")]</code>），得到“用了 C18 柱”的完整列表，数一下有多少篇。 （3）把这个数与第（1）步的 R@10 覆盖数对比，算出“结构化查询比关键词检索多找回了多少”。 （4）回答：既然结构化查询更好，为什么检索还要存在？</p>
+<p>（1）跑 <code>python ch08/literature.py</code>，记下 P@10 与 R@10。</p>
+<p>（2）用 pandas 直接查知识库（<code>kb[kb.column.str.contains("C18")]</code>），得到“用了 C18 柱”的完整列表，数一下有多少篇。</p>
+<p>（3）把这个数与第（1）步的 R@10 覆盖数对比，算出“结构化查询比关键词检索多找回了多少”。</p>
+<p>（4）回答：既然结构化查询更好，为什么检索还要存在？</p>
 <p>提示：第（4）问的答案是——<strong>因为结构化查询只能查“已经建进表里的字段”。</strong> 一篇文献里“作者认为这个方法有什么局限”这类信息抽不成字段，但检索能命中。<strong>两者是互补关系：结构化查询负责“精确且穷尽”，检索负责“覆盖没建字段的内容”。</strong></p>
 <p><strong>导入小结</strong> 这一节把“建知识库”拆成了四件事：<strong>字段设计</strong>（要有原文位置）、<strong>填充率</strong>（要报，且要问缺的是什么）、<strong>冲突</strong>（33/80 必须人工裁决）、<strong>检索</strong>（P@10 高、R@10 低）。</p>
 <p>四个数里最有用的一个是 <strong>33/80</strong>。它提醒一件事：<strong>从文献里挖出来的数据，天生带着“条件不可比”的问题</strong>——不同实验室、不同仪器、不同年份。知识库能做的是把差异摆出来，<strong>不能替你判断哪一条是你要的那一条。</strong></p>
@@ -2004,7 +2031,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><code>else: filled[k] = "1"</code> 那一支同样值得讲：数字不够用时它填 1。<strong>“缺量就填 1”是语言模型跳步时最常见的行为</strong>——它不说“我缺一个量”，而是用一个中性值把式子凑出来，让答案看起来完整。</p>
 <p><strong>它把“模型为什么算错”从玄学变成了一行可指认的代码。</strong> 读完这段，再看真实模型的错误答案，就能问出正确的问题：<strong>“它是哪个中间量没拿到？”</strong></p>
 <p><strong>练习 8-10</strong> 亲手把直答式“修好”一次。</p>
-<p>（1）跑 <code>python ch08/prompt_chain.py</code>，记下直答与分步的答对数。 （2）修改 <code>solve_direct</code>，让它按单位匹配中间量（找出带 <code>mL</code> 的数就配给体积，且除以 1000），重跑，看答对数变成几。 （3）再加一条“识别化学计量比”的规则，看能否到 8/8。 （4）回答：修好之后，它与 <code>solve_stepwise</code> 还有什么区别？这对“提示词该怎么写”有什么启示？</p>
+<p>（1）跑 <code>python ch08/prompt_chain.py</code>，记下直答与分步的答对数。</p>
+<p>（2）修改 <code>solve_direct</code>，让它按单位匹配中间量（找出带 <code>mL</code> 的数就配给体积，且除以 1000），重跑，看答对数变成几。</p>
+<p>（3）再加一条“识别化学计量比”的规则，看能否到 8/8。</p>
+<p>（4）回答：修好之后，它与 <code>solve_stepwise</code> 还有什么区别？这对“提示词该怎么写”有什么启示？</p>
 <p>提示：修完之后 <code>solve_direct</code> 会越来越像 <code>solve_stepwise</code>——<strong>因为你在用代码硬编码“中间量的识别”</strong>，这正是提示词工程做的事：<strong>把本来要靠模型猜的东西明确出来</strong>，一步写清楚比事后打补丁省事。</p>
 <p><strong>导入小结</strong> 三句话。<strong>微调</strong>：先试提示词与 RAG（错误可定位）；LoRA 让微调可行，但不解决“事实是否可靠”。<strong>自然语言转换</strong>：峰位可无损写成文字（0.34 cm⁻¹），曲线不行（RMSE 0.111）——<strong>文字用于检索，数字用于复算</strong>。<strong>分步推理</strong>：1/8 与 8/8 的差别全在“中间量有没有被显式命名”，<strong>不是让模型变聪明，是让它不必猜</strong>。</p>
 </section>
@@ -2261,7 +2291,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>第二，<code>if/elif</code> 的顺序就是优先级，而优先级是人为定的。</strong> 把顺序换一下（先判 spike），mixed 就会全被判成 spike——<strong>准确率还是 0.83，但错的方向变了。</strong> 这说明“准确率”这个单一数字掩盖了“错在哪”这件更要紧的事。</p>
 <p><strong>第三，三个指标都是可算的形状量，不是学出来的表示。</strong> 好处是可解释（“两端中位数差 0.2，所以判基线漂移”），坏处是只能覆盖设计者想到的情形。<strong>规则可解释、覆盖窄；学习覆盖宽、解释难。</strong></p>
 <p><strong>练习 8-11</strong> 把“单因诊断”这个局限动手做出来。</p>
-<p>（1）跑 <code>python ch08/spectra_llm.py</code>，记下总体准确率与 mixed 那一行的预测分布。 （2）调换 <code>diagnose</code> 的判据顺序（先判 spike），重跑，看那 20 例变成什么。 （3）改造 <code>diagnose</code> 让它返回<strong>一个集合</strong>（可多因），判据改为“集合与真值集合相等”，重算准确率。 （4）第（3）步之后准确率会怎么变？为什么不能与 0.83 直接比？</p>
+<p>（1）跑 <code>python ch08/spectra_llm.py</code>，记下总体准确率与 mixed 那一行的预测分布。</p>
+<p>（2）调换 <code>diagnose</code> 的判据顺序（先判 spike），重跑，看那 20 例变成什么。</p>
+<p>（3）改造 <code>diagnose</code> 让它返回<strong>一个集合</strong>（可多因），判据改为“集合与真值集合相等”，重算准确率。</p>
+<p>（4）第（3）步之后准确率会怎么变？为什么不能与 0.83 直接比？</p>
 <p>提示：准确率会<strong>下降</strong>（要求更高：两个原因都对才算对），但这不代表方法变差——<strong>它只是换了评价口径</strong>。同 4.4.1 的 LOD 三口径：<strong>换个口径数就变，不写口径数就没意义。</strong></p>
 <p><strong>导入小结</strong> 三句话。<strong>峰表解读</strong>：峰位可无损写成文字（0.34 cm⁻¹），但必须带单位。<strong>结构推理</strong>：宏平均 F1 0.670 而<strong>酯的 F1 = 0</strong>——不是参数问题，是“按窗口判类别”表达力不够，<strong>评估必须分类别看</strong>。<strong>异常诊断</strong>：总体 0.83、mixed 全错，<strong>单因诊断器处理不了多因场景</strong>。</p>
 </section>
@@ -2566,7 +2599,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>第 4 章 4.3.2 的贝叶斯优化在“利用已知的好区域”与“探索没试过的区域”之间权衡；<strong>LLM 的建议正好相反——它给“最像标准答案”的那个点，只利用、不探索。</strong> 所以它只能当<strong>初始点</strong>。</p>
 <p>这一小节<strong>不给代码</strong>：“建议的验收”本质是实验设计而非计算。<strong>能算的给数，不能算的说清为什么不能算</strong>——8.6.3 会写成核验准则。</p>
 <p><strong>练习 8-12</strong> 对一段生成代码做人工评审。</p>
-<p>（1）跑 <code>python ch08/codegen.py</code>，记下静态放过、运行通过、结果合理三个数。 （2）打印一段 <code>leak</code> 代码（或自己写“全量标准化后再划分”），用眼睛找出它与 <code>clean</code> 的差别。 （3）给三道关卡各提一条能落地成代码的改进建议。 （4）只能保留一道关卡，你保留哪一道？为什么？</p>
+<p>（1）跑 <code>python ch08/codegen.py</code>，记下静态放过、运行通过、结果合理三个数。</p>
+<p>（2）打印一段 <code>leak</code> 代码（或自己写“全量标准化后再划分”），用眼睛找出它与 <code>clean</code> 的差别。</p>
+<p>（3）给三道关卡各提一条能落地成代码的改进建议。</p>
+<p>（4）只能保留一道关卡，你保留哪一道？为什么？</p>
 <p>提示：判据是<strong>“抓到缺陷最多”</strong>。按表 8-25，静态检查抓到 15 段（除 clean 外全部），运行只抓到 3 段，合理性 0 段——<strong>答案是静态检查</strong>，尽管它单独用仍会放过 3 段 <code>leak</code>。</p>
 <p><strong>导入小结</strong> 三句话。<strong>方案</strong>：验收靠<strong>三查</strong>（可执行、合规、可追溯），不靠“读起来专业”。<strong>代码</strong>：三道关卡都太松；<code>leak</code> 三道全过而 <span class="math inline">\(R^2\)</span> 与干净版相同——<strong>不报错的错最危险</strong>。<strong>建议</strong>：按依据可查性分三级，第三类不能作为决策依据——<strong>把建议当假设，不当结论</strong>。</p>
 <hr />
@@ -3912,50 +3948,65 @@ return out</code></pre>
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>8-1</strong> 8.1.1 说“困惑度低”与“生成合法”是两件事。请用“合法率 0.000 而 PPL 3.99”这一组数解释：一个模型怎么可能既“很懂化学”又“写不出一个合法分子”？ <strong>8-2</strong> 有人说“温度调低就可靠了”。请用 8.1.1 的温度实验反驳：为什么温度只能改变多样性，而不能修复语法错误？ <strong>8-3</strong> 8.2.1 里“未训练就 1.000”为什么是坏消息？请说明它与“训练 1.000、测试 0.10”分别对应哪两种不同的失败。 <strong>8-4</strong> 区分“图片有损”与“读法有误”。8.2.2 的分辨率实验里尖峰反而比宽峰准，这属于哪一种？为什么它提醒我们“误差大小不只取决于数据”？ <strong>8-5</strong> 8.4.2 里酯的 F1 = 0，但精确率与召回率也都是 0。这算“判错”还是“没判”？请说明这两种错在报告里应该如何区分表述。 <strong>8-6</strong> 8.5.2 的两种未命中（术语不一致、缺分词）分别该由谁负责——模型、检索器，还是数据准备？请各给一条修复方案。 <strong>8-7</strong> 8.6.1 把幻觉分五类。请指出“碰巧对”为什么单独成一类：它与“事实替换”在对使用者的影响上有什么本质差别？ <strong>8-8</strong> 8.6.2 的三个口径都是“代理”。请说明“代理指标”与“目标属性”的差别，并举一个本章之外的例子（例如用粒径分布代理粉体流动性）。</p>
+<p><strong>8-1</strong> 8.1.1 说“困惑度低”与“生成合法”是两件事。请用“合法率 0.000 而 PPL 3.99”这一组数解释：一个模型怎么可能既“很懂化学”又“写不出一个合法分子”？</p>
+<p><strong>8-2</strong> 有人说“温度调低就可靠了”。请用 8.1.1 的温度实验反驳：为什么温度只能改变多样性，而不能修复语法错误？</p>
+<p><strong>8-3</strong> 8.2.1 里“未训练就 1.000”为什么是坏消息？请说明它与“训练 1.000、测试 0.10”分别对应哪两种不同的失败。</p>
+<p><strong>8-4</strong> 区分“图片有损”与“读法有误”。8.2.2 的分辨率实验里尖峰反而比宽峰准，这属于哪一种？为什么它提醒我们“误差大小不只取决于数据”？</p>
+<p><strong>8-5</strong> 8.4.2 里酯的 F1 = 0，但精确率与召回率也都是 0。这算“判错”还是“没判”？请说明这两种错在报告里应该如何区分表述。</p>
+<p><strong>8-6</strong> 8.5.2 的两种未命中（术语不一致、缺分词）分别该由谁负责——模型、检索器，还是数据准备？请各给一条修复方案。</p>
+<p><strong>8-7</strong> 8.6.1 把幻觉分五类。请指出“碰巧对”为什么单独成一类：它与“事实替换”在对使用者的影响上有什么本质差别？</p>
+<p><strong>8-8</strong> 8.6.2 的三个口径都是“代理”。请说明“代理指标”与“目标属性”的差别，并举一个本章之外的例子（例如用粒径分布代理粉体流动性）。</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>8-9</strong> 8.2.1 的对齐实验：未训练 Recall@1 = 0.050（随机基线），训练后 0.475。设测试集 20 个化合物，请算基线对应的期望命中数与训练后的期望命中数，并解释“9.5 倍”这个说法是怎么来的。 <strong>8-10</strong> 8.3.1 的窄正则精确率 1.000、召回率 0.216。若真值共 1515 条，请估算它抽出多少条、其中多少条正确；再算：若把召回率提到 0.60 而精确率降到 0.90，F1 会变成多少？ <strong>8-11</strong> 8.4.1 的直答式答对 1/8、分步式 8/8。若把“答对”改成“数值落在真值 ±5% 内”，请预测直答式的成绩会上升还是下降，并说明理由（提示：看 8.4.1 逐题对照里题 3 与题 8 的偏差倍数）。 <strong>8-12</strong> 8.6.2 的 B 口径：<span class="math inline">\(\log P&gt;4\)</span> 或 <span class="math inline">\(\mathrm{MW}&gt;450\)</span> 给出 88 个。已知 <span class="math inline">\(\log P&gt;4\)</span> 单独 59 个、<span class="math inline">\(\mathrm{MW}&gt;450\)</span> 单独 57 个，请用容斥原理算出两者交集的大小，并验证它是否与“并集 88”自洽。 <strong>8-13</strong> 8.6.2 的阈值表有 9 个组合，名单从 38 到 151。请算出“名单大小对 <span class="math inline">\(\log P\)</span> 阈值的敏感度”（阈值每升 1，名单减少多少），并说明为什么 <span class="math inline">\(\mathrm{MW}&gt;500\)</span> 那一列的下降最快。 <strong>8-14</strong> 8.5.3 的平均工具调用是 <code>[1,1,1,1,2,2]</code>。请算出平均 1.33 是怎么来的；若把两道 2 步题合并成一道 3 步题，平均数会变成多少？ <strong>8-15</strong> 8.7.3 的四档字段正确率是 1.00、1.00、1.00、0.67。若自由文本档的 30 条里有 10 条属于“换词”、3 条“省字段”、其余正常，请算出每条正常样本的正确字段数，并验证 0.67 是否与“8 个字段”自洽。</p>
+<p><strong>8-9</strong> 8.2.1 的对齐实验：未训练 Recall@1 = 0.050（随机基线），训练后 0.475。设测试集 20 个化合物，请算基线对应的期望命中数与训练后的期望命中数，并解释“9.5 倍”这个说法是怎么来的。</p>
+<p><strong>8-10</strong> 8.3.1 的窄正则精确率 1.000、召回率 0.216。若真值共 1515 条，请估算它抽出多少条、其中多少条正确；再算：若把召回率提到 0.60 而精确率降到 0.90，F1 会变成多少？</p>
+<p><strong>8-11</strong> 8.4.1 的直答式答对 1/8、分步式 8/8。若把“答对”改成“数值落在真值 ±5% 内”，请预测直答式的成绩会上升还是下降，并说明理由（提示：看 8.4.1 逐题对照里题 3 与题 8 的偏差倍数）。</p>
+<p><strong>8-12</strong> 8.6.2 的 B 口径：<span class="math inline">\(\log P&gt;4\)</span> 或 <span class="math inline">\(\mathrm{MW}&gt;450\)</span> 给出 88 个。已知 <span class="math inline">\(\log P&gt;4\)</span> 单独 59 个、<span class="math inline">\(\mathrm{MW}&gt;450\)</span> 单独 57 个，请用容斥原理算出两者交集的大小，并验证它是否与“并集 88”自洽。</p>
+<p><strong>8-13</strong> 8.6.2 的阈值表有 9 个组合，名单从 38 到 151。请算出“名单大小对 <span class="math inline">\(\log P\)</span> 阈值的敏感度”（阈值每升 1，名单减少多少），并说明为什么 <span class="math inline">\(\mathrm{MW}&gt;500\)</span> 那一列的下降最快。</p>
+<p><strong>8-14</strong> 8.5.3 的平均工具调用是 <code>[1,1,1,1,2,2]</code>。请算出平均 1.33 是怎么来的；若把两道 2 步题合并成一道 3 步题，平均数会变成多少？</p>
+<p><strong>8-15</strong> 8.7.3 的四档字段正确率是 1.00、1.00、1.00、0.67。若自由文本档的 30 条里有 10 条属于“换词”、3 条“省字段”、其余正常，请算出每条正常样本的正确字段数，并验证 0.67 是否与“8 个字段”自洽。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>8-16</strong> 设计一个实验，检验“上下文示例数 <span class="math inline">\(k\)</span> 越多越好”这句话的边界。要求：固定任务与示例质量，只改 <span class="math inline">\(k\)</span>，并说明为什么必须同时报“用了多少 token”。 <strong>8-17</strong> 你要向导师证明“我们的抽取器不是靠运气”。请设计一个方案：用什么指标、在什么划分上、报哪几个数，才能排除“测试集和开发集撞车”这种可能。 <strong>8-18</strong> 8.5.2 的检索器只返回前 2 条。请设计一个实验判断“改成前 5 条”是变好还是变坏，并说明为什么不能只看命中率（提示：想想“返回 5 条总有 1 条对”这种退化策略）。 <strong>8-19</strong> 设计一个能自动发现 <code>leak</code>（标准化在划分之前）的检查方案。要求：不能靠人读代码，且要说明在什么情况下它会误报。 <strong>8-20</strong> 课程思政落点：本章反复出现“静默降级”（零命中返回第一条、判分器用 <code>or</code>、解析失败只少一个键）。请写一段不超过 300 字的分析：为什么<strong>“不报错的错”</strong>比“报错的错”更难发现、危害更大？请结合 8.5.2 与 8.6.1 各一个例子，说明“让系统明确失败”在工程与伦理上的意义。</p>
+<p><strong>8-16</strong> 设计一个实验，检验“上下文示例数 <span class="math inline">\(k\)</span> 越多越好”这句话的边界。要求：固定任务与示例质量，只改 <span class="math inline">\(k\)</span>，并说明为什么必须同时报“用了多少 token”。</p>
+<p><strong>8-17</strong> 你要向导师证明“我们的抽取器不是靠运气”。请设计一个方案：用什么指标、在什么划分上、报哪几个数，才能排除“测试集和开发集撞车”这种可能。</p>
+<p><strong>8-18</strong> 8.5.2 的检索器只返回前 2 条。请设计一个实验判断“改成前 5 条”是变好还是变坏，并说明为什么不能只看命中率（提示：想想“返回 5 条总有 1 条对”这种退化策略）。</p>
+<p><strong>8-19</strong> 设计一个能自动发现 <code>leak</code>（标准化在划分之前）的检查方案。要求：不能靠人读代码，且要说明在什么情况下它会误报。</p>
+<p><strong>8-20</strong> 课程思政落点：本章反复出现“静默降级”（零命中返回第一条、判分器用 <code>or</code>、解析失败只少一个键）。请写一段不超过 300 字的分析：为什么<strong>“不报错的错”</strong>比“报错的错”更难发现、危害更大？请结合 8.5.2 与 8.6.1 各一个例子，说明“让系统明确失败”在工程与伦理上的意义。</p>
 <hr />
 </section>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Paszke A, Gross S, Massa F, et al. PyTorch: an imperative style, high-performance deep learning library[C]//Advances in Neural Information Processing Systems 32. Vancouver, 2019: 8024–8035.</p></li>
-<li><p>[2] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357–362.</p></li>
-<li><p>[3] McKinney W. Data structures for statistical computing in Python[C]//Proceedings of the 9th Python in Science Conference. Austin, 2010: 56–61.</p></li>
-<li><p>[4] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825–2830.</p></li>
-<li><p>[5] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261–272.</p></li>
-<li><p>[6] RDKit: open-source cheminformatics software[CP/OL]. https://www.rdkit.org (访问日期：2026-11-13).</p></li>
-<li><p>[7] Hunter J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90–95.</p></li>
-<li><p>[8] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[C]//Advances in Neural Information Processing Systems 30. Long Beach, 2017: 5998–6008.</p></li>
-<li><p>[9] Brown T B, Mann B, Ryder N, et al. Language models are few-shot learners[C]//Advances in Neural Information Processing Systems 33. 2020: 1877–1901.</p></li>
-<li><p>[10] Radford A, Wu J, Child R, et al. Language models are unsupervised multitask learners[R]. San Francisco: OpenAI, 2019.</p></li>
-<li><p>[11] Chithrananda S, Grand G, Ramsundar B. ChemBERTa: large-scale self-supervised pretraining for molecular property prediction[EB/OL]. arXiv:2010.09885, 2020.</p></li>
-<li><p>[12] Ross J, Belgodere B, Chenthamarakshan V, et al. Large-scale chemical language representations with MolFormer[EB/OL]. arXiv:2211.07229, 2022.</p></li>
-<li><p>[13] Edwards C, Lai T, Ros K, et al. Translation between molecules and natural language[C]//Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. Abu Dhabi, 2022: 375–413.</p></li>
-<li><p>[14] Christofidellis D, Giannone G, Born J, et al. Unifying molecular and textual representations via multi-task language modelling[C]//Proceedings of the 40th International Conference on Machine Learning. Honolulu, 2023: 6140–6157.</p></li>
-<li><p>[15] Bran A M, Cox S, Schilter O, et al. Augmenting large language models with chemistry tools[C]//NeurIPS 2023 Workshop on Foundation Models for Science. 2023.</p></li>
-<li><p>[16] Boiko D A, MacKnight R, Kline B, et al. Autonomous chemical research with large language models[J]. Nature, 2023, 624(7992): 570–578.</p></li>
-<li><p>[17] White A D. The future of chemistry is language[J]. Nature Reviews Chemistry, 2023, 7(7): 457–458.</p></li>
-<li><p>[18] Jablonka K M, Ai Q, Al-Feghali A, et al. 14 examples of how LLMs can transform materials science and chemistry: a reflection on a large language model hackathon[J]. Digital Discovery, 2023, 2(5): 1233–1250.</p></li>
-<li><p>[19] Mirza A, Alampara N, Emary C, et al. Are large language models superhuman chemists?[EB/OL]. arXiv:2404.01475, 2024.</p></li>
-<li><p>[20] Sennrich R, Haddow B, Birch A. Neural machine translation of rare words with subword units[C]//Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics. Berlin, 2016: 1715–1725.</p></li>
-<li><p>[21] Kudo T, Richardson J. SentencePiece: a simple and language independent subword tokenizer and detokenizer for neural text processing[C]//Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations. Brussels, 2018: 66–71.</p></li>
-<li><p>[22] Radford A, Kim J W, Hallacy C, et al. Learning transferable visual models from natural language supervision[C]//Proceedings of the 38th International Conference on Machine Learning. 2021: 8748–8763.</p></li>
-<li><p>[23] van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding[EB/OL]. arXiv:1807.03748, 2018.</p></li>
-<li><p>[24] Lewis P, Perez E, Piktus A, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]//Advances in Neural Information Processing Systems 33. 2020: 9459–9474.</p></li>
-<li><p>[25] Hu E J, Shen Y, Wallis P, et al. LoRA: low-rank adaptation of large language models[C]//Proceedings of the 10th International Conference on Learning Representations. Virtual, 2022.</p></li>
-<li><p>[26] Wei J, Wang X, Schuurmans D, et al. Chain-of-thought prompting elicits reasoning in large language models[C]//Advances in Neural Information Processing Systems 35. New Orleans, 2022: 24824–24837.</p></li>
-<li><p>[27] Yao S, Zhao J, Yu D, et al. ReAct: synergizing reasoning and acting in language models[C]//Proceedings of the 11th International Conference on Learning Representations. Kigali, 2023.</p></li>
-<li><p>[28] Schick T, Dwivedi-Yu J, Dessì R, et al. Toolformer: language models can teach themselves to use tools[C]//Advances in Neural Information Processing Systems 36. New Orleans, 2023.</p></li>
-</ul>
+<p>[1] Paszke A, Gross S, Massa F, et al. PyTorch: an imperative style, high-performance deep learning library[C]//Advances in Neural Information Processing Systems 32. Vancouver, 2019: 8024–8035.</p>
+<p>[2] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357–362.</p>
+<p>[3] McKinney W. Data structures for statistical computing in Python[C]//Proceedings of the 9th Python in Science Conference. Austin, 2010: 56–61.</p>
+<p>[4] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825–2830.</p>
+<p>[5] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261–272.</p>
+<p>[6] RDKit: open-source cheminformatics software[CP/OL]. https://www.rdkit.org (访问日期：2026-11-13).</p>
+<p>[7] Hunter J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90–95.</p>
+<p>[8] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[C]//Advances in Neural Information Processing Systems 30. Long Beach, 2017: 5998–6008.</p>
+<p>[9] Brown T B, Mann B, Ryder N, et al. Language models are few-shot learners[C]//Advances in Neural Information Processing Systems 33. 2020: 1877–1901.</p>
+<p>[10] Radford A, Wu J, Child R, et al. Language models are unsupervised multitask learners[R]. San Francisco: OpenAI, 2019.</p>
+<p>[11] Chithrananda S, Grand G, Ramsundar B. ChemBERTa: large-scale self-supervised pretraining for molecular property prediction[EB/OL]. arXiv:2010.09885, 2020.</p>
+<p>[12] Ross J, Belgodere B, Chenthamarakshan V, et al. Large-scale chemical language representations with MolFormer[EB/OL]. arXiv:2211.07229, 2022.</p>
+<p>[13] Edwards C, Lai T, Ros K, et al. Translation between molecules and natural language[C]//Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. Abu Dhabi, 2022: 375–413.</p>
+<p>[14] Christofidellis D, Giannone G, Born J, et al. Unifying molecular and textual representations via multi-task language modelling[C]//Proceedings of the 40th International Conference on Machine Learning. Honolulu, 2023: 6140–6157.</p>
+<p>[15] Bran A M, Cox S, Schilter O, et al. Augmenting large language models with chemistry tools[C]//NeurIPS 2023 Workshop on Foundation Models for Science. 2023.</p>
+<p>[16] Boiko D A, MacKnight R, Kline B, et al. Autonomous chemical research with large language models[J]. Nature, 2023, 624(7992): 570–578.</p>
+<p>[17] White A D. The future of chemistry is language[J]. Nature Reviews Chemistry, 2023, 7(7): 457–458.</p>
+<p>[18] Jablonka K M, Ai Q, Al-Feghali A, et al. 14 examples of how LLMs can transform materials science and chemistry: a reflection on a large language model hackathon[J]. Digital Discovery, 2023, 2(5): 1233–1250.</p>
+<p>[19] Mirza A, Alampara N, Emary C, et al. Are large language models superhuman chemists?[EB/OL]. arXiv:2404.01475, 2024.</p>
+<p>[20] Sennrich R, Haddow B, Birch A. Neural machine translation of rare words with subword units[C]//Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics. Berlin, 2016: 1715–1725.</p>
+<p>[21] Kudo T, Richardson J. SentencePiece: a simple and language independent subword tokenizer and detokenizer for neural text processing[C]//Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations. Brussels, 2018: 66–71.</p>
+<p>[22] Radford A, Kim J W, Hallacy C, et al. Learning transferable visual models from natural language supervision[C]//Proceedings of the 38th International Conference on Machine Learning. 2021: 8748–8763.</p>
+<p>[23] van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding[EB/OL]. arXiv:1807.03748, 2018.</p>
+<p>[24] Lewis P, Perez E, Piktus A, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]//Advances in Neural Information Processing Systems 33. 2020: 9459–9474.</p>
+<p>[25] Hu E J, Shen Y, Wallis P, et al. LoRA: low-rank adaptation of large language models[C]//Proceedings of the 10th International Conference on Learning Representations. Virtual, 2022.</p>
+<p>[26] Wei J, Wang X, Schuurmans D, et al. Chain-of-thought prompting elicits reasoning in large language models[C]//Advances in Neural Information Processing Systems 35. New Orleans, 2022: 24824–24837.</p>
+<p>[27] Yao S, Zhao J, Yu D, et al. ReAct: synergizing reasoning and acting in language models[C]//Proceedings of the 11th International Conference on Learning Representations. Kigali, 2023.</p>
+<p>[28] Schick T, Dwivedi-Yu J, Dessì R, et al. Toolformer: language models can teach themselves to use tools[C]//Advances in Neural Information Processing Systems 36. New Orleans, 2023.</p>
 </section>
 </section>
 </article>

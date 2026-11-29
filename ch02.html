@@ -1517,31 +1517,44 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
 </section>
 <section id="习题与思考" class="level2">
 <h2>习题与思考</h2>
-<p><strong>2-1</strong> 说出”人定义需求、AI 生成代码、人验证结果”三种角色在本章主线案例中的具体分工，并各举一项交付物。 <strong>2-2</strong> 代码清单 2-1 的输出中，Picene 一行显示为 <code>0.000 mmol/L</code>。解释这一现象的成因，并写出两种不改变数值、只改变输出方式的修正办法。 <strong>2-3</strong> 说明向量化与广播的区别，并各给出一个分析化学场景的例子。为什么 NumPy 数组不会自动携带单位？ <strong>2-4</strong> 在代码清单 2-3 中，RDKit 计算的分子量与数据集自带的 <code>Molecular Weight</code> 列一致。请说明这一比对属于哪一章的哪一种方法，以及为什么必须使用容差而不是逐位相等。 <strong>2-5</strong> 列出化学数据文件可追溯性检查清单的七项，并指出其中哪一项最容易被”顺手”违反。若必须把缺测值补齐，应放到本书哪一章处理？ <strong>2-6</strong> 为”批量读取一批 CSV 峰表并导出汇总表”的任务填写一张六要素提示词卡片，要求包含验收条件，且不得出现第 4 章之后的建模库。 <strong>2-7</strong> 给出一段含三重嵌套循环的教学构造脚本，写出你的重构方案、固定测试输入与等价性验证步骤。若比对结果为 <code>逐项一致: False</code> 但相对差约 <span class="math inline">\(10^{-14}\)</span>，说明你的判定与理由。 <strong>2-8</strong> 设计一个三轮迭代日志，把 2.1.3 的元数据脚本迭代到”可复现”，并写明停止追问的条件。 <strong>2-9</strong> 某同学把 AI 生成的一段”文献结论”直接写进了实验报告，未标出处也未核实。请从科研诚信、数据可追溯与 AI 伦理三个角度，列出三条违规点与三条正确做法。 <strong>2-10</strong> 有观点认为”AI 辅助编程普及后，分析化学专业学生不必再学 Python 基础语法”。请结合 2.2.1 的逐行审阅与 2.3.2 的化学约束，反驳这一观点，至少给出三个理由。 <strong>2-11</strong> 写出 <code>CCO</code>、<code>OCC</code>、<code>C1=CC=CC=C1</code>、<code>c1ccccc1</code> 的规范 SMILES，说明为什么”字符串不同”不能推出”分子不同”；再说出规范 SMILES 与 InChI 各自的适用边界。 <strong>2-12</strong> 解释 Morgan 邻域迭代、哈希与折叠三步，说明位碰撞为何使指纹不能唯一标识分子。若 AI 建议把 <code>radius</code> 由 2 改为 3，2.4.2 的哪些既有结果必须作废？为什么？ <strong>2-13</strong> 画出一个含 4 个原子的分子的 <code>edge_index</code>，说明为什么要写双向边、为什么要加自环、为什么图级读出前必须用 mask 屏蔽 padding 节点。 <strong>2-14</strong> 某同学把 Lipophilicity 数据集的 <code>exp</code> 列当作 logP 写进报告，并称”数据是公开的，所以可以直接再分发”。请指出其中三处错误，并分别给出正确做法。 <strong>2-15</strong> 说出本节对照实验中”同一划分”是如何由代码保证的；若把随机划分换成 scaffold split，指标解释会发生什么变化？为什么本节的 RMSE 不能与 MoleculeNet 文献指标直接比较？ <strong>2-16</strong> 2.5.3 的实测结果是 GCN 未超过指纹基线。请写出一份合规的结论报告要点（至少包含结果、边界、可能原因与后续实验设计），并说明为什么”调整轮数直到 RMSE 变好再报告”属于学术不端。</p>
+<p><strong>2-1</strong> 说出”人定义需求、AI 生成代码、人验证结果”三种角色在本章主线案例中的具体分工，并各举一项交付物。</p>
+<p><strong>2-2</strong> 代码清单 2-1 的输出中，Picene 一行显示为 <code>0.000 mmol/L</code>。解释这一现象的成因，并写出两种不改变数值、只改变输出方式的修正办法。</p>
+<p><strong>2-3</strong> 说明向量化与广播的区别，并各给出一个分析化学场景的例子。为什么 NumPy 数组不会自动携带单位？</p>
+<p><strong>2-4</strong> 在代码清单 2-3 中，RDKit 计算的分子量与数据集自带的 <code>Molecular Weight</code> 列一致。请说明这一比对属于哪一章的哪一种方法，以及为什么必须使用容差而不是逐位相等。</p>
+<p><strong>2-5</strong> 列出化学数据文件可追溯性检查清单的七项，并指出其中哪一项最容易被”顺手”违反。若必须把缺测值补齐，应放到本书哪一章处理？</p>
+<p><strong>2-6</strong> 为”批量读取一批 CSV 峰表并导出汇总表”的任务填写一张六要素提示词卡片，要求包含验收条件，且不得出现第 4 章之后的建模库。</p>
+<p><strong>2-7</strong> 给出一段含三重嵌套循环的教学构造脚本，写出你的重构方案、固定测试输入与等价性验证步骤。若比对结果为 <code>逐项一致: False</code> 但相对差约 <span class="math inline">\(10^{-14}\)</span>，说明你的判定与理由。</p>
+<p><strong>2-8</strong> 设计一个三轮迭代日志，把 2.1.3 的元数据脚本迭代到”可复现”，并写明停止追问的条件。</p>
+<p><strong>2-9</strong> 某同学把 AI 生成的一段”文献结论”直接写进了实验报告，未标出处也未核实。请从科研诚信、数据可追溯与 AI 伦理三个角度，列出三条违规点与三条正确做法。</p>
+<p><strong>2-10</strong> 有观点认为”AI 辅助编程普及后，分析化学专业学生不必再学 Python 基础语法”。请结合 2.2.1 的逐行审阅与 2.3.2 的化学约束，反驳这一观点，至少给出三个理由。</p>
+<p><strong>2-11</strong> 写出 <code>CCO</code>、<code>OCC</code>、<code>C1=CC=CC=C1</code>、<code>c1ccccc1</code> 的规范 SMILES，说明为什么”字符串不同”不能推出”分子不同”；再说出规范 SMILES 与 InChI 各自的适用边界。</p>
+<p><strong>2-12</strong> 解释 Morgan 邻域迭代、哈希与折叠三步，说明位碰撞为何使指纹不能唯一标识分子。若 AI 建议把 <code>radius</code> 由 2 改为 3，2.4.2 的哪些既有结果必须作废？为什么？</p>
+<p><strong>2-13</strong> 画出一个含 4 个原子的分子的 <code>edge_index</code>，说明为什么要写双向边、为什么要加自环、为什么图级读出前必须用 mask 屏蔽 padding 节点。</p>
+<p><strong>2-14</strong> 某同学把 Lipophilicity 数据集的 <code>exp</code> 列当作 logP 写进报告，并称”数据是公开的，所以可以直接再分发”。请指出其中三处错误，并分别给出正确做法。</p>
+<p><strong>2-15</strong> 说出本节对照实验中”同一划分”是如何由代码保证的；若把随机划分换成 scaffold split，指标解释会发生什么变化？为什么本节的 RMSE 不能与 MoleculeNet 文献指标直接比较？</p>
+<p><strong>2-16</strong> 2.5.3 的实测结果是 GCN 未超过指纹基线。请写出一份合规的结论报告要点（至少包含结果、边界、可能原因与后续实验设计），并说明为什么”调整轮数直到 RMSE 变好再报告”属于学术不端。</p>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Delaney, J.S., ESOL: Estimating Aqueous Solubility Directly from Molecular Structure. Journal of Chemical Information and Computer Sciences, 2004. 44(3): p. 1000–1005. DOI: 10.1021/ci034243x.</p></li>
-<li><p>[2] Wu, Z., Ramsundar, B., Feinberg, E.N., et al., MoleculeNet: A Benchmark for Molecular Machine Learning. Chemical Science, 2018. 9(2): p. 513–530. DOI: 10.1039/C7SC02664A.</p></li>
-<li><p>[3] Gaulton, A., Bellis, L.J., Bento, A.P., et al., ChEMBL: a large-scale bioactivity database for drug discovery. Nucleic Acids Research, 2012. 40(D1): p. D1100–D1107. DOI: 10.1093/nar/gkr777.</p></li>
-<li><p>[4] 上海第二工业大学信息技术中心, 软件正版化快速问答（Q11 AI 助手 / AI Agent 类工具）. 网页资料, 更新日期 2026-09-18. https://itc.sspu.edu.cn/软件正版化快速问答.html</p></li>
-<li><p>[5] Horai, H., Arita, M., Kanaya, S., et al., MassBank: A public repository for sharing mass spectral data for life sciences. Journal of Mass Spectrometry, 2010.（卷期、页码与 DOI 待核实）</p></li>
-<li><p>[6] Weininger, D., SMILES, a chemical language and information system. 1. Introduction to methodology and encoding rules. Journal of Chemical Information and Computer Sciences, 1988. 28(1): p. 31–36. DOI: 10.1021/ci00057a005.</p></li>
-<li><p>[7] Heller, S., McNaught, A., Stein, S., et al., InChI - the worldwide chemical structure identifier standard. Journal of Cheminformatics, 2013. 5(1): p. 7. DOI: 10.1186/1758-2946-5-7.</p></li>
-<li><p>[8] Morgan, H.L., The Generation of a Unique Machine Description for Chemical Structures - A Technique Developed at Chemical Abstracts Service. Journal of Chemical Documentation, 1965. 5(2): p. 107–113. DOI: 10.1021/c160017a018.</p></li>
-<li><p>[9] Rogers, D., Hahn, M., Extended-Connectivity Fingerprints. Journal of Chemical Information and Modeling, 2010. 50(5): p. 742–754. DOI: 10.1021/ci100050t.</p></li>
-<li><p>[10] Kipf, T.N., Welling, M., Semi-Supervised Classification with Graph Convolutional Networks. International Conference on Learning Representations (ICLR), 2017; arXiv:1609.02907.</p></li>
-<li><p>[11] Gilmer, J., Schoenholz, S.S., Riley, P.F., et al., Neural Message Passing for Quantum Chemistry. International Conference on Machine Learning (ICML), 2017; arXiv:1704.01212.</p></li>
-<li><p>[12] Duvenaud, D., Maclaurin, D., Aguilera-Iparraguirre, J., et al., Convolutional Networks on Graphs for Learning Molecular Fingerprints. Advances in Neural Information Processing Systems 28, 2015; arXiv:1509.09292.</p></li>
-<li><p>[13] Yang, K., Swanson, K., Jin, W., et al., Analyzing Learned Molecular Representations for Property Prediction. Journal of Chemical Information and Modeling, 2019. 59(8): p. 3370–3388. DOI: 10.1021/acs.jcim.9b00237.</p></li>
-<li><p>[14] Leo, A., Hansch, C., Elkins, D., Partition coefficients and their uses. Chemical Reviews, 1971. 71(6): p. 525–616. DOI: 10.1021/cr60274a001.</p></li>
-<li><p>[15] Lipinski, C.A., Lombardo, F., Dominy, B.W., et al., Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Advanced Drug Delivery Reviews, 1997. 23(1-3): p. 3–25. DOI: 10.1016/S0169-409X(96)00423-1.</p></li>
-<li><p>[16] Breiman, L., Random Forests. Machine Learning, 2001. 45(1): p. 5–32. DOI: 10.1023/A:1010933404324.</p></li>
-<li><p>[17] Pedregosa, F., Varoquaux, G., Gramfort, A., et al., Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 2011. 12(85): p. 2825–2830.</p></li>
-<li><p>[18] [待核实：文献] 提示词工程（prompt engineering）方法的原始文献，供 2.3.1 补充引用。</p></li>
-<li><p>[19] [待核实：文献] 氛围编程（vibe coding）术语来源与界定的可核实出处，供 2.2 节补充引用。</p></li>
-</ul>
+<p>[1] Delaney, J.S., ESOL: Estimating Aqueous Solubility Directly from Molecular Structure. Journal of Chemical Information and Computer Sciences, 2004. 44(3): p. 1000–1005. DOI: 10.1021/ci034243x.</p>
+<p>[2] Wu, Z., Ramsundar, B., Feinberg, E.N., et al., MoleculeNet: A Benchmark for Molecular Machine Learning. Chemical Science, 2018. 9(2): p. 513–530. DOI: 10.1039/C7SC02664A.</p>
+<p>[3] Gaulton, A., Bellis, L.J., Bento, A.P., et al., ChEMBL: a large-scale bioactivity database for drug discovery. Nucleic Acids Research, 2012. 40(D1): p. D1100–D1107. DOI: 10.1093/nar/gkr777.</p>
+<p>[4] 上海第二工业大学信息技术中心, 软件正版化快速问答（Q11 AI 助手 / AI Agent 类工具）. 网页资料, 更新日期 2026-09-18. https://itc.sspu.edu.cn/软件正版化快速问答.html</p>
+<p>[5] Horai, H., Arita, M., Kanaya, S., et al., MassBank: A public repository for sharing mass spectral data for life sciences. Journal of Mass Spectrometry, 2010.（卷期、页码与 DOI 待核实）</p>
+<p>[6] Weininger, D., SMILES, a chemical language and information system. 1. Introduction to methodology and encoding rules. Journal of Chemical Information and Computer Sciences, 1988. 28(1): p. 31–36. DOI: 10.1021/ci00057a005.</p>
+<p>[7] Heller, S., McNaught, A., Stein, S., et al., InChI - the worldwide chemical structure identifier standard. Journal of Cheminformatics, 2013. 5(1): p. 7. DOI: 10.1186/1758-2946-5-7.</p>
+<p>[8] Morgan, H.L., The Generation of a Unique Machine Description for Chemical Structures - A Technique Developed at Chemical Abstracts Service. Journal of Chemical Documentation, 1965. 5(2): p. 107–113. DOI: 10.1021/c160017a018.</p>
+<p>[9] Rogers, D., Hahn, M., Extended-Connectivity Fingerprints. Journal of Chemical Information and Modeling, 2010. 50(5): p. 742–754. DOI: 10.1021/ci100050t.</p>
+<p>[10] Kipf, T.N., Welling, M., Semi-Supervised Classification with Graph Convolutional Networks. International Conference on Learning Representations (ICLR), 2017; arXiv:1609.02907.</p>
+<p>[11] Gilmer, J., Schoenholz, S.S., Riley, P.F., et al., Neural Message Passing for Quantum Chemistry. International Conference on Machine Learning (ICML), 2017; arXiv:1704.01212.</p>
+<p>[12] Duvenaud, D., Maclaurin, D., Aguilera-Iparraguirre, J., et al., Convolutional Networks on Graphs for Learning Molecular Fingerprints. Advances in Neural Information Processing Systems 28, 2015; arXiv:1509.09292.</p>
+<p>[13] Yang, K., Swanson, K., Jin, W., et al., Analyzing Learned Molecular Representations for Property Prediction. Journal of Chemical Information and Modeling, 2019. 59(8): p. 3370–3388. DOI: 10.1021/acs.jcim.9b00237.</p>
+<p>[14] Leo, A., Hansch, C., Elkins, D., Partition coefficients and their uses. Chemical Reviews, 1971. 71(6): p. 525–616. DOI: 10.1021/cr60274a001.</p>
+<p>[15] Lipinski, C.A., Lombardo, F., Dominy, B.W., et al., Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Advanced Drug Delivery Reviews, 1997. 23(1-3): p. 3–25. DOI: 10.1016/S0169-409X(96)00423-1.</p>
+<p>[16] Breiman, L., Random Forests. Machine Learning, 2001. 45(1): p. 5–32. DOI: 10.1023/A:1010933404324.</p>
+<p>[17] Pedregosa, F., Varoquaux, G., Gramfort, A., et al., Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 2011. 12(85): p. 2825–2830.</p>
+<p>[18] [待核实：文献] 提示词工程（prompt engineering）方法的原始文献，供 2.3.1 补充引用。</p>
+<p>[19] [待核实：文献] 氛围编程（vibe coding）术语来源与界定的可核实出处，供 2.2 节补充引用。</p>
 <blockquote>
 <p>本章正文中形如 <code>[1][2]</code> 的编号与上述文献一一对应。第 7～19 条的作者、题名、期刊 / 会议、年份、卷期页码与 DOI 均经 Crossref、arXiv、JMLR 或出版社页面逐条核对（核实日期 2026-11-12）；第 3 条卷期页码与 DOI、第 5、6 条占位文献仍待核实，定稿前须复核，不得补造条目。</p>
 </blockquote>

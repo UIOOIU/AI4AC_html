@@ -337,7 +337,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
             k, v = line[2:].split(&quot;=&quot;, 1)
             head[k.strip()] = v.strip()</code></pre>
 <p>这段代码的价值在于把结构暴露出来：<code>##</code> 行是元数据，<code>##XYDATA</code> 之后是数。<strong>实现只覆盖 <code>##XYDATA=(X++(Y..Y))</code> 的一种写法</strong>，且假设 X 等间距、Y 用固定 <code>YFACTOR</code> 量化；<strong>生产环境请用成熟库</strong>（光谱 <code>jcamp</code> 或 <code>spectrochempy</code>，质谱 <code>pyteomics</code>[8]）。自己写一遍的理由是：读过规范与实现过一遍，对同一概念的理解深度不同。</p>
-<p><strong>练习 3-1</strong> 拿一台你能接触到的仪器（红外、拉曼、紫外、荧光、气相或液相色谱均可），完成三件事： （1）导出一份数据，把文件头逐行抄下来，标出哪些字段是元数据、哪些是数值； （2）查清该仪器导出格式的官方名称与版本号； （3）写一个 30 行以内的解析器，把数据读成 NumPy 数组，并做一次往返抽检（写出→读回→比较最大偏差）。 如果导出的格式是两列 CSV，请补一份”元数据补记表”，写清至少 8 项文件里没有记录但后续分析必需的信息，并说明你打算把它存在哪里。</p>
+<p><strong>练习 3-1</strong> 拿一台你能接触到的仪器（红外、拉曼、紫外、荧光、气相或液相色谱均可），完成三件事：</p>
+<p>（1）导出一份数据，把文件头逐行抄下来，标出哪些字段是元数据、哪些是数值；</p>
+<p>（2）查清该仪器导出格式的官方名称与版本号；</p>
+<p>（3）写一个 30 行以内的解析器，把数据读成 NumPy 数组，并做一次往返抽检（写出→读回→比较最大偏差）。 如果导出的格式是两列 CSV，请补一份”元数据补记表”，写清至少 8 项文件里没有记录但后续分析必需的信息，并说明你打算把它存在哪里。</p>
 <p><strong>导入小结</strong> 回到开头那位同学：他的 47 个 <code>.txt</code> 文件并非”不能用”，而是”用之前必须先补齐元数据”。补齐的办法不是猜，而是回到原始实验记录，或者重测一个标准品来标定。<strong>格式之争的本质，是元数据写在文件里，还是写在人的记忆里；而人的记忆是不可靠的存储介质。</strong> 这个判断在后面每一节都会以不同形式出现：3.2.4 讲的”格式统一”、3.3.1 讲的”特征可追溯”，都是它的推论。 ### 3.1.2 分子结构、传感器多维度数据分类</p>
 <blockquote>
 <p>师：把五份数据摊在桌上：一条红外谱、一张气相色谱图、一张二级质谱峰表、一份 4200 行的”分子—logD”表格、一组 8 通道气体传感器的响应曲线。哪一份最难清洗？</p>
@@ -424,7 +427,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </figure>
 <p>图 3-1（<code>figs/data_shapes.png</code>）四个子图分别对应四类形状：(a) 是 1401 点的光谱，三个洛伦兹峰落在约 500、780、1040 cm⁻¹，主峰高度约 1.0，峰间基线上叠着幅度约 ±0.04 的随机噪声，右侧 1400 cm⁻¹ 之后基本只剩噪声；(b) 是 0–20 min 的色谱，两个大峰分别在约 6.6 min 与 11.4 min，前一个峰<strong>左肩明显</strong>——那是 6.2 min 与 6.9 min 两个组分重叠的结果，肉眼只看到一个峰，实际是两个；(c) 是 12 根质谱棒，m/z 从 50.8 到 330.5，最高峰相对强度 85%，其余峰迅速衰减，<strong>峰与峰之间是大段空白</strong>；(d) 是 8 通道传感器阵列，为便于对比把各通道纵向错开 1.2 个单位显示，三次进样（约 12 s、28 s、45 s）在各通道上都引起一个鼓包，但幅度不同、且噪声水平接近。</p>
 <p>把四个子图并排看：四张图的横轴分别是波数、时间、m/z、时间×通道，纵轴分别是吸光度、mV、相对强度、归一化响应，<strong>清洗流程没有一步可以照搬</strong>。(b) 的肩峰靠分峰，(c) 的空白靠稀疏存储，(d) 的通道靠联合处理，只有 (a) 能直接用”平滑 + 基线校正”。这就是 3.2 节按缺陷类型而非数据类型分节的理由：<strong>缺陷类型跨仪器通用，数据类型不通用。</strong></p>
-<p><strong>练习 3-2</strong> 拿你自己手头的一组数据（任何仪器均可），完成下列判断： （1）它的形状属于本节四类中的哪一类？如果同时具备两类特征（例如”色谱-质谱联用”既有时间序列又有稀疏峰表），请说明你会把哪一类作为主要处理对象，为什么。 （2）列出三个最可能出现的缺陷，并给每个缺陷配一个”能在数据里看见”的检查方法（要具体到看哪一列、画什么图、比什么数）。 （3）如果你的数据是多通道的，先算一遍通道间相关矩阵。相关系数中位数是多少？最高的一对是哪两个通道？这个数字说明你的通道是”独立测量”还是”一起响应”？ 提示：第（2）问的难点在于”能在数据里看见”。写”检查是否有异常值”不算答案，写”画 logD 对 row_id 的散点图，看是否有值偏离主体一个数量级”才算。</p>
+<p><strong>练习 3-2</strong> 拿你自己手头的一组数据（任何仪器均可），完成下列判断：</p>
+<p>（1）它的形状属于本节四类中的哪一类？如果同时具备两类特征（例如”色谱-质谱联用”既有时间序列又有稀疏峰表），请说明你会把哪一类作为主要处理对象，为什么。</p>
+<p>（2）列出三个最可能出现的缺陷，并给每个缺陷配一个”能在数据里看见”的检查方法（要具体到看哪一列、画什么图、比什么数）。</p>
+<p>（3）如果你的数据是多通道的，先算一遍通道间相关矩阵。相关系数中位数是多少？最高的一对是哪两个通道？这个数字说明你的通道是”独立测量”还是”一起响应”？ 提示：第（2）问的难点在于”能在数据里看见”。写”检查是否有异常值”不算答案，写”画 logD 对 row_id 的散点图，看是否有值偏离主体一个数量级”才算。</p>
 <p><strong>导入小结</strong> 回到开头的问题：最难清洗的不是传感器阵列，而是<strong>分子表</strong>。因为它的缺陷是离散的、逐格的、每一格都可能不一样，而且没有一条通用的数学变换能同时修好”空格”和”单位”。这一判断直接决定了 3.2 节的结构：3.2.1–3.2.5 五小节都在讲分子表，只有 3.2.6 讲连续信号的降噪。<strong>先认清你的数据长什么样，再决定先做哪一步清洗——顺序错了，后面全是白工。</strong></p>
 </section>
 <section id="公开化学数据集获取渠道与筛选" class="level3">
@@ -523,7 +529,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     assert -3.0 &lt;= lo and hi &lt;= 6.0, f&quot;标签范围异常：{lo:.2f}–{hi:.2f}&quot;
     assert df[&quot;smiles&quot;].notna().all(), &quot;存在空的 SMILES&quot;</code></pre>
 <p>四行 <code>assert</code> 对应四个”如果不对，后面的分析全部作废”的前提；换数据集时，必须先想清楚这四项该是什么，而不是下载完直接 <code>read_csv</code>。下载失败时脚本会退回到 200 行节选并打印醒目警告，而不是静默降级——<strong>在 200 行上算出的 <span class="math inline">\(R^2\)</span> 波动极大，“能用”与”可用于结论”是两件事。</strong></p>
-<p><strong>练习 3-3</strong> 选一个你研究方向上常用的公开数据集，写一份不超过一页的”数据可用性备忘”，必须包含： （1）标签的准确定义（公式或文字定义，不能只写名字）； （2）测量条件（至少写出温度、pH 或溶剂这三项中适用的部分）； （3）数据规模与划分方式（若作者未给划分，写明你将如何划分，并说明为什么这样划分不会泄漏）； （4）许可条款与是否允许再分发； （5）一条你自己发现的、说明书里没写但影响使用的隐含约定。 最后回答一个问题：如果这份数据的标签其实是另一个量，你的模型会表现出什么症状？请给出一个能在数据里看见的线索。</p>
+<p><strong>练习 3-3</strong> 选一个你研究方向上常用的公开数据集，写一份不超过一页的”数据可用性备忘”，必须包含：</p>
+<p>（1）标签的准确定义（公式或文字定义，不能只写名字）；</p>
+<p>（2）测量条件（至少写出温度、pH 或溶剂这三项中适用的部分）；</p>
+<p>（3）数据规模与划分方式（若作者未给划分，写明你将如何划分，并说明为什么这样划分不会泄漏）；</p>
+<p>（4）许可条款与是否允许再分发；</p>
+<p>（5）一条你自己发现的、说明书里没写但影响使用的隐含约定。 最后回答一个问题：如果这份数据的标签其实是另一个量，你的模型会表现出什么症状？请给出一个能在数据里看见的线索。</p>
 <p><strong>导入小结</strong> 回到开头那位同学：他的 0.99 不是因为模型强，而是因为<strong>没查标签</strong>——那份数据的标签很可能是 pIC₅₀，而且划分方式与他的假设不符。这一节的四查（标签、条件、划分、版本）看起来是”行政工作”，实际上是整个流程里<strong>性价比最高的一步</strong>：花二十分钟查清楚，可以省掉后面两周的错误结论。到此，3.1 节把”数据从哪来、长什么样、能不能用”讲完了，接下来进入真正的清洗。 ***</p>
 </section>
 </section>
@@ -664,7 +675,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>右图把两个分布叠在一起：深灰是干净表全部真值，橙色是脏表里仍可观测的值，两条虚线是均值，<strong>几乎重合</strong>（2.186 与 2.202）。说明本章注入的 MNAR 太轻微——只挖走 30 个低值，均值只上移 0.016。很多教材会画一个”明显右移”的分布来讲 MNAR，本章数据撑不起那个效果，硬画就是造假：<strong>“均值上移”只在缺失比例可观时灵敏。</strong></p>
 <p>这张图第一版横轴延伸到 40，分布被挤成一条竖线——脏表里混着 3.2.3 注入的量级错误（最大 38.6）。修法不是调坐标轴，而是<strong>先把越界值剔掉</strong>（本章剔了 31 个）。<strong>图的范围异常，背后通常有一个没处理的数据问题。</strong></p>
 <p>机制弄清楚之后，才开始选策略。<code>clean_missing.py</code> 比较了五种，全部在同一份脏表、同一次划分下进行：</p>
-<p><strong>A 删除</strong> 删掉任何含缺失的行。最简单，也最容易引入偏差。 <strong>B 中位数填充</strong> 用该列中位数补上。对偏态分布比均值稳健。 <strong>C 中位数 + 指示变量</strong> 除填充外，再加一列”这一格原本是否缺失”的 0/1 标记，让模型自己判断”这个值是补的，别太当真”。 <strong>D KNN 填充</strong> 在特征空间里找最相近的 <span class="math inline">\(k=5\)</span> 个样本，用它们的值加权平均。这类”近邻”思路在基因表达谱的缺失估计上被系统评估过，结论是”比均值好、但不是万能”[15]。 <strong>E 迭代填充</strong> 把每一列轮流当目标、其余列当特征做回归，反复迭代至收敛（即 MICE 的思路[16]）。</p>
+<p><strong>A 删除</strong> 删掉任何含缺失的行。最简单，也最容易引入偏差。</p>
+<p><strong>B 中位数填充</strong> 用该列中位数补上。对偏态分布比均值稳健。</p>
+<p><strong>C 中位数 + 指示变量</strong> 除填充外，再加一列”这一格原本是否缺失”的 0/1 标记，让模型自己判断”这个值是补的，别太当真”。</p>
+<p><strong>D KNN 填充</strong> 在特征空间里找最相近的 <span class="math inline">\(k=5\)</span> 个样本，用它们的值加权平均。这类”近邻”思路在基因表达谱的缺失估计上被系统评估过，结论是”比均值好、但不是万能”[15]。</p>
+<p><strong>E 迭代填充</strong> 把每一列轮流当目标、其余列当特征做回归，反复迭代至收敛（即 MICE 的思路[16]）。</p>
 <p>评价分两侧。一侧是<strong>填充得准不准</strong>：只拿被注入 MCAR 的 840 个格子算误差（这些格子有真值可比），并按列标准差归一化——否则 MW 的量纲（标准差 107）会淹没其他列。另一侧是<strong>下游好不好用</strong>：把补好的表喂给随机森林预测 logD，看 <span class="math inline">\(R^2\)</span>。</p>
 <p><strong>表 3-5 五种缺失值处理策略的对比（8 个描述符 → logD，3 折交叉验证）</strong></p>
 <table>
@@ -784,7 +799,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     z = (edf[&quot;est&quot;] - edf[&quot;true&quot;]).to_numpy() / np.array([scales[c] for c in edf[&quot;col&quot;]])
     return per_col, float(np.sqrt(np.mean(z ** 2))), int(len(edf))</code></pre>
 <p>这段代码有三处值得讲。<strong>误差只在被注入 MCAR 的格子上算</strong>——只有这些格子有真值，这是全章精确率/召回率的基础。<strong>归一化是先除以该列标准差再取均方根</strong>，否则四列误差平方相加会被 MW 主导（它的量级是 100），KNN 与中位数在 TPSA、RotB 上的改进完全看不见。<strong>逐列结果单独返回</strong>：归一化误差用于横向比较策略，逐列 RMSE 回答”哪一列最难补”。</p>
-<p><strong>练习 3-4</strong> 取一份你自己的含缺失数据（或直接运行 <code>ch03/make_messy_data.py</code> 生成脏表），完成： （1）按某个你认为相关的变量分组，计算缺失率，判断是 MCAR 还是 MAR。要求给出至少两组对比数字。 （2）诊断 MNAR 时，先剔除越界值再算均值。剔除与不剔除各是多少？差值说明了什么？ （3）只对”被置空的格子”计算填充误差，并<strong>按列归一化</strong>。如果你不归一化，报告出来的数字会被哪一列主导？ （4）比较”删除”与”中位数填充”在低值区（logD &lt; 0）与高值区（logD &gt; 3）的预测误差。差值是否随区间变化？这个变化支持哪种机制？ 提示：第（4）问与本节的 MNAR 直接相关——如果低值被系统性删掉，模型在低值区的误差应该更大。</p>
+<p><strong>练习 3-4</strong> 取一份你自己的含缺失数据（或直接运行 <code>ch03/make_messy_data.py</code> 生成脏表），完成：</p>
+<p>（1）按某个你认为相关的变量分组，计算缺失率，判断是 MCAR 还是 MAR。要求给出至少两组对比数字。</p>
+<p>（2）诊断 MNAR 时，先剔除越界值再算均值。剔除与不剔除各是多少？差值说明了什么？</p>
+<p>（3）只对”被置空的格子”计算填充误差，并<strong>按列归一化</strong>。如果你不归一化，报告出来的数字会被哪一列主导？</p>
+<p>（4）比较”删除”与”中位数填充”在低值区（logD &lt; 0）与高值区（logD &gt; 3）的预测误差。差值是否随区间变化？这个变化支持哪种机制？ 提示：第（4）问与本节的 MNAR 直接相关——如果低值被系统性删掉，模型在低值区的误差应该更大。</p>
 <p><strong>导入小结</strong> 回到”空值删掉就行了”：在这份数据上，删除确实给了最高的均值（0.126），代价是标准差 0.055（其他四种的 2–2.5 倍）与 22% 的样本——丢掉的正是大分子。这句话错在两处：<strong>把缺失当成随机的</strong>，以及<strong>把”在自己剩下的那部分数据上好”当成”整体好”</strong>。正确顺序是：先判断机制（分组对比 + 分布对比）→ 再选策略 → 最后在真值上结账。填充精度与下游表现是两条独立的账；下游的账还要看它在哪个集合上记。</p>
 </section>
 <section id="处理重复值冗余" class="level3">
@@ -934,7 +953,11 @@ probe = df[df[&quot;row_id&quot;] == 3053].iloc[0]
 a = df[(df[&quot;row_id&quot;] == 3053)].iloc[-1]
 print(f&quot;  exp_logD：{a[&#39;exp_logD&#39;]!r}（{type(a[&#39;exp_logD&#39;]).__name__}）&quot;)</code></pre>
 <p><code>!r</code> 与 <code>type(...).__name__</code> 这两处是刻意加的：如果只打印值，<code>2.81</code> 与 <code>2.81</code> 看起来一模一样，学生会以为代码写对了。<strong>调试打印要打印”能区分两种可能”的信息</strong>，这正是 <code>repr</code> 存在的理由。</p>
-<p><strong>练习 3-5</strong> 用你手头的数据（或本章脏表）完成： （1）先不统一类型直接判重，记录去掉多少条；再统一类型后判重，记录去掉多少条。差值说明了什么？ （2）分别按”字面”“规范化分子”“浮点容差”三种口径去重，画出你自己的漏斗图。哪一级去掉得最多？为什么？ （3）检查去重前后的标签均值、标准差、以及每个分子出现的最大次数。如果统计量几乎没变，能否据此认为”重复无害”？请说明你的理由。 （4）用 <code>GroupShuffleSplit</code> 按分子分组重新划分，比较与按行划分的 <span class="math inline">\(R^2\)</span>。如果你的数据没有重复，两者应该接近——如果不是，说明什么？ 提示：第（4）问的答案指向”分组变量选得对不对”，而不只是”有没有重复”。</p>
+<p><strong>练习 3-5</strong> 用你手头的数据（或本章脏表）完成：</p>
+<p>（1）先不统一类型直接判重，记录去掉多少条；再统一类型后判重，记录去掉多少条。差值说明了什么？</p>
+<p>（2）分别按”字面”“规范化分子”“浮点容差”三种口径去重，画出你自己的漏斗图。哪一级去掉得最多？为什么？</p>
+<p>（3）检查去重前后的标签均值、标准差、以及每个分子出现的最大次数。如果统计量几乎没变，能否据此认为”重复无害”？请说明你的理由。</p>
+<p>（4）用 <code>GroupShuffleSplit</code> 按分子分组重新划分，比较与按行划分的 <span class="math inline">\(R^2\)</span>。如果你的数据没有重复，两者应该接近——如果不是，说明什么？ 提示：第（4）问的答案指向”分组变量选得对不对”，而不只是”有没有重复”。</p>
 <p><strong>导入小结</strong> 回到那行输出 <code>0</code> 的代码：它没有错，错在<strong>执行顺序</strong>。判重的前提是类型统一，类型统一属于 3.2.4 的”格式统一”。这个依赖关系可以画成一条线：<strong>格式统一 → 去重 → 缺失 → 异常 → 逻辑校验</strong>。本章按 3.2.1 到 3.2.6 的顺序讲，是为了按缺陷类型组织教学；真正动手时的顺序，应该按这条依赖链来。第 3.2.6 节末会给出完整的执行顺序表。 ### 3.2.3 处理异常值（离群点）</p>
 <blockquote>
 <p>师：图 3-4 左图画出脏表里 logD 的分布，绝大多数灰点挤在 −1.5 到 4.5，另有 28 个红点散在 10 以上，最高到 38.6。这 28 个点该删吗？</p>
@@ -1012,7 +1035,10 @@ print(f&quot;  exp_logD：{a[&#39;exp_logD&#39;]!r}（{type(a[&#39;exp_logD&#39;
 <p>这句话是本节的核心。它的实践含义很直接：<strong>如果你的错误在标签上，就用标签本身的分布去查（<span class="math inline">\(3\sigma\)</span>、IQR、MAD）；如果你的错误在特征上（比如某个描述符算错、某个通道饱和），才用孤立森林这类多变量方法。</strong> 方法选错，不是参数没调好，是问题问错了。</p>
 <p>图 3-4（<code>figs/outlier_methods.png</code>）把这个对比画了出来。左图灰点密集分布在 −1.5 到 4.5，28 个红点散布在 10 到 39 之间，<strong>纵轴被拉长近 10 倍</strong>，真实数据只占最下面一小条——错误值在标签方向上离得太远，这正是单变量方法有效的原因。右图是表 3-9 的柱状对比，<strong>最右边两组柱高为 0，不是漏画，是确实一个也没抓到。</strong></p>
 <p>检测出来之后，才是本节更难的部分：<strong>怎么处置？</strong> <code>clean_outliers.py</code> 比较了四种：</p>
-<p><strong>A 原样保留</strong> 不动，让模型自己扛。 <strong>B 删除</strong> 整行删掉。 <strong>C 缩尾（winsorize）</strong> 把超出 1%/99% 分位的值<strong>截断</strong>到分位点，保留行。 <strong>D 检出 → 置缺失</strong> 标记为缺失，交给 3.2.1 的填充流程处理。</p>
+<p><strong>A 原样保留</strong> 不动，让模型自己扛。</p>
+<p><strong>B 删除</strong> 整行删掉。</p>
+<p><strong>C 缩尾（winsorize）</strong> 把超出 1%/99% 分位的值<strong>截断</strong>到分位点，保留行。</p>
+<p><strong>D 检出 → 置缺失</strong> 标记为缺失，交给 3.2.1 的填充流程处理。</p>
 <p>评价方式与 3.2.1 一致：训练用脏表，测试用<strong>干净的 1050 行</strong>，另外单独报告”极端 10%“区间上的 <span class="math inline">\(R^2\)</span>——因为极端区间的表现才是处置方式真正的差别所在。</p>
 <p><strong>表 3-10 四种处置方式对下游的影响（训练用脏表，测试用干净表的 1050 行）</strong></p>
 <table>
@@ -1083,7 +1109,11 @@ print(f&quot;  exp_logD：{a[&#39;exp_logD&#39;]!r}（{type(a[&#39;exp_logD&#39;
     return prec, rec, pred</code></pre>
 <p>函数返回三个数，第三个是 <code>pred</code>——“判了多少个”。把它单独返回，正是为了让读者一眼看到两件事同时发生：孤立森林判了 63 个，<span class="math inline">\(3\sigma\)</span> 判了 26 个；而命中数 <code>tp</code> 分别是 0 和 26。<strong>如果只报 <code>pred</code>，“判得多”看起来像”抓得多”，而实际上判得多恰恰意味着精确率低。</strong></p>
 <p>这段代码的注释里那句话，值得抄在任何一份数据清洗报告的首页：<strong>“判了多少个”不是成果，“判对了多少个”才是。</strong></p>
-<p><strong>练习 3-6</strong> 用本章脏表（或你自己的数据）完成： （1）分别用 <span class="math inline">\(3\sigma\)</span>、IQR、MAD、孤立森林、LOF 检测异常，把五种结果画在同一张散点图上（不同颜色标出各自判定的点）。哪种方法判得最多？哪些点是五种方法都判的？ （2）把注入的 28 个错值当作真值，算五种方法的精确率与召回率。如果有方法精确率为 0，请从”它看的是哪个空间”的角度解释，而不是说”这个方法不好”。 （3）做一次反向对照：在<strong>干净</strong>数据上跑同样的检测，记录各方法判出多少个。这些”离群点”是什么？ （4）比较”删除”与”缩尾”在极端区间（例如 |logD| 最大的 10%）的 <span class="math inline">\(R^2\)</span>。如果你只报整体 <span class="math inline">\(R^2\)</span>，会得出什么错误结论？ 提示：第（3）问的答案会让人不太舒服——在干净数据上，<span class="math inline">\(3\sigma\)</span> 与 IQR 依然会判出一些点，因为<strong>正态假设与对称假设本来就不严格成立</strong>。</p>
+<p><strong>练习 3-6</strong> 用本章脏表（或你自己的数据）完成：</p>
+<p>（1）分别用 <span class="math inline">\(3\sigma\)</span>、IQR、MAD、孤立森林、LOF 检测异常，把五种结果画在同一张散点图上（不同颜色标出各自判定的点）。哪种方法判得最多？哪些点是五种方法都判的？</p>
+<p>（2）把注入的 28 个错值当作真值，算五种方法的精确率与召回率。如果有方法精确率为 0，请从”它看的是哪个空间”的角度解释，而不是说”这个方法不好”。</p>
+<p>（3）做一次反向对照：在<strong>干净</strong>数据上跑同样的检测，记录各方法判出多少个。这些”离群点”是什么？</p>
+<p>（4）比较”删除”与”缩尾”在极端区间（例如 |logD| 最大的 10%）的 <span class="math inline">\(R^2\)</span>。如果你只报整体 <span class="math inline">\(R^2\)</span>，会得出什么错误结论？ 提示：第（3）问的答案会让人不太舒服——在干净数据上，<span class="math inline">\(3\sigma\)</span> 与 IQR 依然会判出一些点，因为<strong>正态假设与对称假设本来就不严格成立</strong>。</p>
 <p><strong>导入小结</strong> 回到开头那 28 个红点：它们该删，不是因为”离得远”，而是因为<strong>有真值证明它们是错的</strong>（本章是程序注入的，真实场景里要靠原始记录核对）。这一节最该带走的不是五种算法，而是三个判断：离群不等于错误；特征空间的离群不等于标签上的错误；整体指标好看不等于清洗正确。<strong>清洗的目的不是让数据”看起来规整”，而是让错误消失、让真实保留。</strong> 这两件事在指标上往往方向相反。</p>
 </section>
 <section id="统一格式与规范一致性" class="level3">
@@ -1200,7 +1230,11 @@ ND</code></pre>
       而这三类写法在真实仪器导出文件里都很常见（见 3.2.4 的风险演示）。
     &quot;&quot;&quot;</code></pre>
 <p>留着它是因为 3.2.1 需要一个”能把表读成数值”的最小工具，而那时还没讲格式统一：先用宽松解析跑通流程，再回头讲它会吃掉什么。风险是学生把它当标准做法抄走，所以本章<strong>在函数名里写清身份</strong>（<code>_loose</code>）、在 docstring 里写清失效场景，并且只在一个地方调用。<strong>代码的可信度，一半来自它能做什么，一半来自它承认自己不能做什么。</strong></p>
-<p><strong>练习 3-7</strong> 收集 20 条真实的仪器导出记录（可以是自己测的，也可以是文献补充材料里的表），完成： （1）列出你遇到的<strong>所有</strong>写法，按”空白/布尔/数值+单位/日期编码”四类归档。 （2）为”数值 + 单位”写一个解析函数，要求：全匹配、拆出关系符与单位、解析不了必须报 <code>unparsed</code> 而不是静默 <code>NaN</code>。 （3）统计你的数据里有多少格含关系符（<code>&lt;</code>、<code>&gt;</code>、<code>range</code>）。如果超过 5%，说明什么？ （4）找一条你所在领域的”常识性取值范围”（例如某类样品的浓度范围、某类化合物的分子量范围），把它写成一条校验规则，并测试它能挡住哪些错误、挡不住哪些错误。 提示：第（4）问的关键是”挡不住哪些”——一条规则的误报率与漏报率，决定了它能不能用来自动改数据（见 3.2.5）。</p>
+<p><strong>练习 3-7</strong> 收集 20 条真实的仪器导出记录（可以是自己测的，也可以是文献补充材料里的表），完成：</p>
+<p>（1）列出你遇到的<strong>所有</strong>写法，按”空白/布尔/数值+单位/日期编码”四类归档。</p>
+<p>（2）为”数值 + 单位”写一个解析函数，要求：全匹配、拆出关系符与单位、解析不了必须报 <code>unparsed</code> 而不是静默 <code>NaN</code>。</p>
+<p>（3）统计你的数据里有多少格含关系符（<code>&lt;</code>、<code>&gt;</code>、<code>range</code>）。如果超过 5%，说明什么？</p>
+<p>（4）找一条你所在领域的”常识性取值范围”（例如某类样品的浓度范围、某类化合物的分子量范围），把它写成一条校验规则，并测试它能挡住哪些错误、挡不住哪些错误。 提示：第（4）问的关键是”挡不住哪些”——一条规则的误报率与漏报率，决定了它能不能用来自动改数据（见 3.2.5）。</p>
 <p><strong>导入小结</strong> 回到 <code>&lt;0.1</code> 变成 <code>0.1</code>：这个错误的本质不是”解析失败”，而是”解析成功得太早”。格式统一的目标不是”把字符串变成数字”，而是<strong>在变成数字的过程中不丢信息</strong>。为此要有三列（值、关系符、单位），要有全匹配的正则，要有”解析不了就报错”的开关。这三样加起来，才叫”统一格式”；只把 <code>dtype</code> 从 <code>object</code> 改成 <code>float64</code>，那叫”把问题藏起来”。 ### 3.2.5 纠正逻辑错误（合理性）</p>
 <blockquote>
 <p>师：前面四小节都有一个共同前提——你得先知道哪个值是错的。缺失值有真值可比，异常值靠注入时间接知道，重复值靠”复制前留了行号”。</p>
@@ -1294,7 +1328,11 @@ def recompute(df: pd.DataFrame) -&gt; pd.DataFrame:
     10 秒的唯一原因。
     &quot;&quot;&quot;</code></pre>
 <p>这类现象在数据清洗里很常见：<strong>慢往往不是算法慢，而是同一件事被重复做了几十遍。</strong> 4200 个分子 × 五条规则，不缓存时 SMILES 解析会被重复上万次；通用解法是”先把客观量算成一张表，再让所有规则查表”。<code>lru_cache</code> 在这里安全，因为 <code>build_descriptors</code> 是<strong>纯函数</strong>；<strong>缓存的前提是纯函数</strong>，若函数带随机初始化或读全局配置，缓存会把第一次的结果粘住。</p>
-<p><strong>练习 3-8</strong> 为你熟悉的一类数据写三条逻辑规则： （1）每条规则必须满足两个条件：只用行内信息（或可从行内信息确定性重算），以及”违反即不可能”而非”违反即少见”。 （2）在<strong>干净数据</strong>上跑一遍，记录误报数。误报不为 0 的规则，请改写阈值或降级为”提示”。 （3）给出每条规则命中后的处置：可重算 / 只能删 / 只能标记，并说明理由。 （4）设计一条”一定会误报”的规则（例如”分子量超过 800 即异常”），跑一遍看看误报多少。这条练习的目的是让你体会”合理范围”与”不可能事件”的差别。 提示：第（4）问常让人不愉快——你会发现很多”经验阈值”在真实数据上误报率高得惊人。</p>
+<p><strong>练习 3-8</strong> 为你熟悉的一类数据写三条逻辑规则：</p>
+<p>（1）每条规则必须满足两个条件：只用行内信息（或可从行内信息确定性重算），以及”违反即不可能”而非”违反即少见”。</p>
+<p>（2）在<strong>干净数据</strong>上跑一遍，记录误报数。误报不为 0 的规则，请改写阈值或降级为”提示”。</p>
+<p>（3）给出每条规则命中后的处置：可重算 / 只能删 / 只能标记，并说明理由。</p>
+<p>（4）设计一条”一定会误报”的规则（例如”分子量超过 800 即异常”），跑一遍看看误报多少。这条练习的目的是让你体会”合理范围”与”不可能事件”的差别。 提示：第（4）问常让人不愉快——你会发现很多”经验阈值”在真实数据上误报率高得惊人。</p>
 <p><strong>导入小结</strong> 逻辑校验之所以重要，是因为它<strong>不需要真值</strong>。前面四小节都得先知道”哪里错了”，而这一节只要知道”什么不可能”。它的边界也很清楚：只能抓”自相矛盾”的错误，抓不了”自洽但错误”的记录——比如一个分子的 MW、HBD、TPSA 全都自洽，但整行其实是另一个化合物的数据。<strong>这类错误只能靠原始记录核对，任何算法都无能为力。</strong> 承认这一点，比多写十条规则更有价值。</p>
 </section>
 <section id="处理无关数据降噪" class="level3">
@@ -1481,7 +1519,11 @@ smoothed = savgol_filter(noisy, window_length=11, polyorder=2)</code></pre>
 <p><code>window_length</code> 必须是<strong>正奇数</strong>，且大于 <code>polyorder</code>。选 11 意味着”用中心点两侧各 5 个点拟合”，对本章的谱（1401 点、峰半高宽约 20–30 点）刚好合适；选 101 就相当于用 100 个点拟合一个二次曲线，峰顶必然被拉平。</p>
 <p><code>polyorder</code> 决定”能跟上多弯的曲线”。2 阶能描述抛物线形的峰顶，是光谱平滑的常用值；0 阶退化成移动平均，1 阶相当于局部线性拟合（保峰更差）。<strong>阶数越高保形越好，但压噪能力越弱</strong>——高阶多项式会把噪声也当成”形状”拟合进去。</p>
 <p>还有一个易忽略的点：<code>savgol_filter</code> 默认边界处理是<strong>多项式外推</strong>（<code>mode="interp"</code>），谱两端可能产生异常值。本章的峰都在中间，没出问题；峰贴着边界时务必检查端点，必要时改 <code>mode="nearest"</code>。<strong>库函数的默认值是为”一般情形”选的，不是为你的数据选的。</strong></p>
-<p><strong>练习 3-9</strong> 用本章的模拟谱（或你自己的谱）完成： （1）把窗口从 5 扫到 101，画出 SNR 与峰高保留率两条曲线。你的数据上，移动平均的 SNR 峰值出现在哪个窗口？SG 呢？ （2）把 SG 的阶数从 2 改成 0、1、3，比较同一窗口下的峰高保留率。0 阶的结果应该与移动平均一致——验证一下。 （3）故意把窗口设成偶数（例如 12），看 SciPy 报什么错。再设成小于阶数的值，看报什么错。<strong>把这两个报错信息记下来</strong>，它们是最好用的提示。 （4）把峰移到谱的最右端（例如把 1040 cm⁻¹ 的峰平移到 1780 cm⁻¹），重跑窗口 51 的平滑，观察端点是否出现异常值。如果有，改 <code>mode</code> 参数再试。 提示：第（4）问是”库函数默认值”的经典陷阱，在色谱数据里尤其常见——溶剂峰常常就在序列开头。</p>
+<p><strong>练习 3-9</strong> 用本章的模拟谱（或你自己的谱）完成：</p>
+<p>（1）把窗口从 5 扫到 101，画出 SNR 与峰高保留率两条曲线。你的数据上，移动平均的 SNR 峰值出现在哪个窗口？SG 呢？</p>
+<p>（2）把 SG 的阶数从 2 改成 0、1、3，比较同一窗口下的峰高保留率。0 阶的结果应该与移动平均一致——验证一下。</p>
+<p>（3）故意把窗口设成偶数（例如 12），看 SciPy 报什么错。再设成小于阶数的值，看报什么错。<strong>把这两个报错信息记下来</strong>，它们是最好用的提示。</p>
+<p>（4）把峰移到谱的最右端（例如把 1040 cm⁻¹ 的峰平移到 1780 cm⁻¹），重跑窗口 51 的平滑，观察端点是否出现异常值。如果有，改 <code>mode</code> 参数再试。 提示：第（4）问是”库函数默认值”的经典陷阱，在色谱数据里尤其常见——溶剂峰常常就在序列开头。</p>
 <p><strong>导入小结</strong> 回到开头：同样是”无关数据”，为什么危害差这么远？因为<strong>无关有两种</strong>：无害的（常数、噪声）只是浪费，有害的（共线、泄露）会毁掉结论。诊断只需一个习惯：<strong>建模前看每个特征的”单独 <span class="math inline">\(R^2\)</span>“与”最大相关系数”，高得离谱的先怀疑泄露。</strong> 连续信号的降噪是另一套逻辑：不看”哪条曲线峰值最高”，而看”下游任务需要什么”——要峰位选小窗口，要检出弱峰选大窗口，要定量面积就单独验证误差。</p>
 <p>最后把 3.2 全节的清洗顺序固定下来。这一节按缺陷类型分节讲，但真正动手时的顺序由依赖关系决定：</p>
 <p><strong>表 3-16 数据清洗的推荐执行顺序</strong></p>
@@ -1745,7 +1787,11 @@ smoothed = savgol_filter(noisy, window_length=11, polyorder=2)</code></pre>
     return {&quot;tag&quot;: tag, &quot;n&quot;: len(cols), &quot;r2&quot;: float(np.mean(r2s))}</code></pre>
 <p>关键在 <code>np.std(r2s)</code> 这一项。C 组的标准差是 0.015，意味着”两个特征组的均值差在 0.02 以内，不能算有差别”。按这个尺子，C（0.473）与 D（0.466）的差距<strong>不构成”组合特征有害”的证据</strong>，只能说”没有观察到收益”。</p>
 <p>这是本节的写作立场：<strong>结论的强度不许超过数据能支撑的强度。</strong> 看到 0.473 与 0.466，写”组合特征降低性能”是过度解读；写”在本数据与本文的下游模型上，未观察到组合特征带来的提升（差距 0.007，小于一个标准差）“才准确。</p>
-<p><strong>练习 3-10</strong> 为 logD 任务再造三个特征，并判断它们值不值得留： （1）三个特征必须各自对应一个”亲脂性的物理来源”，写清是哪一条。 （2）用同样的划分与模型测 <span class="math inline">\(R^2\)</span>，跑 3 个种子，报均值 ± 标准差。 （3）设置基线：再加 3 列随机数，看 <span class="math inline">\(R^2\)</span> 掉多少。把你的三个特征的提升与这个基线比较。 （4）如果你的三个特征没有超过基线，请给出两种可能的解释，并设计一个实验区分它们（提示：一种解释是”信息已被覆盖”，另一种是”随机森林学不到这种形式”——后者可以通过换一个线性模型来检验）。 提示：第（4）问是本节最值钱的部分。“特征没用”有两种截然不同的原因，处理方式完全相反。</p>
+<p><strong>练习 3-10</strong> 为 logD 任务再造三个特征，并判断它们值不值得留：</p>
+<p>（1）三个特征必须各自对应一个”亲脂性的物理来源”，写清是哪一条。</p>
+<p>（2）用同样的划分与模型测 <span class="math inline">\(R^2\)</span>，跑 3 个种子，报均值 ± 标准差。</p>
+<p>（3）设置基线：再加 3 列随机数，看 <span class="math inline">\(R^2\)</span> 掉多少。把你的三个特征的提升与这个基线比较。</p>
+<p>（4）如果你的三个特征没有超过基线，请给出两种可能的解释，并设计一个实验区分它们（提示：一种解释是”信息已被覆盖”，另一种是”随机森林学不到这种形式”——后者可以通过换一个线性模型来检验）。 提示：第（4）问是本节最值钱的部分。“特征没用”有两种截然不同的原因，处理方式完全相反。</p>
 <p><strong>导入小结</strong> 回到 <span class="math inline">\(R^2 = -0.127\)</span> 那个数字：它不是”模型很差”，而是”分子量这一个量说明不了亲脂性”。特征构建的价值不在”多”，而在”对上”——对上一个化学概念，胜过加工出十个派生量。同时要接受一个现实：<strong>大部分新特征不会带来提升</strong>，C→D 的 −0.007 与 D→E 的 −0.068 都是常态。真正的技能不是”造出好特征”，而是”判断一个特征值不值得留”——那需要标准差，需要一个”随便加列”的基线，也需要承认”没有观察到”这种结论。</p>
 </section>
 <section id="特征编码" class="level3">
@@ -1876,7 +1922,11 @@ smoothed = savgol_filter(noisy, window_length=11, polyorder=2)</code></pre>
     out[te] = cat.iloc[te].map(mapping_full).fillna(tr_df[&quot;y&quot;].mean()).to_numpy()
     return out</code></pre>
 <p>三处要看清。<strong><code>tr</code> 与 <code>te</code> 分开传参，就是纪律的载体</strong>：签名规定只能拿到训练/测试索引，想全量算都算不了——<strong>把纪律写进签名，比写在注释里可靠</strong>。<strong>两层循环</strong>：外层是训练/测试划分，内层在训练集内部再切 5 折，每折用另外 4 折算类均值，所以训练行的编码值永远不含自己，这就是<strong>折外编码（OOF）</strong>。<strong><code>fillna(tr_df["y"].mean())</code> 不能省</strong>：内层训练折没出现过的类别会得到 <code>NaN</code>；兜底本身也是猜测，这类类别太多说明目标编码不合适。工程上应把它做成 <code>Transformer</code> 塞进 <code>Pipeline</code>，<strong>能自动化的纪律尽量自动化</strong>。</p>
-<p><strong>练习 3-11</strong> 用本章数据（或你自己的带类别列的数据）完成： （1）选一个低基数类别列，分别用序号、独热、目标编码（折内）三种方式，比较 <span class="math inline">\(R^2\)</span>。差别大吗？如果不大的，请从”这个类别是否携带了数值特征未覆盖的信息”角度解释。 （2）选一个高基数类别列（骨架、批次、供应商均可），重复上面的比较。独热编码产生了多少列？其中有多少列的非零元素少于 5 个？ （3）故意做一次”全量目标编码”，看 <span class="math inline">\(R^2\)</span> 虚高多少。然后解释：这个虚高与”类别的单例比例”是什么关系？ （4）把目标编码的折数从 5 改成 2 与 10，看结果怎么变。折数太少或太多，分别有什么问题？ 提示：第（4）问没有标准答案，但有一个明确的权衡——折数少，训练行的编码值噪声大（每折用来算均值的样本少）；折数多，计算量上升，且极端情形（留一法）下每个训练行的编码值来自 <span class="math inline">\(n-1\)</span> 个样本，接近全量，泄漏风险回升。 ### 3.3.3 特征变换</p>
+<p><strong>练习 3-11</strong> 用本章数据（或你自己的带类别列的数据）完成：</p>
+<p>（1）选一个低基数类别列，分别用序号、独热、目标编码（折内）三种方式，比较 <span class="math inline">\(R^2\)</span>。差别大吗？如果不大的，请从”这个类别是否携带了数值特征未覆盖的信息”角度解释。</p>
+<p>（2）选一个高基数类别列（骨架、批次、供应商均可），重复上面的比较。独热编码产生了多少列？其中有多少列的非零元素少于 5 个？</p>
+<p>（3）故意做一次”全量目标编码”，看 <span class="math inline">\(R^2\)</span> 虚高多少。然后解释：这个虚高与”类别的单例比例”是什么关系？</p>
+<p>（4）把目标编码的折数从 5 改成 2 与 10，看结果怎么变。折数太少或太多，分别有什么问题？ 提示：第（4）问没有标准答案，但有一个明确的权衡——折数少，训练行的编码值噪声大（每折用来算均值的样本少）；折数多，计算量上升，且极端情形（留一法）下每个训练行的编码值来自 <span class="math inline">\(n-1\)</span> 个样本，接近全量，泄漏风险回升。 ### 3.3.3 特征变换</p>
 <blockquote>
 <p>师：表 3-17 里，MW 的标准差是 107.01，FracCsp3 是 0.18，相差近 600 倍。把这两列直接喂给模型，会有问题吗？</p>
 <p>生：应该没事吧，模型自己会处理。</p>
@@ -2054,7 +2104,12 @@ MW 取对数后偏度 −0.725</code></pre>
     m.fit(Xtr, ytr)
     return C.metrics(yte, m.predict(Xte))</code></pre>
 <p>这段注释记录了一个真实的调试过程：第一版把 <code>StandardScaler</code> 放进管道，四种变换的 Ridge 结果<strong>完全一样</strong>（都是 0.246）——不管之前做过什么变换，管道里的标准化都会把输入重新拉到均值 0、方差 1，“变换”这个自变量被抹掉了。<strong>实验设计里最危险的错误不是算错，而是自变量在中途被抵消。</strong> 拿掉多余的标准化，才有了表 3-22 里 0.0124 的极差。三种常见抵消：管道里又做一次标准化；模型自带归一化（BatchNorm、某些核函数）；指标对尺度无感（如 Spearman 相关）。图 3-7 与四种变换的逐行输出见 <code>ch03/feat_transform.ipynb</code>。</p>
-<p><strong>练习 3-12</strong> 用本章的 12 个描述符完成： （1）计算各列的偏度，找出 <span class="math inline">\(|偏度|&gt;1\)</span> 的列。它们有什么共同的形状特征？ （2）对偏度最大的那一列做 <code>log1p</code>、Box-Cox、分位数三种变换，画出变换前后的分布。哪种最接近对称？ （3）把四种变换分别喂给随机森林与 Ridge，记录 <span class="math inline">\(R^2\)</span>。两者的极差各是多少？这个差别说明了什么？ （4）把 Ridge 的 <code>alpha</code> 从 1 依次调到 10、100、1000，重复第（3）问。标准化的重要性随 <code>alpha</code> 怎么变？ （5）故意做一次”全量 fit 标准化”（在划分之前用全部数据算 <span class="math inline">\(\mu,\sigma\)</span>），与折内 fit 比较。差值有多大？如果差值为 0，是否说明这条纪律可以不做？ 提示：第（5）问后半句是本节的落点——“这次没影响”不等于”可以不做”，3.3.5 给出定量版本。</p>
+<p><strong>练习 3-12</strong> 用本章的 12 个描述符完成：</p>
+<p>（1）计算各列的偏度，找出 <span class="math inline">\(|偏度|&gt;1\)</span> 的列。它们有什么共同的形状特征？</p>
+<p>（2）对偏度最大的那一列做 <code>log1p</code>、Box-Cox、分位数三种变换，画出变换前后的分布。哪种最接近对称？</p>
+<p>（3）把四种变换分别喂给随机森林与 Ridge，记录 <span class="math inline">\(R^2\)</span>。两者的极差各是多少？这个差别说明了什么？</p>
+<p>（4）把 Ridge 的 <code>alpha</code> 从 1 依次调到 10、100、1000，重复第（3）问。标准化的重要性随 <code>alpha</code> 怎么变？</p>
+<p>（5）故意做一次”全量 fit 标准化”（在划分之前用全部数据算 <span class="math inline">\(\mu,\sigma\)</span>），与折内 fit 比较。差值有多大？如果差值为 0，是否说明这条纪律可以不做？ 提示：第（5）问后半句是本节的落点——“这次没影响”不等于”可以不做”，3.3.5 给出定量版本。</p>
 <p><strong>导入小结</strong> 回到那个 600 倍的量纲差：对随机森林，它不是问题；对 Ridge、KNN、神经网络，它是。所以变换的第一步不是选方法，而是<strong>问模型</strong>。三件事要分清：调整量纲（为了距离与正则化）、调整分布（为了模型假设）、让直方图好看（没有预测价值）。<strong>把第三件事当成第一件事，是初学者最常犯的错。</strong></p>
 </section>
 <section id="特征选择" class="level3">
@@ -2419,7 +2474,12 @@ setups = [
 ]</code></pre>
 <p>在 <code>Pipeline</code> 里 <code>SelectKBest</code> 只是”模型的一部分”，<code>cross_val_score</code> 每次都会<strong>在训练折上重新 fit 整个管道</strong>——不是靠程序员记得，是 <code>sklearn</code> 接口强制的。</p>
 <p>错误写法是把选择提到外面：先用全部数据 <code>fit</code> 一次 <code>SelectKBest</code>、<code>transform</code> 后再交叉验证。两段代码语法都对、都能跑出数字，差别只在”在哪一步 fit”。<strong>这类错误不报错、不警告、结果还更好看</strong>——最危险之处。</p>
-<p><strong>练习 3-13</strong> 用本章的 12 个描述符完成： （1）用 Pearson、Spearman、互信息给 12 个特征排序。名次平均绝对差多少？哪几个差异最大？ （2）用过滤式、RFE、嵌入式各选 5 维，全部折内做，比较 CV <span class="math inline">\(R^2\)</span>。哪种掉得最少？为什么？ （3）把样本量从 4200 依次降到 1000、400、100，重复第（2）问。<strong>哪个样本量下特征选择开始带来收益？</strong> 转折点与特征数什么关系？ （4）做一次故意泄漏的选择（全量选 top-5 再交叉验证），虚高多少？画出”虚高—样本量”曲线。 （5）比较两套排序。哪几个特征名次差得最多？共同点是什么（提示：取值是否连续）？ 提示：第（3）问的转折点就是”什么时候该做特征选择”的定量答案。</p>
+<p><strong>练习 3-13</strong> 用本章的 12 个描述符完成：</p>
+<p>（1）用 Pearson、Spearman、互信息给 12 个特征排序。名次平均绝对差多少？哪几个差异最大？</p>
+<p>（2）用过滤式、RFE、嵌入式各选 5 维，全部折内做，比较 CV <span class="math inline">\(R^2\)</span>。哪种掉得最少？为什么？</p>
+<p>（3）把样本量从 4200 依次降到 1000、400、100，重复第（2）问。<strong>哪个样本量下特征选择开始带来收益？</strong> 转折点与特征数什么关系？</p>
+<p>（4）做一次故意泄漏的选择（全量选 top-5 再交叉验证），虚高多少？画出”虚高—样本量”曲线。</p>
+<p>（5）比较两套排序。哪几个特征名次差得最多？共同点是什么（提示：取值是否连续）？ 提示：第（3）问的转折点就是”什么时候该做特征选择”的定量答案。</p>
 <p><strong>导入小结</strong> 回到”删掉 7 个会不会变好”：不会——12 维没冗余到可以随便删，末位的 HBD、HBA、HeteroAtoms 都在通过<strong>交互</strong>起作用。该带走的不是”有几种方法”，而是两个判断：<strong>样本远多于特征时删特征主要在删信息；无论何时，选择都必须在折内做。</strong> 后者有 0.294 的实测虚高为证。 ### 3.3.5 特征提取</p>
 <blockquote>
 <p>师：PCA 是化学专业最熟的降维方法。12 个描述符做 PCA，前 5 个主成分覆盖 93.1% 的方差。把 12 维压到 5 维，只丢 7% 方差，<span class="math inline">\(R^2\)</span> 应该掉得不多吧？</p>
@@ -2609,7 +2669,12 @@ setups = [
         scores.append(r2_score(y[va], m.predict(p.transform(sc.transform(X[va])))))
     return float(np.mean(scores))</code></pre>
 <p>三个 <code>.fit</code> 只用 <code>X[tr]</code>，三个 <code>.transform</code> 训练与验证都调——<strong>“fit 用训练、transform 用两边”是这一节的骨架</strong>；比 <code>Pipeline</code> 啰嗦，但把顺序摆在明面上。<code>PCA(..., random_state=seed)</code> 则用于固定主成分的<strong>符号</strong>：方向可取正负、不影响方差，但会让不同机器上的系数表对不上。</p>
-<p><strong>练习 3-14</strong> 用本章的 12 个描述符完成： （1）做 PCA，画出累计解释方差曲线。累计到 90% 需几个成分？第一个主成分主要负载在哪些原始特征上（看载荷矩阵）？ （2）把 <span class="math inline">\(k\)</span> 从 1 扫到 12，记录 PCA + RF、PLS 成分 + RF、PLS 直接回归的 <span class="math inline">\(R^2\)</span>。三者各在哪个 <span class="math inline">\(k\)</span> 最优？最优值多少？ （3）PCA 取满 12 维做 RF，与不降维基线比。若 <span class="math inline">\(R^2\)</span> 不同，解释”信息没丢但性能变了”（提示：随机森林在什么方向切分）。 （4）做一次全量 fit 的标准化 + PCA，与折内 fit 比。差多少？列出三个”让这个差变大”的条件。 （5）用 t-SNE 画 1200 个样本的二维图，颜色表示 logD。有没有形成簇？若没有，说明什么？ 提示：第（3）问与”表示对模型可及性的影响”有关，是本节最值钱的一问。</p>
+<p><strong>练习 3-14</strong> 用本章的 12 个描述符完成：</p>
+<p>（1）做 PCA，画出累计解释方差曲线。累计到 90% 需几个成分？第一个主成分主要负载在哪些原始特征上（看载荷矩阵）？</p>
+<p>（2）把 <span class="math inline">\(k\)</span> 从 1 扫到 12，记录 PCA + RF、PLS 成分 + RF、PLS 直接回归的 <span class="math inline">\(R^2\)</span>。三者各在哪个 <span class="math inline">\(k\)</span> 最优？最优值多少？</p>
+<p>（3）PCA 取满 12 维做 RF，与不降维基线比。若 <span class="math inline">\(R^2\)</span> 不同，解释”信息没丢但性能变了”（提示：随机森林在什么方向切分）。</p>
+<p>（4）做一次全量 fit 的标准化 + PCA，与折内 fit 比。差多少？列出三个”让这个差变大”的条件。</p>
+<p>（5）用 t-SNE 画 1200 个样本的二维图，颜色表示 logD。有没有形成簇？若没有，说明什么？ 提示：第（3）问与”表示对模型可及性的影响”有关，是本节最值钱的一问。</p>
 <p><strong>导入小结</strong> 回到那个不成比例的落差：方差丢 6.9%，<span class="math inline">\(R^2\)</span> 掉 0.10。原因是 <strong>PCA 按方差排序，而方差大的方向（分子大小）不是决定 logD 的方向。</strong> 三句可操作的话：有标签就用 PLS 而非 PCA；降维的收益（抗噪、可视化、算得快）要单独衡量，别指望它提高精度；变换要进流水线，前提是有稳定的 <code>transform</code>。</p>
 <hr />
 </section>
@@ -2642,7 +2707,13 @@ setups = [
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>3-1</strong> 判断下列说法的对错并说明理由： （1）“两列 CSV 比 JCAMP-DX 好，因为它更通用。” （2）“缺失率 5% 很低，删掉这些行不会影响结论。” （3）“数据里有重复，所以一定会导致评估虚高。” （4）“异常检测算法越先进，效果越好。” （5）“目标编码会泄漏，所以不能用。” （6）“标准化总能提升模型性能。”</p>
+<p><strong>3-1</strong> 判断下列说法的对错并说明理由：</p>
+<p>（1）“两列 CSV 比 JCAMP-DX 好，因为它更通用。”</p>
+<p>（2）“缺失率 5% 很低，删掉这些行不会影响结论。”</p>
+<p>（3）“数据里有重复，所以一定会导致评估虚高。”</p>
+<p>（4）“异常检测算法越先进，效果越好。”</p>
+<p>（5）“目标编码会泄漏，所以不能用。”</p>
+<p>（6）“标准化总能提升模型性能。”</p>
 <p><strong>3-2</strong> “离群”与”错误”是两个不同的概念。请各举一个例子，其中（a）是离群但不是错误，（b）是错误但不离群。对（b）这类错误，本章的哪些方法能抓到？哪些抓不到？</p>
 <p><strong>3-3</strong> 目标编码泄漏与特征选择泄漏的机制有什么共同点？为什么”折内做”能同时解决这两个问题？请用一段不超过 150 字的话说明”折内”到底切断了什么。</p>
 <p><strong>3-4</strong> 本章说”填充精度与下游表现是两条独立的账”。请构造一个反例：是否可能存在”填充精度很差但下游表现很好”的情形？如果能，说明什么条件下会发生。</p>
@@ -2676,34 +2747,32 @@ setups = [
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] McKinney W. Data structures for statistical computing in Python[C]//Proceedings of the 9th Python in Science Conference. Austin, 2010: 56–61.</p></li>
-<li><p>[2] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357–362.</p></li>
-<li><p>[3] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825–2830.</p></li>
-<li><p>[4] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261–272.</p></li>
-<li><p>[5] RDKit: open-source cheminformatics software[CP/OL]. https://www.rdkit.org (访问日期：2026-11-13).</p></li>
-<li><p>[6] Hunter J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90–95.</p></li>
-<li><p>[7] McDonald R S, Wilks P A. JCAMP-DX: a standard form for exchange of infrared spectra in computer readable form[J]. Applied Spectroscopy, 1988, 42(1): 151–162.</p></li>
-<li><p>[8] Levitsky L I, Klein J A, Ivanov M V, et al. Pyteomics 4.0: five years of development of a Python proteomics framework[J]. Journal of Proteome Research, 2019, 18(2): 709–714.</p></li>
-<li><p>[9] Martens L, Chambers M, Sturm M, et al. mzML—a community standard for mass spectrometry data[J]. Molecular &amp; Cellular Proteomics, 2011, 10(1): R110.000133.</p></li>
-<li><p>[10] Weininger D. SMILES, a chemical language and information system. 1. Introduction to methodology and encoding rules[J]. Journal of Chemical Information and Computer Sciences, 1988, 28(1): 31–36.</p></li>
-<li><p>[11] Wu Z, Ramsundar B, Feinberg E N, et al. MoleculeNet: a benchmark for molecular machine learning[J]. Chemical Science, 2018, 9(2): 513–530.</p></li>
-<li><p>[12] Gaulton A, Hersey A, Nowotka M, et al. The ChEMBL database in 2017[J]. Nucleic Acids Research, 2017, 45(D1): D945–D954.</p></li>
-<li><p>[13] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR guiding principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018.</p></li>
-<li><p>[14] Rubin D B. Inference and missing data[J]. Biometrika, 1976, 63(3): 581–592.</p></li>
-<li><p>[15] Troyanskaya O, Cantor M, Sherlock G, et al. Missing value estimation methods for DNA microarrays[J]. Bioinformatics, 2001, 17(6): 520–525.</p></li>
-<li><p>[16] van Buuren S, Groothuis-Oudshoorn K. mice: multivariate imputation by chained equations in R[J]. Journal of Statistical Software, 2011, 45(3): 1–67.</p></li>
-<li><p>[17] Liu F T, Ting K M, Zhou Z-H. Isolation forest[C]//Proceedings of the 8th IEEE International Conference on Data Mining (ICDM). Pisa, 2008: 413–422.</p></li>
-<li><p>[18] Breunig M M, Kriegel H-P, Ng R T, et al. LOF: identifying density-based local outliers[C]//Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data. Dallas, 2000: 93–104.</p></li>
-<li><p>[19] Savitzky A, Golay M J E. Smoothing and differentiation of data by simplified least squares procedures[J]. Analytical Chemistry, 1964, 36(8): 1627–1639.</p></li>
-<li><p>[20] Kapoor S, Narayanan A. Leakage and the reproducibility crisis in machine-learning-based science[J]. Patterns, 2023, 4(9): 100804.</p></li>
-<li><p>[21] Bemis G W, Murcko M A. The properties of known drugs. 1. Molecular frameworks[J]. Journal of Medicinal Chemistry, 1996, 39(15): 2887–2893.</p></li>
-<li><p>[22] Kaufman S, Rosset S, Perlich C, et al. Leakage in data mining: formulation, detection, and avoidance[J]. ACM Transactions on Knowledge Discovery from Data, 2012, 6(4): 15.</p></li>
-<li><p>[23] Wold S, Esbensen K, Geladi P. Principal component analysis[J]. Chemometrics and Intelligent Laboratory Systems, 1987, 2(1–3): 37–52.</p></li>
-<li><p>[24] Geladi P, Kowalski B R. Partial least-squares regression: a tutorial[J]. Analytica Chimica Acta, 1986, 185: 1–17.</p></li>
-<li><p>[25] van der Maaten L, Hinton G. Visualizing data using t-SNE[J]. Journal of Machine Learning Research, 2008, 9: 2579–2605.</p></li>
-<li><p>[26] McInnes L, Healy J, Melville J. UMAP: uniform manifold approximation and projection for dimension reduction[J]. arXiv preprint, 2018, arXiv:1802.03426.</p></li>
-</ul>
+<p>[1] McKinney W. Data structures for statistical computing in Python[C]//Proceedings of the 9th Python in Science Conference. Austin, 2010: 56–61.</p>
+<p>[2] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357–362.</p>
+<p>[3] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825–2830.</p>
+<p>[4] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261–272.</p>
+<p>[5] RDKit: open-source cheminformatics software[CP/OL]. https://www.rdkit.org (访问日期：2026-11-13).</p>
+<p>[6] Hunter J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90–95.</p>
+<p>[7] McDonald R S, Wilks P A. JCAMP-DX: a standard form for exchange of infrared spectra in computer readable form[J]. Applied Spectroscopy, 1988, 42(1): 151–162.</p>
+<p>[8] Levitsky L I, Klein J A, Ivanov M V, et al. Pyteomics 4.0: five years of development of a Python proteomics framework[J]. Journal of Proteome Research, 2019, 18(2): 709–714.</p>
+<p>[9] Martens L, Chambers M, Sturm M, et al. mzML—a community standard for mass spectrometry data[J]. Molecular &amp; Cellular Proteomics, 2011, 10(1): R110.000133.</p>
+<p>[10] Weininger D. SMILES, a chemical language and information system. 1. Introduction to methodology and encoding rules[J]. Journal of Chemical Information and Computer Sciences, 1988, 28(1): 31–36.</p>
+<p>[11] Wu Z, Ramsundar B, Feinberg E N, et al. MoleculeNet: a benchmark for molecular machine learning[J]. Chemical Science, 2018, 9(2): 513–530.</p>
+<p>[12] Gaulton A, Hersey A, Nowotka M, et al. The ChEMBL database in 2017[J]. Nucleic Acids Research, 2017, 45(D1): D945–D954.</p>
+<p>[13] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR guiding principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018.</p>
+<p>[14] Rubin D B. Inference and missing data[J]. Biometrika, 1976, 63(3): 581–592.</p>
+<p>[15] Troyanskaya O, Cantor M, Sherlock G, et al. Missing value estimation methods for DNA microarrays[J]. Bioinformatics, 2001, 17(6): 520–525.</p>
+<p>[16] van Buuren S, Groothuis-Oudshoorn K. mice: multivariate imputation by chained equations in R[J]. Journal of Statistical Software, 2011, 45(3): 1–67.</p>
+<p>[17] Liu F T, Ting K M, Zhou Z-H. Isolation forest[C]//Proceedings of the 8th IEEE International Conference on Data Mining (ICDM). Pisa, 2008: 413–422.</p>
+<p>[18] Breunig M M, Kriegel H-P, Ng R T, et al. LOF: identifying density-based local outliers[C]//Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data. Dallas, 2000: 93–104.</p>
+<p>[19] Savitzky A, Golay M J E. Smoothing and differentiation of data by simplified least squares procedures[J]. Analytical Chemistry, 1964, 36(8): 1627–1639.</p>
+<p>[20] Kapoor S, Narayanan A. Leakage and the reproducibility crisis in machine-learning-based science[J]. Patterns, 2023, 4(9): 100804.</p>
+<p>[21] Bemis G W, Murcko M A. The properties of known drugs. 1. Molecular frameworks[J]. Journal of Medicinal Chemistry, 1996, 39(15): 2887–2893.</p>
+<p>[22] Kaufman S, Rosset S, Perlich C, et al. Leakage in data mining: formulation, detection, and avoidance[J]. ACM Transactions on Knowledge Discovery from Data, 2012, 6(4): 15.</p>
+<p>[23] Wold S, Esbensen K, Geladi P. Principal component analysis[J]. Chemometrics and Intelligent Laboratory Systems, 1987, 2(1–3): 37–52.</p>
+<p>[24] Geladi P, Kowalski B R. Partial least-squares regression: a tutorial[J]. Analytica Chimica Acta, 1986, 185: 1–17.</p>
+<p>[25] van der Maaten L, Hinton G. Visualizing data using t-SNE[J]. Journal of Machine Learning Research, 2008, 9: 2579–2605.</p>
+<p>[26] McInnes L, Healy J, Melville J. UMAP: uniform manifold approximation and projection for dimension reduction[J]. arXiv preprint, 2018, arXiv:1802.03426.</p>
 </section>
 </section>
 </article>

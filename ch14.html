@@ -1800,19 +1800,43 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>14-1</strong> 传感器、化学传感器与生物传感器三者的定义有何递进关系？生物传感器的选择性来自哪里？ <strong>14-2</strong> 电位型、电流型、电导型传感器分别测什么电学量？为什么电导型传感器几乎没有选择性？ <strong>14-3</strong> 零点漂移、灵敏度漂移、基线漂移与干扰响应四类误差的数学行为有何不同？局部基线扣除能消除哪一类？ <strong>14-4</strong> AI 在数据处理中的降噪、定性、定量三种角色分别对应什么任务？为什么要分开评价？ <strong>14-5</strong> FAIR 原则的四个字母各代表什么？为什么传感器数据尤其需要 FAIR 治理？ <strong>14-6</strong> 特征级融合与决策级融合的差别在哪里？为什么 8 通道阵列中特征级融合（0.988）高于决策级融合（0.950）？ <strong>14-7</strong> 域偏移实验里，全曲线 MLP 的 RMSE 增幅只有 3.8%，却是绝对误差最大的方法。请解释“相对增幅”为什么不能单独用于模型选择。 <strong>14-8</strong> 伏安解卷积中，DLV 为什么需要深度网络，而四金属例子中单峰线性已经足够？请从重叠程度与训练数据两个角度回答。 <strong>14-9</strong> 集成学习与阵列融合的区别是什么？两者能否叠加使用？ <strong>14-10</strong> 可解释 AI 为什么是“诊断工具”而非“性能保证”？</p>
+<p><strong>14-1</strong> 传感器、化学传感器与生物传感器三者的定义有何递进关系？生物传感器的选择性来自哪里？</p>
+<p><strong>14-2</strong> 电位型、电流型、电导型传感器分别测什么电学量？为什么电导型传感器几乎没有选择性？</p>
+<p><strong>14-3</strong> 零点漂移、灵敏度漂移、基线漂移与干扰响应四类误差的数学行为有何不同？局部基线扣除能消除哪一类？</p>
+<p><strong>14-4</strong> AI 在数据处理中的降噪、定性、定量三种角色分别对应什么任务？为什么要分开评价？</p>
+<p><strong>14-5</strong> FAIR 原则的四个字母各代表什么？为什么传感器数据尤其需要 FAIR 治理？</p>
+<p><strong>14-6</strong> 特征级融合与决策级融合的差别在哪里？为什么 8 通道阵列中特征级融合（0.988）高于决策级融合（0.950）？</p>
+<p><strong>14-7</strong> 域偏移实验里，全曲线 MLP 的 RMSE 增幅只有 3.8%，却是绝对误差最大的方法。请解释“相对增幅”为什么不能单独用于模型选择。</p>
+<p><strong>14-8</strong> 伏安解卷积中，DLV 为什么需要深度网络，而四金属例子中单峰线性已经足够？请从重叠程度与训练数据两个角度回答。</p>
+<p><strong>14-9</strong> 集成学习与阵列融合的区别是什么？两者能否叠加使用？</p>
+<p><strong>14-10</strong> 可解释 AI 为什么是“诊断工具”而非“性能保证”？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>14-11</strong> 电流型传感器 I = 12c/(100+c)。请分别计算 c = 0.5、5、50 mg/L 时的电流，并用 0.5–5 mg/L 的线性拟合斜率外推 50 mg/L，验证正文的“偏高 42.0%”。 <strong>14-12</strong> 电位型传感器 E = E₀ + 59.16·lg c。请说明为什么对 c 直接拟合的 R² 只有 0.6111，而对 lg c 拟合是 1.0000。 <strong>14-13</strong> 某酶电极第 0 天灵敏度 1.00、第 28 天 0.568，零点漂移 0.03 mg/L/天。请写出第 d 天的响应模型，并说明为什么单点空白只能估计零点、不能估计灵敏度。 <strong>14-14</strong> 参考通道回归假设伪影与参考通道线性相关。请写出回归系数的估计式，并说明当参考通道存在 2 s 延迟时，为什么残差会变大。 <strong>14-15</strong> 8 通道 MLP 有 850 个参数，float32 体积 3.3 KB。请按“参数量 × 4 字节”复核这个数字，并计算 int8 量化后的理论体积。 <strong>14-16</strong> 四特征线性模型的 Q12 系数为 {20632, 20668, −19, 15936}，截距 473439646。请写出定点推理公式，并说明为什么截距要乘 4096² 而不是 4096。 <strong>14-17</strong> 伤口绷带案例中，无接触电压直接分类 0.450、校正到皮肤电压 0.747。请用“电压水平相关的乘性噪声”解释这一提升，并说明为什么噪声会随电压水平变化。 <strong>14-18</strong> 微生物合成 AuNP 案例中，单特征直径准确率 0.817、全 3 特征 0.925。请说明为什么“多维特征互补”能把准确率提升约 0.11。</p>
+<p><strong>14-11</strong> 电流型传感器 I = 12c/(100+c)。请分别计算 c = 0.5、5、50 mg/L 时的电流，并用 0.5–5 mg/L 的线性拟合斜率外推 50 mg/L，验证正文的“偏高 42.0%”。</p>
+<p><strong>14-12</strong> 电位型传感器 E = E₀ + 59.16·lg c。请说明为什么对 c 直接拟合的 R² 只有 0.6111，而对 lg c 拟合是 1.0000。</p>
+<p><strong>14-13</strong> 某酶电极第 0 天灵敏度 1.00、第 28 天 0.568，零点漂移 0.03 mg/L/天。请写出第 d 天的响应模型，并说明为什么单点空白只能估计零点、不能估计灵敏度。</p>
+<p><strong>14-14</strong> 参考通道回归假设伪影与参考通道线性相关。请写出回归系数的估计式，并说明当参考通道存在 2 s 延迟时，为什么残差会变大。</p>
+<p><strong>14-15</strong> 8 通道 MLP 有 850 个参数，float32 体积 3.3 KB。请按“参数量 × 4 字节”复核这个数字，并计算 int8 量化后的理论体积。</p>
+<p><strong>14-16</strong> 四特征线性模型的 Q12 系数为 {20632, 20668, −19, 15936}，截距 473439646。请写出定点推理公式，并说明为什么截距要乘 4096² 而不是 4096。</p>
+<p><strong>14-17</strong> 伤口绷带案例中，无接触电压直接分类 0.450、校正到皮肤电压 0.747。请用“电压水平相关的乘性噪声”解释这一提升，并说明为什么噪声会随电压水平变化。</p>
+<p><strong>14-18</strong> 微生物合成 AuNP 案例中，单特征直径准确率 0.817、全 3 特征 0.925。请说明为什么“多维特征互补”能把准确率提升约 0.11。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>14-19</strong> 设计一个实验，区分 14.3.2 中“固定窗口误差大”是来自基线漂移还是来自干扰峰。要求给出至少两组对照。 <strong>14-20</strong> 你要为一台可穿戴葡萄糖传感器选择降噪方案。请设计一个以“高运动片段误差”为主要指标的评测方案，并给出至少三项必须报告的指标。 <strong>14-21</strong> 设计一个检测批次泄漏的流程。要求给出划分单位、分组变量与至少两个诊断量。 <strong>14-22</strong> 你要把 14.5.4 的四特征线性模型部署到一块 32 位 MCU。请列出部署前的自检清单（至少五项）。 <strong>14-23</strong> 设计一个实验，比较“增加训练样本”与“增加电极批次”对分组划分 R² 的影响。</p>
+<p><strong>14-19</strong> 设计一个实验，区分 14.3.2 中“固定窗口误差大”是来自基线漂移还是来自干扰峰。要求给出至少两组对照。</p>
+<p><strong>14-20</strong> 你要为一台可穿戴葡萄糖传感器选择降噪方案。请设计一个以“高运动片段误差”为主要指标的评测方案，并给出至少三项必须报告的指标。</p>
+<p><strong>14-21</strong> 设计一个检测批次泄漏的流程。要求给出划分单位、分组变量与至少两个诊断量。</p>
+<p><strong>14-22</strong> 你要把 14.5.4 的四特征线性模型部署到一块 32 位 MCU。请列出部署前的自检清单（至少五项）。</p>
+<p><strong>14-23</strong> 设计一个实验，比较“增加训练样本”与“增加电极批次”对分组划分 R² 的影响。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>14-24</strong> 本章所有数字都能由脚本复现，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？ <strong>14-25</strong> 有观点认为“端到端深度学习会取代峰提取、基线校正与标定”。请结合 14.5.1 的单峰线性更稳、14.5.3 的线性回归不输给神经网络、14.5.4 的批次泄漏，写一段反驳意见。 <strong>14-26</strong> 14.5.3 的负结果（线性回归优于神经网络）说明什么？在什么条件下端到端深度学习才真正必要？ <strong>14-27</strong> 传感器数据往往涉及人体健康信息。请讨论：在可穿戴研究中，个体校正、数据共享与模型更新三者之间可能存在哪些冲突？ <strong>14-28</strong> 本章的文献图与脚本图证据强度有何不同？文献图能提供什么、不能提供什么？脚本图能提供什么、不能提供什么？</p>
+<p><strong>14-24</strong> 本章所有数字都能由脚本复现，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？</p>
+<p><strong>14-25</strong> 有观点认为“端到端深度学习会取代峰提取、基线校正与标定”。请结合 14.5.1 的单峰线性更稳、14.5.3 的线性回归不输给神经网络、14.5.4 的批次泄漏，写一段反驳意见。</p>
+<p><strong>14-26</strong> 14.5.3 的负结果（线性回归优于神经网络）说明什么？在什么条件下端到端深度学习才真正必要？</p>
+<p><strong>14-27</strong> 传感器数据往往涉及人体健康信息。请讨论：在可穿戴研究中，个体校正、数据共享与模型更新三者之间可能存在哪些冲突？</p>
+<p><strong>14-28</strong> 本章的文献图与脚本图证据强度有何不同？文献图能提供什么、不能提供什么？脚本图能提供什么、不能提供什么？</p>
 </section>
 </section>
 <section id="本章代码与运行环境" class="level2">
@@ -1824,38 +1848,36 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Puthongkham P, et al. Machine learning and chemometrics for electrochemical sensors: moving forward to the future of analytical chemistry[J]. The Analyst, 2021, 146(21): 6351-6364. DOI: 10.1039/d1an01148k.</p></li>
-<li><p>[2] Jin X, Liu C, Xu T, et al. Artificial intelligence biosensors: Challenges and prospects[J]. Biosensors and Bioelectronics, 2020, 165: 112412. DOI: 10.1016/j.bios.2020.112412.</p></li>
-<li><p>[3] Cernat A, et al. Where artificial intelligence stands in the development of electrochemical sensors for healthcare applications—A review[J]. TrAC Trends in Analytical Chemistry, 2024, 181: 117999. DOI: 10.1016/j.trac.2024.117999.</p></li>
-<li><p>[4] Li H, et al. Application of artificial intelligence (AI)-enhanced biochemical sensing in molecular diagnosis and imaging analysis: Advancing and challenges[J]. TrAC Trends in Analytical Chemistry, 2024, 174: 117700. DOI: 10.1016/j.trac.2024.117700.</p></li>
-<li><p>[5] Zhao S, Unger E K, et al. Directed evolution of a selective and sensitive serotonin sensor via machine learning[J]. Cell, 2020, 183(7): 1986-2002.e26. DOI: 10.1016/j.cell.2020.11.040.</p></li>
-<li><p>[6] Aiassa S, et al. Continuous monitoring of propofol in human serum with fouling compensation by support vector classifier[J]. Biosensors and Bioelectronics, 2021, 171: 112666. DOI: 10.1016/j.bios.2020.112666.</p></li>
-<li><p>[7] Zhang J, et al. Reduction of biosensor false responses and time delay using dynamic response and theory-guided machine learning[J]. ACS Sensors, 2023, 8(11): 4079-4090. DOI: 10.1021/acssensors.3c01258.</p></li>
-<li><p>[8] Cui F, et al. Advancing biosensors with machine learning[J]. ACS Sensors, 2020, 5(11): 3346-3364. DOI: 10.1021/acssensors.0c01424.</p></li>
-<li><p>[9] Turbé V, et al. Deep learning of HIV field-based rapid tests[J]. Nature Medicine, 2021, 27(7): 1165-1170. DOI: 10.1038/s41591-021-01384-9.</p></li>
-<li><p>[10] Shehada N, et al. Silicon nanowire sensors enable diagnosis of patients via exhaled breath[J]. ACS Nano, 2016, 10(7): 7047-7057. DOI: 10.1021/acsnano.6b03127.</p></li>
-<li><p>[11] Shan B, et al. Multiplexed nanomaterial-based sensor array for detection of COVID-19 in exhaled breath[J]. ACS Nano, 2020, 14(9): 12125-12132. DOI: 10.1021/acsnano.0c05657.</p></li>
-<li><p>[12] Kim H, Park S, et al. Noninvasive precision screening of prostate cancer by urinary multimarker sensor and artificial intelligence analysis[J]. ACS Nano, 2021, 15(3): 4054-4065. DOI: 10.1021/acsnano.0c06946.</p></li>
-<li><p>[13] Kalasin S, et al. Intelligent wearable sensors interconnected with advanced wound dressing bandages for contactless chronic skin monitoring[J]. Analytical Chemistry, 2022, 94(18): 6842-6852. DOI: 10.1021/acs.analchem.2c00782.</p></li>
-<li><p>[14] Guo L, Wang T, et al. Portable food-freshness prediction platform based on colorimetric barcode combinatorics and deep convolutional neural networks[J]. Advanced Materials, 2020, 32(45): 2004805. DOI: 10.1002/adma.202004805.</p></li>
-<li><p>[15] Khanal B, et al. Machine-learning-assisted analysis of colorimetric assays on paper analytical devices[J]. ACS Omega, 2021, 6(49): 33837-33845. DOI: 10.1021/acsomega.1c05086.</p></li>
-<li><p>[16] Baştürk M, et al. Smartphone-embedded artificial intelligence-based regression for colorimetric quantification of multiple analytes with a microfluidic paper-based analytical device in synthetic tears[J]. Advanced Intelligent Systems, 2024, 6(12): 2400202. DOI: 10.1002/aisy.202400202.</p></li>
-<li><p>[17] Lee S, et al. Rapid deep learning-assisted predictive diagnostics for point-of-care testing[J]. Nature Communications, 2024, 15(1): 1695. DOI: 10.1038/s41467-024-46069-2.</p></li>
-<li><p>[18] Xue Y, et al. Deep learning for voltammetric sensing in a living animal brain[J]. Angewandte Chemie International Edition, 2021, 60(44): 23777-23783. DOI: 10.1002/anie.202109170.</p></li>
-<li><p>[19] Mou J, Ding J, Qin W. Deep learning-enhanced potentiometric aptasensing with magneto-controlled sensors[J]. Angewandte Chemie International Edition, 2023, 62(3): e202210513. DOI: 10.1002/anie.202210513.</p></li>
-<li><p>[20] Castro A C H, et al. Modular label-free electrochemical biosensor loading nature-inspired peptide toward the widespread use of COVID-19 antibody tests[J]. ACS Nano, 2022, 16(9): 14239-14253. DOI: 10.1021/acsnano.2c04364.</p></li>
-<li><p>[21] Kadian S, et al. Recent advancements in machine learning enabled portable and wearable biosensors[J]. Talanta Open, 2023, 8: 100267. DOI: 10.1016/j.talo.2023.100267.</p></li>
-<li><p>[22] Vitale I A, et al. Skin-contact wearable electrochemical biosensing tools: A perspective for the wellbeing of neurological patients[J]. TrAC Trends in Analytical Chemistry, 2024, 180: 117965. DOI: 10.1016/j.trac.2024.117965.</p></li>
-<li><p>[23] Iwata K, Abe H, Ma T, et al. Application of neural network based regression model to gas concentration analysis of TiO2 nanotube-type gas sensors[J]. Sensors and Actuators B: Chemical, 2022, 361: 131732. DOI: 10.1016/j.snb.2022.131732.</p></li>
-<li><p>[24] Zimmerman N, et al. A machine learning calibration model using random forests to improve sensor performance for lower-cost air quality monitoring[J]. Atmospheric Measurement Techniques, 2018, 11(1): 291-313. DOI: 10.5194/amt-11-291-2018.</p></li>
-<li><p>[25] Yu T, Su S, Hu J, et al. A new strategy for microbial taxonomic identification through micro-biosynthetic gold nanoparticles and machine learning[J]. Advanced Materials, 2022, 34(11): 2109365. DOI: 10.1002/adma.202109365.</p></li>
-<li><p>[26] Bhaiyya M, et al. Role of machine learning assisted biosensors in point-of-care-testing for clinical decisions[J]. ACS Sensors, 2024, 9(9): 4495-4519. DOI: 10.1021/acssensors.4c01582.</p></li>
-<li><p>[27] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
-<li><p>[28] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p></li>
-<li><p>[29] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p></li>
-<li><p>[30] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
-</ul>
+<p>[1] Puthongkham P, et al. Machine learning and chemometrics for electrochemical sensors: moving forward to the future of analytical chemistry[J]. The Analyst, 2021, 146(21): 6351-6364. DOI: 10.1039/d1an01148k.</p>
+<p>[2] Jin X, Liu C, Xu T, et al. Artificial intelligence biosensors: Challenges and prospects[J]. Biosensors and Bioelectronics, 2020, 165: 112412. DOI: 10.1016/j.bios.2020.112412.</p>
+<p>[3] Cernat A, et al. Where artificial intelligence stands in the development of electrochemical sensors for healthcare applications—A review[J]. TrAC Trends in Analytical Chemistry, 2024, 181: 117999. DOI: 10.1016/j.trac.2024.117999.</p>
+<p>[4] Li H, et al. Application of artificial intelligence (AI)-enhanced biochemical sensing in molecular diagnosis and imaging analysis: Advancing and challenges[J]. TrAC Trends in Analytical Chemistry, 2024, 174: 117700. DOI: 10.1016/j.trac.2024.117700.</p>
+<p>[5] Zhao S, Unger E K, et al. Directed evolution of a selective and sensitive serotonin sensor via machine learning[J]. Cell, 2020, 183(7): 1986-2002.e26. DOI: 10.1016/j.cell.2020.11.040.</p>
+<p>[6] Aiassa S, et al. Continuous monitoring of propofol in human serum with fouling compensation by support vector classifier[J]. Biosensors and Bioelectronics, 2021, 171: 112666. DOI: 10.1016/j.bios.2020.112666.</p>
+<p>[7] Zhang J, et al. Reduction of biosensor false responses and time delay using dynamic response and theory-guided machine learning[J]. ACS Sensors, 2023, 8(11): 4079-4090. DOI: 10.1021/acssensors.3c01258.</p>
+<p>[8] Cui F, et al. Advancing biosensors with machine learning[J]. ACS Sensors, 2020, 5(11): 3346-3364. DOI: 10.1021/acssensors.0c01424.</p>
+<p>[9] Turbé V, et al. Deep learning of HIV field-based rapid tests[J]. Nature Medicine, 2021, 27(7): 1165-1170. DOI: 10.1038/s41591-021-01384-9.</p>
+<p>[10] Shehada N, et al. Silicon nanowire sensors enable diagnosis of patients via exhaled breath[J]. ACS Nano, 2016, 10(7): 7047-7057. DOI: 10.1021/acsnano.6b03127.</p>
+<p>[11] Shan B, et al. Multiplexed nanomaterial-based sensor array for detection of COVID-19 in exhaled breath[J]. ACS Nano, 2020, 14(9): 12125-12132. DOI: 10.1021/acsnano.0c05657.</p>
+<p>[12] Kim H, Park S, et al. Noninvasive precision screening of prostate cancer by urinary multimarker sensor and artificial intelligence analysis[J]. ACS Nano, 2021, 15(3): 4054-4065. DOI: 10.1021/acsnano.0c06946.</p>
+<p>[13] Kalasin S, et al. Intelligent wearable sensors interconnected with advanced wound dressing bandages for contactless chronic skin monitoring[J]. Analytical Chemistry, 2022, 94(18): 6842-6852. DOI: 10.1021/acs.analchem.2c00782.</p>
+<p>[14] Guo L, Wang T, et al. Portable food-freshness prediction platform based on colorimetric barcode combinatorics and deep convolutional neural networks[J]. Advanced Materials, 2020, 32(45): 2004805. DOI: 10.1002/adma.202004805.</p>
+<p>[15] Khanal B, et al. Machine-learning-assisted analysis of colorimetric assays on paper analytical devices[J]. ACS Omega, 2021, 6(49): 33837-33845. DOI: 10.1021/acsomega.1c05086.</p>
+<p>[16] Baştürk M, et al. Smartphone-embedded artificial intelligence-based regression for colorimetric quantification of multiple analytes with a microfluidic paper-based analytical device in synthetic tears[J]. Advanced Intelligent Systems, 2024, 6(12): 2400202. DOI: 10.1002/aisy.202400202.</p>
+<p>[17] Lee S, et al. Rapid deep learning-assisted predictive diagnostics for point-of-care testing[J]. Nature Communications, 2024, 15(1): 1695. DOI: 10.1038/s41467-024-46069-2.</p>
+<p>[18] Xue Y, et al. Deep learning for voltammetric sensing in a living animal brain[J]. Angewandte Chemie International Edition, 2021, 60(44): 23777-23783. DOI: 10.1002/anie.202109170.</p>
+<p>[19] Mou J, Ding J, Qin W. Deep learning-enhanced potentiometric aptasensing with magneto-controlled sensors[J]. Angewandte Chemie International Edition, 2023, 62(3): e202210513. DOI: 10.1002/anie.202210513.</p>
+<p>[20] Castro A C H, et al. Modular label-free electrochemical biosensor loading nature-inspired peptide toward the widespread use of COVID-19 antibody tests[J]. ACS Nano, 2022, 16(9): 14239-14253. DOI: 10.1021/acsnano.2c04364.</p>
+<p>[21] Kadian S, et al. Recent advancements in machine learning enabled portable and wearable biosensors[J]. Talanta Open, 2023, 8: 100267. DOI: 10.1016/j.talo.2023.100267.</p>
+<p>[22] Vitale I A, et al. Skin-contact wearable electrochemical biosensing tools: A perspective for the wellbeing of neurological patients[J]. TrAC Trends in Analytical Chemistry, 2024, 180: 117965. DOI: 10.1016/j.trac.2024.117965.</p>
+<p>[23] Iwata K, Abe H, Ma T, et al. Application of neural network based regression model to gas concentration analysis of TiO2 nanotube-type gas sensors[J]. Sensors and Actuators B: Chemical, 2022, 361: 131732. DOI: 10.1016/j.snb.2022.131732.</p>
+<p>[24] Zimmerman N, et al. A machine learning calibration model using random forests to improve sensor performance for lower-cost air quality monitoring[J]. Atmospheric Measurement Techniques, 2018, 11(1): 291-313. DOI: 10.5194/amt-11-291-2018.</p>
+<p>[25] Yu T, Su S, Hu J, et al. A new strategy for microbial taxonomic identification through micro-biosynthetic gold nanoparticles and machine learning[J]. Advanced Materials, 2022, 34(11): 2109365. DOI: 10.1002/adma.202109365.</p>
+<p>[26] Bhaiyya M, et al. Role of machine learning assisted biosensors in point-of-care-testing for clinical decisions[J]. ACS Sensors, 2024, 9(9): 4495-4519. DOI: 10.1021/acssensors.4c01582.</p>
+<p>[27] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p>
+<p>[28] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p>
+<p>[29] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p>
+<p>[30] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p>
 </section>
 </section>
 </article>

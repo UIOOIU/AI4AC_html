@@ -2065,47 +2065,65 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>11-1</strong> 半高全宽、拖尾因子、分离度三个量各自描述峰形或峰间关系的哪一面？为什么“整条色谱图上算出的半高全宽”没有意义？ <strong>11-2</strong> 垂直分割在重叠峰间距大时面积误差小、间距小时误差急剧放大。请从“分割线的几何含义”解释这个差别。 <strong>11-3</strong> LSS 模型的 <span class="math inline">\(S\)</span> 项与 van’t Hoff 的 <span class="math inline">\(\Delta H\)</span> 项都能让峰提前，为什么两者的“提前”对不同化合物的幅度不同？ <strong>11-4</strong> 同位素包络的 M+1 份额能粗估碳数。若分子里含氯或溴，这个估计会偏高还是偏低？为什么？ <strong>11-5</strong> 平方根加权余弦在商品谱库里被广泛采用，但表 11-23 里它并没有优于普通余弦。请给出至少两条“工程上仍然选择它”的理由。 <strong>11-6</strong> 表 11-24 里，单谱相似度的种间分辨 AUC 只有 0.741，自助抽样置信度升到 0.927。两者用的是同一批谱，差别只在统计口径，请说明这个差别具体来自哪里。 <strong>11-7</strong> 表 11-26 里纯零假设数据的训练 AUC 是 0.940。如果换一批同样大小、同样生成方式的独立数据重做，这个数字会变吗？它衡量的是什么？ <strong>11-8</strong> “复核层”与“端到端检测器”的分工差别在哪里？为什么前者在小样本下更可行？ <strong>11-9</strong> 表 11-30 里诱饵命中数始终是 6，这个“恒定”是数据的性质还是代码的性质？如果要让它随阈值变化，应该如何构造诱饵集合？</p>
+<p><strong>11-1</strong> 半高全宽、拖尾因子、分离度三个量各自描述峰形或峰间关系的哪一面？为什么“整条色谱图上算出的半高全宽”没有意义？</p>
+<p><strong>11-2</strong> 垂直分割在重叠峰间距大时面积误差小、间距小时误差急剧放大。请从“分割线的几何含义”解释这个差别。</p>
+<p><strong>11-3</strong> LSS 模型的 <span class="math inline">\(S\)</span> 项与 van’t Hoff 的 <span class="math inline">\(\Delta H\)</span> 项都能让峰提前，为什么两者的“提前”对不同化合物的幅度不同？</p>
+<p><strong>11-4</strong> 同位素包络的 M+1 份额能粗估碳数。若分子里含氯或溴，这个估计会偏高还是偏低？为什么？</p>
+<p><strong>11-5</strong> 平方根加权余弦在商品谱库里被广泛采用，但表 11-23 里它并没有优于普通余弦。请给出至少两条“工程上仍然选择它”的理由。</p>
+<p><strong>11-6</strong> 表 11-24 里，单谱相似度的种间分辨 AUC 只有 0.741，自助抽样置信度升到 0.927。两者用的是同一批谱，差别只在统计口径，请说明这个差别具体来自哪里。</p>
+<p><strong>11-7</strong> 表 11-26 里纯零假设数据的训练 AUC 是 0.940。如果换一批同样大小、同样生成方式的独立数据重做，这个数字会变吗？它衡量的是什么？</p>
+<p><strong>11-8</strong> “复核层”与“端到端检测器”的分工差别在哪里？为什么前者在小样本下更可行？</p>
+<p><strong>11-9</strong> 表 11-30 里诱饵命中数始终是 6，这个“恒定”是数据的性质还是代码的性质？如果要让它随阈值变化，应该如何构造诱饵集合？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>11-10</strong> 已知某峰 <span class="math inline">\(\sigma=1.8\)</span> s、<span class="math inline">\(\tau=2.4\)</span> s，按 EMG 写出其表达式，并推导半高全宽需要数值求解的原因。 <strong>11-11</strong> 某化合物 <span class="math inline">\(\log k_w=3.40\)</span>、<span class="math inline">\(S=4.40\)</span>、<span class="math inline">\(t_0=1.2\)</span> min。分别算 <span class="math inline">\(\varphi=0.40\)</span> 与 <span class="math inline">\(0.60\)</span> 时的 <span class="math inline">\(k\)</span> 与 <span class="math inline">\(t_R\)</span>，与表 11-9 对照。 <strong>11-12</strong> 咖啡因 <span class="math inline">\([\mathrm{M+H}]^+\)</span> 的理论值 195.0877。请由 C、H、N、O 的单同位素质量手算这个数，并说明为什么 5 ppm 容差下只剩一个候选。 <strong>11-13</strong> 一条肽段序列 YGGFLR，请写出全部 b 与 y 离子的单同位素质量（至少 6 个），并验证 <span class="math inline">\(b_2-b_1=57.0215\)</span>。 <strong>11-14</strong> 表 11-27 中选入 500 个特征时验证 AUC 是 0.451。请从“训练集极端值被选中”的角度解释为什么会低于 0.5，并说明这为什么不是随机波动。 <strong>11-15</strong> 表 11-29 里候选库从 5 条扩到 500 条，top-1 从 98% 掉到 85%。请构造一个假想情形说明：为什么这个下降与打分函数的好坏无关，而与库规模有关。</p>
+<p><strong>11-10</strong> 已知某峰 <span class="math inline">\(\sigma=1.8\)</span> s、<span class="math inline">\(\tau=2.4\)</span> s，按 EMG 写出其表达式，并推导半高全宽需要数值求解的原因。</p>
+<p><strong>11-11</strong> 某化合物 <span class="math inline">\(\log k_w=3.40\)</span>、<span class="math inline">\(S=4.40\)</span>、<span class="math inline">\(t_0=1.2\)</span> min。分别算 <span class="math inline">\(\varphi=0.40\)</span> 与 <span class="math inline">\(0.60\)</span> 时的 <span class="math inline">\(k\)</span> 与 <span class="math inline">\(t_R\)</span>，与表 11-9 对照。</p>
+<p><strong>11-12</strong> 咖啡因 <span class="math inline">\([\mathrm{M+H}]^+\)</span> 的理论值 195.0877。请由 C、H、N、O 的单同位素质量手算这个数，并说明为什么 5 ppm 容差下只剩一个候选。</p>
+<p><strong>11-13</strong> 一条肽段序列 YGGFLR，请写出全部 b 与 y 离子的单同位素质量（至少 6 个），并验证 <span class="math inline">\(b_2-b_1=57.0215\)</span>。</p>
+<p><strong>11-14</strong> 表 11-27 中选入 500 个特征时验证 AUC 是 0.451。请从“训练集极端值被选中”的角度解释为什么会低于 0.5，并说明这为什么不是随机波动。</p>
+<p><strong>11-15</strong> 表 11-29 里候选库从 5 条扩到 500 条，top-1 从 98% 掉到 85%。请构造一个假想情形说明：为什么这个下降与打分函数的好坏无关，而与库规模有关。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>11-16</strong> 设计一个实验，判定某色谱图上“垂直分割误差大”是来自拖尾还是来自重叠。要求给出可执行的判据与至少两组对照。 <strong>11-17</strong> 11.1.3 的条件优化得出“可行域为空，应改硬件”。请设计一个后续实验：在柱长、柱温、梯度范围三个变量中选择一个，说明选择依据与预期收益如何量化。 <strong>11-18</strong> 你要为一批 200 个样本的代谢组学数据设计特征选择与建模流程。请按顺序列出至少五步，并说明每一步用哪个指标验证其有效性、哪一步可能引入选择偏差。 <strong>11-19</strong> 示例 11-25 的复核层用 3σ 候选作训练负样本。请设计一个对照实验，检验“训练与推理的候选生成方式必须一致”这一说法是否成立。 <strong>11-20</strong> 你要区分三株共享绝大部分峰位的细菌（如蜡样芽孢杆菌群内种）。请设计一个实验方案，说明为什么单谱相似度不够，以及自助抽样如何在不增加实验的前提下提高分辨力。</p>
+<p><strong>11-16</strong> 设计一个实验，判定某色谱图上“垂直分割误差大”是来自拖尾还是来自重叠。要求给出可执行的判据与至少两组对照。</p>
+<p><strong>11-17</strong> 11.1.3 的条件优化得出“可行域为空，应改硬件”。请设计一个后续实验：在柱长、柱温、梯度范围三个变量中选择一个，说明选择依据与预期收益如何量化。</p>
+<p><strong>11-18</strong> 你要为一批 200 个样本的代谢组学数据设计特征选择与建模流程。请按顺序列出至少五步，并说明每一步用哪个指标验证其有效性、哪一步可能引入选择偏差。</p>
+<p><strong>11-19</strong> 示例 11-25 的复核层用 3σ 候选作训练负样本。请设计一个对照实验，检验“训练与推理的候选生成方式必须一致”这一说法是否成立。</p>
+<p><strong>11-20</strong> 你要区分三株共享绝大部分峰位的细菌（如蜡样芽孢杆菌群内种）。请设计一个实验方案，说明为什么单谱相似度不够，以及自助抽样如何在不增加实验的前提下提高分辨力。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>11-21</strong> 本章多处出现负结果：谱库检索在污染下崩塌、反推指纹只有个位数命中率、纯零假设的验证 AUC 停在 0.5、泄漏协议的 AUC 虚高。请说明为什么教材要保留这些结果，而不是换一组让方法“看起来有效”的参数。 <strong>11-22</strong> 本章所有数据都是模拟的，正文每个数字都能由脚本跑出，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么情况下，一份完全可复现的模拟结果仍会误导读者？ <strong>11-23</strong> 有观点认为“端到端深度学习会取代所有手工步骤”。请结合 11.4.3 的复核层设计、11.5.3 的欠定回归与 11.3.2 的自助抽样，写一段反驳意见，要求给出可检验的判据而非价值判断。 <strong>11-24</strong> 从“信号—模型—数据”三条线看，本章哪一节的结论最可能被真实数据推翻？请说明理由，并设计一个最小的验证实验去检验它。</p>
+<p><strong>11-21</strong> 本章多处出现负结果：谱库检索在污染下崩塌、反推指纹只有个位数命中率、纯零假设的验证 AUC 停在 0.5、泄漏协议的 AUC 虚高。请说明为什么教材要保留这些结果，而不是换一组让方法“看起来有效”的参数。</p>
+<p><strong>11-22</strong> 本章所有数据都是模拟的，正文每个数字都能由脚本跑出，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么情况下，一份完全可复现的模拟结果仍会误导读者？</p>
+<p><strong>11-23</strong> 有观点认为“端到端深度学习会取代所有手工步骤”。请结合 11.4.3 的复核层设计、11.5.3 的欠定回归与 11.3.2 的自助抽样，写一段反驳意见，要求给出可检验的判据而非价值判断。</p>
+<p><strong>11-24</strong> 从“信号—模型—数据”三条线看，本章哪一节的结论最可能被真实数据推翻？请说明理由，并设计一个最小的验证实验去检验它。</p>
 </section>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] LIU C, MO F. Automation and AI-powered prediction in chromatographic separation[J]. Accounts of Chemical Research, 2026, 59: 138-150. DOI: 10.1021/acs.accounts.5c00677.</p></li>
-<li><p>[2] PARK S H, DE PRA M, HADDAD P R, et al. Localised quantitative structure-retention relationship modelling for rapid method development in reversed-phase high performance liquid chromatography[J]. Journal of Chromatography A, 2020, 1609: 460508. DOI: 10.1016/j.chroma.2019.460508.</p></li>
-<li><p>[3] WEN Y, TALEBI M, AMOS R I J, et al. Retention prediction in reversed phase high performance liquid chromatography using quantitative structure-retention relationships applied to the hydrophobic subtraction model[J]. Journal of Chromatography A, 2018, 1541: 1-11. DOI: 10.1016/j.chroma.2018.01.053.</p></li>
-<li><p>[4] CIURA K, KOVACEVIC S, PASTEWSKA M, et al. Prediction of the chromatographic hydrophobicity index with immobilized artificial membrane chromatography using simple molecular descriptors and artificial neural networks[J]. Journal of Chromatography A, 2021, 1660: 462666. DOI: 10.1016/j.chroma.2021.462666.</p></li>
-<li><p>[5] ABBA S I, USMAN A G, ISIK S. Simulation for response surface in the HPLC optimization method development using artificial intelligence models: a data-driven approach[J]. Chemometrics and Intelligent Laboratory Systems, 2020, 201: 104007. DOI: 10.1016/j.chemolab.2020.104007.</p></li>
-<li><p>[6] BOS T S, BOELRIJK J, MOLENAAR S R A, et al. Chemometric strategies for fully automated interpretive method development in liquid chromatography[J]. Analytical Chemistry, 2022, 94(47): 16060-16068. DOI: 10.1021/acs.analchem.2c03160.</p></li>
-<li><p>[7] MARCHETTO A, TIRAPELLE M, MAZZEI L, et al. In silico high-performance liquid chromatography method development via machine learning[J]. Analytical Chemistry, 2025, 97(12): 6991-7001. DOI: 10.1021/acs.analchem.4c03466.</p></li>
-<li><p>[8] CARATTI A, SQUARA S, BICCHI C, et al. Boosting comprehensive two-dimensional chromatography with artificial intelligence: application to food-omics[J]. TrAC Trends in Analytical Chemistry, 2024, 174: 117669. DOI: 10.1016/j.trac.2024.117669.</p></li>
-<li><p>[9] SQUARA S, CARATTI A, FINA A, et al. Artificial intelligence decision-making tools based on comprehensive two-dimensional gas chromatography data: the challenge of quantitative volatilomics in food quality assessment[J]. Journal of Chromatography A, 2023, 1700: 464041. DOI: 10.1016/j.chroma.2023.464041.</p></li>
-<li><p>[10] YOUNG A, RÖST H, WANG B. Tandem mass spectrum prediction for small molecules using graph transformers[J]. Nature Machine Intelligence, 2024, 6(4): 404-416. DOI: 10.1038/s42256-024-00816-8.</p></li>
-<li><p>[11] YANG Y, LIN Y, CHEN Z, et al. Bacterial whole cell typing by mass spectra pattern matching with bootstrapping assessment[J]. Analytical Chemistry, 2017, 89(22): 12556-12561. DOI: 10.1021/acs.analchem.7b03820.</p></li>
-<li><p>[12] YANG Y, LIN Y, QIAO L. Direct MALDI-TOF MS identification of bacterial mixtures[J]. Analytical Chemistry, 2018, 90(17): 10400-10408. DOI: 10.1021/acs.analchem.8b02258.</p></li>
-<li><p>[13] ZHANG D, YANG Y, QIN Q, et al. MALDI-TOF characterization of protein expression mutation during morphological changes of bacteria under the impact of antibiotics[J]. Analytical Chemistry, 2019, 91(3): 2352-2359. DOI: 10.1021/acs.analchem.8b05080.</p></li>
-<li><p>[14] XU G, WU E, LIN Y, et al. Unsupervised machine learning for differential analysis in proteomics[J]. Analytical Chemistry, 2025, 97(41): 22530-22540. DOI: 10.1021/acs.analchem.5c03117.</p></li>
-<li><p>[15] YANG Y, LIU X, SHEN C, et al. In silico spectral libraries by deep learning facilitate data-independent acquisition proteomics[J]. Nature Communications, 2020, 11: 146. DOI: 10.1038/s41467-019-13866-z.</p></li>
-<li><p>[16] ZONG Y, WANG Y, QIU X, et al. Deep learning prediction of glycopeptide tandem mass spectra powers glycoproteomics[J]. Nature Machine Intelligence, 2024, 6(8): 950-961. DOI: 10.1038/s42256-024-00875-x.</p></li>
-<li><p>[17] ZONG Y, WANG Y, QIAO L. Deep learning prediction of O-glycopeptide tandem mass spectra enhances O-glycoproteomics[J]. Advanced Science, 2026, 13(58): e76760. DOI: 10.1002/advs.76760.</p></li>
-<li><p>[18] TAUS T, KOECHER T, PICHLER P, et al. Universal and confident phosphorylation site localization using phosphoRS[J]. Journal of Proteome Research, 2011, 10(12): 5354-5362. DOI: 10.1021/pr200611n.</p></li>
-<li><p>[19] ZONG Y, WANG Y, YANG Y, et al. DeepFLR facilitates false localization rate control in phosphoproteomics[J]. Nature Communications, 2023, 14: 2269. DOI: 10.1038/s41467-023-38035-1.</p></li>
-<li><p>[20] YANG Y, HORVATOVICH P, QIAO L. Fragment mass spectrum prediction facilitates site localization of phosphorylation[J]. Journal of Proteome Research, 2021, 20(1): 634-644. DOI: 10.1021/acs.jproteome.0c00580.</p></li>
-<li><p>[21] YANG Y, YAN G, KONG S, et al. GproDIA enables data-independent acquisition glycoproteomics with comprehensive statistical control[J]. Nature Communications, 2021, 12: 6073. DOI: 10.1038/s41467-021-26246-3.</p></li>
-<li><p>[22] DAI Y, YANG Y, WU E, et al. Deep learning powers protein identification from precursor MS information[J]. Journal of Proteome Research, 2024, 23(9): 3837-3846. DOI: 10.1021/acs.jproteome.4c00118.</p></li>
-</ul>
+<p>[1] LIU C, MO F. Automation and AI-powered prediction in chromatographic separation[J]. Accounts of Chemical Research, 2026, 59: 138-150. DOI: 10.1021/acs.accounts.5c00677.</p>
+<p>[2] PARK S H, DE PRA M, HADDAD P R, et al. Localised quantitative structure-retention relationship modelling for rapid method development in reversed-phase high performance liquid chromatography[J]. Journal of Chromatography A, 2020, 1609: 460508. DOI: 10.1016/j.chroma.2019.460508.</p>
+<p>[3] WEN Y, TALEBI M, AMOS R I J, et al. Retention prediction in reversed phase high performance liquid chromatography using quantitative structure-retention relationships applied to the hydrophobic subtraction model[J]. Journal of Chromatography A, 2018, 1541: 1-11. DOI: 10.1016/j.chroma.2018.01.053.</p>
+<p>[4] CIURA K, KOVACEVIC S, PASTEWSKA M, et al. Prediction of the chromatographic hydrophobicity index with immobilized artificial membrane chromatography using simple molecular descriptors and artificial neural networks[J]. Journal of Chromatography A, 2021, 1660: 462666. DOI: 10.1016/j.chroma.2021.462666.</p>
+<p>[5] ABBA S I, USMAN A G, ISIK S. Simulation for response surface in the HPLC optimization method development using artificial intelligence models: a data-driven approach[J]. Chemometrics and Intelligent Laboratory Systems, 2020, 201: 104007. DOI: 10.1016/j.chemolab.2020.104007.</p>
+<p>[6] BOS T S, BOELRIJK J, MOLENAAR S R A, et al. Chemometric strategies for fully automated interpretive method development in liquid chromatography[J]. Analytical Chemistry, 2022, 94(47): 16060-16068. DOI: 10.1021/acs.analchem.2c03160.</p>
+<p>[7] MARCHETTO A, TIRAPELLE M, MAZZEI L, et al. In silico high-performance liquid chromatography method development via machine learning[J]. Analytical Chemistry, 2025, 97(12): 6991-7001. DOI: 10.1021/acs.analchem.4c03466.</p>
+<p>[8] CARATTI A, SQUARA S, BICCHI C, et al. Boosting comprehensive two-dimensional chromatography with artificial intelligence: application to food-omics[J]. TrAC Trends in Analytical Chemistry, 2024, 174: 117669. DOI: 10.1016/j.trac.2024.117669.</p>
+<p>[9] SQUARA S, CARATTI A, FINA A, et al. Artificial intelligence decision-making tools based on comprehensive two-dimensional gas chromatography data: the challenge of quantitative volatilomics in food quality assessment[J]. Journal of Chromatography A, 2023, 1700: 464041. DOI: 10.1016/j.chroma.2023.464041.</p>
+<p>[10] YOUNG A, RÖST H, WANG B. Tandem mass spectrum prediction for small molecules using graph transformers[J]. Nature Machine Intelligence, 2024, 6(4): 404-416. DOI: 10.1038/s42256-024-00816-8.</p>
+<p>[11] YANG Y, LIN Y, CHEN Z, et al. Bacterial whole cell typing by mass spectra pattern matching with bootstrapping assessment[J]. Analytical Chemistry, 2017, 89(22): 12556-12561. DOI: 10.1021/acs.analchem.7b03820.</p>
+<p>[12] YANG Y, LIN Y, QIAO L. Direct MALDI-TOF MS identification of bacterial mixtures[J]. Analytical Chemistry, 2018, 90(17): 10400-10408. DOI: 10.1021/acs.analchem.8b02258.</p>
+<p>[13] ZHANG D, YANG Y, QIN Q, et al. MALDI-TOF characterization of protein expression mutation during morphological changes of bacteria under the impact of antibiotics[J]. Analytical Chemistry, 2019, 91(3): 2352-2359. DOI: 10.1021/acs.analchem.8b05080.</p>
+<p>[14] XU G, WU E, LIN Y, et al. Unsupervised machine learning for differential analysis in proteomics[J]. Analytical Chemistry, 2025, 97(41): 22530-22540. DOI: 10.1021/acs.analchem.5c03117.</p>
+<p>[15] YANG Y, LIU X, SHEN C, et al. In silico spectral libraries by deep learning facilitate data-independent acquisition proteomics[J]. Nature Communications, 2020, 11: 146. DOI: 10.1038/s41467-019-13866-z.</p>
+<p>[16] ZONG Y, WANG Y, QIU X, et al. Deep learning prediction of glycopeptide tandem mass spectra powers glycoproteomics[J]. Nature Machine Intelligence, 2024, 6(8): 950-961. DOI: 10.1038/s42256-024-00875-x.</p>
+<p>[17] ZONG Y, WANG Y, QIAO L. Deep learning prediction of O-glycopeptide tandem mass spectra enhances O-glycoproteomics[J]. Advanced Science, 2026, 13(58): e76760. DOI: 10.1002/advs.76760.</p>
+<p>[18] TAUS T, KOECHER T, PICHLER P, et al. Universal and confident phosphorylation site localization using phosphoRS[J]. Journal of Proteome Research, 2011, 10(12): 5354-5362. DOI: 10.1021/pr200611n.</p>
+<p>[19] ZONG Y, WANG Y, YANG Y, et al. DeepFLR facilitates false localization rate control in phosphoproteomics[J]. Nature Communications, 2023, 14: 2269. DOI: 10.1038/s41467-023-38035-1.</p>
+<p>[20] YANG Y, HORVATOVICH P, QIAO L. Fragment mass spectrum prediction facilitates site localization of phosphorylation[J]. Journal of Proteome Research, 2021, 20(1): 634-644. DOI: 10.1021/acs.jproteome.0c00580.</p>
+<p>[21] YANG Y, YAN G, KONG S, et al. GproDIA enables data-independent acquisition glycoproteomics with comprehensive statistical control[J]. Nature Communications, 2021, 12: 6073. DOI: 10.1038/s41467-021-26246-3.</p>
+<p>[22] DAI Y, YANG Y, WU E, et al. Deep learning powers protein identification from precursor MS information[J]. Journal of Proteome Research, 2024, 23(9): 3837-3846. DOI: 10.1021/acs.jproteome.4c00118.</p>
 </section>
 </section>
 </article>

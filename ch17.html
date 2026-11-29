@@ -2446,49 +2446,63 @@ P_{\text{ok}}=\prod_{i=1}^{5}(1-p_i).
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>17-1</strong> 「自动化实验室」与「自驱动实验室」的分界是什么？为什么一台按预设程序移液的 96 孔板设备不算自驱动？ <strong>17-2</strong> 时间瓶颈与可靠性瓶颈为什么不是同一层？用表 17-1 的两个数字各给一条理由。 <strong>17-3</strong> 「DMTA-L」是不是学界通行的标准缩写？DMTA 与 DBTL 各指什么，为什么不能混用？ <strong>17-4</strong> regret 出现负值说明什么？为什么它不能解释成「找到了比全局最优更好的条件」？ <strong>17-5</strong> 「并行让算法更准」「开源等于可复算」「自动化把责任也转移了」这三句话分别错在哪里？</p>
+<p><strong>17-1</strong> 「自动化实验室」与「自驱动实验室」的分界是什么？为什么一台按预设程序移液的 96 孔板设备不算自驱动？</p>
+<p><strong>17-2</strong> 时间瓶颈与可靠性瓶颈为什么不是同一层？用表 17-1 的两个数字各给一条理由。</p>
+<p><strong>17-3</strong> 「DMTA-L」是不是学界通行的标准缩写？DMTA 与 DBTL 各指什么，为什么不能混用？</p>
+<p><strong>17-4</strong> regret 出现负值说明什么？为什么它不能解释成「找到了比全局最优更好的条件」？</p>
+<p><strong>17-5</strong> 「并行让算法更准」「开源等于可复算」「自动化把责任也转移了」这三句话分别错在哪里？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>17-6</strong> 用表 17-1 的五个失败率验证串联成功率 <span class="math inline">\(P_{\text{ok}}=\prod(1-p_i)=0.9519\)</span>，并求 40 次成功实验所需的平均尝试数（答案：约 42.02 次）。 <strong>17-7</strong> 由表 17-8 计算预算 48 时闭环相对开环的 regret 降幅，并说明为什么还必须同时报告覆盖率（答案：0.3699 − 0.0602 = 0.3097；覆盖率 0.484 &lt; 0.531）。 <strong>17-8</strong> 用表 17-26 的数据手算三套方案的 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span>，验证 0.1227 / 0.0489 / 0.0187；再说明 S2 相对 S1 的改善里，噪声与斜率各贡献了多少。 <strong>17-9</strong> 由表 17-28 计算 ②③ 两档在观测口径与真值口径下的 regret 差（答案：0.0110 与 0.0041），并解释为什么真值口径的差更小。 <strong>17-10</strong> 由表 17-30 验证通过率 4/8 = 50.0%；若删去 A8 一项，通过率会变成多少（答案：4/7 ≈ 57.1%）？这个差额说明什么？</p>
+<p><strong>17-6</strong> 用表 17-1 的五个失败率验证串联成功率 <span class="math inline">\(P_{\text{ok}}=\prod(1-p_i)=0.9519\)</span>，并求 40 次成功实验所需的平均尝试数（答案：约 42.02 次）。</p>
+<p><strong>17-7</strong> 由表 17-8 计算预算 48 时闭环相对开环的 regret 降幅，并说明为什么还必须同时报告覆盖率（答案：0.3699 − 0.0602 = 0.3097；覆盖率 0.484 &lt; 0.531）。</p>
+<p><strong>17-8</strong> 用表 17-26 的数据手算三套方案的 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span>，验证 0.1227 / 0.0489 / 0.0187；再说明 S2 相对 S1 的改善里，噪声与斜率各贡献了多少。</p>
+<p><strong>17-9</strong> 由表 17-28 计算 ②③ 两档在观测口径与真值口径下的 regret 差（答案：0.0110 与 0.0041），并解释为什么真值口径的差更小。</p>
+<p><strong>17-10</strong> 由表 17-30 验证通过率 4/8 = 50.0%；若删去 A8 一项，通过率会变成多少（答案：4/7 ≈ 57.1%）？这个差额说明什么？</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>17-11</strong> 设计一组对照，检验「加固机械转运层是否真的最划算」：说明要改哪个脚本参数、报告哪些指标，以及为什么不能只报单次实验耗时。 <strong>17-12</strong> 设计实验判断 EI 在何种条件下会胜过 UCB：至少改变候选池大小与预算两个条件，并写明评价口径与种子数。 <strong>17-13</strong> 设计实验验证「白名单校验有效」：说明必须注入什么、报告什么，以及为什么本批日志里「非法动作检出 0 条」不构成证据。 <strong>17-14</strong> 给三档低成本配置设计一份报告模板：至少包含两种 regret 口径、相对成本单位、设定参数表与挂钟时间四部分。 <strong>17-15</strong> 为 A5「越界条件拒识」设计复验实验：写出注入样本、判据与留痕字段，并说明怎样避免把「恰好没遇到越界条件」当成「拒识成功」。</p>
+<p><strong>17-11</strong> 设计一组对照，检验「加固机械转运层是否真的最划算」：说明要改哪个脚本参数、报告哪些指标，以及为什么不能只报单次实验耗时。</p>
+<p><strong>17-12</strong> 设计实验判断 EI 在何种条件下会胜过 UCB：至少改变候选池大小与预算两个条件，并写明评价口径与种子数。</p>
+<p><strong>17-13</strong> 设计实验验证「白名单校验有效」：说明必须注入什么、报告什么，以及为什么本批日志里「非法动作检出 0 条」不构成证据。</p>
+<p><strong>17-14</strong> 给三档低成本配置设计一份报告模板：至少包含两种 regret 口径、相对成本单位、设定参数表与挂钟时间四部分。</p>
+<p><strong>17-15</strong> 为 A5「越界条件拒识」设计复验实验：写出注入样本、判据与留痕字段，并说明怎样避免把「恰好没遇到越界条件」当成「拒识成功」。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>17-16</strong> 某平台宣称「比传统方法快 10 倍」，只提供了实验总次数。列出你要求补交的证据，并说明若对方无法提供，报告里该怎样写才不算误导。 <strong>17-17</strong> 本章至少有三处「预期结论被实测推翻」（EI 输给 UCB、失败与噪声没有拖慢收敛、EDF 没有减少逾期）。结合第 4 章「不利结果照写」，讨论教材把这类失败写进正文的教学价值。 <strong>17-18</strong> 一个自驱动平台把 A8「人工复核与责任」交给算法自动签字。讨论：技术上能否实现、制度上是否成立，责任应由谁承担？ <strong>17-19</strong> 若要把本章的模拟闭环换成真实仪器数据，哪些设定会最先失效？按「数据生成 / 评价指标 / 伦理与合规」三类各举一例。 <strong>17-20</strong> 全书从数据预处理走到自驱动闭环。结合第 16 章的「评价口径先于评价结论」，说明为什么自动化程度越高，越需要把口径、日志与责任边界写清楚；并举出本章一处因口径不同而结论反向的实例。</p>
+<p><strong>17-16</strong> 某平台宣称「比传统方法快 10 倍」，只提供了实验总次数。列出你要求补交的证据，并说明若对方无法提供，报告里该怎样写才不算误导。</p>
+<p><strong>17-17</strong> 本章至少有三处「预期结论被实测推翻」（EI 输给 UCB、失败与噪声没有拖慢收敛、EDF 没有减少逾期）。结合第 4 章「不利结果照写」，讨论教材把这类失败写进正文的教学价值。</p>
+<p><strong>17-18</strong> 一个自驱动平台把 A8「人工复核与责任」交给算法自动签字。讨论：技术上能否实现、制度上是否成立，责任应由谁承担？</p>
+<p><strong>17-19</strong> 若要把本章的模拟闭环换成真实仪器数据，哪些设定会最先失效？按「数据生成 / 评价指标 / 伦理与合规」三类各举一例。</p>
+<p><strong>17-20</strong> 全书从数据预处理走到自驱动闭环。结合第 16 章的「评价口径先于评价结论」，说明为什么自动化程度越高，越需要把口径、日志与责任边界写清楚；并举出本章一处因口径不同而结论反向的实例。</p>
 </section>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] King R D, Whelan K E, Jones F M, et al. Functional genomic hypothesis generation and experimentation by a robot scientist[J]. Nature, 2004, 427(6971): 247-252. DOI: 10.1038/nature02236.</p></li>
-<li><p>[2] Shields B J, Stevens J, Li J, et al. Bayesian reaction optimization as a tool for chemical synthesis[J]. Nature, 2021, 590(7844): 89-96. DOI: 10.1038/s41586-021-03213-y.</p></li>
-<li><p>[3] Burger B, Maffettone P M, Gusev V V, et al. A mobile robotic chemist[J]. Nature, 2020, 583(7815): 237-241. DOI: 10.1038/s41586-020-2442-2.</p></li>
-<li><p>[4] Steiner S, Wolf J, Glatzel S, et al. Organic synthesis in a modular robotic system driven by a chemical programming language[J]. Science, 2019, 363(6423): eaav2211. DOI: 10.1126/science.aav2211.</p></li>
-<li><p>[5] Coley C W, Thomas D A III, Lummiss J A M, et al. A robotic platform for flow synthesis of organic compounds informed by AI planning[J]. Science, 2019, 365(6453): eaax1566. DOI: 10.1126/science.aax1566.</p></li>
-<li><p>[6] Szymanski N J, Rendy B, Fei Y, et al. An autonomous laboratory for the accelerated synthesis of inorganic materials[J]. Nature, 2023, 624(7990): 86-91. DOI: 10.1038/s41586-023-06734-w.（题名与结果数字以 [9] 的作者更正为准）</p></li>
-<li><p>[7] Boiko D A, MacKnight R, Kline B, Gomes G. Autonomous chemical research with large language models[J]. Nature, 2023, 624(7992): 570-578. DOI: 10.1038/s41586-023-06792-0.</p></li>
-<li><p>[8] Zhu Q, Huang Y, Zhou D, et al. Automated synthesis of oxygen-producing catalysts from Martian meteorites by a robotic AI chemist[J]. Nature Synthesis, 2024, 3: 319-328. DOI: 10.1038/s44160-023-00424-1（在线发表 2023-11-13，正式卷期年为 2024）.</p></li>
-<li><p>[9] Szymanski N J, Rendy B, Fei Y, et al. Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials[J]. Nature, 2026, 650(8100): E1. DOI: 10.1038/s41586-025-09992-y.</p></li>
-<li><p>[10] Tom G, Schmid S P, Baird S G, et al. Self-Driving Laboratories for Chemistry and Materials Science[J]. Chemical Reviews, 2024, 124(16): 9633-9732. DOI: 10.1021/acs.chemrev.4c00055.</p></li>
-<li><p>[11] Adesiji A D, Wang J, Kuo C-S, Brown K A. Benchmarking self-driving labs[J]. Digital Discovery, 2026, 5(1): 14-27. DOI: 10.1039/D5DD00337G.</p></li>
-<li><p>[12] Plowright A T, Johnstone C, Kihlberg J, et al. Hypothesis driven drug design: improving quality and effectiveness of the design-make-test-analyse cycle[J]. Drug Discovery Today, 2012, 17(1-2): 56-62. DOI: 10.1016/j.drudis.2011.09.012.</p></li>
-<li><p>[13] Shahriari B, Swersky K, Wang Z, et al. Taking the Human Out of the Loop: A Review of Bayesian Optimization[J]. Proceedings of the IEEE, 2016, 104(1): 148-175. DOI: 10.1109/JPROC.2015.2494218.</p></li>
-<li><p>[14] Jones D R, Schonlau M, Welch W J. Efficient Global Optimization of Expensive Black-Box Functions[J]. Journal of Global Optimization, 1998, 13(4): 455-492. DOI: 10.1023/A:1008306431147.</p></li>
-<li><p>[15] Keesey R, LeSuer R, Schrier J. Sidekick: A Low-Cost, Open-Source 3D-printed liquid dispensing robot[J]. HardwareX, 2022, 12: e00319. DOI: 10.1016/j.ohx.2022.e00319.</p></li>
-<li><p>[16] Roch L M, Häse F, Kreisbeck C, et al. ChemOS: Orchestrating autonomous experimentation[J]. Science Robotics, 2018, 3(19): eaat5559. DOI: 10.1126/scirobotics.aat5559.</p></li>
-<li><p>[17] Rahmanian F, Flowers J, Guevarra D, et al. Enabling Modular Autonomous Feedback-Loops in Materials Science through Hierarchical Experimental Laboratory Automation and Orchestration[J]. Advanced Materials Interfaces, 2022, 9(8): 2101987. DOI: 10.1002/admi.202101987.</p></li>
-<li><p>[18] Juchli D. SiLA 2: The Next Generation Lab Automation Standard[M]//Advances in Biochemical Engineering/Biotechnology. Berlin: Springer, 2022: 147-174. DOI: 10.1007/10_2022_204.（SiLA 2 为联盟维护的开放规范，无 ISO / IEC / ASTM 标准号）</p></li>
-<li><p>[19] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018. DOI: 10.1038/sdata.2016.18.</p></li>
-<li><p>[20] ASTM International Subcommittee E13.15 / AnIML Community. Analytical Information Markup Language (AnIML): Core schema v0.90 (Draft); ASTM Work Item WK6371[EB/OL]. https://www.animl.org ; https://github.com/AnIML/schemas （访问 2026-11-13）.（截至访问日无正式发布的 ASTM 标准号）</p></li>
-<li><p>[21] Stach E, DeCost B, Kusne A G, et al. Autonomous experimentation systems for materials development: A community perspective[J]. Matter, 2021, 4(9): 2702-2726. DOI: 10.1016/j.matt.2021.06.036.</p></li>
-<li><p>[22] Parasuraman R, Manzey D H. Complacency and Bias in Human Use of Automation: An Attentional Integration[J]. Human Factors, 2010, 52(3): 381-410. DOI: 10.1177/0018720810376055.</p></li>
-<li><p>[23] 中华人民共和国教育部. 高等学校人工智能创新行动计划：教技〔2018〕3号[EB/OL]. 2018-04-02. https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5443346.htm （访问 2026-11-13）.（AI 总体与高校人才培养层面文件，非实验室自动化专项政策）</p></li>
-<li><p>[24] Currie L A. Nomenclature in evaluation of analytical methods including detection and quantification capabilities (IUPAC Recommendations 1995)[J]. Pure and Applied Chemistry, 1995, 67(10): 1699-1723. DOI: 10.1351/pac199567101699.</p></li>
-</ul>
+<p>[1] King R D, Whelan K E, Jones F M, et al. Functional genomic hypothesis generation and experimentation by a robot scientist[J]. Nature, 2004, 427(6971): 247-252. DOI: 10.1038/nature02236.</p>
+<p>[2] Shields B J, Stevens J, Li J, et al. Bayesian reaction optimization as a tool for chemical synthesis[J]. Nature, 2021, 590(7844): 89-96. DOI: 10.1038/s41586-021-03213-y.</p>
+<p>[3] Burger B, Maffettone P M, Gusev V V, et al. A mobile robotic chemist[J]. Nature, 2020, 583(7815): 237-241. DOI: 10.1038/s41586-020-2442-2.</p>
+<p>[4] Steiner S, Wolf J, Glatzel S, et al. Organic synthesis in a modular robotic system driven by a chemical programming language[J]. Science, 2019, 363(6423): eaav2211. DOI: 10.1126/science.aav2211.</p>
+<p>[5] Coley C W, Thomas D A III, Lummiss J A M, et al. A robotic platform for flow synthesis of organic compounds informed by AI planning[J]. Science, 2019, 365(6453): eaax1566. DOI: 10.1126/science.aax1566.</p>
+<p>[6] Szymanski N J, Rendy B, Fei Y, et al. An autonomous laboratory for the accelerated synthesis of inorganic materials[J]. Nature, 2023, 624(7990): 86-91. DOI: 10.1038/s41586-023-06734-w.（题名与结果数字以 [9] 的作者更正为准）</p>
+<p>[7] Boiko D A, MacKnight R, Kline B, Gomes G. Autonomous chemical research with large language models[J]. Nature, 2023, 624(7992): 570-578. DOI: 10.1038/s41586-023-06792-0.</p>
+<p>[8] Zhu Q, Huang Y, Zhou D, et al. Automated synthesis of oxygen-producing catalysts from Martian meteorites by a robotic AI chemist[J]. Nature Synthesis, 2024, 3: 319-328. DOI: 10.1038/s44160-023-00424-1（在线发表 2023-11-13，正式卷期年为 2024）.</p>
+<p>[9] Szymanski N J, Rendy B, Fei Y, et al. Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials[J]. Nature, 2026, 650(8100): E1. DOI: 10.1038/s41586-025-09992-y.</p>
+<p>[10] Tom G, Schmid S P, Baird S G, et al. Self-Driving Laboratories for Chemistry and Materials Science[J]. Chemical Reviews, 2024, 124(16): 9633-9732. DOI: 10.1021/acs.chemrev.4c00055.</p>
+<p>[11] Adesiji A D, Wang J, Kuo C-S, Brown K A. Benchmarking self-driving labs[J]. Digital Discovery, 2026, 5(1): 14-27. DOI: 10.1039/D5DD00337G.</p>
+<p>[12] Plowright A T, Johnstone C, Kihlberg J, et al. Hypothesis driven drug design: improving quality and effectiveness of the design-make-test-analyse cycle[J]. Drug Discovery Today, 2012, 17(1-2): 56-62. DOI: 10.1016/j.drudis.2011.09.012.</p>
+<p>[13] Shahriari B, Swersky K, Wang Z, et al. Taking the Human Out of the Loop: A Review of Bayesian Optimization[J]. Proceedings of the IEEE, 2016, 104(1): 148-175. DOI: 10.1109/JPROC.2015.2494218.</p>
+<p>[14] Jones D R, Schonlau M, Welch W J. Efficient Global Optimization of Expensive Black-Box Functions[J]. Journal of Global Optimization, 1998, 13(4): 455-492. DOI: 10.1023/A:1008306431147.</p>
+<p>[15] Keesey R, LeSuer R, Schrier J. Sidekick: A Low-Cost, Open-Source 3D-printed liquid dispensing robot[J]. HardwareX, 2022, 12: e00319. DOI: 10.1016/j.ohx.2022.e00319.</p>
+<p>[16] Roch L M, Häse F, Kreisbeck C, et al. ChemOS: Orchestrating autonomous experimentation[J]. Science Robotics, 2018, 3(19): eaat5559. DOI: 10.1126/scirobotics.aat5559.</p>
+<p>[17] Rahmanian F, Flowers J, Guevarra D, et al. Enabling Modular Autonomous Feedback-Loops in Materials Science through Hierarchical Experimental Laboratory Automation and Orchestration[J]. Advanced Materials Interfaces, 2022, 9(8): 2101987. DOI: 10.1002/admi.202101987.</p>
+<p>[18] Juchli D. SiLA 2: The Next Generation Lab Automation Standard[M]//Advances in Biochemical Engineering/Biotechnology. Berlin: Springer, 2022: 147-174. DOI: 10.1007/10_2022_204.（SiLA 2 为联盟维护的开放规范，无 ISO / IEC / ASTM 标准号）</p>
+<p>[19] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018. DOI: 10.1038/sdata.2016.18.</p>
+<p>[20] ASTM International Subcommittee E13.15 / AnIML Community. Analytical Information Markup Language (AnIML): Core schema v0.90 (Draft); ASTM Work Item WK6371[EB/OL]. https://www.animl.org ; https://github.com/AnIML/schemas （访问 2026-11-13）.（截至访问日无正式发布的 ASTM 标准号）</p>
+<p>[21] Stach E, DeCost B, Kusne A G, et al. Autonomous experimentation systems for materials development: A community perspective[J]. Matter, 2021, 4(9): 2702-2726. DOI: 10.1016/j.matt.2021.06.036.</p>
+<p>[22] Parasuraman R, Manzey D H. Complacency and Bias in Human Use of Automation: An Attentional Integration[J]. Human Factors, 2010, 52(3): 381-410. DOI: 10.1177/0018720810376055.</p>
+<p>[23] 中华人民共和国教育部. 高等学校人工智能创新行动计划：教技〔2018〕3号[EB/OL]. 2018-04-02. https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5443346.htm （访问 2026-11-13）.（AI 总体与高校人才培养层面文件，非实验室自动化专项政策）</p>
+<p>[24] Currie L A. Nomenclature in evaluation of analytical methods including detection and quantification capabilities (IUPAC Recommendations 1995)[J]. Pure and Applied Chemistry, 1995, 67(10): 1699-1723. DOI: 10.1351/pac199567101699.</p>
 </section>
 </section>
 </article>

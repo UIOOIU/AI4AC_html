@@ -1892,19 +1892,35 @@ p_global = a_g * pred + b_g</code></pre>
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>12-1</strong> ¹H 与 ¹³C 的相对灵敏度按 γ³ 与天然丰度折算。请说明为什么是 γ 的三次方，而不是一次方；如果只按 γ 的一次方估算，¹³C 的灵敏度会被高估还是低估？ <strong>12-2</strong> 场强提高同时改变线宽（ppm）与 Δν（Hz）。请分别说明这两个变化对“可分辨峰数”和“一级近似是否成立”的作用，并解释为什么 900 MHz 下 0.04 ppm 的 Δν/J 仍只有 5.14。 <strong>12-3</strong> 指数窗与补零都改变谱图的采样，但一个改变真实线宽、另一个只改变数字分辨率。请从 FID 与频域的对应关系说明两者的差别，并指出哪一个会改变积分面积。 <strong>12-4</strong> 加和规则用 1、2、3 键距离的取代基增量描述 ¹³C 位移，Karplus 关系用二面角描述 ³J。两者分别隐含了什么样的构象假设？为什么 ³J 对构象变化比 δC 更敏感？ <strong>12-5</strong> QSSR 的测试 R² 与 MAE 可以给出不同结论。请构造一个例子，使 R² 很高但 MAE 仍不可接受，并说明报告时应同时给出哪些量。 <strong>12-6</strong> DP4 后验低于 0.50 时 top-1 正确率只有 51.5%。请说明“后验低”与“模型错”之间的区别，并给出一个只根据后验就能执行的人工复核规则。</p>
+<p><strong>12-1</strong> ¹H 与 ¹³C 的相对灵敏度按 γ³ 与天然丰度折算。请说明为什么是 γ 的三次方，而不是一次方；如果只按 γ 的一次方估算，¹³C 的灵敏度会被高估还是低估？</p>
+<p><strong>12-2</strong> 场强提高同时改变线宽（ppm）与 Δν（Hz）。请分别说明这两个变化对“可分辨峰数”和“一级近似是否成立”的作用，并解释为什么 900 MHz 下 0.04 ppm 的 Δν/J 仍只有 5.14。</p>
+<p><strong>12-3</strong> 指数窗与补零都改变谱图的采样，但一个改变真实线宽、另一个只改变数字分辨率。请从 FID 与频域的对应关系说明两者的差别，并指出哪一个会改变积分面积。</p>
+<p><strong>12-4</strong> 加和规则用 1、2、3 键距离的取代基增量描述 ¹³C 位移，Karplus 关系用二面角描述 ³J。两者分别隐含了什么样的构象假设？为什么 ³J 对构象变化比 δC 更敏感？</p>
+<p><strong>12-5</strong> QSSR 的测试 R² 与 MAE 可以给出不同结论。请构造一个例子，使 R² 很高但 MAE 仍不可接受，并说明报告时应同时给出哪些量。</p>
+<p><strong>12-6</strong> DP4 后验低于 0.50 时 top-1 正确率只有 51.5%。请说明“后验低”与“模型错”之间的区别，并给出一个只根据后验就能执行的人工复核规则。</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>12-7</strong> 已知 ¹⁵N 天然丰度 0.37%、γ = 1.934×10⁷ rad·s⁻¹·T⁻¹，请按表 12-1 的口径计算它相对 ¹H 的灵敏度，并估算达到同样信噪比所需的累加次数。 <strong>12-8</strong> 某 AB 系统 J = 7.0 Hz、Δν = 21 Hz。请算出 Δν/J，判断屋顶效应的强弱，并估算一级近似的最大位置误差量级。 <strong>12-9</strong> T₂ = 0.10 s 时，按 LB ≈ 1/(πT₂) 求匹配滤波的最优线宽，并与表 12-6 中 T₂ = 0.25 s 的最优值比较。说明为什么 T₂ 变短时最优 LB 会变大。 <strong>12-10</strong> 三构象片段的能量为 2.8、0.0、2.8 kJ·mol⁻¹。请用 Boltzmann 公式手算 298 K 下三个构象的布居，并验证加权 δC 为 38.15 ppm。 <strong>12-11</strong> 对 N = 12 个峰与 12 个预测碳，请分别算出全排列数 N! 与匈牙利算法的 O(N³) 运算量，并说明为什么候选池为 100 时总运算量仍在可接受范围。 <strong>12-12</strong> 表 12-15 中未校准的 O1 碳 MAE 为 4.364 ppm，分组仿射后为 2.228 ppm。请写出分组仿射的模型形式，并说明为什么全局仿射无法把这部分误差同样压下去。</p>
+<p><strong>12-7</strong> 已知 ¹⁵N 天然丰度 0.37%、γ = 1.934×10⁷ rad·s⁻¹·T⁻¹，请按表 12-1 的口径计算它相对 ¹H 的灵敏度，并估算达到同样信噪比所需的累加次数。</p>
+<p><strong>12-8</strong> 某 AB 系统 J = 7.0 Hz、Δν = 21 Hz。请算出 Δν/J，判断屋顶效应的强弱，并估算一级近似的最大位置误差量级。</p>
+<p><strong>12-9</strong> T₂ = 0.10 s 时，按 LB ≈ 1/(πT₂) 求匹配滤波的最优线宽，并与表 12-6 中 T₂ = 0.25 s 的最优值比较。说明为什么 T₂ 变短时最优 LB 会变大。</p>
+<p><strong>12-10</strong> 三构象片段的能量为 2.8、0.0、2.8 kJ·mol⁻¹。请用 Boltzmann 公式手算 298 K 下三个构象的布居，并验证加权 δC 为 38.15 ppm。</p>
+<p><strong>12-11</strong> 对 N = 12 个峰与 12 个预测碳，请分别算出全排列数 N! 与匈牙利算法的 O(N³) 运算量，并说明为什么候选池为 100 时总运算量仍在可接受范围。</p>
+<p><strong>12-12</strong> 表 12-15 中未校准的 O1 碳 MAE 为 4.364 ppm，分组仿射后为 2.228 ppm。请写出分组仿射的模型形式，并说明为什么全局仿射无法把这部分误差同样压下去。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>12-13</strong> 设计一个实验，区分 12.2.2 中“间距缩放到 0.30 倍时的漏检”是来自找峰还是来自拟合。要求给出至少两组对照，并指明每组对照改变的是初值、峰数还是线型。 <strong>12-14</strong> 你要为一批 HSQC 谱选择拾取阈值。请设计一个以“下游候选生成”为目标的评价方案，说明为什么不能只看精确率或只看召回率，并给出一个可执行的综合指标。 <strong>12-15</strong> 设计一个检测 NNLS 组分谱共线性的流程。要求给出指标、阈值与验证方式，并说明发现共线后应先改谱库还是先改实验条件。 <strong>12-16</strong> 12.6.3 的端到端流程必须输出中间结果。请设计一份审计清单，列出至少五项必须保存的中间产物，并说明每一项能定位哪一类失败。</p>
+<p><strong>12-13</strong> 设计一个实验，区分 12.2.2 中“间距缩放到 0.30 倍时的漏检”是来自找峰还是来自拟合。要求给出至少两组对照，并指明每组对照改变的是初值、峰数还是线型。</p>
+<p><strong>12-14</strong> 你要为一批 HSQC 谱选择拾取阈值。请设计一个以“下游候选生成”为目标的评价方案，说明为什么不能只看精确率或只看召回率，并给出一个可执行的综合指标。</p>
+<p><strong>12-15</strong> 设计一个检测 NNLS 组分谱共线性的流程。要求给出指标、阈值与验证方式，并说明发现共线后应先改谱库还是先改实验条件。</p>
+<p><strong>12-16</strong> 12.6.3 的端到端流程必须输出中间结果。请设计一份审计清单，列出至少五项必须保存的中间产物，并说明每一项能定位哪一类失败。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>12-17</strong> 本章所有数字都能由脚本复现，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么条件下，一份完全可复现的模拟结果仍会误导读者？ <strong>12-18</strong> 有观点认为“端到端模型会取代峰拾取、归属与候选排序”。请结合 12.6.1 的精确率—召回率权衡、12.6.3 的失败分解与 12.5.1 的候选池效应，写一段反驳意见，要求给出可检验的判据。 <strong>12-19</strong> 12.4.3 的学习曲线显示手工描述符在 100 个分子时已饱和，MPNN 到 1200 个分子才占优。请解释“数据规模”与“环境多样性”的区别，并设计一个能区分两者作用的实验。 <strong>12-20</strong> 12.5.3 的立体异构体后验固定在 0.500/0.500。请列举三种能打破这一对称性的正交实验，并分别说明它们提供的是空间接近、取向还是手性信息。</p>
+<p><strong>12-17</strong> 本章所有数字都能由脚本复现，但章首与章末都声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么条件下，一份完全可复现的模拟结果仍会误导读者？</p>
+<p><strong>12-18</strong> 有观点认为“端到端模型会取代峰拾取、归属与候选排序”。请结合 12.6.1 的精确率—召回率权衡、12.6.3 的失败分解与 12.5.1 的候选池效应，写一段反驳意见，要求给出可检验的判据。</p>
+<p><strong>12-19</strong> 12.4.3 的学习曲线显示手工描述符在 100 个分子时已饱和，MPNN 到 1200 个分子才占优。请解释“数据规模”与“环境多样性”的区别，并设计一个能区分两者作用的实验。</p>
+<p><strong>12-20</strong> 12.5.3 的立体异构体后验固定在 0.500/0.500。请列举三种能打破这一对称性的正交实验，并分别说明它们提供的是空间接近、取向还是手性信息。</p>
 </section>
 </section>
 <section id="本章代码与运行环境" class="level2">
@@ -1914,34 +1930,32 @@ p_global = a_g * pred + b_g</code></pre>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] AIRES-DE-SOUSA J, et al. Prediction of 1H NMR chemical shifts using neural networks[J]. Analytical Chemistry, 2002, 74(1): 80-90. DOI: 10.1021/ac010737m.</p></li>
-<li><p>[2] SEMENOV V A, et al. Computational NMR of natural products[J]. Russian Chemical Reviews, 2022, 91(5): RCR5027. DOI: 10.1070/RCR5027.</p></li>
-<li><p>[3] DAS S, et al. Exploring the frontiers of computational NMR: methods, applications, and challenges[J]. Chemical Reviews, 2025, 125(19): 9256-9295. DOI: 10.1021/acs.chemrev.5c00259.</p></li>
-<li><p>[4] LENIAK A, et al. From NMR to AI: fusing 1H and 13C representations for enhanced QSPR modeling[J]. Journal of Chemical Information and Modeling, 2025, 65(19): 10323-10337. DOI: 10.1021/acs.jcim.5c01791.</p></li>
-<li><p>[5] GAO P, et al. General protocol for the accurate prediction of molecular 13C/1H NMR chemical shifts via machine learning augmented DFT[J]. Journal of Chemical Information and Modeling, 2020, 60(8): 3746-3754. DOI: 10.1021/acs.jcim.0c00388.</p></li>
-<li><p>[6] HAN C, et al. Accurate prediction of NMR chemical shifts: integrating DFT calculations with three-dimensional graph neural networks[J]. Journal of Chemical Theory and Computation, 2024, 20(12): 5250-5258. DOI: 10.1021/acs.jctc.4c00422.</p></li>
-<li><p>[7] LI J, et al. Highly accurate prediction of NMR chemical shifts from low-level quantum mechanics calculations using machine learning[J]. Journal of Chemical Theory and Computation, 2024, 20(5): 2152-2166. DOI: 10.1021/acs.jctc.3c01256.</p></li>
-<li><p>[8] SAROTTI A M, et al. Successful combination of computationally inexpensive GIAO 13C NMR calculations and artificial neural network pattern recognition: a new strategy for simple and rapid detection of structural misassignments[J]. Organic &amp; Biomolecular Chemistry, 2013, 11(29): 4847. DOI: 10.1039/c3ob40843d.</p></li>
-<li><p>[9] HUANG Z, et al. A framework for automated structure elucidation from routine NMR spectra[J]. Chemical Science, 2021, 12(46): 15329-15338. DOI: 10.1039/d1sc04105c.</p></li>
-<li><p>[10] KWON Y, et al. Neural message passing for NMR chemical shift prediction[J]. Journal of Chemical Information and Modeling, 2020, 60(4): 2024-2030. DOI: 10.1021/acs.jcim.0c00195.</p></li>
-<li><p>[11] JONAS E, et al. Rapid prediction of NMR spectral properties with quantified uncertainty[J]. Journal of Cheminformatics, 2019, 11(1): 50. DOI: 10.1186/s13321-019-0374-3.</p></li>
-<li><p>[12] PIROOZI G, et al. Artificial intelligence for NMR chemical shift prediction[J]. Cell Reports Physical Science, 2026, 7(3): 103152. DOI: 10.1016/j.xcrp.2026.103152.</p></li>
-<li><p>[13] CHEN H, et al. GT-NMR: a novel graph transformer-based approach for accurate prediction of NMR chemical shifts[J]. Journal of Cheminformatics, 2024, 16(1): 132. DOI: 10.1186/s13321-024-00927-9.</p></li>
-<li><p>[14] WILLIAMSON D, et al. Chemical shift prediction in 13C NMR spectroscopy using ensembles of message passing neural networks (MPNNs)[J]. Journal of Magnetic Resonance, 2024, 368: 107795. DOI: 10.1016/j.jmr.2024.107795.</p></li>
-<li><p>[15] CHEN D, et al. Review and prospect: deep learning in nuclear magnetic resonance spectroscopy[J]. Chemistry – A European Journal, 2020, 26(46): 10391-10401. DOI: 10.1002/chem.202000246.</p></li>
-<li><p>[16] ALBERTS M, et al. Learning the language of NMR: structure elucidation from NMR spectra using Transformer models[J/OL]. ChemRxiv, 2023. DOI: 10.26434/chemrxiv-2023-8wxcz.</p></li>
-<li><p>[17] XUE X, et al. NMRMind: a Transformer-based model enabling the elucidation from multidimensional NMR to structures[J]. Analytical Chemistry, 2025, 97(41): 22603-22614. DOI: 10.1021/acs.analchem.5c03783.</p></li>
-<li><p>[18] LIU Y, et al. Unequivocal determination of complex molecular structures using anisotropic NMR measurements[J]. Science, 2017, 356(6333): eaam5349. DOI: 10.1126/science.aam5349.</p></li>
-<li><p>[19] KLUKOWSKI P, et al. NMRNet: a deep learning approach to automated peak picking of protein NMR spectra[J]. Bioinformatics, 2018, 34(15): 2590-2597. DOI: 10.1093/bioinformatics/bty134.</p></li>
-<li><p>[20] LI D W, et al. DEEP picker is a deep neural network for accurate deconvolution of complex two-dimensional NMR spectra[J]. Nature Communications, 2021, 12(1): 5229. DOI: 10.1038/s41467-021-25496-5.</p></li>
-<li><p>[21] CHENG Y, et al. Bayesian peak picking for NMR spectra[J]. Genomics, Proteomics &amp; Bioinformatics, 2013, 12(1): 39-47. DOI: 10.1016/j.gpb.2013.07.003.</p></li>
-<li><p>[22] NICOLLE A, et al. Mixtures recomposition by neural nets: a multidisciplinary overview[J]. Journal of Chemical Information and Modeling, 2024, 64(3): 597-620. DOI: 10.1021/acs.jcim.3c01633.</p></li>
-<li><p>[23] JIANG A, et al. Insights into nuclear magnetic resonance data preprocessing: a comprehensive review[J]. Journal of Data Science and Intelligent Systems, 2024, 3(1): 1-17. DOI: 10.47852/bonviewjdsis42022556.</p></li>
-<li><p>[24] HARRIS C R, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
-<li><p>[25] VIRTANEN P, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p></li>
-<li><p>[26] HUNTER J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
-</ul>
+<p>[1] AIRES-DE-SOUSA J, et al. Prediction of 1H NMR chemical shifts using neural networks[J]. Analytical Chemistry, 2002, 74(1): 80-90. DOI: 10.1021/ac010737m.</p>
+<p>[2] SEMENOV V A, et al. Computational NMR of natural products[J]. Russian Chemical Reviews, 2022, 91(5): RCR5027. DOI: 10.1070/RCR5027.</p>
+<p>[3] DAS S, et al. Exploring the frontiers of computational NMR: methods, applications, and challenges[J]. Chemical Reviews, 2025, 125(19): 9256-9295. DOI: 10.1021/acs.chemrev.5c00259.</p>
+<p>[4] LENIAK A, et al. From NMR to AI: fusing 1H and 13C representations for enhanced QSPR modeling[J]. Journal of Chemical Information and Modeling, 2025, 65(19): 10323-10337. DOI: 10.1021/acs.jcim.5c01791.</p>
+<p>[5] GAO P, et al. General protocol for the accurate prediction of molecular 13C/1H NMR chemical shifts via machine learning augmented DFT[J]. Journal of Chemical Information and Modeling, 2020, 60(8): 3746-3754. DOI: 10.1021/acs.jcim.0c00388.</p>
+<p>[6] HAN C, et al. Accurate prediction of NMR chemical shifts: integrating DFT calculations with three-dimensional graph neural networks[J]. Journal of Chemical Theory and Computation, 2024, 20(12): 5250-5258. DOI: 10.1021/acs.jctc.4c00422.</p>
+<p>[7] LI J, et al. Highly accurate prediction of NMR chemical shifts from low-level quantum mechanics calculations using machine learning[J]. Journal of Chemical Theory and Computation, 2024, 20(5): 2152-2166. DOI: 10.1021/acs.jctc.3c01256.</p>
+<p>[8] SAROTTI A M, et al. Successful combination of computationally inexpensive GIAO 13C NMR calculations and artificial neural network pattern recognition: a new strategy for simple and rapid detection of structural misassignments[J]. Organic &amp; Biomolecular Chemistry, 2013, 11(29): 4847. DOI: 10.1039/c3ob40843d.</p>
+<p>[9] HUANG Z, et al. A framework for automated structure elucidation from routine NMR spectra[J]. Chemical Science, 2021, 12(46): 15329-15338. DOI: 10.1039/d1sc04105c.</p>
+<p>[10] KWON Y, et al. Neural message passing for NMR chemical shift prediction[J]. Journal of Chemical Information and Modeling, 2020, 60(4): 2024-2030. DOI: 10.1021/acs.jcim.0c00195.</p>
+<p>[11] JONAS E, et al. Rapid prediction of NMR spectral properties with quantified uncertainty[J]. Journal of Cheminformatics, 2019, 11(1): 50. DOI: 10.1186/s13321-019-0374-3.</p>
+<p>[12] PIROOZI G, et al. Artificial intelligence for NMR chemical shift prediction[J]. Cell Reports Physical Science, 2026, 7(3): 103152. DOI: 10.1016/j.xcrp.2026.103152.</p>
+<p>[13] CHEN H, et al. GT-NMR: a novel graph transformer-based approach for accurate prediction of NMR chemical shifts[J]. Journal of Cheminformatics, 2024, 16(1): 132. DOI: 10.1186/s13321-024-00927-9.</p>
+<p>[14] WILLIAMSON D, et al. Chemical shift prediction in 13C NMR spectroscopy using ensembles of message passing neural networks (MPNNs)[J]. Journal of Magnetic Resonance, 2024, 368: 107795. DOI: 10.1016/j.jmr.2024.107795.</p>
+<p>[15] CHEN D, et al. Review and prospect: deep learning in nuclear magnetic resonance spectroscopy[J]. Chemistry – A European Journal, 2020, 26(46): 10391-10401. DOI: 10.1002/chem.202000246.</p>
+<p>[16] ALBERTS M, et al. Learning the language of NMR: structure elucidation from NMR spectra using Transformer models[J/OL]. ChemRxiv, 2023. DOI: 10.26434/chemrxiv-2023-8wxcz.</p>
+<p>[17] XUE X, et al. NMRMind: a Transformer-based model enabling the elucidation from multidimensional NMR to structures[J]. Analytical Chemistry, 2025, 97(41): 22603-22614. DOI: 10.1021/acs.analchem.5c03783.</p>
+<p>[18] LIU Y, et al. Unequivocal determination of complex molecular structures using anisotropic NMR measurements[J]. Science, 2017, 356(6333): eaam5349. DOI: 10.1126/science.aam5349.</p>
+<p>[19] KLUKOWSKI P, et al. NMRNet: a deep learning approach to automated peak picking of protein NMR spectra[J]. Bioinformatics, 2018, 34(15): 2590-2597. DOI: 10.1093/bioinformatics/bty134.</p>
+<p>[20] LI D W, et al. DEEP picker is a deep neural network for accurate deconvolution of complex two-dimensional NMR spectra[J]. Nature Communications, 2021, 12(1): 5229. DOI: 10.1038/s41467-021-25496-5.</p>
+<p>[21] CHENG Y, et al. Bayesian peak picking for NMR spectra[J]. Genomics, Proteomics &amp; Bioinformatics, 2013, 12(1): 39-47. DOI: 10.1016/j.gpb.2013.07.003.</p>
+<p>[22] NICOLLE A, et al. Mixtures recomposition by neural nets: a multidisciplinary overview[J]. Journal of Chemical Information and Modeling, 2024, 64(3): 597-620. DOI: 10.1021/acs.jcim.3c01633.</p>
+<p>[23] JIANG A, et al. Insights into nuclear magnetic resonance data preprocessing: a comprehensive review[J]. Journal of Data Science and Intelligent Systems, 2024, 3(1): 1-17. DOI: 10.47852/bonviewjdsis42022556.</p>
+<p>[24] HARRIS C R, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p>
+<p>[25] VIRTANEN P, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p>
+<p>[26] HUNTER J D. Matplotlib: a 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p>
 </section>
 </section>
 </article>

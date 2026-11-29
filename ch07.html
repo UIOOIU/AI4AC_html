@@ -212,7 +212,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <blockquote>
 <p>逐格讲解与完整输出见 <code>ch07/plsda_baseline.ipynb</code> 与 <code>ch07/ae_denoise.ipynb</code>。</p>
 </blockquote>
-<p><strong>练习 7-1</strong> 判断下列任务属于哪一类，并说明理由： （1）根据近红外光谱预测汽油辛烷值； （2）为某缺失标准品的农药生成一条候选质谱图； （3）判断一批原料药是否存在批次异常； （4）设计一个尚未合成的荧光探针分子。 提示：其中有一个任务看似判别，实则需要生成能力——如果只学过判别模型，你会怎么绕过去？绕过去之后又会失去什么？</p>
+<p><strong>练习 7-1</strong> 判断下列任务属于哪一类，并说明理由：</p>
+<p>（1）根据近红外光谱预测汽油辛烷值；</p>
+<p>（2）为某缺失标准品的农药生成一条候选质谱图；</p>
+<p>（3）判断一批原料药是否存在批次异常；</p>
+<p>（4）设计一个尚未合成的荧光探针分子。 提示：其中有一个任务看似判别，实则需要生成能力——如果只学过判别模型，你会怎么绕过去？绕过去之后又会失去什么？</p>
 <p><strong>导入小结</strong> 判别式回答”是不是”，生成式回答”该长什么样”。检验自己是否理解，只需回答一个问题：<span class="math inline">\(p(x)\)</span> 的含义是什么？如果只能说成”x 的概率”，说明还没抓住要点；正确答案是”在这批数据所代表的分布中，出现这样一个样本的可能性有多大”。</p>
 </section>
 <section id="生成模型在化学领域核心用途" class="level3">
@@ -1077,34 +1081,32 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p></li>
-<li><p>[2] Harris, C.R., et al., Array Programming with NumPy. Nature, 2020. 585(7825): p. 357–362.</p></li>
-<li><p>[3] Pedregosa, F., et al., Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 2011. 12: p. 2825–2830.</p></li>
-<li><p>[4] Hunter, J.D., Matplotlib: A 2D Graphics Environment. Computing in Science &amp; Engineering, 2007. 9(3): p. 90–95.</p></li>
-<li><p>[5] RDKit: Open-Source Cheminformatics Software. https://www.rdkit.org （访问日期：2026-11-12）</p></li>
-<li><p>[6] Sanchez-Lengeling, B. and A. Aspuru-Guzik, Inverse Molecular Design Using Machine Learning: Generative Models for Matter Engineering. Science, 2018. 361(6400): p. 360–365.</p></li>
-<li><p>[7] Young, A., B. Wang and H. Röst, MassFormer: Tandem Mass Spectrum Prediction for Small Molecules using Graph Transformers. arXiv preprint arXiv:2111.04824, 2021.</p></li>
-<li><p>[8] Goldman, S., et al., Prefix-Tree Decoding for Predicting Mass Spectra from Molecules. Advances in Neural Information Processing Systems, 2023.</p></li>
-<li><p>[9] Goodfellow, I., et al., Generative Adversarial Nets. Advances in Neural Information Processing Systems, 2014. 27: p. 2672–2680.</p></li>
-<li><p>[10] Arjovsky, M. and L. Bottou, Towards Principled Methods for Training Generative Adversarial Networks. International Conference on Learning Representations, 2017.</p></li>
-<li><p>[11] Bowman, S.R., et al., Generating Sentences from a Continuous Space. Proceedings of the 20th SIGNLL Conference on Computational Natural Language Learning, 2016: p. 10–21.</p></li>
-<li><p>[12] Vincent, P., et al., Extracting and Composing Robust Features with Denoising Autoencoders. Proceedings of the 25th International Conference on Machine Learning, 2008: p. 1096–1103.</p></li>
-<li><p>[13] Kingma, D.P. and M. Welling, Auto-Encoding Variational Bayes. arXiv preprint arXiv:1312.6114, 2013.</p></li>
-<li><p>[14] Rezende, D.J., S. Mohamed and D. Wierstra, Stochastic Backpropagation and Approximate Inference in Deep Generative Models. Proceedings of the 31st International Conference on Machine Learning, 2014: p. 1278–1286.</p></li>
-<li><p>[15] Higgins, I., et al., beta-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework. International Conference on Learning Representations, 2017.</p></li>
-<li><p>[16] Gómez-Bombarelli, R., et al., Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules. ACS Central Science, 2018. 4(2): p. 268–276.</p></li>
-<li><p>[17] Krenn, M., et al., Self-Referencing Embedded Strings (SELFIES): A 100% Robust Molecular String Representation. Machine Learning: Science and Technology, 2020. 1(4): p. 045024.</p></li>
-<li><p>[18] Gretton, A., et al., A Kernel Two-Sample Test. Journal of Machine Learning Research, 2012. 13: p. 723–773.</p></li>
-<li><p>[19] Ho, J., A. Jain and P. Abbeel, Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems, 2020. 33: p. 6840–6851.</p></li>
-<li><p>[20] Sohl-Dickstein, J., et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 2256–2265.</p></li>
-<li><p>[21] Song, Y., et al., Score-Based Generative Modeling through Stochastic Differential Equations. International Conference on Learning Representations, 2021.</p></li>
-<li><p>[22] Ho, C.-S., et al., Rapid Identification of Pathogenic Bacteria Using Raman Spectroscopy and Deep Learning. Nature Communications, 2019. 10(1): p. 4927.</p></li>
-<li><p>[23] Chen, X., et al., A Research on Applying the Diffusion Model Algorithm for Infrared and Raman Spectroscopy Data Augmentation to Improve the Accuracy of Diseases. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 2026. 351: p. 127466.</p></li>
-<li><p>[24] Yao, H., et al., DiffRaman: A Conditional Latent Denoising Diffusion Probabilistic Model for Enhancing Bacterial Identification via Raman Spectra Generation under Limited Data. Analytica Chimica Acta, 2025. （卷期页码待核实）</p></li>
-<li><p>[25] van der Maaten, L. and G. Hinton, Visualizing Data using t-SNE. Journal of Machine Learning Research, 2008. 9: p. 2579–2605.</p></li>
-<li><p>[26] McInnes, L., J. Healy and J. Melville, UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv preprint arXiv:1802.03426, 2018.</p></li>
-</ul>
+<p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p>
+<p>[2] Harris, C.R., et al., Array Programming with NumPy. Nature, 2020. 585(7825): p. 357–362.</p>
+<p>[3] Pedregosa, F., et al., Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 2011. 12: p. 2825–2830.</p>
+<p>[4] Hunter, J.D., Matplotlib: A 2D Graphics Environment. Computing in Science &amp; Engineering, 2007. 9(3): p. 90–95.</p>
+<p>[5] RDKit: Open-Source Cheminformatics Software. https://www.rdkit.org （访问日期：2026-11-12）</p>
+<p>[6] Sanchez-Lengeling, B. and A. Aspuru-Guzik, Inverse Molecular Design Using Machine Learning: Generative Models for Matter Engineering. Science, 2018. 361(6400): p. 360–365.</p>
+<p>[7] Young, A., B. Wang and H. Röst, MassFormer: Tandem Mass Spectrum Prediction for Small Molecules using Graph Transformers. arXiv preprint arXiv:2111.04824, 2021.</p>
+<p>[8] Goldman, S., et al., Prefix-Tree Decoding for Predicting Mass Spectra from Molecules. Advances in Neural Information Processing Systems, 2023.</p>
+<p>[9] Goodfellow, I., et al., Generative Adversarial Nets. Advances in Neural Information Processing Systems, 2014. 27: p. 2672–2680.</p>
+<p>[10] Arjovsky, M. and L. Bottou, Towards Principled Methods for Training Generative Adversarial Networks. International Conference on Learning Representations, 2017.</p>
+<p>[11] Bowman, S.R., et al., Generating Sentences from a Continuous Space. Proceedings of the 20th SIGNLL Conference on Computational Natural Language Learning, 2016: p. 10–21.</p>
+<p>[12] Vincent, P., et al., Extracting and Composing Robust Features with Denoising Autoencoders. Proceedings of the 25th International Conference on Machine Learning, 2008: p. 1096–1103.</p>
+<p>[13] Kingma, D.P. and M. Welling, Auto-Encoding Variational Bayes. arXiv preprint arXiv:1312.6114, 2013.</p>
+<p>[14] Rezende, D.J., S. Mohamed and D. Wierstra, Stochastic Backpropagation and Approximate Inference in Deep Generative Models. Proceedings of the 31st International Conference on Machine Learning, 2014: p. 1278–1286.</p>
+<p>[15] Higgins, I., et al., beta-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework. International Conference on Learning Representations, 2017.</p>
+<p>[16] Gómez-Bombarelli, R., et al., Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules. ACS Central Science, 2018. 4(2): p. 268–276.</p>
+<p>[17] Krenn, M., et al., Self-Referencing Embedded Strings (SELFIES): A 100% Robust Molecular String Representation. Machine Learning: Science and Technology, 2020. 1(4): p. 045024.</p>
+<p>[18] Gretton, A., et al., A Kernel Two-Sample Test. Journal of Machine Learning Research, 2012. 13: p. 723–773.</p>
+<p>[19] Ho, J., A. Jain and P. Abbeel, Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems, 2020. 33: p. 6840–6851.</p>
+<p>[20] Sohl-Dickstein, J., et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 2256–2265.</p>
+<p>[21] Song, Y., et al., Score-Based Generative Modeling through Stochastic Differential Equations. International Conference on Learning Representations, 2021.</p>
+<p>[22] Ho, C.-S., et al., Rapid Identification of Pathogenic Bacteria Using Raman Spectroscopy and Deep Learning. Nature Communications, 2019. 10(1): p. 4927.</p>
+<p>[23] Chen, X., et al., A Research on Applying the Diffusion Model Algorithm for Infrared and Raman Spectroscopy Data Augmentation to Improve the Accuracy of Diseases. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 2026. 351: p. 127466.</p>
+<p>[24] Yao, H., et al., DiffRaman: A Conditional Latent Denoising Diffusion Probabilistic Model for Enhancing Bacterial Identification via Raman Spectra Generation under Limited Data. Analytica Chimica Acta, 2025. （卷期页码待核实）</p>
+<p>[25] van der Maaten, L. and G. Hinton, Visualizing Data using t-SNE. Journal of Machine Learning Research, 2008. 9: p. 2579–2605.</p>
+<p>[26] McInnes, L., J. Healy and J. Melville, UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv preprint arXiv:1802.03426, 2018.</p>
 </section>
 </section>
 </article>

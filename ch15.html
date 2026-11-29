@@ -1935,19 +1935,29 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>15-1</strong> 说明”高通量”在微流控芯片中具体指什么，为什么它是微流控与 AI 结合的前提之一。 <strong>15-2</strong> 区分自动化设计与闭环反馈控制：优化对象、数据来源、是否在线各有何不同。 <strong>15-3</strong> 说明粒径预测与人工化学家在材料合成中的区别，为什么”实验前评估配方”与”实验中优化条件”是两件事。 <strong>15-4</strong> 目标检测、单细胞分割与结果分类三者在”回答什么问题”上各有何不同？各自的核心评价指标是什么？ <strong>15-5</strong> 解释”数字免疫测定”中的”数字化”指什么，为什么它能突破模拟读出的检测下限。</p>
+<p><strong>15-1</strong> 说明”高通量”在微流控芯片中具体指什么，为什么它是微流控与 AI 结合的前提之一。</p>
+<p><strong>15-2</strong> 区分自动化设计与闭环反馈控制：优化对象、数据来源、是否在线各有何不同。</p>
+<p><strong>15-3</strong> 说明粒径预测与人工化学家在材料合成中的区别，为什么”实验前评估配方”与”实验中优化条件”是两件事。</p>
+<p><strong>15-4</strong> 目标检测、单细胞分割与结果分类三者在”回答什么问题”上各有何不同？各自的核心评价指标是什么？</p>
+<p><strong>15-5</strong> 解释”数字免疫测定”中的”数字化”指什么，为什么它能突破模拟读出的检测下限。</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>15-6</strong> 用液滴直径标度式 <span class="math inline">\(d/w = A(Q_d/Q_c)^p Ca^q\)</span>，推导在固定连续相流量 <span class="math inline">\(Q_c\)</span> 下，频率 <span class="math inline">\(f\)</span> 随流量比 <span class="math inline">\(Q_d/Q_c\)</span> 增大而几乎不变的原因（提示：<span class="math inline">\(f = Q_d/V\)</span>，<span class="math inline">\(V \propto d^3\)</span>）。 <strong>15-7</strong> 一颗液滴直径 36.3 µm、平均流速 233.3 mm/s、视野 300 µm，求停留时间与临界帧率；若曝光 20 µs，估算表观直径放大到真值的多少倍。 <strong>15-8</strong> 某免疫测定单颗粒信噪比为 10:1，视场 64×64。估算在 K = 1 与 K = 40 两个极端下，模拟积分与数字计数各自的相对误差来源，并说明为何低浓度下数字计数占优。</p>
+<p><strong>15-6</strong> 用液滴直径标度式 <span class="math inline">\(d/w = A(Q_d/Q_c)^p Ca^q\)</span>，推导在固定连续相流量 <span class="math inline">\(Q_c\)</span> 下，频率 <span class="math inline">\(f\)</span> 随流量比 <span class="math inline">\(Q_d/Q_c\)</span> 增大而几乎不变的原因（提示：<span class="math inline">\(f = Q_d/V\)</span>，<span class="math inline">\(V \propto d^3\)</span>）。</p>
+<p><strong>15-7</strong> 一颗液滴直径 36.3 µm、平均流速 233.3 mm/s、视野 300 µm，求停留时间与临界帧率；若曝光 20 µs，估算表观直径放大到真值的多少倍。</p>
+<p><strong>15-8</strong> 某免疫测定单颗粒信噪比为 10:1，视场 64×64。估算在 K = 1 与 K = 40 两个极端下，模拟积分与数字计数各自的相对误差来源，并说明为何低浓度下数字计数占优。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>15-9</strong> 设计一个实验，比较”整图直投”与”分割后逐滴”在多液滴帧上的准确率随帧内液滴数的变化，并说明为何要控制各子图的增益相关性。 <strong>15-10</strong> 设计一个单细胞实例分割的评测方案，要求同时报告拆分率、漏拆率与过拆率，并说明为什么只报总计数会掩盖错误构成。 <strong>15-11</strong> 为”用深度学习评估红细胞变形能力”设计一个跨供体泛化实验，说明训练/测试按供体划分的必要性，以及为什么结果要报均值与标准差而非单一准确率。</p>
+<p><strong>15-9</strong> 设计一个实验，比较”整图直投”与”分割后逐滴”在多液滴帧上的准确率随帧内液滴数的变化，并说明为何要控制各子图的增益相关性。</p>
+<p><strong>15-10</strong> 设计一个单细胞实例分割的评测方案，要求同时报告拆分率、漏拆率与过拆率，并说明为什么只报总计数会掩盖错误构成。</p>
+<p><strong>15-11</strong> 为”用深度学习评估红细胞变形能力”设计一个跨供体泛化实验，说明训练/测试按供体划分的必要性，以及为什么结果要报均值与标准差而非单一准确率。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>15-12</strong> 综合本章，讨论”先确定真值与口径，再选择模型；先报告失效边界，再报告精度”这条主线在微流控场景下具体如何落地，举出至少三处”评价口径坏了”会导致结论反转的例子。 <strong>15-13</strong> 讨论数字免疫测定与红细胞变形性两个案例的共同点与差异：它们各自把什么”不可直接测量的量”变成了”可学习的目标”，真值分别从哪里来。 <strong>15-14</strong> 展望部分提出”可解释与可审计”是 AI 微流控的下一方向。结合本章的负结果（分水岭拆不开双滴、噪声扩增负迁移、深度可分离卷积延迟反升），说明”负结果”在建立可信 AI 中的作用。</p>
+<p><strong>15-12</strong> 综合本章，讨论”先确定真值与口径，再选择模型；先报告失效边界，再报告精度”这条主线在微流控场景下具体如何落地，举出至少三处”评价口径坏了”会导致结论反转的例子。</p>
+<p><strong>15-13</strong> 讨论数字免疫测定与红细胞变形性两个案例的共同点与差异：它们各自把什么”不可直接测量的量”变成了”可学习的目标”，真值分别从哪里来。</p>
+<p><strong>15-14</strong> 展望部分提出”可解释与可审计”是 AI 微流控的下一方向。结合本章的负结果（分水岭拆不开双滴、噪声扩增负迁移、深度可分离卷积延迟反升），说明”负结果”在建立可信 AI 中的作用。</p>
 </section>
 </section>
 <section id="本章代码与运行环境" class="level2">
@@ -1957,31 +1967,29 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Krishnadasan S, et al. On-line analysis of CdSe nanoparticle formation in a continuous flow chip-based microreactor[J]. Journal of Materials Chemistry, 2004, 14(17): 2655. DOI: 10.1039/b401559b.</p></li>
-<li><p>[2] Galan E A, et al. Intelligent Microfluidics: The Convergence of Machine Learning and Microfluidics in Materials Science and Biomedicine[J]. Matter, 2020, 3(6): 1893-1922. DOI: 10.1016/j.matt.2020.08.034.</p></li>
-<li><p>[3] Siu D M D, et al. Optofluidic imaging meets deep learning: from merging to emerging[J]. Lab on a Chip, 2023, 23(5): 1011-1033. DOI: 10.1039/d2lc00813k.</p></li>
-<li><p>[4] Wang J X, et al. A Machine Vision Perspective on Droplet-Based Microfluidics[J]. Advanced Science, 2025, 12(8): 2413146. DOI: 10.1002/advs.202413146.</p></li>
-<li><p>[5] Liu H, et al. Functions and applications of artificial intelligence in droplet microfluidics[J]. Lab on a Chip, 2023, 23(11): 2497-2513. DOI: 10.1039/d3lc00224a.</p></li>
-<li><p>[6] McIntyre D, et al. Machine learning for microfluidic design and control[J]. Lab on a Chip, 2022, 22(16): 2925-2937. DOI: 10.1039/d2lc00254j.</p></li>
-<li><p>[7] Lashkaripour A, et al. Machine learning enables design automation of microfluidic flow-focusing droplet generation[J]. Nature Communications, 2021, 12(1): 25. DOI: 10.1038/s41467-020-20284-z.</p></li>
-<li><p>[8] Kuleshova A, et al. Continuous fabrication of MOF-based memory elements via droplet microfluidic synthesis[J]. Journal of Materials Chemistry A, 2024, 12(43): 29776-29784. DOI: 10.1039/d4ta03126a.</p></li>
-<li><p>[9] Siemenn A E, et al. A Machine Learning and Computer Vision Approach to Rapidly Optimize Multiscale Droplet Generation[J]. ACS Applied Materials &amp; Interfaces, 2022, 14(3): 4668-4679. DOI: 10.1021/acsami.1c19276.</p></li>
-<li><p>[10] Nathanael K, et al. Development of a predictive response surface model for size of silver nanoparticles synthesized in a T-junction microfluidic device[J]. Chemical Engineering Science, 2023, 279: 118907. DOI: 10.1016/j.ces.2023.118907.</p></li>
-<li><p>[11] Fan C, et al. Cost-Effective Screening of Antimicrobial Performance of Multiple Metal–Organic Frameworks via a Droplet-Based Batch Synthesis Platform[J]. ACS Sustainable Chemistry &amp; Engineering, 2022, 10(19): 6476-6482. DOI: 10.1021/acssuschemeng.2c01725.</p></li>
-<li><p>[12] Lashkaripour A, et al. Design automation of microfluidic single and double emulsion droplets with machine learning[J]. Nature Communications, 2024, 15(1): 83. DOI: 10.1038/s41467-023-44068-3.</p></li>
-<li><p>[13] Lamoureux E S, et al. Assessing red blood cell deformability from microscopy images using deep learning[J]. Lab on a Chip, 2022, 22(1): 26-39. DOI: 10.1039/d1lc01006a.</p></li>
-<li><p>[14] Zhang J Q, et al. High diversity droplet microfluidic libraries generated with a commercial liquid spotter[J]. Scientific Reports, 2021, 11(1): 4351. DOI: 10.1038/s41598-021-83865-y.</p></li>
-<li><p>[15] Zhang L, et al. High-Throughput and Integrated CRISPR/Cas12a-Based Molecular Diagnosis Using a Deep Learning Enabled Microfluidic System[J]. ACS Nano, 2024, 18(35): 24236-24251. DOI: 10.1021/acsnano.4c05734.</p></li>
-<li><p>[16] Zhao Z, et al. Machine Learning-Assisted, Dual-Channel CRISPR/Cas12a Biosensor-In-Microdroplet for Amplification-Free Nucleic Acid Detection for Food Authenticity Testing[J]. ACS Nano, 2024, 18(49): 33505-33519. DOI: 10.1021/acsnano.4c10823.</p></li>
-<li><p>[17] Wei Y, et al. From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing[J]. Biosensors and Bioelectronics, 2025, 288: 117741. DOI: 10.1016/j.bios.2025.117741.</p></li>
-<li><p>[18] Zhou J, et al. High-throughput microfluidic systems accelerated by artificial intelligence for biomedical applications[J]. Lab on a Chip, 2024, 24(5): 1307-1326. DOI: 10.1039/d3lc01012k.</p></li>
-<li><p>[19] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p></li>
-<li><p>[20] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p></li>
-<li><p>[21] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine Learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p></li>
-<li><p>[22] Paszke A, Gross S, Massa F, et al. PyTorch: An imperative style, high-performance deep learning library[C]//Advances in Neural Information Systems 32 (NeurIPS 2019). 2019: 8024-8035.</p></li>
-<li><p>[23] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p></li>
-</ul>
+<p>[1] Krishnadasan S, et al. On-line analysis of CdSe nanoparticle formation in a continuous flow chip-based microreactor[J]. Journal of Materials Chemistry, 2004, 14(17): 2655. DOI: 10.1039/b401559b.</p>
+<p>[2] Galan E A, et al. Intelligent Microfluidics: The Convergence of Machine Learning and Microfluidics in Materials Science and Biomedicine[J]. Matter, 2020, 3(6): 1893-1922. DOI: 10.1016/j.matt.2020.08.034.</p>
+<p>[3] Siu D M D, et al. Optofluidic imaging meets deep learning: from merging to emerging[J]. Lab on a Chip, 2023, 23(5): 1011-1033. DOI: 10.1039/d2lc00813k.</p>
+<p>[4] Wang J X, et al. A Machine Vision Perspective on Droplet-Based Microfluidics[J]. Advanced Science, 2025, 12(8): 2413146. DOI: 10.1002/advs.202413146.</p>
+<p>[5] Liu H, et al. Functions and applications of artificial intelligence in droplet microfluidics[J]. Lab on a Chip, 2023, 23(11): 2497-2513. DOI: 10.1039/d3lc00224a.</p>
+<p>[6] McIntyre D, et al. Machine learning for microfluidic design and control[J]. Lab on a Chip, 2022, 22(16): 2925-2937. DOI: 10.1039/d2lc00254j.</p>
+<p>[7] Lashkaripour A, et al. Machine learning enables design automation of microfluidic flow-focusing droplet generation[J]. Nature Communications, 2021, 12(1): 25. DOI: 10.1038/s41467-020-20284-z.</p>
+<p>[8] Kuleshova A, et al. Continuous fabrication of MOF-based memory elements via droplet microfluidic synthesis[J]. Journal of Materials Chemistry A, 2024, 12(43): 29776-29784. DOI: 10.1039/d4ta03126a.</p>
+<p>[9] Siemenn A E, et al. A Machine Learning and Computer Vision Approach to Rapidly Optimize Multiscale Droplet Generation[J]. ACS Applied Materials &amp; Interfaces, 2022, 14(3): 4668-4679. DOI: 10.1021/acsami.1c19276.</p>
+<p>[10] Nathanael K, et al. Development of a predictive response surface model for size of silver nanoparticles synthesized in a T-junction microfluidic device[J]. Chemical Engineering Science, 2023, 279: 118907. DOI: 10.1016/j.ces.2023.118907.</p>
+<p>[11] Fan C, et al. Cost-Effective Screening of Antimicrobial Performance of Multiple Metal–Organic Frameworks via a Droplet-Based Batch Synthesis Platform[J]. ACS Sustainable Chemistry &amp; Engineering, 2022, 10(19): 6476-6482. DOI: 10.1021/acssuschemeng.2c01725.</p>
+<p>[12] Lashkaripour A, et al. Design automation of microfluidic single and double emulsion droplets with machine learning[J]. Nature Communications, 2024, 15(1): 83. DOI: 10.1038/s41467-023-44068-3.</p>
+<p>[13] Lamoureux E S, et al. Assessing red blood cell deformability from microscopy images using deep learning[J]. Lab on a Chip, 2022, 22(1): 26-39. DOI: 10.1039/d1lc01006a.</p>
+<p>[14] Zhang J Q, et al. High diversity droplet microfluidic libraries generated with a commercial liquid spotter[J]. Scientific Reports, 2021, 11(1): 4351. DOI: 10.1038/s41598-021-83865-y.</p>
+<p>[15] Zhang L, et al. High-Throughput and Integrated CRISPR/Cas12a-Based Molecular Diagnosis Using a Deep Learning Enabled Microfluidic System[J]. ACS Nano, 2024, 18(35): 24236-24251. DOI: 10.1021/acsnano.4c05734.</p>
+<p>[16] Zhao Z, et al. Machine Learning-Assisted, Dual-Channel CRISPR/Cas12a Biosensor-In-Microdroplet for Amplification-Free Nucleic Acid Detection for Food Authenticity Testing[J]. ACS Nano, 2024, 18(49): 33505-33519. DOI: 10.1021/acsnano.4c10823.</p>
+<p>[17] Wei Y, et al. From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing[J]. Biosensors and Bioelectronics, 2025, 288: 117741. DOI: 10.1016/j.bios.2025.117741.</p>
+<p>[18] Zhou J, et al. High-throughput microfluidic systems accelerated by artificial intelligence for biomedical applications[J]. Lab on a Chip, 2024, 24(5): 1307-1326. DOI: 10.1039/d3lc01012k.</p>
+<p>[19] Harris C R, Millman K J, van der Walt S J, et al. Array programming with NumPy[J]. Nature, 2020, 585(7825): 357-362. DOI: 10.1038/s41586-020-2649-2.</p>
+<p>[20] Virtanen P, Gommers R, Oliphant T E, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python[J]. Nature Methods, 2020, 17(3): 261-272. DOI: 10.1038/s41592-019-0686-2.</p>
+<p>[21] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine Learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</p>
+<p>[22] Paszke A, Gross S, Massa F, et al. PyTorch: An imperative style, high-performance deep learning library[C]//Advances in Neural Information Systems 32 (NeurIPS 2019). 2019: 8024-8035.</p>
+<p>[23] Hunter J D. Matplotlib: A 2D graphics environment[J]. Computing in Science &amp; Engineering, 2007, 9(3): 90-95. DOI: 10.1109/MCSE.2007.55.</p>
 </section>
 </section>
 </article>

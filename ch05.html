@@ -2688,7 +2688,11 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
 <p><strong>5-1</strong> 判断下列说法是否正确，并说明理由：</p>
-<p>（1）隐层神经元越多，模型的泛化能力越强； （2）ReLU 的导数最大值是 1，所以用 ReLU 的网络不会有梯度消失； （3）SNV 是光谱预处理的”标准操作”，任何光谱任务都应该先做 SNV； （4）CNN 一定比 PLS 准，因为它是深度学习； （5）自注意力可以替代位置编码，因为注意力权重里已经包含了位置信息。</p>
+<p>（1）隐层神经元越多，模型的泛化能力越强；</p>
+<p>（2）ReLU 的导数最大值是 1，所以用 ReLU 的网络不会有梯度消失；</p>
+<p>（3）SNV 是光谱预处理的”标准操作”，任何光谱任务都应该先做 SNV；</p>
+<p>（4）CNN 一定比 PLS 准，因为它是深度学习；</p>
+<p>（5）自注意力可以替代位置编码，因为注意力权重里已经包含了位置信息。</p>
 <p><strong>5-2</strong> 用自己的话解释”换损失函数就是换’什么算错’的定义”，并举一个分析化学中的例子：什么情况下你宁可要 MAE 而不要 MSE？什么情况下反过来？</p>
 <p><strong>5-3</strong> 全局平均池化在图像分类里几乎无害，在光谱定量里却是灾难。请从”信息在哪里”的角度解释这个差别，并给出至少两类”该用全局池化”的光谱任务。</p>
 <p><strong>5-4</strong> 本章说”LSTM 提供的是梯度通路，不是梯度保证”。请说明这句话的含义，并解释为什么在默认初始化下，LSTM 与 RNN 的梯度衰减几乎一样快。</p>
@@ -2716,33 +2720,31 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p></li>
-<li><p>[2] Rosenblatt, F., The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. Psychological Review, 1958. 65(6): p. 386–408.</p></li>
-<li><p>[3] Minsky, M. and S. Papert, Perceptrons: An Introduction to Computational Geometry. Cambridge, MA: MIT Press, 1969.</p></li>
-<li><p>[4] Hornik, K., M. Stinchcombe and H. White, Multilayer Feedforward Networks Are Universal Approximators. Neural Networks, 1989. 2(5): p. 359–366.</p></li>
-<li><p>[5] Cybenko, G., Approximation by Superpositions of a Sigmoidal Function. Mathematics of Control, Signals and Systems, 1989. 2(4): p. 303–314.</p></li>
-<li><p>[6] Nair, V. and G.E. Hinton, Rectified Linear Units Improve Restricted Boltzmann Machines. Proceedings of the 27th International Conference on Machine Learning, 2010: p. 807–814.</p></li>
-<li><p>[7] He, K., et al., Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification. Proceedings of the IEEE International Conference on Computer Vision, 2015: p. 1026–1034.</p></li>
-<li><p>[8] Huber, P.J., Robust Estimation of a Location Parameter. The Annals of Mathematical Statistics, 1964. 35(1): p. 73–101.</p></li>
-<li><p>[9] Kingma, D.P. and J. Ba, Adam: A Method for Stochastic Optimization. International Conference on Learning Representations, 2015.</p></li>
-<li><p>[10] Rumelhart, D.E., G.E. Hinton and R.J. Williams, Learning Representations by Back-Propagating Errors. Nature, 1986. 323(6088): p. 533–536.</p></li>
-<li><p>[11] Loshchilov, I. and F. Hutter, SGDR: Stochastic Gradient Descent with Warm Restarts. International Conference on Learning Representations, 2017.</p></li>
-<li><p>[12] Barnes, R.J., M.S. Dhanoa and S.J. Lister, Standard Normal Variate Transformation and De-trending of Near-Infrared Diffuse Reflectance Spectra. Applied Spectroscopy, 1989. 43(5): p. 772–777.</p></li>
-<li><p>[13] Savitzky, A. and M.J.E. Golay, Smoothing and Differentiation of Data by Simplified Least Squares Procedures. Analytical Chemistry, 1964. 36(8): p. 1627–1639.</p></li>
-<li><p>[14] LeCun, Y., et al., Gradient-Based Learning Applied to Document Recognition. Proceedings of the IEEE, 1998. 86(11): p. 2278–2324.</p></li>
-<li><p>[15] Wold, S., H. Martens and H. Wold, The Multivariate Calibration Problem in Chemistry Solved by the PLS Method. Proceedings of the Conference on Matrix Pencils, 1983: p. 286–293.</p></li>
-<li><p>[16] Ioffe, S. and C. Szegedy, Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 448–456.</p></li>
-<li><p>[17] Srivastava, N., et al., Dropout: A Simple Way to Prevent Neural Networks from Overfitting. Journal of Machine Learning Research, 2014. 15(1): p. 1929–1958.</p></li>
-<li><p>[18] Acquarelli, J., et al., Convolutional Neural Networks for Vibrational Spectroscopic Data Analysis. Analytica Chimica Acta, 2017. 954: p. 22–31.</p></li>
-<li><p>[19] Cui, C. and T. Fearn, Modern Practical Convolutional Neural Networks for Multivariate Regression: Applications to NIR Calibration. Chemometrics and Intelligent Laboratory Systems, 2018. 182: p. 9–20.</p></li>
-<li><p>[20] Bengio, Y., P. Simard and P. Frasconi, Learning Long-Term Dependencies with Gradient Descent Is Difficult. IEEE Transactions on Neural Networks, 1994. 5(2): p. 157–166.</p></li>
-<li><p>[21] Hochreiter, S. and J. Schmidhuber, Long Short-Term Memory. Neural Computation, 1997. 9(8): p. 1735–1780.</p></li>
-<li><p>[22] Cho, K., et al., Learning Phrase Representations Using RNN Encoder–Decoder for Statistical Machine Translation. Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing, 2014: p. 1724–1734.</p></li>
-<li><p>[23] Vaswani, A., et al., Attention Is All You Need. Advances in Neural Information Processing Systems, 2017. 30: p. 5998–6008.</p></li>
-<li><p>[24] Huber, F., et al., Spec2Vec: Improved Mass Spectral Similarity Scoring through Learning of Structural Relationships. PLoS Computational Biology, 2021. 17(2): p. e1008724.</p></li>
-<li><p>[25] Goodfellow, I., Y. Bengio and A. Courville, Deep Learning. Cambridge, MA: MIT Press, 2016.</p></li>
-</ul>
+<p>[1] Paszke, A., et al., PyTorch: An Imperative Style, High-Performance Deep Learning Library. Advances in Neural Information Processing Systems, 2019. 32: p. 8024–8035.</p>
+<p>[2] Rosenblatt, F., The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. Psychological Review, 1958. 65(6): p. 386–408.</p>
+<p>[3] Minsky, M. and S. Papert, Perceptrons: An Introduction to Computational Geometry. Cambridge, MA: MIT Press, 1969.</p>
+<p>[4] Hornik, K., M. Stinchcombe and H. White, Multilayer Feedforward Networks Are Universal Approximators. Neural Networks, 1989. 2(5): p. 359–366.</p>
+<p>[5] Cybenko, G., Approximation by Superpositions of a Sigmoidal Function. Mathematics of Control, Signals and Systems, 1989. 2(4): p. 303–314.</p>
+<p>[6] Nair, V. and G.E. Hinton, Rectified Linear Units Improve Restricted Boltzmann Machines. Proceedings of the 27th International Conference on Machine Learning, 2010: p. 807–814.</p>
+<p>[7] He, K., et al., Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification. Proceedings of the IEEE International Conference on Computer Vision, 2015: p. 1026–1034.</p>
+<p>[8] Huber, P.J., Robust Estimation of a Location Parameter. The Annals of Mathematical Statistics, 1964. 35(1): p. 73–101.</p>
+<p>[9] Kingma, D.P. and J. Ba, Adam: A Method for Stochastic Optimization. International Conference on Learning Representations, 2015.</p>
+<p>[10] Rumelhart, D.E., G.E. Hinton and R.J. Williams, Learning Representations by Back-Propagating Errors. Nature, 1986. 323(6088): p. 533–536.</p>
+<p>[11] Loshchilov, I. and F. Hutter, SGDR: Stochastic Gradient Descent with Warm Restarts. International Conference on Learning Representations, 2017.</p>
+<p>[12] Barnes, R.J., M.S. Dhanoa and S.J. Lister, Standard Normal Variate Transformation and De-trending of Near-Infrared Diffuse Reflectance Spectra. Applied Spectroscopy, 1989. 43(5): p. 772–777.</p>
+<p>[13] Savitzky, A. and M.J.E. Golay, Smoothing and Differentiation of Data by Simplified Least Squares Procedures. Analytical Chemistry, 1964. 36(8): p. 1627–1639.</p>
+<p>[14] LeCun, Y., et al., Gradient-Based Learning Applied to Document Recognition. Proceedings of the IEEE, 1998. 86(11): p. 2278–2324.</p>
+<p>[15] Wold, S., H. Martens and H. Wold, The Multivariate Calibration Problem in Chemistry Solved by the PLS Method. Proceedings of the Conference on Matrix Pencils, 1983: p. 286–293.</p>
+<p>[16] Ioffe, S. and C. Szegedy, Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 448–456.</p>
+<p>[17] Srivastava, N., et al., Dropout: A Simple Way to Prevent Neural Networks from Overfitting. Journal of Machine Learning Research, 2014. 15(1): p. 1929–1958.</p>
+<p>[18] Acquarelli, J., et al., Convolutional Neural Networks for Vibrational Spectroscopic Data Analysis. Analytica Chimica Acta, 2017. 954: p. 22–31.</p>
+<p>[19] Cui, C. and T. Fearn, Modern Practical Convolutional Neural Networks for Multivariate Regression: Applications to NIR Calibration. Chemometrics and Intelligent Laboratory Systems, 2018. 182: p. 9–20.</p>
+<p>[20] Bengio, Y., P. Simard and P. Frasconi, Learning Long-Term Dependencies with Gradient Descent Is Difficult. IEEE Transactions on Neural Networks, 1994. 5(2): p. 157–166.</p>
+<p>[21] Hochreiter, S. and J. Schmidhuber, Long Short-Term Memory. Neural Computation, 1997. 9(8): p. 1735–1780.</p>
+<p>[22] Cho, K., et al., Learning Phrase Representations Using RNN Encoder–Decoder for Statistical Machine Translation. Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing, 2014: p. 1724–1734.</p>
+<p>[23] Vaswani, A., et al., Attention Is All You Need. Advances in Neural Information Processing Systems, 2017. 30: p. 5998–6008.</p>
+<p>[24] Huber, F., et al., Spec2Vec: Improved Mass Spectral Similarity Scoring through Learning of Structural Relationships. PLoS Computational Biology, 2021. 17(2): p. e1008724.</p>
+<p>[25] Goodfellow, I., Y. Bengio and A. Courville, Deep Learning. Cambridge, MA: MIT Press, 2016.</p>
 </section>
 </section>
 </article>

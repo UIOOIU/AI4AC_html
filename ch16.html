@@ -1828,51 +1828,65 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>16-1</strong> 「推理放进仪器是为了算得更快」错在哪里？用表 16-1、表 16-2 与表 16-6 的三组数字各给一条理由。 <strong>16-2</strong> 概念漂移、仪器故障、正常工艺阶跃三者有何区别？为什么 16.3.3 要把工艺阶跃单独标为「不应报警」？ <strong>16-3</strong> 「噪声小了，检出限就低了」为什么不一定成立？写出 <span class="math inline">\(\mathrm{LOD}=k\sigma/S\)</span> 并指出分子分母各受什么影响。 <strong>16-4</strong> 「只共享模型参数，原始数据就不会泄露」与「加了噪声就满足差分隐私」分别错在哪里？ <strong>16-5</strong> 事件时间与处理时间、水位线 <span class="math inline">\(L\)</span> 与窗口宽度 <span class="math inline">\(w\)</span>，各自决定哪个指标？</p>
+<p><strong>16-1</strong> 「推理放进仪器是为了算得更快」错在哪里？用表 16-1、表 16-2 与表 16-6 的三组数字各给一条理由。</p>
+<p><strong>16-2</strong> 概念漂移、仪器故障、正常工艺阶跃三者有何区别？为什么 16.3.3 要把工艺阶跃单独标为「不应报警」？</p>
+<p><strong>16-3</strong> 「噪声小了，检出限就低了」为什么不一定成立？写出 <span class="math inline">\(\mathrm{LOD}=k\sigma/S\)</span> 并指出分子分母各受什么影响。</p>
+<p><strong>16-4</strong> 「只共享模型参数，原始数据就不会泄露」与「加了噪声就满足差分隐私」分别错在哪里？</p>
+<p><strong>16-5</strong> 事件时间与处理时间、水位线 <span class="math inline">\(L\)</span> 与窗口宽度 <span class="math inline">\(w\)</span>，各自决定哪个指标？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>16-6</strong> 按 16.1.1 的字节数公式，计算 <span class="math inline">\(k=8\)</span> 时 fp64 与 int8 的参数字节，并求压缩比。（答案：72 与 16，4.5 倍。） <strong>16-7</strong> 由表 16-8 验证：同样达到 SNR 29.91，三种参数组合的耗时分别是 9.5、11.0、14.0 ms；用 <span class="math inline">\(\sigma=\sigma_0/\sqrt{(t/8)n}\)</span> 与 <span class="math inline">\(\mathrm{cost}=n(t+1.5)\)</span> 解释为什么 <span class="math inline">\(n\)</span> 越大越慢。 <strong>16-8</strong> 用表 16-11 的数据手算匹配滤波的 LOD：<span class="math inline">\(3\times0.01089/0.9930\)</span>。（答案：约 0.0329，与脚本输出一致。）再算 SG 平滑的 LOD（约 0.0299），说明两者为何都高于单次的 0.0292。 <strong>16-9</strong> 由表 16-14 计算窗口从 8 增到 32 时，RMSE 相对下降多少、抖动相对上升多少。（答案：约 15% 与约 99%。） <strong>16-10</strong> 由表 16-16 计算云端流式相对边缘快判的上传记录数与字节数之比。（答案：1200/7 ≈ 171 倍，115200/672 ≈ 171 倍。）</p>
+<p><strong>16-6</strong> 按 16.1.1 的字节数公式，计算 <span class="math inline">\(k=8\)</span> 时 fp64 与 int8 的参数字节，并求压缩比。（答案：72 与 16，4.5 倍。）</p>
+<p><strong>16-7</strong> 由表 16-8 验证：同样达到 SNR 29.91，三种参数组合的耗时分别是 9.5、11.0、14.0 ms；用 <span class="math inline">\(\sigma=\sigma_0/\sqrt{(t/8)n}\)</span> 与 <span class="math inline">\(\mathrm{cost}=n(t+1.5)\)</span> 解释为什么 <span class="math inline">\(n\)</span> 越大越慢。</p>
+<p><strong>16-8</strong> 用表 16-11 的数据手算匹配滤波的 LOD：<span class="math inline">\(3\times0.01089/0.9930\)</span>。（答案：约 0.0329，与脚本输出一致。）再算 SG 平滑的 LOD（约 0.0299），说明两者为何都高于单次的 0.0292。</p>
+<p><strong>16-9</strong> 由表 16-14 计算窗口从 8 增到 32 时，RMSE 相对下降多少、抖动相对上升多少。（答案：约 15% 与约 99%。）</p>
+<p><strong>16-10</strong> 由表 16-16 计算云端流式相对边缘快判的上传记录数与字节数之比。（答案：1200/7 ≈ 171 倍，115200/672 ≈ 171 倍。）</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>16-11</strong> 设计一组对照，检验「int8 量化是否伤害尾部样本」：说明要改哪个脚本参数、报告哪些指标（提示：不要只报 RMSE），以及怎样避免用测试集选缩放因子。 <strong>16-12</strong> 设计实验判断贝叶斯优化在何种响应面上会胜过随机搜索：至少改变两个条件，并说明评价要用遗憾值还是成功率。 <strong>16-13</strong> 设计实验区分「仪器故障」与「工艺阶跃」：需要哪些特征、怎样的真值标注、以及为什么必须单独报告工艺段误报。 <strong>16-14</strong> 给一台扫描式仪器设计「点数—误差」曲线实验：写出自变量、因变量、控制变量（同划分、同预处理、同训练预算），以及如何加入波长漂移作为压力测试。 <strong>16-15</strong> 设计多实验室共享方案评估表：至少包含共享内容、模型效用、可反推性、噪声机制与不能保证的事项五列。</p>
+<p><strong>16-11</strong> 设计一组对照，检验「int8 量化是否伤害尾部样本」：说明要改哪个脚本参数、报告哪些指标（提示：不要只报 RMSE），以及怎样避免用测试集选缩放因子。</p>
+<p><strong>16-12</strong> 设计实验判断贝叶斯优化在何种响应面上会胜过随机搜索：至少改变两个条件，并说明评价要用遗憾值还是成功率。</p>
+<p><strong>16-13</strong> 设计实验区分「仪器故障」与「工艺阶跃」：需要哪些特征、怎样的真值标注、以及为什么必须单独报告工艺段误报。</p>
+<p><strong>16-14</strong> 给一台扫描式仪器设计「点数—误差」曲线实验：写出自变量、因变量、控制变量（同划分、同预处理、同训练预算），以及如何加入波长漂移作为压力测试。</p>
+<p><strong>16-15</strong> 设计多实验室共享方案评估表：至少包含共享内容、模型效用、可反推性、噪声机制与不能保证的事项五列。</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
-<p><strong>16-16</strong> 某仪器厂商宣称「AI 去噪把检出限降低 10 倍」，只提供处理前后的谱图。列出你要求补交的证据，并说明若这些数据无法提供，报告里该怎样写才不算误导。 <strong>16-17</strong> 一个在线预警系统每天误报数十次，操作员最终把它静音。讨论：模型指标（F1、召回率）与系统实际有效性之间的差距，责任应由谁承担？ <strong>16-18</strong> 本章至少有三处「预期结论被实测推翻」（在线漂移的全段口径、云端确认规则、融合预警规则）。结合第 4 章的「不利结果照写」，讨论教材把这类失败写进正文的教学价值。 <strong>16-19</strong> 若要把本章的模拟数据流换成真实仪器数据，哪些设定会最先失效？按「数据生成 / 评价指标 / 伦理与合规」三类各举一例。 <strong>16-20</strong> 结合第 17 章的自驱动实验室，说明 16.2 的参数优化与 16.3 的闭环检测将如何被串成 DMTA-L 闭环，并指出本章哪一处结论在闭环里最危险（提示：评估口径被自动决策当成真值）。</p>
+<p><strong>16-16</strong> 某仪器厂商宣称「AI 去噪把检出限降低 10 倍」，只提供处理前后的谱图。列出你要求补交的证据，并说明若这些数据无法提供，报告里该怎样写才不算误导。</p>
+<p><strong>16-17</strong> 一个在线预警系统每天误报数十次，操作员最终把它静音。讨论：模型指标（F1、召回率）与系统实际有效性之间的差距，责任应由谁承担？</p>
+<p><strong>16-18</strong> 本章至少有三处「预期结论被实测推翻」（在线漂移的全段口径、云端确认规则、融合预警规则）。结合第 4 章的「不利结果照写」，讨论教材把这类失败写进正文的教学价值。</p>
+<p><strong>16-19</strong> 若要把本章的模拟数据流换成真实仪器数据，哪些设定会最先失效？按「数据生成 / 评价指标 / 伦理与合规」三类各举一例。</p>
+<p><strong>16-20</strong> 结合第 17 章的自驱动实验室，说明 16.2 的参数优化与 16.3 的闭环检测将如何被串成 DMTA-L 闭环，并指出本章哪一处结论在闭环里最危险（提示：评估口径被自动决策当成真值）。</p>
 </section>
 </section>
 <section id="参考文献" class="level2">
 <h2>参考文献</h2>
-<ul>
-<li><p>[1] Sánchez-Iborra R, Skarmeta A F. TinyML-Enabled Frugal Smart Objects: Challenges and Opportunities[J]. IEEE Circuits and Systems Magazine, 2020, 20(3): 4-18. DOI: 10.1109/MCAS.2020.3005467.</p></li>
-<li><p>[2] Xue X, Sun H, Yang M, et al. Advances in the Application of Artificial Intelligence-Based Spectral Data Interpretation: A Perspective[J]. Analytical Chemistry, 2023, 95(37): 13733-13745. DOI: 10.1021/acs.analchem.3c02540.</p></li>
-<li><p>[3] Gama J, Žliobaitė I, Bifet A, et al. A Survey on Concept Drift Adaptation[J]. ACM Computing Surveys, 2014, 46(4): Article 44. DOI: 10.1145/2523813.</p></li>
-<li><p>[4] Lu J, Liu A, Dong F, et al. Learning under Concept Drift: A Review[J]. IEEE Transactions on Knowledge and Data Engineering, 2019, 31(12): 2346-2363. DOI: 10.1109/TKDE.2018.2876857.</p></li>
-<li><p>[5] U.S. Food and Drug Administration. Guidance for Industry: PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance[S/OL]. September 2004. https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pat-framework-innovative-pharmaceutical-development-manufacturing-and-quality-assurance （访问 2026-11-13）.</p></li>
-<li><p>[6] Mazivila S J, Santos J L M. A review on multivariate curve resolution applied to spectroscopic and chromatographic data acquired during the real-time monitoring of evolving multi-component processes: From process analytical chemistry to process analytical technology[J]. TrAC Trends in Analytical Chemistry, 2022, 157: 116698. DOI: 10.1016/j.trac.2022.116698.</p></li>
-<li><p>[7] Shahriari B, Swersky K, Wang Z, et al. Taking the Human Out of the Loop: A Review of Bayesian Optimization[J]. Proceedings of the IEEE, 2016, 104(1): 148-175. DOI: 10.1109/JPROC.2015.2494218.</p></li>
-<li><p>[8] Burger B, Maffettone P M, Gusev V V, et al. A mobile robotic chemist[J]. Nature, 2020, 583(7815): 237-241. DOI: 10.1038/s41586-020-2442-2.</p></li>
-<li><p>[9] Donoho D L. Compressed sensing[J]. IEEE Transactions on Information Theory, 2006, 52(4): 1289-1306. DOI: 10.1109/TIT.2006.871582.</p></li>
-<li><p>[10] Ueno T, Hino H, Hashimoto A, et al. Adaptive design of an X-ray magnetic circular dichroism spectroscopy experiment with Gaussian process modelling[J]. npj Computational Materials, 2018, 4: 4. DOI: 10.1038/s41524-017-0057-4.</p></li>
-<li><p>[11] Ueno T, Ishibashi H, Hino H, Ono K. Automated stopping criterion for spectral measurements with active learning[J]. npj Computational Materials, 2021, 7: 139. DOI: 10.1038/s41524-021-00606-5.</p></li>
-<li><p>[12] Zhang P, Wang G, Zhang X, Li Y-q. Single-Acquisition 2-D Multifocal Raman Spectroscopy Using Compressive Sensing[J]. Analytical Chemistry, 2020, 92(1): 1326-1332. DOI: 10.1021/acs.analchem.9b04495.</p></li>
-<li><p>[13] Currie L A. Nomenclature in evaluation of analytical methods including detection and quantification capabilities (IUPAC Recommendations 1995)[J]. Pure and Applied Chemistry, 1995, 67(10): 1699-1723. DOI: 10.1351/pac199567101699.</p></li>
-<li><p>[14] International Council for Harmonisation. Validation of Analytical Procedures Q2(R2): ICH Harmonised Guideline[S/OL]. Step 4, 2023-11-01. https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130_ErrorCorrection_2025.pdf （访问 2026-11-13）.</p></li>
-<li><p>[15] Savitzky A, Golay M J E. Smoothing and Differentiation of Data by Simplified Least Squares Procedures[J]. Analytical Chemistry, 1964, 36(8): 1627-1639. DOI: 10.1021/ac60214a047.</p></li>
-<li><p>[16] Wang H-P, Chen P, Dai J-W, et al. Recent advances of chemometric calibration methods in modern spectroscopy: Algorithms, strategy, and related issues[J]. TrAC Trends in Analytical Chemistry, 2022, 153: 116648. DOI: 10.1016/j.trac.2022.116648.</p></li>
-<li><p>[17] Rial R C. AI in analytical chemistry: Advancements, challenges, and future directions[J]. Talanta, 2024, 274: 125949. DOI: 10.1016/j.talanta.2024.125949.</p></li>
-<li><p>[18] Chandola V, Banerjee A, Kumar V. Anomaly Detection: A Survey[J]. ACM Computing Surveys, 2009, 41(3): Article 15. DOI: 10.1145/1541880.1541882.</p></li>
-<li><p>[19] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018. DOI: 10.1038/sdata.2016.18.</p></li>
-<li><p>[20] McDonald R S, Wilks P A Jr. JCAMP-DX: A Standard Form for the Exchange of Infrared Spectra in Computer Readable Form[J]. Applied Spectroscopy, 1988, 42(1): 151-162. DOI: 10.1366/0003702884428734.</p></li>
-<li><p>[21] Martens L, Chambers M, Sturm M, et al. mzML — a Community Standard for Mass Spectrometry Data[J]. Molecular &amp; Cellular Proteomics, 2011, 10(1): R110.000133. DOI: 10.1074/mcp.R110.000133.</p></li>
-<li><p>[22] ASTM International Subcommittee E13.15 / AnIML Community. Analytical Information Markup Language (AnIML): Core schema v0.90 (Draft); ASTM Work Item WK6371[EB/OL]. https://www.animl.org ; https://github.com/AnIML/schemas （访问 2026-11-13）.</p></li>
-<li><p>[23] Allotrope Foundation. Allotrope Framework: ADF, ASM, ADM, AFO[EB/OL]. https://www.allotrope.org ; https://docs.allotrope.org （访问 2026-11-13）.</p></li>
-<li><p>[24] McMahan H B, Moore E, Ramage D, et al. Communication-Efficient Learning of Deep Networks from Decentralized Data[C]// Proceedings of AISTATS 2017. PMLR, 2017, 54: 1273-1282. https://proceedings.mlr.press/v54/mcmahan17a.html （访问 2026-11-13）.</p></li>
-<li><p>[25] Dwork C. Differential Privacy[C]// Automata, Languages and Programming (ICALP 2006). Lecture Notes in Computer Science 4052. Berlin: Springer, 2006: 1-12. DOI: 10.1007/11787006_1.</p></li>
-<li><p>[26] Kairouz P, McMahan H B, Avent B, et al. Advances and Open Problems in Federated Learning[J]. Foundations and Trends in Machine Learning, 2021, 14(1-2): 1-210. DOI: 10.1561/2200000083.</p></li>
-</ul>
+<p>[1] Sánchez-Iborra R, Skarmeta A F. TinyML-Enabled Frugal Smart Objects: Challenges and Opportunities[J]. IEEE Circuits and Systems Magazine, 2020, 20(3): 4-18. DOI: 10.1109/MCAS.2020.3005467.</p>
+<p>[2] Xue X, Sun H, Yang M, et al. Advances in the Application of Artificial Intelligence-Based Spectral Data Interpretation: A Perspective[J]. Analytical Chemistry, 2023, 95(37): 13733-13745. DOI: 10.1021/acs.analchem.3c02540.</p>
+<p>[3] Gama J, Žliobaitė I, Bifet A, et al. A Survey on Concept Drift Adaptation[J]. ACM Computing Surveys, 2014, 46(4): Article 44. DOI: 10.1145/2523813.</p>
+<p>[4] Lu J, Liu A, Dong F, et al. Learning under Concept Drift: A Review[J]. IEEE Transactions on Knowledge and Data Engineering, 2019, 31(12): 2346-2363. DOI: 10.1109/TKDE.2018.2876857.</p>
+<p>[5] U.S. Food and Drug Administration. Guidance for Industry: PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance[S/OL]. September 2004. https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pat-framework-innovative-pharmaceutical-development-manufacturing-and-quality-assurance （访问 2026-11-13）.</p>
+<p>[6] Mazivila S J, Santos J L M. A review on multivariate curve resolution applied to spectroscopic and chromatographic data acquired during the real-time monitoring of evolving multi-component processes: From process analytical chemistry to process analytical technology[J]. TrAC Trends in Analytical Chemistry, 2022, 157: 116698. DOI: 10.1016/j.trac.2022.116698.</p>
+<p>[7] Shahriari B, Swersky K, Wang Z, et al. Taking the Human Out of the Loop: A Review of Bayesian Optimization[J]. Proceedings of the IEEE, 2016, 104(1): 148-175. DOI: 10.1109/JPROC.2015.2494218.</p>
+<p>[8] Burger B, Maffettone P M, Gusev V V, et al. A mobile robotic chemist[J]. Nature, 2020, 583(7815): 237-241. DOI: 10.1038/s41586-020-2442-2.</p>
+<p>[9] Donoho D L. Compressed sensing[J]. IEEE Transactions on Information Theory, 2006, 52(4): 1289-1306. DOI: 10.1109/TIT.2006.871582.</p>
+<p>[10] Ueno T, Hino H, Hashimoto A, et al. Adaptive design of an X-ray magnetic circular dichroism spectroscopy experiment with Gaussian process modelling[J]. npj Computational Materials, 2018, 4: 4. DOI: 10.1038/s41524-017-0057-4.</p>
+<p>[11] Ueno T, Ishibashi H, Hino H, Ono K. Automated stopping criterion for spectral measurements with active learning[J]. npj Computational Materials, 2021, 7: 139. DOI: 10.1038/s41524-021-00606-5.</p>
+<p>[12] Zhang P, Wang G, Zhang X, Li Y-q. Single-Acquisition 2-D Multifocal Raman Spectroscopy Using Compressive Sensing[J]. Analytical Chemistry, 2020, 92(1): 1326-1332. DOI: 10.1021/acs.analchem.9b04495.</p>
+<p>[13] Currie L A. Nomenclature in evaluation of analytical methods including detection and quantification capabilities (IUPAC Recommendations 1995)[J]. Pure and Applied Chemistry, 1995, 67(10): 1699-1723. DOI: 10.1351/pac199567101699.</p>
+<p>[14] International Council for Harmonisation. Validation of Analytical Procedures Q2(R2): ICH Harmonised Guideline[S/OL]. Step 4, 2023-11-01. https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130_ErrorCorrection_2025.pdf （访问 2026-11-13）.</p>
+<p>[15] Savitzky A, Golay M J E. Smoothing and Differentiation of Data by Simplified Least Squares Procedures[J]. Analytical Chemistry, 1964, 36(8): 1627-1639. DOI: 10.1021/ac60214a047.</p>
+<p>[16] Wang H-P, Chen P, Dai J-W, et al. Recent advances of chemometric calibration methods in modern spectroscopy: Algorithms, strategy, and related issues[J]. TrAC Trends in Analytical Chemistry, 2022, 153: 116648. DOI: 10.1016/j.trac.2022.116648.</p>
+<p>[17] Rial R C. AI in analytical chemistry: Advancements, challenges, and future directions[J]. Talanta, 2024, 274: 125949. DOI: 10.1016/j.talanta.2024.125949.</p>
+<p>[18] Chandola V, Banerjee A, Kumar V. Anomaly Detection: A Survey[J]. ACM Computing Surveys, 2009, 41(3): Article 15. DOI: 10.1145/1541880.1541882.</p>
+<p>[19] Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3: 160018. DOI: 10.1038/sdata.2016.18.</p>
+<p>[20] McDonald R S, Wilks P A Jr. JCAMP-DX: A Standard Form for the Exchange of Infrared Spectra in Computer Readable Form[J]. Applied Spectroscopy, 1988, 42(1): 151-162. DOI: 10.1366/0003702884428734.</p>
+<p>[21] Martens L, Chambers M, Sturm M, et al. mzML — a Community Standard for Mass Spectrometry Data[J]. Molecular &amp; Cellular Proteomics, 2011, 10(1): R110.000133. DOI: 10.1074/mcp.R110.000133.</p>
+<p>[22] ASTM International Subcommittee E13.15 / AnIML Community. Analytical Information Markup Language (AnIML): Core schema v0.90 (Draft); ASTM Work Item WK6371[EB/OL]. https://www.animl.org ; https://github.com/AnIML/schemas （访问 2026-11-13）.</p>
+<p>[23] Allotrope Foundation. Allotrope Framework: ADF, ASM, ADM, AFO[EB/OL]. https://www.allotrope.org ; https://docs.allotrope.org （访问 2026-11-13）.</p>
+<p>[24] McMahan H B, Moore E, Ramage D, et al. Communication-Efficient Learning of Deep Networks from Decentralized Data[C]// Proceedings of AISTATS 2017. PMLR, 2017, 54: 1273-1282. https://proceedings.mlr.press/v54/mcmahan17a.html （访问 2026-11-13）.</p>
+<p>[25] Dwork C. Differential Privacy[C]// Automata, Languages and Programming (ICALP 2006). Lecture Notes in Computer Science 4052. Berlin: Springer, 2006: 1-12. DOI: 10.1007/11787006_1.</p>
+<p>[26] Kairouz P, McMahan H B, Avent B, et al. Advances and Open Problems in Federated Learning[J]. Foundations and Trends in Machine Learning, 2021, 14(1-2): 1-210. DOI: 10.1561/2200000083.</p>
 </section>
 </section>
 </article>
