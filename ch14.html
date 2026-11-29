@@ -61,6 +61,11 @@ html[data-view="book"] .content h1 { border-bottom-color:#b9954f; }
 html[data-view="book"] .content th { background:#f3efe6; }
 html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) > code { background:#f6f4ef; }
 html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
+html[data-view="book"] .sidebar, html[data-view="book"] .topbar, html[data-view="book"] .pager { font-family:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; }
+html[data-view="book"] .sidebar { background:#f2efe9; color:#3a352c; border-right-color:#d9d2c4; }
+html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a { color:#3a352c; }
+html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
+html[data-view="book"] .content strong { font-weight:600; }
 @page { size:A4; margin:20mm 18mm; }
 @media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
