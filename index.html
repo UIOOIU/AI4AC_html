@@ -25,6 +25,12 @@ a:hover { text-decoration:underline; }
 .toc .nav-sub a { color:var(--muted); font-size:12.5px; }
 .toc a { color:var(--muted); }
 .toc a:hover { color:var(--accent); }
+.toc .nav-chapter > a { font-weight:500; }
+.toc .nav-chapter > a::before { content:"▸ "; color:var(--muted); font-size:11px; }
+.toc .nav-chapter.open > a::before { content:"▾ "; }
+.toc .nav-chapter > ul { display:none; }
+.toc .nav-chapter.open > ul { display:block; }
+.toc .nav-chapter.active > a { color:var(--accent); font-weight:500; }
 .main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
 .topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
 .crumb { color:var(--muted); font-size:13px; flex:1; }
