@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>第 2 章 AI 辅助编程与化学信息表示 · 人工智能分析化学</title>
-<link rel="stylesheet" href="assets/vendor/highlight.css">
+<link href="assets/vendor/highlight.css" rel="stylesheet"/>
 <style>
 :root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
 html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --surface:#f0f2f5; --text:#1d2430; --muted:#5a6472; --line:#dfe3e9; --accent:#185fa5; --accent2:#0f6e56; --codebg:#f5f6f8; }
@@ -75,6 +76,9 @@ html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapt
 html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
 html[data-view="book"] .content strong { font-weight:600; }
 html[data-view="book"] .content .math, html[data-view="book"] .content mjx-container { color:#1d2430; }
+html[data-view="book"] .content table.table-fit-sm { font-size:11px; }
+html[data-view="book"] .content table.table-fit-sm th, html[data-view="book"] .content table.table-fit-sm td { padding:4px 6px; }
+html[data-view="book"] .content td.cell-wrap, html[data-view="book"] .content th.cell-wrap { overflow-wrap:anywhere; word-break:normal; }
 @page { size:A4; margin:20mm 18mm; }
 @media print { .sidebar, .topbar, .pager { display:none !important; } html, body { background:#fff !important; } .main { padding:0 !important; max-width:none !important; } .content { width:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; box-shadow:none !important; background:#fff !important; color:#000 !important; } a { color:#000 !important; } }
 @media (max-width:900px) { .sidebar { display:none; } .main { padding:0 18px 40px; } }
@@ -82,7 +86,7 @@ html[data-view="book"] .content .math, html[data-view="book"] .content mjx-conta
 <script>
 window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
 </script>
-<script defer src="assets/vendor/tex-svg-full.js"></script>
+<script defer="" src="assets/vendor/tex-svg-full.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -776,11 +780,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <button id="themeBtn" type="button">切换深浅色</button>
 <button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
-
 <article class="content">
-<section id="第-2-章-ai-辅助编程与化学信息表示" class="level1">
+<section class="level1" id="第-2-章-ai-辅助编程与化学信息表示">
 <h1>第 2 章 AI 辅助编程与化学信息表示</h1>
-<section id="本章学习目标" class="level2">
+<section class="level2" id="本章学习目标">
 <h2>本章学习目标</h2>
 <ol type="1">
 <li>了解人工智能辅助编程在分析化学工作流中的位置，能区分”人定义需求、AI 生成代码、人验证结果”三种角色的分工。</li>
@@ -795,17 +798,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>树立”代码可复现、数据可追溯、结论需验证”的科研规范意识，理解负结果必须如实报告的理由。</li>
 </ol>
 </section>
-<section id="本章教学建议" class="level2">
+<section class="level2" id="本章教学建议">
 <h2>本章教学建议</h2>
 <p>建议学时 10～12 学时，全部安排为课堂讲授与随堂跟做，不另设独立实验课。其中 2.1—2.3 约 6～8 学时，2.4—2.5 约 4 学时（含 2.5 两个模型的 CPU 运行时间）。教学重点是 2.1.2 的数组化思维、2.3.2 的化学约束写法、2.4.1 的规范 SMILES 与 2.5.1 的数据清洗；教学难点是 2.2.1 中”生成的代码如何验收”、2.4.3 的变长图批处理，以及 2.5.3 的对照实验设计与负结果报告。本章先修内容仅为第 1 章与分析化学基础（物质的量浓度、有效数字、分配与平衡），不要求任何编程经验；建议 2 人一组随堂跟做，每单元末的课堂练习控制在 5 分钟内可完成、可口头作答。考核以过程性交付物为主：可运行脚本、项目目录、提示词卡片、三轮迭代日志、清洗表与处理日志、对照实验报告，按能力达成度评价，不与任何职业资格考试对接。课程思政落点有五处：单位与有效数字的严谨性（2.1.1）、数据来源与许可的如实标注（2.1.3）、“AI 生成不等于正确”的核实责任（2.2.1、2.3.2）、名称与量纲不可想当然（2.5.1 的 logP / logD）、以及负结果必须如实报告（2.5.3）。</p>
 <p>本章设置两条公开数据集主线。2.1—2.3 用 ESOL / Delaney 水溶性数据集[1][2]完成一次可复现的 AI 辅助分析——从读入数据、计算分子量，到由 AI 生成脚本、整理工程目录、迭代提示词直至验收；2.4—2.5 用 MoleculeNet Lipophilicity 数据集[2][3]完成从分子表示到性质预测的实战，其中 2.4 的三个脚本只需仓库自带的 5 行真实节选即可离线运行，2.5 的建模脚本需先按 <code>ch02/README.md</code> 的说明由读者自行下载完整公开数据集（[待核实：Lipophilicity 数据集再分发许可与署名要求]，仓库不附带全量文件）。本章所有数值均来自这两个公开数据集或可由书中代码复算，性能数字均为本机 CPU 实测并标注环境与划分条件；凡为讲解而构造的数据均明确标注”教学构造数据”，不对应任何一次真实实验测量，读者不应将其作为实测数据引用。</p>
-<hr />
+<hr/>
 </section>
-<section id="python-快速入门面向化学任务" class="level2">
+<section class="level2" id="python-快速入门面向化学任务">
 <h2>2.1 Python 快速入门（面向化学任务）</h2>
 <p>第 1 章建立了”用 AI 解决分析化学问题”的整体图景，也介绍了通用开发框架、化学专业工具库（1.1.3）与化学信息的标准化存储格式（1.5.1）。从本章开始，读者要真正动手：把一份数据读进计算机，把化学问题写成可执行的步骤，再让 AI 参与其中。本节只讲解决这类任务所必需的最小 Python 语法集，不追求语言体系的完整——面向对象、装饰器、并发等内容在本教材中并不需要使用。第 4、5 章才会引入机器学习与深度学习框架，本节不提前涉及任何建模算法。</p>
 <p>选择 Python 作为起点，是因为分析化学中的绝大多数数据都可以归为两类：一类是表格，如样品清单、浓度—响应值、仪器导出峰表；另一类是一维信号，如光谱、色谱与质谱的强度序列。这两类数据恰好对应 Python 中最基础的列表、字典与数组操作。只要掌握”读入—换算—写出”这一条链路，就足以支撑本章以及第 3 章数据预处理的大部分实操。</p>
-<section id="化学计算常用-python-基础语法" class="level3">
+<section class="level3" id="化学计算常用-python-基础语法">
 <h3>2.1.1 化学计算常用 Python 基础语法</h3>
 <blockquote>
 <p>师：一份含 1128 条水溶性记录的表格摆在面前，要求把每行的对数值换算成物质的量浓度。算到第 100 行，你还能保证每一行的单位都写对、有效数字都一致吗？</p>
@@ -817,64 +820,64 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>Python 中完成本节任务只需六类语法：变量与数据类型、容器、运算符、循环与条件、函数、格式化输出。化学数据要特别区分 <code>float</code> 与 <code>str</code>：CSV 读出的“−3.30”是字符串，必须经 <code>float()</code> 转换才能运算；<code>csv.DictReader</code> 的每一行是字典，键为表头字段名。</p>
 <p>运算符里最容易误用的是幂运算 <code>**</code>（不是 <code>^</code>，后者是按位异或）。<span class="math inline">\(\log_{10}S\)</span> 换算为 <span class="math inline">\(S=10^{\log_{10}S}\)</span>，再乘 1000 得 mmol/L。循环逐行处理，条件剔除超范围读数，函数把换算封装成可检验单元，f-string 把结果连同单位打印；注释记录单位、来源与换算依据，是可追溯性的第一道记录。</p>
 <p><strong>表 2-1 本章主线数据集 ESOL / Delaney 前 5 条记录节选（数据来源：[1][2]）</strong></p>
-<table>
+<table data-col-config="表 2-1">
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 16%"/>
+<col style="width: 44%"/>
+<col style="width: 24%"/>
+<col style="width: 16%"/>
 </colgroup>
 <thead>
 <tr>
 <th>Compound ID</th>
-<th>smiles</th>
-<th>measured log solubility in mols per litre</th>
+<th class="cell-wrap">SMILES</th>
+<th>Measured logS</th>
 <th>Molecular Weight</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Amigdalin</td>
-<td><code>OCC3OC(OCC2OC(OC(C#N)c1ccccc1)C(O)C(O)C2O)C(O)C(O)C3O</code></td>
+<td class="cell-wrap"><code>OCC3OC(OCC2OC(OC(C#N)c1ccccc1)C(O)C(O)C2O)C(O)C(O)C3O</code></td>
 <td>−0.77</td>
 <td>457.432</td>
 </tr>
 <tr>
 <td>Fenfuram</td>
-<td><code>Cc1occc1C(=O)Nc2ccccc2</code></td>
+<td class="cell-wrap"><code>Cc1occc1C(=O)Nc2ccccc2</code></td>
 <td>−3.30</td>
 <td>201.225</td>
 </tr>
 <tr>
 <td>citral</td>
-<td><code>CC(C)=CCCC(C)=CC(=O)</code></td>
+<td class="cell-wrap"><code>CC(C)=CCCC(C)=CC(=O)</code></td>
 <td>−2.06</td>
 <td>152.237</td>
 </tr>
 <tr>
 <td>Picene</td>
-<td><code>c1ccc2c(c1)ccc3c2ccc4c5ccccc5ccc43</code></td>
+<td class="cell-wrap"><code>c1ccc2c(c1)ccc3c2ccc4c5ccccc5ccc43</code></td>
 <td>−7.87</td>
 <td>278.354</td>
 </tr>
 <tr>
 <td>Thiophene</td>
-<td><code>c1ccsc1</code></td>
+<td class="cell-wrap"><code>c1ccsc1</code></td>
 <td>−1.33</td>
 <td>84.143</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>数据集共 1128 行、10 列；表中只摘出本章用得到的 4 列。<code>smiles</code> 为第 1 章 1.5.1 已定义的 SMILES 分子结构字符串，<code>Molecular Weight</code> 为数据集自带的分子量（g/mol），后者的用法见 2.1.2 与 2.2.3。数据集的再分发许可在不同镜像上记载不一致[待核实：ESOL 数据集再分发许可]，教材仅作教学引用，读者若用于发表或二次分发，应自行核对许可与署名要求。</p>
+<p>数据集共 1128 行、10 列；表中只摘出本章用得到的 4 列。<code>SMILES</code> 为第 1 章 1.5.1 已定义的 SMILES 分子结构字符串，<code>Measured logS (measured log solubility in mols per litre)</code>为测得的对数值溶解度（mol/L）， <code>Molecular Weight</code> 为数据集自带的分子量（g/mol），后者的用法见 2.1.2 与 2.2.3。数据集的再分发许可在不同镜像上记载不一致[待核实：ESOL 数据集再分发许可]，教材仅作教学引用，读者若用于发表或二次分发，应自行核对许可与署名要求。</p>
 </blockquote>
 <p><strong>表 2-2 常用语法与分析化学用途对照</strong></p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 11%"/>
+<col style="width: 29%"/>
+<col style="width: 30%"/>
+<col style="width: 28%"/>
 </colgroup>
 <thead>
 <tr>
@@ -887,7 +890,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <tbody>
 <tr>
 <td>变量与类型转换</td>
-<td><code>logs = float(row["measured log solubility in mols per litre"])</code></td>
+<td><code>logs = float(row["Measured logS"])</code></td>
 <td>把表内文本转为可计算数值</td>
 <td>忘记转换，或把缺测标记当作数值</td>
 </tr>
@@ -927,27 +930,27 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>代码清单 2-1</strong> <code>ch02/logs_to_concentration.py</code></p>
 <pre class="python"><code>import csv
 
-DATA = &quot;data/delaney-processed.csv&quot;
+DATA = "data/delaney-processed.csv"
 
 def logs_to_mmol_per_l(logs):
-    &quot;&quot;&quot;由 log10(S / mol·L^-1) 换算为 mmol/L。&quot;&quot;&quot;
+    """由 log10(S / mol·L^-1) 换算为 mmol/L。"""
     s_mol_per_l = 10 ** logs
     return s_mol_per_l * 1000
 
-with open(DATA, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open(DATA, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 for row in rows[:5]:
-    name = row[&quot;Compound ID&quot;]
-    logs = float(row[&quot;measured log solubility in mols per litre&quot;])
-    print(f&quot;{name:12s}  logS={logs:6.2f}  &quot;
-          f&quot;S={10 ** logs:.3e} mol/L  &quot;
-          f&quot;= {logs_to_mmol_per_l(logs):8.3f} mmol/L&quot;)</code></pre>
+    name = row["Compound ID"]
+    logs = float(row["measured log solubility in mols per litre"])
+    print(f"{name:12s}  logS={logs:6.2f}  "
+          f"S={10 ** logs:.3e} mol/L  "
+          f"= {logs_to_mmol_per_l(logs):8.3f} mmol/L")</code></pre>
 <p><strong>结果要点</strong> 前 5 条与表 2-1 一致；Picene 的 mmol/L 保留三位小数后显示为 <code>0.000</code>，真实值约 <span class="math inline">\(1.349\times10^{-8}\)</span> mol/L，痕量与跨数量级数据应改用科学计数法。逐格运行、完整输出与逐条解读见 <code>ch02/logs_to_concentration.ipynb</code>。</p>
 <p><strong>课堂练习 2-1</strong> 基础：把 <code>rows[:5]</code> 改为 <code>rows[:10]</code>，说明为什么循环体一行都不用改。提高：当 <span class="math inline">\(\log_{10}S &lt; -6\)</span> 时改用科学计数法打印，并注释原因。思考：若表头被写成 <code>logS</code>，代码在哪一步失败？怎样让脚本在表头变化时给出明确提示？</p>
 <p><strong>本节小结</strong> 本节只用了六类语法就完成了一次真实的化学数据换算：变量与类型转换、容器、幂运算、循环与条件、函数、格式化输出。真正需要带走的是三条习惯：数值必须带单位、单位必须写进注释与输出、输出格式不能吞掉数量级信息。下一节把逐行循环换成数组运算，并引入 RDKit 处理 SMILES 列。</p>
 </section>
-<section id="rdkitnumpy-化学专用库基础操作" class="level3">
+<section class="level3" id="rdkitnumpy-化学专用库基础操作">
 <h3>2.1.2 RDKit、NumPy 化学专用库基础操作</h3>
 <blockquote>
 <p>师：代码清单 2-1 能算对，但每增加一种换算就要改一次循环；数据变成十万行，结构仍然一样。有没有更省事的办法？</p>
@@ -964,36 +967,36 @@ for row in rows[:5]:
 <pre class="python"><code>import csv
 import numpy as np
 
-with open(&quot;data/delaney-processed.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open("data/delaney-processed.csv", newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 logs = np.array(
-    [float(r[&quot;measured log solubility in mols per litre&quot;]) for r in rows]
+    [float(r["measured log solubility in mols per litre"]) for r in rows]
 )
 S_mol_per_l = 10 ** logs            # 向量化：整列一次求幂
 S_mmol_per_l = S_mol_per_l * 1000   # 广播：数组与标量相乘
 
-print(&quot;shape:&quot;, logs.shape, &quot;dtype:&quot;, logs.dtype)
-print(&quot;前三条 (mmol/L):&quot;, np.round(S_mmol_per_l[:3], 3))</code></pre>
+print("shape:", logs.shape, "dtype:", logs.dtype)
+print("前三条 (mmol/L):", np.round(S_mmol_per_l[:3], 3))</code></pre>
 <p><strong>代码清单 2-3</strong> <code>ch02/rdkit_molwt.py</code></p>
 <pre class="python"><code>import csv
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 
-with open(&quot;data/delaney-processed.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open("data/delaney-processed.csv", newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 for row in rows[:3]:
-    smiles = row[&quot;smiles&quot;].strip()
+    smiles = row["smiles"].strip()
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
-        print(&quot;SMILES 解析失败，已跳过:&quot;, row[&quot;Compound ID&quot;])
+        print("SMILES 解析失败，已跳过:", row["Compound ID"])
         continue
     mw = Descriptors.MolWt(mol)
     formula = rdMolDescriptors.CalcMolFormula(mol)
-    reference = float(row[&quot;Molecular Weight&quot;])
-    print(f&quot;{row[&#39;Compound ID&#39;]:12s} {formula:10s} &quot;
-          f&quot;MW={mw:7.2f}  CSV={reference:7.2f}  差={mw - reference:+.3f}&quot;)</code></pre>
+    reference = float(row["Molecular Weight"])
+    print(f"{row['Compound ID']:12s} {formula:10s} "
+          f"MW={mw:7.2f}  CSV={reference:7.2f}  差={mw - reference:+.3f}")</code></pre>
 <p><strong>结果要点</strong> 数组化后 <code>logs.shape</code> 为 <code>(1128,)</code>；RDKit 算得的前三条分子量与数据集自带值完全一致（差 0.000）。用独立途径重算已有结果，是 2.2.3 等价性验证的原型；完整输出见 <code>ch02/vectorized_logs.ipynb</code> 与 <code>ch02/rdkit_molwt.ipynb</code>。</p>
 <p><strong>表 2-3 纯 Python 循环与 NumPy 数组写法对照</strong></p>
 <table>
@@ -1031,7 +1034,7 @@ for row in rows[:3]:
 <p><strong>课堂练习 2-2</strong> 基础：把 <code>S_mmol_per_l * 1000</code> 改成 <code>* 1e3</code>，说明广播作用于哪个数组。提高：在 2.1.2 的分子量脚本中把 SMILES 末尾改成非法字符，观察 <code>MolFromSmiles</code> 返回什么，说明 <code>if mol is None</code> 为什么不能省。思考：把吸光度 <span class="math inline">\(A\)</span> 换算为 <span class="math inline">\(T=10^{-A}\)</span> 的向量化写法是什么？为什么这个例子能说明“数组运算不带单位”？</p>
 <p><strong>本节小结</strong> 数组化把”对每一个数做同一件事”压缩成一句运算，RDKit 则把 SMILES 变成可计算的分子对象。两者共同构成本章后续所有示例的技术底座。需要记住的边界是：本节只用到数组、切片、向量化、广播与分子量、分子式两个描述符；分子指纹、图表示、模型训练都不在此列。下一节转向另一端——数据怎样被完整地读进来、又怎样带着出处写出去。</p>
 </section>
-<section id="化学数据读取存储基础脚本编写" class="level3">
+<section class="level3" id="化学数据读取存储基础脚本编写">
 <h3>2.1.3 化学数据读取、存储基础脚本编写</h3>
 <blockquote>
 <p>师：假设合作者给的表头只写 <code>value</code>，没有单位、来源与采集条件。你按 mmol/L 解释，对方记录的却是 mol/L，会怎样？</p>
@@ -1050,33 +1053,38 @@ for row in rows[:3]:
 from pathlib import Path
 import pandas as pd
 
-SRC = Path(&quot;data/delaney-processed.csv&quot;)
-DST = Path(&quot;results/esol_with_metadata.csv&quot;)
-LOG = Path(&quot;results/process.log&quot;)
+SRC = Path("data/delaney-processed.csv")
+DST = Path("results/esol_with_metadata.csv")
+LOG = Path("results/process.log")
 DST.parent.mkdir(parents=True, exist_ok=True)
 
-df = pd.read_csv(SRC, encoding=&quot;utf-8&quot;)
-keep = [&quot;Compound ID&quot;, &quot;smiles&quot;,
-        &quot;measured log solubility in mols per litre&quot;, &quot;Molecular Weight&quot;]
+df = pd.read_csv(SRC, encoding="utf-8")
+keep = ["Compound ID", "smiles",
+        "measured log solubility in mols per litre", "Molecular Weight"]
 missing = [c for c in keep if c not in df.columns]
 if missing:
-    raise ValueError(f&quot;缺少必需字段: {missing}&quot;)
+    raise ValueError(f"缺少必需字段: {missing}")
 
 out = df[keep].copy()
-out[&quot;logS_unit&quot;] = &quot;log10(mol/L)&quot;
-out[&quot;MW_unit&quot;] = &quot;g/mol&quot;
-out[&quot;data_source&quot;] = &quot;Delaney (2004); MoleculeNet / DeepChem delaney-processed.csv&quot;
-out.to_csv(DST, index=False, encoding=&quot;utf-8&quot;)
+out["logS_unit"] = "log10(mol/L)"
+out["MW_unit"] = "g/mol"
+out["data_source"] = "Delaney (2004); MoleculeNet / DeepChem delaney-processed.csv"
+out.to_csv(DST, index=False, encoding="utf-8")
 
 LOG.write_text(
-    f&quot;{date.today().isoformat()}  读入 {len(out)} 行 / {len(df.columns)} 列；&quot;
-    f&quot;导出字段 {len(out.columns)} 列；原始文件未改动\n&quot;,
-    encoding=&quot;utf-8&quot;
+    f"{date.today().isoformat()}  读入 {len(out)} 行 / {len(df.columns)} 列；"
+    f"导出字段 {len(out.columns)} 列；原始文件未改动\n",
+    encoding="utf-8"
 )
-print(f&quot;已导出 {len(out)} 行 -&gt; {DST}&quot;)</code></pre>
+print(f"已导出 {len(out)} 行 -&gt; {DST}")</code></pre>
 <p><code>results/</code> 下的产物与原文件分离；日志只记录事实（日期、行数、列数），不记录推测。需要追溯“这一列 mmol/L 是谁、按什么依据加的”时，答案应能在脚本与日志里直接找到。完整运行与结果解读见 <code>ch02/add_metadata.ipynb</code>。</p>
 <p><strong>表 2-4 化学数据文件的可追溯性检查清单</strong></p>
 <table>
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 48%"/>
+<col style="width: 40%"/>
+</colgroup>
 <thead>
 <tr>
 <th>检查项</th>
@@ -1124,15 +1132,15 @@ print(f&quot;已导出 {len(out)} 行 -&gt; {DST}&quot;)</code></pre>
 </table>
 <p><strong>课堂练习 2-3</strong> 基础：给 <code>read_csv</code> 加上 <code>sep=";"</code>，用分号分隔的教学构造数据试跑，说明报错信息与 <code>missing</code> 检查的作用。提高：增加 <code>measured_flag</code> 列，空值时填 <code>missing</code>，并说明为什么这不是“填充”。思考：若仪器导出文件已含元数据，脚本应“复制”还是“重新声明”？各有什么风险？</p>
 <p><strong>本节小结</strong> 读写脚本的价值不在代码行数，而在于它是否让数据的来龙去脉可被追问。字段、单位、来源、许可、缺测标记、原始文件保护与日志，构成一份最小可追溯清单。本节还刻意留下一个未做的动作——缺测值的填充与预处理，那是第 3 章的任务。至此，读者已经能独立读数据、算数据、写数据；从 2.2 节开始，让 AI 参与这段代码的生产过程。</p>
-<hr />
+<hr/>
 </section>
 </section>
-<section id="ai-辅助编程氛围编程-vibe-coding工具介绍" class="level2">
+<section class="level2" id="ai-辅助编程氛围编程-vibe-coding工具介绍">
 <h2>2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</h2>
 <p>2.1 节的三个脚本都是人一行行写出来的。若把任务换成”把这 1128 条 SMILES 批量转成分子量表”，写脚本的时间可能比算脚本的时间还长。人工智能辅助编程（AI-assisted programming，由 AI 协助生成、补全或改写代码，人负责需求定义与结果验证的编程方式）正是为缓解这类重复劳动而出现的。近年来常被提及的氛围编程（vibe coding，以自然语言表达意图、主要依靠与 AI 对话迭代完成代码的非正式编程方式；译名与内涵[待核实：vibe coding 的中文译名与学术界定]）则更强调”先说清要什么，再看生成了什么”的工作节奏。</p>
 <p>需要先划清立场：本节讨论的是<strong>工具的使用与验收</strong>，不是模型原理。大语言模型（LLM）的概念已见第 1 章 1.1.1 与 1.4.3，其内部机制属于第 8 章。本节也不比较不同工具的生成质量、响应速度或价格——这类数字依赖具体型号、网络与账号状态，教材不应给出无法核实的结论。全书贯穿的判断只有一条：<strong>生成是提议，验证是责任</strong>。</p>
 <p>按第 1 章 1.8.2 的说明，本书在此前已建议读者优先使用国产大模型与国产开发工具。本节的实操同样以国产工具为主，境外工具只作背景介绍。考虑到产品形态更新很快，正文只描述核对于 2026-11-12 可核实的稳定能力，不写版本号，也不写”一键生成”“彻底替代编程”一类宣传性表述。</p>
-<section id="trae分子建模代码一键生成功能" class="level3">
+<section class="level3" id="trae分子建模代码一键生成功能">
 <h3>2.2.1 Trae：分子建模代码一键生成功能</h3>
 <blockquote>
 <p>师：用一句话就能让工具写出一段脚本，这并不难。真正的问题是什么？</p>
@@ -1165,25 +1173,25 @@ from pathlib import Path
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 
-SRC = &quot;data/delaney-processed.csv&quot;
-DST = Path(&quot;results/molwt_table.csv&quot;)
+SRC = "data/delaney-processed.csv"
+DST = Path("results/molwt_table.csv")
 DST.parent.mkdir(parents=True, exist_ok=True)
 
-with open(SRC, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open(SRC, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
-with open(DST, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open(DST, "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
-    writer.writerow([&quot;Compound ID&quot;, &quot;formula&quot;, &quot;MolWt&quot;, &quot;MolWt_unit&quot;, &quot;flag&quot;])
+    writer.writerow(["Compound ID", "formula", "MolWt", "MolWt_unit", "flag"])
     for row in rows:
-        mol = Chem.MolFromSmiles(row[&quot;smiles&quot;].strip())
+        mol = Chem.MolFromSmiles(row["smiles"].strip())
         if mol is None:
-            writer.writerow([row[&quot;Compound ID&quot;], &quot;&quot;, &quot;&quot;, &quot;g/mol&quot;, &quot;parse_failed&quot;])
+            writer.writerow([row["Compound ID"], "", "", "g/mol", "parse_failed"])
             continue
-        writer.writerow([row[&quot;Compound ID&quot;],
+        writer.writerow([row["Compound ID"],
                          rdMolDescriptors.CalcMolFormula(mol),
-                         f&quot;{Descriptors.MolWt(mol):.2f}&quot;,
-                         &quot;g/mol&quot;, &quot;measured&quot;])</code></pre>
+                         f"{Descriptors.MolWt(mol):.2f}",
+                         "g/mol", "measured"])</code></pre>
 <p>审阅时逐条对照 Step 2 的契约：单位列（第 4 列）、原始文件只读、解析失败留痕（<code>parse_failed</code>）、输出写入 <code>results/</code>。漏掉任意一条，应回到 Step 1 改需求并重新生成，而不是在代码里打补丁。</p>
 <p>验收沿用 2.1.2：把 <code>MolWt</code> 与数据集自带的 <code>Molecular Weight</code> 逐项比对并设容差，把“能跑”提升为“算对了”。完整运行与结果解读见 <code>ch02/smiles_to_molwt.ipynb</code>。</p>
 <p><strong>课堂练习 2-4</strong> 基础：把“帮我处理一下这个分子数据”列出至少四处歧义，并改写成 Step 2 的契约条目。提高：在 2.2.1 的脚本中找出三处可能违反化学规范的地方（单位、缺测、原始文件），说明修正方式。思考：AI 调用了本章未介绍的库但结果正确，是否应接受？</p>
@@ -1192,7 +1200,7 @@ with open(DST, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) 
 <p><strong>拓展阅读</strong> 境外也有形态相近的 AI 原生编辑器，但部分工具未在中国大陆开放服务，且会把代码与数据传到境外；高校信息化部门已建议不在办公计算机上安装使用[4]。本教材不安排其操作。</p>
 </blockquote>
 </section>
-<section id="cursor本地化学项目工程搭建" class="level3">
+<section class="level3" id="cursor本地化学项目工程搭建">
 <h3>2.2.2 Cursor：本地化学项目工程搭建</h3>
 <blockquote>
 <p>师：学期结束时，文件夹里躺着 <code>溶解度.py</code>、<code>溶解度_改.py</code>、<code>溶解度_最终版v3.py</code>。哪一份能跑？</p>
@@ -1204,7 +1212,7 @@ with open(DST, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) 
 <p>项目工程化的目标可归结为三条：<strong>数据只读且与代码分离</strong>、<strong>依赖与运行方式写下来</strong>、<strong>入口唯一且路径相对</strong>。满足三条，合作者拿到文件夹就能复现。第 1 章 1.8.2 已说明配套代码与 Notebook 的组织方式，本节落到一个最小目录。</p>
 <pre><code>ch02_project/
 ├── README.md              # 项目目的、数据来源、运行命令、输出说明
-├── requirements.txt       # 依赖与版本下限（见章首&quot;本章Python 库&quot;）
+├── requirements.txt       # 依赖与版本下限（见章首"本章Python 库"）
 ├── data/
 │   └── delaney-processed.csv   # 原始公开数据，只读，不修改
 ├── src/
@@ -1227,7 +1235,7 @@ with open(DST, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) 
 <p><strong>课堂练习 2-5</strong> 基础：把混放脚本、含“最终版”、写死绝对路径的目录按三条条件重排，说明每处理由。提高：写一份不超过 10 行的 README，覆盖“目的、来源、运行、输出”。思考：<code>results/</code> 被清空会影响原始数据吗？这对应可追溯性清单的哪一条？</p>
 <p><strong>本节小结</strong> 工程化的最小成果是“任何人拿到文件夹都能复现”。数据只读、依赖写明、入口唯一、路径相对，四条足以支撑本章及后续实操。下一节转向代码本身：脚本能跑但难读、难改时，怎样优化并证明结果未变。</p>
 </section>
-<section id="codex色谱质谱数据处理代码优化" class="level3">
+<section class="level3" id="codex色谱质谱数据处理代码优化">
 <h3>2.2.3 Codex：色谱质谱数据处理代码优化</h3>
 <p>书稿标题中的 Codex 是未在境内开放服务的境外工具，本教材不安排其操作。本节的知识目标不依赖具体产品：<strong>代码优化</strong>可工具中立地讲授，正文讨论“读懂—重构—验证”的通用方法；复现操作使用 2.2.1 的同一工具。</p>
 <blockquote>
@@ -1244,36 +1252,36 @@ with open(DST, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) 
 import math
 import numpy as np
 
-with open(&quot;data/delaney-processed.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+with open("data/delaney-processed.csv", newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 def before(rows_):                       # 重构前：逐行循环
     result = []
     for r in rows_:
-        logs = float(r[&quot;measured log solubility in mols per litre&quot;])
+        logs = float(r["measured log solubility in mols per litre"])
         result.append(10 ** logs * 1000)
     return result
 
 def after(rows_):                        # 重构后：数组运算
     logs = np.array(
-        [float(r[&quot;measured log solubility in mols per litre&quot;]) for r in rows_]
+        [float(r["measured log solubility in mols per litre"]) for r in rows_]
     )
     return (10 ** logs * 1000).tolist()
 
 a, b = before(rows), after(rows)
 assert len(a) == len(b)
 ok = all(math.isclose(x, y, rel_tol=1e-12) for x, y in zip(a, b))
-print(&quot;逐项一致:&quot;, ok)
-print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code></pre>
+print("逐项一致:", ok)
+print("最大绝对差:", max(abs(x - y) for x, y in zip(a, b)))</code></pre>
 <p><strong>结果要点</strong> 两版输出逐项一致（<code>True</code>），最大绝对差为 <code>0.0</code>；完整输出与逐格讲解见 <code>ch02/refactor_equivalence.ipynb</code>。若把乘数 <code>1000</code> 改成 <code>1</code>，验证会立刻失败——这正是它的价值：把“我以为没改坏”变成“我验证过没改坏”。</p>
 <p>只有在这两行输出成立之后，重构才算完成。若把测试输入换成 1128 行全量数据，结论仍应成立；若中途改了单位换算系数，等价性验证会立刻失败——这正是它的价值：把”我以为没改坏”变成”我验证过没改坏”。</p>
 <p>同样的思路可用于色谱、质谱的批量文本或峰表：把重复的读取逻辑收成函数、把单位换算提到数组层面、给解析失败的记录留痕（公共质谱库如 MassBank[5] 也提供文本谱图）。无论对象如何变化，三条底线不变：结果不变、可读、可验证。本教材不给出加速倍数或性能数值。</p>
 <p><strong>表 2-5 代码重构检查表</strong></p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 14%"/>
+<col style="width: 53%"/>
+<col style="width: 32%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1317,15 +1325,15 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 </table>
 <p><strong>课堂练习 2-6</strong> 基础：把 <code>after</code> 的乘数 <code>1000</code> 改成 <code>1</code>，说明为什么这属于“结果改变”而非“性能优化”。提高：给一段含重复读取的脚本，指出三处可改点并写出保留的测试输入。思考：重构后 <code>False</code> 但相对差约 <span class="math inline">\(10^{-14}\)</span>，应判通过还是失败？结合有效数字说明。</p>
 <p><strong>本节小结</strong> 优化的对象是可读性与可维护性，不是把数字改得更好看；等价性验证是优化成立的前提。读懂、识别重复、重构、用固定输入比对——四步与工具无关。2.3 节把视角从“怎么写代码”移到“怎么把需求说清楚”。</p>
-<hr />
+<hr/>
 </section>
 </section>
-<section id="prompt-工程如何向-ai-提问" class="level2">
+<section class="level2" id="prompt-工程如何向-ai-提问">
 <h2>2.3 Prompt 工程：如何向 AI 提问</h2>
 <p>2.2 节反复出现一个动作：把需求说清楚。无论是让工具生成分子量脚本，还是要求它遵守”单位必须单独成列”的项目规则，效果都取决于提问本身。同一个任务，含糊地问与结构化地问，得到的可用程度往往相差很大。提示词（prompt，提交给生成式 AI 的自然语言指令）与提示词工程（prompt engineering，有目的地设计、组织与迭代提示词以获得可用输出的方法）因此成为”化学 + AI”复合型人才的一项基础能力。</p>
 <p>本节沿用第 1 章 1.8.2 的建议，示例均可在国产大模型上使用；不涉及大语言模型的内部原理（第 8 章），也不比较不同模型的表现。凡书中出现”AI 的回答”，一律标注为<strong>示意输出（非实测，仅用于说明提问结构）</strong>，读者不应把它当作任何模型的真实回复或可引用的结论。</p>
 <p>需要预先立一条规矩：AI 生成的内容不能作为未经核实的引用来源。第 1 章 1.7 已讨论 AI 伦理与数据安全，本节把它落到具体操作上——凡涉及文献、数据库条目、标准限量、仪器参数等事实性内容，提示词中应明确要求给出可核实出处；凡模型无法给出出处的部分，应标注”不确定/待核实”，而不是写成肯定句。</p>
-<section id="化学任务结构化提示词模板" class="level3">
+<section class="level3" id="化学任务结构化提示词模板">
 <h3>2.3.1 化学任务结构化提示词模板</h3>
 <blockquote>
 <p>师：课堂里最常见的提问只有一句——“帮我看看这组数据”。这句话到底让 AI 去做什么？</p>
@@ -1337,9 +1345,9 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>一个可执行的结构化提示词至少包含六个要素，可按此顺序组织：</p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 10%"/>
+<col style="width: 22%"/>
+<col style="width: 66%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1388,8 +1396,8 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>提示词卡片 2-1（化学计算任务通用模板，文本示意）</strong></p>
 <pre><code>【角色】你是分析化学实验课程助教，只使用本教材已介绍的 Python 库。
 【任务】把水溶度数据由 log10(S/mol·L^-1) 换算为 mmol/L，并导出表格。
-【输入】data/delaney-processed.csv；字段 &quot;measured log solubility in mols per litre&quot;；
-        单位 log10(mol/L)；&quot;Compound ID&quot; 为样品标识。
+【输入】data/delaney-processed.csv；字段 "measured log solubility in mols per litre"；
+        单位 log10(mol/L)；"Compound ID" 为样品标识。
 【约束】不修改 data/ 下的原始文件；输出写入 results/；
         解析失败或缺测的行写入 flag 列并保留，不得静默丢弃；
         不引入机器学习、深度学习库；不使用绝对路径。
@@ -1402,7 +1410,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>课堂练习 2-7</strong> 基础：给“帮我处理一下谱图”等三句含糊提问补出缺失要素，并各写一条验收条件。提高：为 2.1.3 的“读入—加元数据—导出”任务填一张提示词卡片，把许可状态与日志写进约束。思考：删掉“不引入机器学习库”这条约束，结果可能仍正确，教材为何仍保留？</p>
 <p><strong>本节小结</strong> 六要素把模糊问题改写成可执行任务：角色、任务、输入与单位、约束、输出格式、验收条件。单位与验收条件是化学任务区别于一般编程任务的关键。下一节把约束进一步专业化。</p>
 </section>
-<section id="谱图解析建模专属提问技巧" class="level3">
+<section class="level3" id="谱图解析建模专属提问技巧">
 <h3>2.3.2 谱图解析、建模专属提问技巧</h3>
 <blockquote>
 <p>师：上一节的六要素解决了“说清楚”，但化学任务还差一步。假设 AI 斩钉截铁地告诉你“该峰对应某化合物”，你会直接采信吗？</p>
@@ -1422,10 +1430,10 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 【第一步】只描述可观测量：列出峰位、相对强度最高的 3 个峰、
           是否存在等间距峰簇；不得给出任何化合物名称。
 【第二步】基于第一步的描述，列出不超过 3 个候选归属方向，
-          每条注明依据来自&quot;输入数据&quot;还是&quot;一般化学知识&quot;。
+          每条注明依据来自"输入数据"还是"一般化学知识"。
 【约束】不得引用具体文献、数据库条目或标准限量；
         不得给出唯一结论；不得把教学构造数据说成实测结果。
-【输出】两段式文字；末尾单列&quot;不确定 / 待核实&quot;清单。
+【输出】两段式文字；末尾单列"不确定 / 待核实"清单。
 【验收】第一步的每一条描述都能在峰表中逐项核对；
         凡不能核对的条目，视为不通过。</code></pre>
 <p>两段提示词的差别在于后者<strong>主动给模型的自信设了上限</strong>：先描述、后归属；候选不超过三个；必须标注不确定。这正把“生成是提议、验证是责任”落到字面。</p>
@@ -1438,9 +1446,9 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>表 2-6 谱图解析 / 建模任务提示词的”三问一标”检查表</strong></p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 15%"/>
+<col style="width: 48%"/>
+<col style="width: 35%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1475,7 +1483,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>课堂练习 2-8</strong> 基础：给一段“AI 自信地答错”的示意回答，指出三处缺少证据或出处的地方并补约束句。提高：把 2.3.1 的卡片改写为建模任务版，只说输入、输出与指标名称，不写公式，并加“不得虚构数据集”。思考：为什么“不得给出唯一结论”在定性分析中合理，在某些标准定量方法中反而可能不合适？</p>
 <p><strong>本节小结</strong> 化学任务提问的核心是给模型的自信设上限：约束、证据、不确定性三件套，加事实性内容的可核实出处。谱图解析先描述、后归属；建模任务先说清输入输出与指标名称。下一节讨论怎样用多轮对话把“能跑”迭代到“可复现”。</p>
 </section>
-<section id="多轮对话优化-ai-输出代码质量" class="level3">
+<section class="level3" id="多轮对话优化-ai-输出代码质量">
 <h3>2.3.3 多轮对话优化 AI 输出代码质量</h3>
 <blockquote>
 <p>师：第一轮生成的代码往往能跑，可它经得起追问吗？</p>
@@ -1490,7 +1498,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>示例 2-9</strong> 承接 2.2.1 的分子量脚本，给出三轮追问的设计（提示词为文本示意，非任何模型的实测输出）。</p>
 <p><strong>提示词卡片 2-4（三轮迭代日志模板，文本示意）</strong></p>
 <pre><code>第 1 轮｜目标：能跑
-  提示：按提示词卡片 2-1 生成&quot;由 SMILES 计算分子量&quot;的脚本，只处理前 5 行。
+  提示：按提示词卡片 2-1 生成"由 SMILES 计算分子量"的脚本，只处理前 5 行。
   验收：脚本无语法错误；输出 5 行；MolWt 单位标注为 g/mol。
 第 2 轮｜目标：稳健
   提示：在上一版基础上，仅做三处改动——
@@ -1509,10 +1517,10 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>表 2-7 三轮迭代的目标、改动与验收点</strong></p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 10%"/>
+<col style="width: 9%"/>
+<col style="width: 36%"/>
+<col style="width: 43%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1545,22 +1553,22 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 </table>
 <p><strong>课堂练习 2-9</strong> 基础：给一份“第 2 轮”示意输出（悄悄把 <code>10 ** logs</code> 改成 <code>2 ** logs</code>），写出第 3 轮追问与应核对的验收点。提高：为 2.1.3 的元数据脚本设计三轮迭代日志，把“许可状态待核实”写进第二轮注释。思考：若 AI 反复把单位列写成 <code>unit</code> 而非 <code>S_unit</code>，继续追问、改提示词还是手工改？说明依据。</p>
 <p><strong>本节小结</strong> 多轮对话的有效性来自“一轮一目标 + 每轮回归验证 + 逐轮 diff 审阅”，而不是追问次数。三轮之后应有明确停止条件；需求不清或同类错误反复时，由人接管。本章至此形成完整闭环：会写、会用工具、会提需求，且每一步都留有验收记录。</p>
-<hr />
+<hr/>
 </section>
 </section>
-<section id="化学信息的机器可读语言与分子表示" class="level2">
+<section class="level2" id="化学信息的机器可读语言与分子表示">
 <h2>2.4 化学信息的”机器可读”语言与分子表示</h2>
 <p>2.1—2.3 节始终把 SMILES 当作一个”输入字符串”：读进来、解析成分子对象、算出分子量、写回表格。字符串本身长什么样，从未被认真追问。可一旦要预测性质，问题就绕不过去了——模型接受的是数值张量，不是字符；<code>CCO</code> 与 <code>OCC</code> 在人眼里是同一个分子，在程序里却是两个不同的字符串。<strong>机器可读（machine-readable）</strong>，指数据的结构与语义都能被程序解析、校验和复算，不需要人在现场补充解释。把化学结构变成机器可读的形式，是本章后半段与 2.5 实战的共同前提。</p>
 <p>本节按”信息保留程度”递进给出三种表示：<strong>规范 SMILES</strong>（可交换的字符串）、<strong>分子指纹</strong>（定长向量）、<strong>分子图</strong>（保留原子邻接关系）。三者不是替代关系，而是不同任务下的取舍，表 2-8 先给出全貌。本节只讲表示规则与转换代码，<strong>不训练任何模型</strong>；涉及的机器学习与图神经网络算法原理分别属于第 4、5、6 章，此处不提前展开。贯穿这三条路径的红线仍与 2.2、2.3 一致：转换必须由代码复算，转换前后必须留下可核对的验证记录。</p>
 <p><strong>表 2-8 三种机器可读表示对照</strong></p>
-<table style="width:100%;">
+<table>
 <colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
+<col style="width: 14%"/>
+<col style="width: 12%"/>
+<col style="width: 16%"/>
+<col style="width: 34%"/>
+<col style="width: 15%"/>
+<col style="width: 6%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1599,7 +1607,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 </tr>
 </tbody>
 </table>
-<section id="smiles-分子编码书写规则与分子结构互转实现" class="level3">
+<section class="level3" id="smiles-分子编码书写规则与分子结构互转实现">
 <h3>2.4.1 SMILES 分子编码书写规则与分子结构互转实现</h3>
 <blockquote>
 <p>师：两份仪器导出的化合物清单要合并，一份写 <code>CCO</code>，另一份写 <code>OCC</code>。按字符串去重，会得到几条记录？</p>
@@ -1612,11 +1620,11 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p><strong>表 2-9 SMILES 五类基本记号与读法</strong></p>
 <table>
 <colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
+<col style="width: 3%"/>
+<col style="width: 19%"/>
+<col style="width: 34%"/>
+<col style="width: 18%"/>
+<col style="width: 24%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1682,29 +1690,29 @@ from rdkit.Chem import rdMolDescriptors
 from molecular import mol_to_inchi, parse_mol
 
 PAIRS = (
-    (&quot;乙醇-写法A&quot;, &quot;CCO&quot;),
-    (&quot;乙醇-写法B&quot;, &quot;OCC&quot;),
-    (&quot;苯-芳香写法&quot;, &quot;c1ccccc1&quot;),
-    (&quot;苯-凯库勒写法&quot;, &quot;C1=CC=CC=C1&quot;),
-    (&quot;数据集首行&quot;, &quot;Cn1c(CN2CCN(CC2)c3ccc(Cl)cc3)nc4ccccc14&quot;),
+    ("乙醇-写法A", "CCO"),
+    ("乙醇-写法B", "OCC"),
+    ("苯-芳香写法", "c1ccccc1"),
+    ("苯-凯库勒写法", "C1=CC=CC=C1"),
+    ("数据集首行", "Cn1c(CN2CCN(CC2)c3ccc(Cl)cc3)nc4ccccc14"),
 )
 
 for label, raw in PAIRS:
     mol = parse_mol(raw)
     if mol is None:                        # 解析失败必须留痕
-        print(f&quot;{label}: 解析失败，已标记 invalid_smiles&quot;)
+        print(f"{label}: 解析失败，已标记 invalid_smiles")
         continue
     canon = Chem.MolToSmiles(mol)          # 结构 -&gt; 规范 SMILES
     formula = rdMolDescriptors.CalcMolFormula(mol)
     inchi = mol_to_inchi(raw)              # 结构 -&gt; InChI
     back = Chem.MolFromInchi(inchi)        # InChI 回转
     print(label, canon, formula, inchi)
-    print(&quot;InChI 回转一致:&quot;, Chem.MolToSmiles(back) == canon)</code></pre>
+    print("InChI 回转一致:", Chem.MolToSmiles(back) == canon)</code></pre>
 <p><strong>结果要点</strong> <code>CCO</code> 与 <code>OCC</code>、芳香写法与凯库勒写法都归一为同一规范 SMILES，InChI 回转均为 <code>True</code>；数据集首行的原始写法与规范写法不逐字相同，但分子式与 InChI 一致。清洗表应同时保留两列，完整输出见 <code>ch02/smiles_roundtrip.ipynb</code>。</p>
 <p><strong>课堂练习 2-10</strong> 基础：写出 <code>CC(=O)O</code>、<code>OC(C)=O</code>、<code>[Na+].CC(=O)O</code> 的规范 SMILES，并说明哪一条是多组分。提高：把表 2-9 中的手性例子去掉 <code>@</code> 后重新规范化，比较规范 SMILES 是否变化（<code>COC(=O)[C@@H](...)</code> 一类完整写法可在数据集节选中找）。思考：两份清单的 <code>Compound ID</code> 相同但规范 SMILES 不同，或规范 SMILES 相同但实测值不同，分别应当怎么处理？为什么结构去重不能替代实验记录去重？</p>
 <p><strong>本节小结</strong> SMILES 是分子图的线性化字符串，五类记号决定它怎么写；规范 SMILES 与 InChI 让“同一结构”可由程序判定，但都只在各自约定范围内唯一，且都只标识结构。<strong>结构相同不等于测量相同，去重去的是结构，不是实验。</strong></p>
 </section>
-<section id="分子指纹生成原理与ai-优化" class="level3">
+<section class="level3" id="分子指纹生成原理与ai-优化">
 <h3>2.4.2 分子指纹生成原理与AI 优化</h3>
 <blockquote>
 <p>师：把 4200 条 SMILES 交给模型，字符串长短不一、字符集不同，能直接做数值运算吗？</p>
@@ -1725,7 +1733,7 @@ from rdkit.Chem import rdFingerprintGenerator
 from molecular import morgan_bit_vector, morgan_fp, tanimoto
 
 RADIUS, N_BITS = 2, 2048          # ECFP4
-s0 = &quot;Cn1c(CN2CCN(CC2)c3ccc(Cl)cc3)nc4ccccc14&quot;   # 数据集首行 SMILES
+s0 = "Cn1c(CN2CCN(CC2)c3ccc(Cl)cc3)nc4ccccc14"   # 数据集首行 SMILES
 
 def ecfp(smiles, radius=RADIUS, n_bits=N_BITS):
     mol = Chem.MolFromSmiles(smiles)
@@ -1737,16 +1745,16 @@ def ecfp(smiles, radius=RADIUS, n_bits=N_BITS):
     return vec, fp
 
 v2 = ecfp(s0)[0]
-v3 = ecfp(s0, radius=3)[0]        # AI 建议的&quot;优化&quot;，需重新验收
+v3 = ecfp(s0, radius=3)[0]        # AI 建议的"优化"，需重新验收
 print((v2 == ecfp(s0)[0]).all())  # 同参数必须完全确定
-print(&quot;Tanimoto(CCO, OCC) =&quot;, tanimoto(morgan_fp(&quot;CCO&quot;), morgan_fp(&quot;OCC&quot;)))
+print("Tanimoto(CCO, OCC) =", tanimoto(morgan_fp("CCO"), morgan_fp("OCC")))
 for bits in (64, 256, 2048):
     print(bits, int(morgan_bit_vector(s0, n_bits=bits).sum()))</code></pre>
 <p><strong>结果要点</strong> <code>Tanimoto(CCO, OCC)=1.000</code>，指纹由结构决定、与书写顺序无关；<code>n_bits</code> 从 2048 降到 64 时置位数由 40 降到 31，折叠压缩了信息；<code>radius</code> 由 2 改 3 后置位数由 40 变为 56，产生的是<strong>新特征</strong>，旧基线即刻失效。完整输出见 <code>ch02/morgan_fingerprint.ipynb</code>。</p>
 <p><strong>课堂练习 2-11</strong> 基础：把 <code>n_bits</code> 改成 1024，预测首行分子的置位数区间再运行核实。提高：为“把半径改为 3”写三轮迭代日志，写明每轮验收点与停止条件（模板见 <code>ch02/prompts/</code>）。思考：两个不同分子能否出现完全相同的 2048 位指纹？只用指纹作去重建键会有什么后果？</p>
 <p><strong>本节小结</strong> 分子指纹把结构变成定长向量；<code>radius</code> 与 <code>n_bits</code> 决定信息量，位碰撞决定了它不可能唯一标识分子。“AI 优化”只指可复核的流程改进与数据驱动表示，任何精度提升都必须另行实测。<strong>改动参数即改动问题，旧指标一律作废。</strong></p>
 </section>
-<section id="分子图节点与边定义规则和输入神经网络转换代码" class="level3">
+<section class="level3" id="分子图节点与边定义规则和输入神经网络转换代码">
 <h3>2.4.3 分子图节点与边定义规则和输入神经网络转换代码</h3>
 <blockquote>
 <p>师：指纹把子结构装进“袋子”，记下了片段，却丢了什么？</p>
@@ -1759,6 +1767,12 @@ for bits in (64, 256, 2048):
 <p>节点特征是人为设计的，必须逐列说明。本节用 14 维（表 2-10）：C/N/O/S/F/Cl/Br/P 各一维加 <code>other</code> 构成 9 维<strong>独热编码</strong>；再加度数、隐式氢数、形式电荷、芳香性、是否成环五列。度数与氢数除以 4 只是把计数压到与独热值相近的尺度，是特征设计的量纲常识，不是第 3 章的归一化。</p>
 <p><strong>表 2-10 分子图节点特征（14 维）</strong></p>
 <table>
+<colgroup>
+<col style="width: 5%"/>
+<col style="width: 42%"/>
+<col style="width: 11%"/>
+<col style="width: 40%"/>
+</colgroup>
 <thead>
 <tr>
 <th>维度</th>
@@ -1838,7 +1852,7 @@ def mol_to_graph(smiles):
     for bond in mol.GetBonds():
         a, b = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
         src.extend((a, b)); dst.extend((b, a))   # 双向边
-    return {&quot;x&quot;: x, &quot;edge_index&quot;: np.array([src, dst])}
+    return {"x": x, "edge_index": np.array([src, dst])}
 
 def batch_dense(graphs):
     # 补 padding -&gt; 加自环 -&gt; 对称度归一化；返回 X, A_hat, mask
@@ -1846,15 +1860,15 @@ def batch_dense(graphs):
 <p><strong>结果要点</strong> 乙醇的 <code>edge_index</code> 为 <code>(2, 4)</code>，两根键各写两个方向；<code>A_hat[0,0,1]=1/\sqrt{2\times3}=0.4082</code>；苯 6 个原子、乙醇 3 个，<code>mask</code> 必须挡住补齐的 3 行空节点。完整输出见 <code>ch02/mol_to_graph.ipynb</code>。</p>
 <p><strong>课堂练习 2-12</strong> 基础：画出乙酸 <code>CC(=O)O</code> 的分子图并写出 <code>edge_index</code>，说明双键为什么仍是一条边。提高：把 <code>ELEMENTS</code> 中的 P 去掉而不改 <code>NODE_DIM</code> 会怎样？<code>base = len(ELEMENTS) + 1</code> 为什么不能写成 <code>len(ELEMENTS)</code>？思考：不加自环时孤立原子会得到什么？padding 节点为什么必须在读出前屏蔽？</p>
 <p><strong>本节小结</strong> 分子图用 <span class="math inline">\(X\)</span> 与 <code>edge_index</code> 完整保留拓扑；节点特征要逐列可解释，批处理要 padding + mask，邻接要加自环并作度归一化，最后经图级读出得到分子级向量。<strong>本节产出只是“能进网络的张量”，不是模型，更不是结论</strong>；训练与评价在 2.5.3。</p>
-<hr />
+<hr/>
 </section>
 </section>
-<section id="实战分子性质预测" class="level2">
+<section class="level2" id="实战分子性质预测">
 <h2>2.5 实战：分子性质预测</h2>
 <p>2.4 节给出了三种机器可读表示，本节把它们接成一次完整的实战：用公开的 <strong>MoleculeNet Lipophilicity 数据集</strong>[2][3] 预测脂溶性指标。三个单元依次对应”数据—基线—对照”：2.5.1 构建并清洗数据集，2.5.2 用分子指纹加传统机器学习建立<strong>基线（baseline）</strong>，2.5.3 用最小图神经网络检验”换一种表示能否提升精度”。</p>
 <p>先说清三条边界。<strong>其一，本节不推导算法。</strong> 随机森林与图卷积的原理分别属于第 4、5、6 章，本节只把它们当作现成工具，走通”特征—模型—指标—对照”的流程。<strong>其二，全部 CPU 运行。</strong> 两个模型都在普通笔记本上训练，不需要 GPU，也不需要任何境外服务。<strong>其三，本节所有性能数字都是本机实测，不是文献结论。</strong> 教材给出运行环境、随机种子、划分方式与超参数，读者可用 <code>ch02/</code> 代码复算；不同库版本可能带来小幅差异，因此这些数字不能当作”标准答案”抄进实验报告，更不能与 MoleculeNet 论文中的指标直接比较。</p>
 <p>还有一条操作前提：仓库只附带该数据集的 5 行真实节选（[待核实：Lipophilicity 数据集再分发许可与署名要求]），完整 4200 行需由读者用 <code>ch02/fetch_lipo.py</code> 下载到本机。<strong>建模脚本在只有 5 行数据时会明确拒绝计算指标</strong>，绝不会用几行数据造出一个看似真实的 RMSE。这条约束本身就是 2.1.3”数值必须有出处”的延续。</p>
-<section id="logp-数据集构建与数据清洗" class="level3">
+<section class="level3" id="logp-数据集构建与数据清洗">
 <h3>2.5.1 LogP 数据集构建与数据清洗</h3>
 <blockquote>
 <p>师：书稿目录写的是“LogP 数据集”，可打开公开 CSV 一看，标签列名只有 <code>exp</code>。有同学按标题直接把它当成 logP 写进报告——这个错误该不该拦？</p>
@@ -1866,6 +1880,11 @@ def batch_dense(graphs):
 <p><strong>分配系数 P</strong> 指中性分子在辛醇相与水相的平衡浓度之比，取对数记 <span class="math inline">\(\log P\)</span>；<strong>分布系数 D</strong> 把该 pH 下所有电离形态的总浓度一并计入，必须标注 pH，记 <span class="math inline">\(\log D_{\mathrm{pH}}\)</span>。二者对可电离化合物可能相差很大[14][15]。<strong>把 logD 当成 logP 报告，等于把量纲与测量条件一起改掉</strong>。</p>
 <p><strong>表 2-11 logP 与 logD 对照</strong></p>
 <table>
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 33%"/>
+<col style="width: 50%"/>
+</colgroup>
 <thead>
 <tr>
 <th>项目</th>
@@ -1906,10 +1925,10 @@ def batch_dense(graphs):
 <p><strong>表 2-12 清洗标记规则与处理动作</strong></p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 11%"/>
+<col style="width: 41%"/>
+<col style="width: 23%"/>
+<col style="width: 24%"/>
 </colgroup>
 <thead>
 <tr>
@@ -1968,35 +1987,35 @@ def clean_lipo(rows):
     for row in rows:
         flags = []
         try:
-            y = float(row[&quot;exp&quot;])
+            y = float(row["exp"])
         except ValueError:
-            y, flags = None, flags + [&quot;bad_target&quot;]
-        mol = parse_mol(row[&quot;smiles&quot;])
+            y, flags = None, flags + ["bad_target"]
+        mol = parse_mol(row["smiles"])
         if mol is None:
             canon = None
-            flags.append(&quot;invalid_smiles&quot;)
+            flags.append("invalid_smiles")
         else:
             canon = Chem.MolToSmiles(mol)
             if len(Chem.GetMolFrags(mol)) &gt; 1:
-                flags.append(&quot;mixture&quot;)           # 盐 / 溶剂合物
+                flags.append("mixture")           # 盐 / 溶剂合物
             if canon in seen:
-                flags.append(&quot;duplicate_canonical&quot;)
+                flags.append("duplicate_canonical")
             seen.add(canon)
         records.append({
-            &quot;id&quot;: row[&quot;CMPD_CHEMBLID&quot;], &quot;smiles_raw&quot;: row[&quot;smiles&quot;],
-            &quot;canonical&quot;: canon or &quot;&quot;, &quot;exp&quot;: &quot;&quot; if y is None else y,
-            &quot;exp_name&quot;: &quot;logD (pH 7.4)&quot;, &quot;exp_unit&quot;: &quot;无量纲&quot;,
-            &quot;data_source&quot;: &quot;MoleculeNet / DeepChem; curated from ChEMBL&quot;,
-            &quot;flag&quot;: &quot;,&quot;.join(flags) if flags else &quot;ok&quot;,
+            "id": row["CMPD_CHEMBLID"], "smiles_raw": row["smiles"],
+            "canonical": canon or "", "exp": "" if y is None else y,
+            "exp_name": "logD (pH 7.4)", "exp_unit": "无量纲",
+            "data_source": "MoleculeNet / DeepChem; curated from ChEMBL",
+            "flag": ",".join(flags) if flags else "ok",
         })
-    return records, [r for r in records if r[&quot;flag&quot;] == &quot;ok&quot;]</code></pre>
+    return records, [r for r in records if r["flag"] == "ok"]</code></pre>
 <p><strong>结果要点</strong> 完整数据 4200 行，4199 行可用于建模；唯一被排除的是 <code>CHEMBL3545252</code>（含多个水分子片段，标记 <code>mixture</code> 并保留）。完整输出见 <code>ch02/clean_lipo.ipynb</code>。</p>
 <p>“0 个非法 SMILES、0 条重复”不等于清洗无意义：<strong>体检报告本身就是可追溯性的证据</strong>。教学构造数据则证明每条规则都能触发，遇到脏数据不会静默放过。</p>
 <p>MoleculeNet 推荐<strong>骨架划分</strong>；本教材改用固定随机划分（<code>seed=42</code>，80%/20%，3359/840），理由是课堂可复现且与 2.5.3 共用同一函数。<strong>代价是泛化估计偏乐观</strong>，本节 RMSE 不能与 scaffold split 的文献结果直接比较。<strong>数据泄漏</strong>是另一条隐患：测试集信息不得进入训练（2.5.3 给出正确写法）。</p>
 <p><strong>课堂练习 2-13</strong> 基础：说出 logP 与 logD 的差别，解释图表为何必须标“pH 7.4”。提高：<code>exp</code> 为空时有哪三种处理，哪一种违反本章红线？思考：结构去重为何基于规范 SMILES？两条记录结构相同而实测值不同，应合并、保留还是上报？</p>
 <p><strong>本节小结</strong> 数据集名称、单位、pH 条件与来源必须先查证再写进报告；清洗是“体检 + 标记 + 留痕”，不是“把数据改好看”。<strong>把 logD 写成 logP，不是笔误，是量纲错误。</strong> 划分方式决定指标的解释范围。</p>
 </section>
-<section id="基于分子指纹的传统机器学习建模" class="level3">
+<section class="level3" id="基于分子指纹的传统机器学习建模">
 <h3>2.5.2 基于分子指纹的传统机器学习建模</h3>
 <blockquote>
 <p>师：清洗表有了，2048 位 ECFP4 也有了。把结构向量和标签交给一个现成模型，能预测到什么程度？</p>
@@ -2028,7 +2047,7 @@ rf_pred = rf.predict(X[test_idx])</code></pre>
 <p><strong>课堂练习 2-14</strong> 基础：写出 RMSE 与 MAE 的差别，说明为何两个都报告。提高：把 <code>n_estimators</code> 由 200 改为 50，重跑并说明为何不必改划分种子。思考：反复用测试集挑参数属于什么问题？应如何改实验设计？</p>
 <p><strong>本节小结</strong> 一次最小可用的建模闭环包含四件事：可复算的特征、固定且可复现的划分、一个朴素基线、统一定义的指标。<strong>没有基线的指标不能解释，没有划分说明的指标不能比较。</strong> <code>fingerprint_metrics.json</code> 是下一节的“控制组”。</p>
 </section>
-<section id="图神经网络提升logp-预测精度" class="level3">
+<section class="level3" id="图神经网络提升logp-预测精度">
 <h3>2.5.3 图神经网络提升LogP 预测精度</h3>
 <blockquote>
 <p>师：本节标题用了“提升”二字，它是一句结论吗？</p>
@@ -2042,10 +2061,10 @@ rf_pred = rf.predict(X[test_idx])</code></pre>
 <p><strong>表 2-13 对照实验的控制变量</strong></p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 9%"/>
+<col style="width: 40%"/>
+<col style="width: 33%"/>
+<col style="width: 15%"/>
 </colgroup>
 <thead>
 <tr>
@@ -2106,15 +2125,15 @@ rf_pred = rf.predict(X[test_idx])</code></pre>
 from torch import nn
 
 def propagate(h, b):
-    msg = h.index_select(0, b[&quot;src&quot;]) * b[&quot;weight&quot;].unsqueeze(1)
-    return torch.zeros_like(h).index_add(0, b[&quot;dst&quot;], msg)
+    msg = h.index_select(0, b["src"]) * b["weight"].unsqueeze(1)
+    return torch.zeros_like(h).index_add(0, b["dst"], msg)
 
 class MiniGCN(nn.Module):
     def forward(self, b):
-        h = torch.relu(propagate(self.lin1(b[&quot;x&quot;]), b))
+        h = torch.relu(propagate(self.lin1(b["x"]), b))
         h = torch.relu(propagate(self.lin2(h), b))
-        pooled = torch.zeros(b[&quot;n_graphs&quot;], h.shape[1]).index_add(0, b[&quot;batch&quot;], h)
-        pooled = pooled / b[&quot;counts&quot;].unsqueeze(1).clamp(min=1.0)  # 图级平均
+        pooled = torch.zeros(b["n_graphs"], h.shape[1]).index_add(0, b["batch"], h)
+        pooled = pooled / b["counts"].unsqueeze(1).clamp(min=1.0)  # 图级平均
         return self.head(pooled).squeeze(-1)
 
 y_mean = y[train_idx].mean()        # 统计量只用训练集
@@ -2161,10 +2180,10 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
 <p>这也是本章的课程思政落点：标题可以提出假设，数据才能给出结论；负结果不是失败，隐去负结果才是。<strong>指标由脚本打印，结论由人签字，签字的人不能改数字</strong>。学习式分子表示的进一步讨论见 Yang 等[13]，系统方法在第 6 章。</p>
 <p><strong>课堂练习 2-15</strong> 基础：说出本次对照唯一的自变量，并指出表 2-13 中还有哪一项没有严格一致。提高：为“GCN 是否优于基线”设计更严谨的方案，至少包含划分方式、重复次数与报告内容。思考：训练轮数增加到 200 后测试集 RMSE 变好，能否直接改写本节结论？为什么标签标准化只能用训练集统计量？</p>
 <p><strong>本节小结</strong> 最小 GCN 把 2.4.3 的图张量送进网络，走通“消息传递—图级读出—回归预测”的链路；本机实测它<strong>未超过</strong>指纹基线，教材如实报告并解释原因。<strong>标题里的“提升”是假设，不是结论；通不过实测的提升，不能写进教材。</strong></p>
-<hr />
+<hr/>
 </section>
 </section>
-<section id="本章小结" class="level2">
+<section class="level2" id="本章小结">
 <h2>本章小结</h2>
 <p>本章是全书第一个动手章节，完成的是从”会写脚本”到”能跑一次完整性质预测”的能力链。2.1—2.3 是工具链准备：把化学数据读进来、算清楚、带着出处写出去，再让 AI 参与这段代码的生成、组织与迭代；2.4 把 SMILES 字符串打开，给出规范 SMILES、分子指纹与分子图三种机器可读表示；2.5 用公开脂溶性数据集走完清洗、基线建模与图神经网络对照实验。全章只用现成估计器与最小网络结构，不推导机器学习与深度学习算法，系统原理仍留给第 4、5、6 章。</p>
 <p>两条公开数据集主线各有分工。ESOL / Delaney 水溶性数据集[1][2]提供 1128 条带实测值的记录，支撑 2.1—2.3 的语法、数组、文件读写、脚本生成、工程化、等价性验证与提示词迭代；MoleculeNet Lipophilicity 数据集[2][3]提供 4200 条 pH 7.4 下的实测 logD，支撑 2.4 的分子表示演示与 2.5 的建模实战。所有数值都可由书中代码复算，性能数字均为本机 CPU 实测并写明环境与划分条件；凡教学构造数据均明确标注，读者不应把任何示例当作实测结果引用。</p>
@@ -2172,7 +2191,7 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
 <p>本章反复强调的还有可追溯性与口径严谨。单位、有效数字、数据来源、许可状态、缺测标记、原始文件保护与处理日志，看似琐碎，实则决定结果能否被他人复现；2.5.1 把”标题写 LogP、数据实为 logD”这一口径差异明确写进正文与列名，正是这一原则的延伸。第 1 章 1.5.1 讨论的标准化数据格式与 1.7 讨论的 AI 伦理，在本章落成了具体的列、注释、日志、提示词约束与对照实验报告。</p>
 <p>最后是工具观与结果观。国产 AI 编程工具与国产大模型已能支撑本章全部实操，教材因此在合规与可达性上不作妥协；未在境内开放服务的境外工具只作背景介绍，不安排操练。全部实验在 CPU 上完成，不依赖 GPU。2.5.3 的实测结论是”本次 GCN 未超过指纹基线”，教材照实写出：<strong>标题可以提出假设，数据才能给出结论；隐去负结果比得到负结果严重得多</strong>。工具会更新，但”生成是提议、验证是责任”的立场不变：AI 生成的代码只是候选答案，签字验收的始终是人。这一立场将在第 3 章数据预处理与第 4 章机器学习基础中继续沿用。</p>
 </section>
-<section id="习题与思考" class="level2">
+<section class="level2" id="习题与思考">
 <h2>习题与思考</h2>
 <p><strong>2-1</strong> 说出”人定义需求、AI 生成代码、人验证结果”三种角色在本章主线案例中的具体分工，并各举一项交付物。</p>
 <p><strong>2-2</strong> 代码清单 2-1 的输出中，Picene 一行显示为 <code>0.000 mmol/L</code>。解释这一现象的成因，并写出两种不改变数值、只改变输出方式的修正办法。</p>
@@ -2191,7 +2210,7 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
 <p><strong>2-15</strong> 说出本节对照实验中”同一划分”是如何由代码保证的；若把随机划分换成 scaffold split，指标解释会发生什么变化？为什么本节的 RMSE 不能与 MoleculeNet 文献指标直接比较？</p>
 <p><strong>2-16</strong> 2.5.3 的实测结果是 GCN 未超过指纹基线。请写出一份合规的结论报告要点（至少包含结果、边界、可能原因与后续实验设计），并说明为什么”调整轮数直到 RMSE 变好再报告”属于学术不端。</p>
 </section>
-<section id="参考文献" class="level2">
+<section class="level2" id="参考文献">
 <h2>参考文献</h2>
 <p>[1] Delaney, J.S., ESOL: Estimating Aqueous Solubility Directly from Molecular Structure. Journal of Chemical Information and Computer Sciences, 2004. 44(3): p. 1000–1005. DOI: 10.1021/ci034243x.</p>
 <p>[2] Wu, Z., Ramsundar, B., Feinberg, E.N., et al., MoleculeNet: A Benchmark for Molecular Machine Learning. Chemical Science, 2018. 9(2): p. 513–530. DOI: 10.1039/C7SC02664A.</p>
@@ -2238,11 +2257,62 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
   var viewBtn = document.getElementById('viewBtn');
   try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
   catch (e) { root.dataset.view = 'book'; }
+
+  // 书页模式下表格自适应：克隆单元格测"不换行时的自然宽度"，与可用宽度比较。
+  // 仅对"略超"（超宽 ≤ 30% 可用宽度）的表按比例线性降字号（下限 11px），
+  // 不做任何换行；人工配了列宽（data-col-config）的表交给配置处理，不自动缩放。
+  // 严重超宽保留滚动条，避免硬挤到不可读。
+  function tableNaturalWidth(table) {
+    var max = 0;
+    var rows = table.querySelectorAll('tr');
+    for (var r = 0; r < rows.length; r++) {
+      var w = 0;
+      var cells = rows[r].cells;
+      for (var c = 0; c < cells.length; c++) {
+        var cl = cells[c].cloneNode(true);
+        cl.style.whiteSpace = 'nowrap';
+        cl.style.position = 'absolute';
+        cl.style.visibility = 'hidden';
+        document.body.appendChild(cl);
+        w += cl.getBoundingClientRect().width + 22;
+        document.body.removeChild(cl);
+      }
+      if (w > max) max = w;
+    }
+    return max;
+  }
+  function fitTables() {
+    if (root.dataset.view !== 'book') {
+      document.querySelectorAll('table.table-fit-sm').forEach(function (t) {
+        t.classList.remove('table-fit-sm'); t.style.fontSize = '';
+      });
+      return;
+    }
+    document.querySelectorAll('.content table').forEach(function (table) {
+      table.classList.remove('table-fit-sm');
+      table.style.fontSize = '';
+      if (table.hasAttribute('data-col-config')) return;  // 人工已配列宽
+      var avail = table.clientWidth;
+      if (!avail) return;
+      var natural = tableNaturalWidth(table);
+      var over = natural - avail;
+      if (over <= 1) return;
+      if (over > avail * 0.30) return;              // 严重超宽：保留滚动条
+      table.classList.add('table-fit-sm');          // 略超：降到 11px（不换行）
+    });
+  }
   viewBtn.addEventListener('click', function () {
     var next = root.dataset.view === 'book' ? 'screen' : 'book';
     root.dataset.view = next;
     try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
+    fitTables();
   });
+  window.addEventListener('resize', fitTables);
+  window.addEventListener('load', function () { setTimeout(fitTables, 400); });
+  document.addEventListener('DOMContentLoaded', fitTables);
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+    MathJax.startup.promise.then(fitTables);
+  }
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {
       var m = block.className.match(/(?:^|\s)([a-zA-Z0-9_+-]+)/);
