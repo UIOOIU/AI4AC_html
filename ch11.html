@@ -75,7 +75,7 @@ html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapt
 html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
 html[data-view="book"] .content strong { font-weight:600; }
 html[data-view="book"] .content .math, html[data-view="book"] .content mjx-container { color:#1d2430; }
-html[data-view="book"] .content table.table-fit-sm { font-size:11px; }
+html[data-view="book"] .content table.table-fit-sm { font-size:var(--table-fit-font, 11px); }
 html[data-view="book"] .content table.table-fit-sm th, html[data-view="book"] .content table.table-fit-sm td { padding:4px 6px; }
 html[data-view="book"] .content td.cell-wrap, html[data-view="book"] .content th.cell-wrap { overflow-wrap:anywhere; word-break:normal; }
 @page { size:A4; margin:20mm 18mm; }
@@ -86,6 +86,7 @@ html[data-view="book"] .content td.cell-wrap, html[data-view="book"] .content th
 window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, svg: { fontCache: 'global' } };
 </script>
 <script defer src="assets/vendor/tex-svg-full.js"></script>
+<script src="table_col_config.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -2808,10 +2809,50 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   try { root.dataset.view = localStorage.getItem('ai4ac-view') || 'book'; }
   catch (e) { root.dataset.view = 'book'; }
 
-  // 书页模式下表格自适应：克隆单元格测"不换行时的自然宽度"，与可用宽度比较。
-  // 仅对"略超"（超宽 ≤ 30% 可用宽度）的表按比例线性降字号（下限 11px），
-  // 不做任何换行；人工配了列宽（data-col-config）的表交给配置处理，不自动缩放。
-  // 严重超宽保留滚动条，避免硬挤到不可读。
+  // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
+  // 运行时读取，改配置刷新页面即生效，无需重建。
+  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
+  var CFG = window.TABLE_COL_CONFIG || {};
+  function normLabel(s) { return s.replace(/\s+/g, ''); }
+  function pageChapter() {
+    var m = location.pathname.match(/ch(\d+)\.html/i);
+    return m ? 'ch' + m[1] : '';
+  }
+  function applyTableConfig() {
+    document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
+    var rules = CFG[pageChapter()];
+    if (!rules) return;
+    var norm = {};
+    Object.keys(rules).forEach(function (k) { if (k.charAt(0) !== '_') norm[normLabel(k)] = rules[k]; });
+    document.querySelectorAll('.content table').forEach(function (table) {
+      var prev = table.previousElementSibling;
+      var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
+      var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
+      if (!m) return;
+      var rule = norm[normLabel(m[0])];
+      if (!rule) return;
+      var cols = rule.cols || [];
+      var cg = table.querySelector('colgroup');
+      if (cg) {
+        var colList = cg.querySelectorAll('col');
+        for (var i = 0; i < colList.length && i < cols.length; i++) {
+          colList[i].style.width = cols[i] + '%';
+        }
+      }
+      var wrap = rule.wrap_cols || [];
+      table.querySelectorAll('tr').forEach(function (row) {
+        var cells = row.querySelectorAll('th, td');
+        cells.forEach(function (cell, idx) {
+          if (wrap.indexOf(idx) >= 0) cell.classList.add('cell-wrap');
+          else cell.classList.remove('cell-wrap');
+        });
+      });
+      table.style.fontSize = rule.font_size || CFG.default_font_size || '';
+      table.setAttribute('data-col-config', '1');
+    });
+  }
+  // 书页模式下"略超"表自动降字号（不换行）：测自然宽度，超宽 ≤30% 才降。
   function tableNaturalWidth(table) {
     var max = 0;
     var rows = table.querySelectorAll('tr');
@@ -2831,37 +2872,34 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     }
     return max;
   }
-  function fitTables() {
-    if (root.dataset.view !== 'book') {
-      document.querySelectorAll('table.table-fit-sm').forEach(function (t) {
-        t.classList.remove('table-fit-sm'); t.style.fontSize = '';
-      });
-      return;
-    }
+  function reflowTables() {
+    root.style.setProperty('--table-fit-font', CFG.default_font_size || '11px');
+    applyTableConfig();
+    document.querySelectorAll('table.table-fit-sm').forEach(function (t) {
+      t.classList.remove('table-fit-sm'); t.style.removeProperty('font-size');
+    });
+    if (root.dataset.view !== 'book') return;
     document.querySelectorAll('.content table').forEach(function (table) {
-      table.classList.remove('table-fit-sm');
-      table.style.fontSize = '';
-      if (table.hasAttribute('data-col-config')) return;  // 人工已配列宽
+      if (table.hasAttribute('data-col-config')) return;  // 人工已配
       var avail = table.clientWidth;
       if (!avail) return;
-      var natural = tableNaturalWidth(table);
-      var over = natural - avail;
-      if (over <= 1) return;
-      if (over > avail * 0.30) return;              // 严重超宽：保留滚动条
-      table.classList.add('table-fit-sm');          // 略超：降到 11px（不换行）
+      var over = tableNaturalWidth(table) - avail;
+      if (over <= 1 || over > avail * 0.30) return;        // 未超 / 严重超宽
+      table.classList.add('table-fit-sm');                 // 降到 default_font_size
+      table.style.fontSize = CFG.default_font_size || '11px';
     });
   }
   viewBtn.addEventListener('click', function () {
     var next = root.dataset.view === 'book' ? 'screen' : 'book';
     root.dataset.view = next;
     try { localStorage.setItem('ai4ac-view', next); } catch (e) {}
-    fitTables();
+    reflowTables();
   });
-  window.addEventListener('resize', fitTables);
-  window.addEventListener('load', function () { setTimeout(fitTables, 400); });
-  document.addEventListener('DOMContentLoaded', fitTables);
+  window.addEventListener('resize', reflowTables);
+  window.addEventListener('load', function () { setTimeout(reflowTables, 400); });
+  document.addEventListener('DOMContentLoaded', reflowTables);
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
-    MathJax.startup.promise.then(fitTables);
+    MathJax.startup.promise.then(reflowTables);
   }
   document.querySelectorAll('pre code').forEach(function (block) {
     if (!/language-/.test(block.className)) {
