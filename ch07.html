@@ -824,11 +824,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>表 7-1 从五个维度对两类模型作了对照。</p>
 <p><strong>表 7-1 判别式模型与生成式模型的对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>维度</th>
@@ -894,14 +890,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>按建模思路，生成模型可分为三大流派：<strong>显式密度模型</strong>（变分自编码器、自回归模型、标准化流），直接写出 <span class="math inline">\(p(x)\)</span> 的表达式；<strong>隐式密度模型</strong>（生成对抗网络，generative adversarial network, GAN），不写表达式，只学”如何造得像”；<strong>基于分数与扩散的模型</strong>，学的是数据分布的梯度场或去噪过程。三者的对比如表 7-2。</p>
 <p><strong>表 7-2 三类生成模型的对照</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>流派</th>
@@ -943,13 +932,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>示例 7-2</strong> 表 7-3 给出六个真实科研需求与对应的技术路线，可作为选型的第一版参照。</p>
 <p><strong>表 7-3 化学任务与生成模型的选型对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>任务</th>
@@ -1522,11 +1505,7 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p><strong>三查的判定规则</strong>可以总结为一张表：</p>
 <p><strong>表 7-5 合成数据三查判定表</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检查项</th>
@@ -1791,13 +1770,37 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -1809,15 +1812,32 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

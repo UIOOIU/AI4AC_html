@@ -894,13 +894,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>三类机制的差别不只在公式。电流型的线性区间受电极面积、传质与电子转移速率共同限制；电位型的斜率由能斯特方程固定，但检出限受膜选择性与共存离子制约；光学型的灵敏度由量子产率与光路决定（光学型见 14.1.2 的分类，本章聚焦电化学三型）[3]。识别元件也在变化：酶、抗体、适配体、分子印迹聚合物与纳米酶分别提供不同的选择性来源，AI 在识别端的角色是辅助序列设计、活性预测与条件优化，而不是替代识别化学[2]。</p>
 <p><strong>表 14-1 电流型、电位型与光学型传感器的响应关系（教学设定参数）</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>机制</th>
@@ -1028,14 +1022,7 @@ f_ratio = 1.0 + 0.05 * c_opt</code></pre>
 <p>漂移可以分成四类。<strong>零点漂移</strong>是空白读数随时间缓慢偏移；<strong>灵敏度漂移</strong>是单位浓度产生的信号随时间衰减或增强；<strong>基线漂移</strong>是背景曲线整体抬升、倾斜或弯曲；<strong>干扰响应</strong>是共存物在目标峰窗口内贡献了额外信号。四类误差的数学行为不同：零点漂移是加性常数，局部基线扣除可以消掉；灵敏度漂移是乘性因子，局部基线扣不掉；基线漂移是缓慢变化的函数，需要拟合；干扰响应与目标峰重叠，单点峰高无法区分[6]。</p>
 <p><strong>表 14-4 固定 20 µg/L Pb²⁺ 在 28 天内的峰高与浓度误读</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>天数</th>
@@ -1885,13 +1872,7 @@ fpr, tpr, _ = roc_curve(y, prob)</code></pre>
 <p>可穿戴传感的噪声与实验室不同：运动伪影幅度可达目标信号的数倍，温度与汗液率变化造成慢漂移，电极与皮肤的接触阻抗随动作变化。滑动平均能压低高频噪声，却会把运动尖峰摊成宽包；Savitzky–Golay 保留峰形，但对大幅尖峰无能为力；滑动中位数对孤立尖峰有效，对持续伪影无效。参考通道回归利用加速度计或阻抗通道作为伪影的代理，在高运动片段估计增益并扣除，通常优于单一低通滤波[22]。</p>
 <p><strong>表 14-22 降噪效果与下游定量误差（测试段 30–120 min）</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>方法</th>
@@ -1942,15 +1923,7 @@ fpr, tpr, _ = roc_curve(y, prob)</code></pre>
 <p>SNR 从原始 7.4 dB 提升到参考回归 21.3 dB；葡萄糖 RMSE 从 0.763 降到 0.403 mmol/L。按运动强度分层后差距更清楚：高运动段原始 3.46、参考回归 0.62 mmol/L。<strong>降噪方案的价值要在“最难的片段”上比较</strong>；全段平均会掩盖高运动段的失败[22]。</p>
 <p><strong>表 14-23 不同运动强度下的葡萄糖 RMSE/(mmol/L)</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>运动档</th>
@@ -2307,10 +2280,7 @@ for tr_g, te_g in gkf.split(X, y, groups):
 <p>四特征线性模型的 float32 与 int16 Q12 的 R² 相同（0.9991），int8 Q7 微降到 0.9990。四个特征、五个参数的线性模型本身只有 10 字节，真正占空间的是预处理与特征提取代码，不是模型权重。</p>
 <p><strong>表 14-32 导出的 C 头文件（节选）</strong></p>
 <table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>内容</th>
@@ -2548,13 +2518,37 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -2566,15 +2560,32 @@ p = (Xq @ wq + bq) / (scale * scale)</code></pre>
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

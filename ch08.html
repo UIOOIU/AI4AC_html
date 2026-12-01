@@ -810,13 +810,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>三条线索的对应关系见表 8-1。</p>
 <p><strong>表 8-1 本章的三条数据线索与它们各自能支撑什么结论</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>线索</th>
@@ -1085,17 +1079,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><code>basics.py</code> 用一个可算的方式演示它：真值是直线 <span class="math inline">\(y=2.5x-1\)</span>，观测带 <span class="math inline">\(\sigma=0.3\)</span> 的噪声。给定 <span class="math inline">\(k\)</span> 个 <span class="math inline">\((x,y)\)</span> 样本，用最小二乘恢复参数，然后在一个新 <span class="math inline">\(x\)</span> 上预测，看 MAE 怎么随 <span class="math inline">\(k\)</span> 下降。表 8-4 是结果。</p>
 <p><strong>表 8-4 上下文示例数 <span class="math inline">\(k\)</span> 与预测误差</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-</colgroup>
+
 <thead>
 <tr>
 <th><span class="math inline">\(k\)</span></th>
@@ -1167,15 +1151,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>表 8-5 是这三个维度的对照。</p>
 <p><strong>表 8-5 三类可选模型与它们的硬约束</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>类型</th>
@@ -1286,11 +1262,7 @@ c1ccc(OC(=O)C)c(C(=O)O)c1
 <p>BPE 的算法很简单：从字符表开始，反复统计“哪两个相邻单元最常一起出现”，把它们合并成一个新单元，重复 <span class="math inline">\(K\)</span> 次。<span class="math inline">\(K=300\)</span> 意味着学出 300 条合并规则。表 8-6 是在 1200 条 SMILES 上学出 300 条规则后的结果。</p>
 <p><strong>表 8-6 分词粒度决定序列长度</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>项目</th>
@@ -1335,12 +1307,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p>把这三件事（分词、位置、注意力）合起来看，可以给出一张“化学文本进模型前必须做的处理”清单，见表 8-7。</p>
 <p><strong>表 8-7 化学文本进模型前的四个前置动作</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>动作</th>
@@ -1457,13 +1424,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p>当前版本：80 个合成化合物，图像塔输入 64 维分箱强度，文本塔输入 256 维字符 trigram 哈希（用 <code>zlib.crc32</code>，因为内置 <code>hash()</code> 每进程加盐、不可复现），每塔两层全连接降到 32 维。表 8-8 是结果。</p>
 <p><strong>表 8-8 图文对齐：随机初始化恰等于随机基线，训练后达到 0.475</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>阶段</th>
@@ -1897,13 +1858,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p>表 8-14 是三档的宏平均（8 类实体等权）。</p>
 <p><strong>表 8-14 三档抽取器的宏平均：精度与召回是一对必须同时报的数</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>抽取器</th>
@@ -2093,14 +2048,7 @@ UNIT_RULES = [
 <p>表 8-16 是字段锚定抽取器在 8 类实体上的错误分布。</p>
 <p><strong>表 8-16 字段锚定的错误方向：四类偏多抽，一类偏漏抽</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>实体</th>
@@ -2391,13 +2339,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>讲解</strong> 表 8-19 是四种做法的对照。</p>
 <p><strong>表 8-19 四种“让模型懂领域”的做法：成本、更新速度与失效方式</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>做法</th>
@@ -2895,12 +2837,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>讲解</strong> 一份可执行的方案必须包含五类要素，缺一类就不能进实验室。表 8-24 是检查表。</p>
 <p><strong>表 8-24 实验方案的五类要素与“机器容易漏什么”</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>要素</th>
@@ -3140,12 +3077,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>讲解</strong> 按“可验证程度”分三级，见表 8-27。</p>
 <p><strong>表 8-27 三类参数建议与它们的验收方式</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>建议类型</th>
@@ -3208,13 +3140,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>讲解</strong> 把报告里的字段按“谁能产出真值”分三类，这是本节唯一要记住的分法。</p>
 <p><strong>表 8-28 报告里的三类字段：机器能写的只有前两类</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>类别</th>
@@ -3373,11 +3299,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p>同一个问题（“该按哪个标准估检出限”）用四种问法问它，结果如表 8-30。</p>
 <p><strong>表 8-30 同一个问题，四种问法：命中 2/4</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>问法</th>
@@ -3415,11 +3337,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p>比未命中更值得讲的是<strong>零命中之后它做了什么</strong>：<code>or</code> 后面留了兜底，查不到就返回第一条，不报错、不返回空。于是 <code>LOD 怎么算</code> 得到了“水质 有机物的液相色谱测定 通则”：语法完美、语义毫不相干。<strong>静默降级比报错危险</strong>——报错会让人换一个问法，静默降级会让人拿着错编号往下走，而且没有任何线索去怀疑。完整输出见 <code>ch08/agent_tools.ipynb</code>。</p>
 <p><strong>表 8-31 标准检索的三类失败模式与检验手段</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>失败模式</th>
@@ -3542,12 +3460,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p>表 8-33 逐题看。<strong>这张表是本节最有教学价值的地方——它把“幻觉”拆成了四种不同的样子。</strong></p>
 <p><strong>表 8-33 同一批任务：记忆答什么、ReAct 答什么</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>任务</th>
@@ -3668,12 +3581,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p><strong>讲解</strong> 按“错在哪一环”分五类，每一类都配一个本章脚本里真实出现过的例子——这样分类就不是凭印象，而是有据可查。</p>
 <p><strong>表 8-34 幻觉的五种形态：例子全部来自本章的脚本输出</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>形态</th>
@@ -3750,12 +3658,7 @@ MEMORY = {
 <p>把防御按“从便宜到贵”排，五层各挡一类错，每一层都对应本章已经算出来的一个数。</p>
 <p><strong>表 8-35 五层防线：每层挡哪一类幻觉，代价是什么</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>层</th>
@@ -3868,12 +3771,7 @@ MEMORY = {
 <p><strong>借来的阈值必须交代</strong> 表 8-37 把阈值挪一格，看名单怎么变。</p>
 <p><strong>表 8-37 B 口径的阈值敏感性：同一批分子，名单从 38 到 151</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th><span class="math inline">\(\log P\)</span> 阈值</th>
@@ -3920,11 +3818,7 @@ MEMORY = {
 <p>把上面两节的经验固化成一张卡：任何“风险评估”，四个要素缺一不可。</p>
 <p><strong>表 8-38 风险评估卡的四个必填项</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>要素</th>
@@ -4006,13 +3900,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>讲解</strong> 核验不是“再看一遍”，而是按四个不同的问题各查一遍。每一层问的问题不同，留的证据不同，签字的人也不同。</p>
 <p><strong>表 8-39 四层核验清单</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>层</th>
@@ -4061,12 +3949,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>讲解</strong> 有些判断看起来是技术问题，实际是<strong>价值与责任的分配</strong>。这三类永远不能交给机器下结论。</p>
 <p><strong>表 8-40 三类不可自动化的判断，以及机器能做到哪一步</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>判断类型</th>
@@ -4146,12 +4029,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>讲解</strong> 表 8-41 是任何任务级智能体都必须回答的五个问题。缺一条，它就在某个特定的场景里不可用。</p>
 <p><strong>表 8-41 智能体的五个部件与本章的具化</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>部件</th>
@@ -4200,12 +4078,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p>真实系统出错的方式就那么几种，而本章的脚本恰好把四种都演了一遍。</p>
 <p><strong>表 8-42 智能体的四种失败：本章的证据与对策</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>失败</th>
@@ -4281,11 +4154,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>讲解</strong> 表 8-43 是从本章 5 个工具里反推出来的规范。它们不是风格偏好，每一条都对应一个具体的坑。</p>
 <p><strong>表 8-43 工具设计的六条规范</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>规范</th>
@@ -4386,12 +4255,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>讲解</strong> 四种格式分别是自由文本、列表、表格、JSON。判定标准很严：解析出来的值必须与原值<strong>逐字相同</strong>才算对。</p>
 <p><strong>表 8-44 30 条任务、4 种输出格式：可解析率都能到 1.00，字段正确率不是</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>格式</th>
@@ -4436,12 +4300,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p>提示词写成什么样才算“结构化”？本章的做法是五要素缺一不可，顺序也基本固定。</p>
 <p><strong>表 8-45 结构化提示词的五要素</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>要素</th>
@@ -4614,13 +4473,37 @@ return out</code></pre>
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -4632,15 +4515,32 @@ return out</code></pre>
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

@@ -1298,15 +1298,7 @@ from sklearn.linear_model import LogisticRegression
 </blockquote>
 <p><strong>表 15-12 四种代理模型对压降与剪切暴露量的拟合（240 训练 / 60 测试）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>模型</th>
@@ -1557,14 +1549,7 @@ return {&quot;shear&quot;: r[&quot;shear_exposure&quot;], &quot;res&quot;: r[&qu
 <p>本节的脚本回答”预测准不准”与”能不能做到”两个问题：先做正向预测（参数 → 直径与频率），再做反向设计（目标直径 → 流量）。</p>
 <p><strong>表 15-17 四种模型对直径与频率的正向预测（500 训练 / 150 测试）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>模型</th>
@@ -1834,14 +1819,7 @@ w0, mu0, ga0, qc0 = 100.0, 2.0, 20.0, 30.0</code></pre>
 <p>当一帧里有多颗液滴时，目标检测从”这张图是什么”进一步变成”每颗是什么”。编码液滴库给每滴赋予可识别的身份，使”分类”同时包含身份与结果两层含义[14]。本节把一帧 k 颗液滴的两种做法放在同一数据上比较。</p>
 <p><strong>表 15-22 每帧液滴数 k 对两种做法的影响（每组 40 帧）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>k</th>
@@ -2153,15 +2131,7 @@ ys, xs = np.nonzero(peaks)
 <p>传统免疫测定读的是<strong>模拟信号</strong>——一批免疫复合物发出的总光强，浓度越低信号越弱，最终淹没在背景噪声里，检测下限被模拟读出的噪声地板卡住。数字免疫测定换个思路：把信号<strong>数字化</strong>，每个免疫复合物在成像平面上是一个可单独分辨的亮斑（LSPR 单颗粒散射），不再积分总亮度，而是<strong>数亮点个数</strong>。低浓度下亮点稀疏、互不重叠，数出来就是分子数；只要单个亮点能从背景噪声里分辨出来，检测下限就能比模拟积分低得多。</p>
 <p><strong>表 15-28 模拟积分与数字计数在不同颗粒数下的读出（均值±标准差）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>真值 K</th>
@@ -2679,13 +2649,37 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -2697,15 +2691,32 @@ def noise_aug(img: np.ndarray, rg) -&gt; np.ndarray:
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

@@ -943,11 +943,7 @@ h^{(1)} = \sigma(W_1 x + b_1), \quad h^{(2)} = \sigma(W_2 h^{(1)} + b_2), \quad 
 <p>一个最小可用的回归网络，包含五个部件。表 5-2 给出本章的标准写法。</p>
 <p><strong>表 5-2 一个最小回归网络的五个部件</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>部件</th>
@@ -1024,12 +1020,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p><strong>激活函数</strong>的作用是给网络注入非线性。没有它，再多层也只是一次线性变换。常用的有五种，表 5-3 给出它们的形状与特性。</p>
 <p><strong>表 5-3 五种常用激活函数</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>名称</th>
@@ -1127,15 +1118,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>第二部分把网络加深到 8 层，打印每一层权重的梯度范数，结果如表 5-5。</p>
 <p><strong>表 5-5 8 层网络中每层权重的梯度范数（一次反向传播，批大小 64）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>激活函数</th>
@@ -1194,12 +1177,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p><strong>损失函数（loss function）</strong> 把一个预测与一个真值映射成一个数，训练的目标就是让这个数变小。因此<strong>选损失函数，等于声明”哪种错误不可接受”</strong>。表 5-6 是常用的四种。</p>
 <p><strong>表 5-6 常用损失函数与适用场景</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>名称</th>
@@ -1341,12 +1319,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>针对这一点，有三条常用的改造路径，表 5-9 汇总。</p>
 <p><strong>表 5-9 光谱定量中损失函数的三种改造路径</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>路径</th>
@@ -1431,12 +1404,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>按”每次用多少样本算梯度”，有三种变体，表 5-11 对比。</p>
 <p><strong>表 5-11 三种梯度下降变体</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>名称</th>
@@ -1607,11 +1575,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p><strong>学习率调度（learning rate schedule）</strong> 做的事就是：训练初期用大学习率快速下降，后期用小学习率精细收敛。常见策略有三种，表 5-14 对比。</p>
 <p><strong>表 5-14 三种常用学习率调度</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>名称</th>
@@ -1693,12 +1657,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>光谱数据常见的归一化方式有四种，表 5-16 列出它们的数学形式与隐含假设。</p>
 <p><strong>表 5-16 四种归一化方式的数学形式与隐含假设</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>方式</th>
@@ -1799,11 +1758,7 @@ print(sum(p.numel() for p in m.parameters()))&quot;</code></pre>
 <p>搭一个完整的训练流程，需要的不只是网络，还有六件配套的事。表 5-18 是本章的标准做法。</p>
 <p><strong>表 5-18 一个可复现的训练流程应有的六件事</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>环节</th>
@@ -1955,11 +1910,7 @@ y[i] = \sum_{k=0}^{K-1} w[k] \cdot x[i + k] + b
 <p>其中 <span class="math inline">\(K\)</span> 是核宽，<span class="math inline">\(w\)</span> 是可学习的权重。这里有三个概念必须分清，表 5-20 汇总。</p>
 <p><strong>表 5-20 一维卷积的四个关键概念</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>概念</th>
@@ -2273,13 +2224,7 @@ y[i] = \sum_{k=0}^{K-1} w[k] \cdot x[i + k] + b
 <p>一条 400 点的曲线和一条 800 点的曲线，用的是同一组参数，跑 400 次或 800 次。表 5-26 把三类输入的差别列在一起。</p>
 <p><strong>表 5-26 三类分析化学数据的形状与适配结构</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>数据类型</th>
@@ -2434,13 +2379,7 @@ pooled = (padded * mask).sum(1) / mask.sum(1)     # 只对真实时间步求平�
 <p>运行结果见下方表 5-28（<code>python ch05/rnn_chrom.py</code> 第四段；逐格运行见 <code>ch05/rnn_chrom.ipynb</code>）。</p>
 <p><strong>表 5-28 三种循环单元在长序列上的梯度衰减（3 个种子平均，隐层 32 维）</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>序列长度</th>
@@ -2914,11 +2853,7 @@ self.head = nn.Sequential(
 <p><strong>与卷积的对照</strong> 表 5-35 把两者的差别逐条列出。差别不在”谁更先进”，而在”先验假设不同”：卷积假设”相邻的点才有关系”，注意力假设”任意两点都可能有关系，关系由内容决定”。</p>
 <p><strong>表 5-35 卷积与自注意力的对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>维度</th>
@@ -3054,13 +2989,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 <p><strong>再看注意力落在哪里</strong> <code>transformer_spectra.py</code> 的第三段取一个测试样本，把第一层、第一个头的注意力权重取出来，对”每个 token 被关注的程度”求平均，然后找出被关注最多的 5 个 patch（逐格运行见 <code>ch05/transformer_spectra.ipynb</code>）。</p>
 <p><strong>表 5-37 被关注最多的 5 个 patch（第一层第一个头，单个测试样本）</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>排名</th>
@@ -3133,13 +3062,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 <p><strong>三种表示方式，各有代价。</strong> 表 5-38 是选型时的对照。</p>
 <p><strong>表 5-38 质谱数据的三种表示与 Transformer 的适配</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>表示方式</th>
@@ -3242,11 +3165,7 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 </blockquote>
 <p>这句话不是感悟，是本章七组对照实验共同指向的结论。把它们排在一起看，规律非常清楚：</p>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>改动的东西</th>
@@ -3405,13 +3324,37 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -3423,15 +3366,32 @@ self.head    = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_class))
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

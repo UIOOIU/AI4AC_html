@@ -836,15 +836,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>脚本用模拟数据流的前 500 点训练、后 700 点测试（<strong>时序划分，不打乱</strong>），特征由 <code>feat8()</code> 从谱上直接算出：两个吸收带的均值、全谱最大值、两端基线、右左斜率、全谱标准差、全谱积分、两带之比。扫描特征数 <span class="math inline">\(k=2,4,6,8\)</span>，结果如下。</p>
 <p><strong>表 16-1 模型规模 × 精度 × 存储（float64 权重 vs int8 权重，偏置 float64）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th><span class="math inline">\(k\)</span></th>
@@ -1205,13 +1197,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p><strong>竖读</strong> 同一实现里，朴素版的耗时被四个阶段的磁盘读写摊平了——预处理 3.3823 ms、推理 3.0163 ms、判决 2.6457 ms，三段几乎一样，因为每段真正的计算都微不足道，量级由一次 <code>np.save</code> + <code>np.load</code> 决定。内存版里，推理塌到 0.0131 ms（占 0.5%），判决 0.0013 ms，预处理 0.4153 ms，唯独上传还有 2.2463 ms，占了 83.6%。<strong>横读</strong>：把两行放到一起，推理从 3.0163 ms 降到 0.0131 ms，差 230 倍，但差的不是算力，是那次不必要的落盘。</p>
 <p><strong>表 16-7 端到端延迟与吞吐</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>实现</th>
@@ -1578,15 +1564,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
     raise ValueError(method)</code></pre>
 <p><strong>表 16-11 五种信号处理的检出限（LOD = 3σ/S，LOQ = 10σ/S）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>方法</th>
@@ -1772,15 +1750,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p><strong>横读</strong>这张表：两种策略的 RMSE 完全相同（0.0575），但错批样本一个是 20、一个是 0，代价是一个丢样本、一个不丢，输出延迟一个是 0、一个是 3 点。<strong>如果只看 RMSE，就会得出「水位线毫无必要」的错误结论</strong>。迟到的旧样本落进新批次，会把它原本所属批次的均值拉低一点、把新批次的均值拉高一点，在 75 个批次的平均里几乎抵消；但这在数据溯源、批次放行、工艺追责的场合是不可接受的——报告里的某个批次其实掺了上一个批次的样本，账对不上。这正是第 3 章「清洗质量要用真值算精确率/召回率」在流式场景的翻版。</p>
 <p><strong>表 16-14 窗口宽度扫描（输出延迟恒为 <span class="math inline">\(L=3\)</span> 点）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th><span class="math inline">\(w\)</span></th>
@@ -1852,14 +1822,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
     return float(cnt * RECORD_BYTES / BANDWIDTH_WINDOW)</code></pre>
 <p><strong>表 16-15 三种架构的检出延迟与报警（−1 表示未检出该阶跃）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>架构</th>
@@ -2041,12 +2004,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </table>
 <p><strong>表 16-18 漏检、检出延迟与工艺阶跃误报</strong></p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检测器</th>
@@ -2544,13 +2502,37 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -2562,15 +2544,32 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

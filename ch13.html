@@ -834,19 +834,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     return bool(valley &lt; dip * prof[max(lo, hi)].max())</code></pre>
 <p>脚本输出的表 13-1 给出三种方式的空间与信号参数：</p>
 <table>
-<colgroup>
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>成像方式</th>
@@ -1211,14 +1199,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     return rec.reshape(H, W, K)</code></pre>
 <p>表 13-7 的结果并不呈现“越复杂越好”的顺序。含噪原图 SSIM 0.7033、RMS 0.2881；高斯滤波 σ = 1.0 px 把 RMS 降到 0.2273，SSIM 却掉到 0.6430；中值滤波 3×3 两项都不如高斯；Anscombe + NLM（<span class="math inline">\(h=0.1\)</span>，实际取 1.0）SSIM 0.7203、RMS 0.2089；多通道低秩（秩 3）SSIM 0.9000、RMS 0.1462、边缘保持 0.910，三项全面领先。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>方法</th>
@@ -1299,15 +1280,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>示例 13-5</strong> <code>13_2_segment.py</code> 在 128×128、0.5 µm/px 的细胞图上依次做全局 Otsu、局部自适应阈值、分水岭拆分，并与真值实例掩膜逐项比对。局部阈值的背景尺度取 25 px（12.5 µm），远大于细胞半径 3–7 µm；这个选取理由在代码注释里写明了（<code>ch13/13_2_segment.ipynb</code>）。</p>
 <p>表 13-9 给出三步的量化结果。全局 Otsu 的阈值 0.325，前景 Dice 0.713、IoU 0.554；局部自适应阈值（以 25 px 邻域均值为准，倍数 1.0）把 Dice 提到 0.928、IoU 0.865；再作分水岭，得到 15 个实例（真值 13 个），按面积判据过分割 0 个、配对成功 12 个、一个实例吞掉两个细胞 2 处、无主碎片 0 个。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>步骤</th>
@@ -1353,15 +1326,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>“15 个实例、真值 13 个”这组数字需要拆开看。15 里面有 12 个与某个真值细胞一一配对，有 2 个各吞掉了两个真值细胞（欠分割），还有 1 个真值细胞完全没有被覆盖（漏分割）。实例总数比真值多，却同时存在欠分割与漏分割，说明“实例数”这个单一计数根本不足以描述分割质量。</p>
 <p>表 13-10 把误差传到下游。逐实例比较面积与核内平均强度，面积偏差中位数 35.5%，强度偏差中位数 11.3%，覆盖率高（0.88–1.00）的实例偏差小，覆盖率低的实例面积偏大而强度偏低——边界多吞一圈细胞质，正是这个方向。分割误差不会在面积与强度之间互相抵消，它会同时污染两者。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>真值编号</th>
@@ -1498,15 +1463,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
                 cover=float(np.mean(covs)) if covs else 0.0, idsw=idsw)</code></pre>
 <p>表 13-11 比较三种策略。“不关联”（每帧每个检测各自成轨）给出上界式对照：轨迹数 360、有效轨迹 0、ID 切换 273、主导轨迹覆盖率 0.042、平均纯度 1.000、假轨迹 75。贪心最近邻（门限 12 px）轨迹数 94、有效轨迹 17、ID 切换 16、覆盖率 0.698、纯度 0.966、假轨迹 68。卡尔曼匀速预测（门限 14 px）轨迹数 83、有效轨迹 17、ID 切换 22、覆盖率 0.681、纯度 0.955、假轨迹 55。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>关联策略</th>
@@ -1592,14 +1549,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     return float((img[y0:y1, x0:x1][inner] - bg).sum())</code></pre>
 <p>表 13-13 给出三组结果（容差 200 nm）。固定阈值（中位数 + 4σ）检出 26/30、假阳性 1、定位 RMS 27.6 nm、偏差中位数 14.9 nm；PSF 匹配滤波 + 3σ 检出 28/30、假阳性 1、定位 RMS 21.5 nm、偏差中位数 15.7 nm；原图局部极大值 + 2.5σ 检出 29/30，假阳性高达 201，定位 RMS 33.0 nm。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检测方法</th>
@@ -1726,14 +1676,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>逐图误差的分布形态也值得看。如果 40 幅图里有 20 幅完全正确、20 幅各少 3 个，平均绝对误差是 1.5；如果每幅都少 1 到 2 个，平均绝对误差也在 1.5 附近，但两种情形对应的处理策略不一样。</p>
 <p><strong>示例 13-8</strong> <code>13_3_count.py</code> 在 40 幅 128×128 的细胞图上比较三种计数口径，真值合计 425 个细胞。表 13-15 给出误差统计：全局 Otsu + 连通域平均绝对误差 1.93、误差中位数 −2.0、系统性偏差 −1.93、±1 以内 45%、总计数 348/425；局部自适应阈值 + 连通域 3.02 / −3.0 / −3.02 / 40% / 304；局部自适应 + 分水岭 1.65 / −1.0 / −1.65 / 52% / 359（<code>ch13/13_3_count.ipynb</code>）。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>计数口径</th>
@@ -1835,15 +1778,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>评价粒径分布不能只看中位数。分布的形状用经验累积分布的最大竖向距离（K-S 型统计量）比较稳妥，它对某一端的偏移敏感，也不像均值那样被个别大团聚体拉走。</p>
 <p><strong>示例 13-9</strong> <code>13_3_nano.py</code> 合成两个体系：稀疏体系 40 个颗粒（按“圆心间距不小于 1.6 倍半径和”摆放），密集体系 80 个颗粒（不加间距约束）。视场 100 nm、0.5 nm/px、PSF 0.8 nm，真值半径 1.5–6.0 nm。表 13-17 给出连通域口径的结果：稀疏体系真值 40、检出 45、配对 39、真值中位直径 7.5 nm、测量 7.1 nm、偏差 −4.7%；密集体系真值 80、检出 41、配对 36、真值中位 7.7 nm、测量 5.9 nm、偏差 −22.9%，粒径大于 15 nm 的比例 9.8%（<code>ch13/13_3_nano.ipynb</code>）。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>体系</th>
@@ -1880,14 +1815,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>密集体系的偏差方向值得琢磨：颗粒数漏了一半（41/80），中位直径却偏小而不是偏大。原因是颗粒铺满视场之后，Otsu 阈值被大量亮像素整体抬高，颗粒边缘被侵蚀，单个颗粒被判小；同时相接的颗粒并成一个，大团聚体又被面积过滤或配对规则排除。两个方向的偏差混在一起，最终表现为“数得少、量得小”。这也说明在密集体系里，“中位粒径”这一个数字本身不能代表体系。</p>
 <p>表 13-18 把阈值从 0.85 倍 Otsu 扫到 1.5 倍。阈值 0.85 时检出 31 个、中位直径 8.3 nm（+8.8%）、分布距离 0.387；1.00 时 41 个、5.9 nm（−22.9%）、0.306；1.15 时 46 个、5.1 nm（−34.1%）、0.337；1.30 时 54 个、4.1 nm（−46.9%）、0.463；1.50 时 52 个、3.4 nm（−55.6%）、0.562。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>阈值（× Otsu）</th>
@@ -2527,14 +2455,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>第四步是明确误差传递的方向。分割偏保守（边界内缩），面积系统性偏小、强度基本不变；拆分过多，每个实例的面积偏小、实例数偏多，但总面积守恒。这些方向性结论比单个数字有用：它告诉你当统计结果异常时，应该先去检查分割的哪一侧。</p>
 <p><strong>示例 13-17</strong> <code>13_6_unet.py</code> 取测试集前 6 幅，逐幅统计实例数、面积中位偏差、核强度中位偏差与前景 Dice，结果见表 13-28（同 <code>ch13/13_6_unet.ipynb</code>）。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>图像序号</th>
@@ -2641,16 +2562,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>估计位移的经典做法是相位相关：把两幅图转到频域，互功率谱的相位里含位移信息，反变换后峰值位置就是位移量，配合三点抛物线插值可以到亚像素。相位相关在结构平滑的图像上峰值很宽，亚像素精度有限，通常再补一步局部精搜：在初值附近按 0.05 px 的网格平移，取相关系数最大者。两步合起来的残余误差在 0.1–0.2 px 量级。</p>
 <p><strong>示例 13-19</strong> <code>13_7_align.py</code> 让两个模态共享同一个总脂质通道（质谱 m/z 782.6 与荧光脂质探针），各自按本模态的点扩散函数模糊后降到 48×48 网格，再人为注入 0–3 个像素的错位。表 13-29 给出错位量、对齐指标与下游判别准确率（<code>ch13/13_7_align.ipynb</code>）。</p>
 <table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>错位 δ/px</th>
@@ -2861,14 +2773,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>“精准”还必须写明口径。像素级准确率 0.92 听起来很好，但它对“血管腔被少算了 19%”这件事完全不敏感；反过来，质心误差 11.8 µm 这个数字单看也没有意义，它要和一个像素的物理尺寸、和区域本身的尺度放在一起才有含义。凡是要用“精准”二字的地方，都应当把尺子一并写出来。</p>
 <p><strong>示例 13-21</strong> <code>13_7_deep.py</code> 把逐像素判别与加空间约束之后的预测分别还原成区域，逐区域计算召回率、面积相对误差、区域 IoU 与质心定位误差，结果见表 13-32（同 <code>ch13/13_7_deep.ipynb</code>）。</p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>区域</th>
@@ -3035,13 +2940,37 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -3053,15 +2982,32 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

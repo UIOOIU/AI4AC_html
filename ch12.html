@@ -840,15 +840,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>按脚本的常数，¹³C 的相对灵敏度约为 ¹H 的 1/5874。这个比值由两项相乘：旋磁比的三次方约 62.9 倍，天然丰度倒数约 93.4 倍。若只靠累加补偿，达到同样信噪比需约 3.45×10⁷ 次扫描，因为信噪比按扫描次数的平方根增长。正因为如此，¹³C 实验天然地更依赖降噪、非均匀采样与模型辅助的重建；这也是 AI 在谱图处理端最早落地的原因之一。</p>
 <p><strong>表 12-1 两种观测核的参数与灵敏度（灵敏度按 γ³ × 天然丰度折算）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>核</th>
@@ -910,14 +902,7 @@ spec_c = C.simulate_13c(c_peaks, xc, fwhm=0.45)</code></pre>
 <p>场强能改善一部分困难，但不能消除全部。表 12-2 把同一组间隔 0.004 ppm 的五重峰放到 400/600/900 MHz 下，线宽固定 1.2 Hz。场强提高后，线宽换算成 ppm 变窄（0.0030 → 0.0013 ppm），相邻峰之间的谷深比从 0.640 降到 0.195，可分辨峰数从 1/5 升到 5/5。可是同一张表里，0.04 ppm 间距对应的 Δν/J 只从 2.29 升到 5.14，仍小于一级近似常用的 10 倍判据；也就是说，高场能把“分不开”变成“分得开”，却不能把强耦合系统变成一级谱。</p>
 <p><strong>表 12-2 同一组五重峰在三个场强下的可分辨性（线宽固定 1.2 Hz）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>场强/MHz</th>
@@ -1009,16 +994,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <p>化学位移的加和规则是最早的定量结构—波谱关系。以 ¹³C 为例，先按杂化类型给基准值：sp³ 碳按碳邻居数取 13/23/31/38 ppm，sp² 烯碳约 123 ppm，芳碳约 128.5 ppm，羰基在 168–200 ppm 之间。再按取代基与距离加增量：距离 1 键的 O 把 sp³ 碳推高 49 ppm，距离 2 键加 10 ppm，距离 3 键转为 −6 ppm；N 与 Cl 的增量依次减小。芳环上的取代基还要分 ipso、邻、间、对位，因为同一取代基在不同位置给出不同增量。表 12-3 把本章使用的系数摊开，便于读者核对后文的每一个位移。</p>
 <p><strong>表 12-3 教学用取代基增量（ppm，相对同类型未取代碳）</strong></p>
 <table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>取代基</th>
@@ -1077,14 +1053,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <p>耦合常数提供另一类约束。邻位质子的 ³J 随二面角按 Karplus 关系变化：θ = 0° 与 180° 附近较大（7.00 与 9.00 Hz），θ = 90° 附近接近极小（1.00 Hz）。这一关系把“构象”与“谱形”连起来，是 12.3.2 讨论构象平均的基础。裂分的表观形式还取决于 Δν/J：当 Δν/J = 30 时，AB 系统的四条线近似等强，位置与一级近似只差 0.06 Hz；Δν/J = 6 时内侧两条线明显增强，出现“屋顶效应”，位置偏差 0.29 Hz；Δν/J = 1.5 时内外线强度比达 3.49，位置偏差 1.06 Hz，一级近似的两组双峰已经不存在。表 12-4 给出精确解与一级近似的逐项对照。</p>
 <p><strong>表 12-4 AB 系统：精确解与一级近似的比较（J = 7.0 Hz）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Δν/J</th>
@@ -1163,16 +1132,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <p>表 12-5 用六个洛伦兹峰、线宽 0.035 ppm、SNR 80 的模拟谱，把峰间距按 1.00/0.55/0.30 三档缩放。间距缩放 1.00 时最近两峰相距 0.070 ppm，拾取到 6 个局部极大，去卷积把峰位 RMSE 压到 0.0000 ppm；缩放 0.55 时最近间距 0.0385 ppm，仍拾取 6 个峰；缩放 0.30 时最近间距只有 0.0210 ppm，约 0.6 个线宽，六个峰只剩两个局部极大，去卷积漏检 4 个，已匹配峰的峰高误差升到 85.8%。同一张谱上，如果强行告诉拟合“有六个峰”，峰位 RMSE 仍可降到 0.0004 ppm；这说明这一档的误差主要来自找峰，而不是拟合本身。</p>
 <p><strong>表 12-5 三档重叠下的峰提取结果（六个峰，线宽 0.035 ppm，SNR 80）</strong></p>
 <table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>间距缩放</th>
@@ -1296,13 +1256,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 </table>
 <p><strong>表 12-7 相位误差与基线对定量指标的影响</strong></p>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>处理状态</th>
@@ -1470,15 +1424,7 @@ print(f&quot;  若靠累加补偿，达到同样信噪比需约 {ratio ** 2:.2e}
 <p>本章用一个三构象片段说明量级。三个交错构象的二面角为 θ = 60°、180°、300°，相对能量为 2.8、0.0、2.8 kJ·mol⁻¹；报告核的 ¹³C 位移按 δC = 40.0 + 4.5cosθ 变化，¹H 位移按 δH = 3.20 + 0.35cos(θ − 60°) 变化，³J 按 Karplus 式 ³J = 7cos²θ − cosθ + 1 变化。298 K 下三个构象的布居为 0.196、0.607、0.196，Boltzmann 加权给出 δC = 38.15 ppm、δH = 3.13 ppm、³J = 6.35 Hz，作为比较的参考值。</p>
 <p><strong>表 12-9 四种取位移方式的比较（参考值为 298 K Boltzmann 加权）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>方式</th>
@@ -1893,14 +1839,7 @@ for name, p in preds.items():
 <p>正向预测常被问两个问题：需要多少数据，以及模拟训练的模型能否直接用于实验谱。第一个问题用学习曲线回答，第二个用人为偏移与校准实验回答。两者都指向同一个结论：数据规模只有伴随环境多样性增加才有效，模拟与实验之间的系统偏差必须用少量实验点单独校准。深度学习在核磁波谱中的整体进展与适用边界已有系统综述[15]。</p>
 <p><strong>表 12-14 训练规模与测试 MAE（ppm）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>训练分子数</th>
@@ -2394,14 +2333,7 @@ p_global = a_g * pred + b_g</code></pre>
 <p>本章用三个组分、浓度真值 0.50/0.30/0.20、谱宽 0.3–10.0 ppm、线宽 0.02 ppm、SNR 80 的模拟混合物，按组分两两余弦相似度的均值把重叠分为低、中、高三档，分别取 0.000、0.442、0.976。</p>
 <p><strong>表 12-20 三档重叠下的浓度相对误差（%）</strong></p>
 <table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>重叠档</th>
@@ -2633,13 +2565,37 @@ p_global = a_g * pred + b_g</code></pre>
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -2651,15 +2607,32 @@ p_global = a_g * pred + b_g</code></pre>
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];

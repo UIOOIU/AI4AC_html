@@ -822,12 +822,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>运算符里最容易误用的是幂运算 <code>**</code>（不是 <code>^</code>，后者是按位异或）。<span class="math inline">\(\log_{10}S\)</span> 换算为 <span class="math inline">\(S=10^{\log_{10}S}\)</span>，再乘 1000 得 mmol/L。循环逐行处理，条件剔除超范围读数，函数把换算封装成可检验单元，f-string 把结果连同单位打印；注释记录单位、来源与换算依据，是可追溯性的第一道记录。</p>
 <p><strong>表 2-1 本章主线数据集 ESOL / Delaney 前 5 条记录节选（数据来源：[1][2]）</strong></p>
 <table>
-<colgroup>
-<col style="width: 11%" />
-<col style="width: 57%" />
-<col style="width: 13%" />
-<col style="width: 16%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Compound ID</th>
@@ -874,12 +869,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </blockquote>
 <p><strong>表 2-2 常用语法与分析化学用途对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 11%" />
-<col style="width: 29%" />
-<col style="width: 30%" />
-<col style="width: 28%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>语法</th>
@@ -1081,11 +1071,7 @@ print(f&quot;已导出 {len(out)} 行 -&gt; {DST}&quot;)</code></pre>
 <p><code>results/</code> 下的产物与原文件分离；日志只记录事实（日期、行数、列数），不记录推测。需要追溯“这一列 mmol/L 是谁、按什么依据加的”时，答案应能在脚本与日志里直接找到。完整运行与结果解读见 <code>ch02/add_metadata.ipynb</code>。</p>
 <p><strong>表 2-4 化学数据文件的可追溯性检查清单</strong></p>
 <table>
-<colgroup>
-<col style="width: 11%" />
-<col style="width: 48%" />
-<col style="width: 40%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检查项</th>
@@ -1279,11 +1265,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>同样的思路可用于色谱、质谱的批量文本或峰表：把重复的读取逻辑收成函数、把单位换算提到数组层面、给解析失败的记录留痕（公共质谱库如 MassBank[5] 也提供文本谱图）。无论对象如何变化，三条底线不变：结果不变、可读、可验证。本教材不给出加速倍数或性能数值。</p>
 <p><strong>表 2-5 代码重构检查表</strong></p>
 <table>
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 53%" />
-<col style="width: 32%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检查项</th>
@@ -1345,11 +1327,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 </blockquote>
 <p>一个可执行的结构化提示词至少包含六个要素，可按此顺序组织：</p>
 <table>
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 22%" />
-<col style="width: 66%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>要素</th>
@@ -1446,11 +1424,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>最后一行最关键：要求模型承认“没有出处”，比给出一个看似专业的文献名安全得多。AI 输出不能作为未经核实的引用来源；事实性陈述须由人查证原始文献后另行署名引用，这也是第 1 章 1.7 在写作环节的落点。</p>
 <p><strong>表 2-6 谱图解析 / 建模任务提示词的”三问一标”检查表</strong></p>
 <table>
-<colgroup>
-<col style="width: 15%" />
-<col style="width: 48%" />
-<col style="width: 35%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检查项</th>
@@ -1517,12 +1491,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>三轮中每一轮都做了同一件事：把“更好”翻译成可核对的改动，再用同一组输入证明“别的地方没坏”。这比笼统地说“优化一下代码”可靠得多。</p>
 <p><strong>表 2-7 三轮迭代的目标、改动与验收点</strong></p>
 <table>
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 9%" />
-<col style="width: 36%" />
-<col style="width: 43%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>轮次</th>
@@ -1563,14 +1532,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>本节按”信息保留程度”递进给出三种表示：<strong>规范 SMILES</strong>（可交换的字符串）、<strong>分子指纹</strong>（定长向量）、<strong>分子图</strong>（保留原子邻接关系）。三者不是替代关系，而是不同任务下的取舍，表 2-8 先给出全貌。本节只讲表示规则与转换代码，<strong>不训练任何模型</strong>；涉及的机器学习与图神经网络算法原理分别属于第 4、5、6 章，此处不提前展开。贯穿这三条路径的红线仍与 2.2、2.3 一致：转换必须由代码复算，转换前后必须留下可核对的验证记录。</p>
 <p><strong>表 2-8 三种机器可读表示对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 12%" />
-<col style="width: 16%" />
-<col style="width: 34%" />
-<col style="width: 15%" />
-<col style="width: 6%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>表示</th>
@@ -1620,13 +1582,7 @@ print(&quot;最大绝对差:&quot;, max(abs(x - y) for x, y in zip(a, b)))</code
 <p>SMILES（Simplified Molecular Input Line Entry System）已在第 1 章 1.5.1 定义，本质是把分子图按深度优先遍历线性化。它由 Weininger 提出[6]，现行语法规范为 OpenSMILES 1.0（2016-05-15）。读者不必背完整文法，掌握表 2-9 的五类记号即可覆盖绝大多数小分子。</p>
 <p><strong>表 2-9 SMILES 五类基本记号与读法</strong></p>
 <table>
-<colgroup>
-<col style="width: 3%" />
-<col style="width: 19%" />
-<col style="width: 34%" />
-<col style="width: 18%" />
-<col style="width: 24%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>类别</th>
@@ -1768,12 +1724,7 @@ for bits in (64, 256, 2048):
 <p>节点特征是人为设计的，必须逐列说明。本节用 14 维（表 2-10）：C/N/O/S/F/Cl/Br/P 各一维加 <code>other</code> 构成 9 维<strong>独热编码</strong>；再加度数、隐式氢数、形式电荷、芳香性、是否成环五列。度数与氢数除以 4 只是把计数压到与独热值相近的尺度，是特征设计的量纲常识，不是第 3 章的归一化。</p>
 <p><strong>表 2-10 分子图节点特征（14 维）</strong></p>
 <table>
-<colgroup>
-<col style="width: 5%" />
-<col style="width: 42%" />
-<col style="width: 11%" />
-<col style="width: 40%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>维度</th>
@@ -1881,11 +1832,7 @@ def batch_dense(graphs):
 <p><strong>分配系数 P</strong> 指中性分子在辛醇相与水相的平衡浓度之比，取对数记 <span class="math inline">\(\log P\)</span>；<strong>分布系数 D</strong> 把该 pH 下所有电离形态的总浓度一并计入，必须标注 pH，记 <span class="math inline">\(\log D_{\mathrm{pH}}\)</span>。二者对可电离化合物可能相差很大[14][15]。<strong>把 logD 当成 logP 报告，等于把量纲与测量条件一起改掉</strong>。</p>
 <p><strong>表 2-11 logP 与 logD 对照</strong></p>
 <table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 33%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>项目</th>
@@ -1925,12 +1872,7 @@ def batch_dense(graphs):
 <p>清洗按表 2-12 的六条规则执行：<strong>只标记，不填充；只留痕，不静默删行</strong>。清洗表保留全部原始行，另加规范 SMILES、<code>exp_name</code>、<code>exp_unit</code>、<code>data_source</code> 与 <code>flag</code> 五列，并写处理日志；建模时取 <code>flag == "ok"</code> 的行，取舍可复核。</p>
 <p><strong>表 2-12 清洗标记规则与处理动作</strong></p>
 <table>
-<colgroup>
-<col style="width: 11%" />
-<col style="width: 41%" />
-<col style="width: 23%" />
-<col style="width: 24%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>检查</th>
@@ -2061,12 +2003,7 @@ rf_pred = rf.predict(X[test_idx])</code></pre>
 <p>两个细节容易被忽略。标签按<strong>训练集</strong>均值与标准差标准化，预测后反变换——用全体数据计算统计量会把测试集信息泄漏进训练。种子、划分与指标定义必须与 2.5.2 完全一致，否则“同一划分”只是口头承诺（表 2-13）。</p>
 <p><strong>表 2-13 对照实验的控制变量</strong></p>
 <table>
-<colgroup>
-<col style="width: 9%" />
-<col style="width: 40%" />
-<col style="width: 33%" />
-<col style="width: 15%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>项目</th>
@@ -2261,13 +2198,37 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
 
   // 表格配置在站点目录的 table_col_config.js（window.TABLE_COL_CONFIG），
   // 运行时读取，改配置刷新页面即生效，无需重建。
-  // 结构：chNN → '表 N-M' → {cols:[%], wrap_cols:[列索引], font_size:'Npx'}；
+  // 结构：chNN → 定位键 → {cols:{列索引:百分比}, wrap_cols:[列索引], font_size:'Npx'}。
+  // cols 只写要调的列，未写的列保持浏览器自动分配（auto）。
+  // 定位键：
+  //   ① '表 N-M'        按表题编号（有表题的表）
+  //   ② '节号#序号'      按所在节标题的编号（如 2.3.1）+ 该节内第几张表（从 0 起），
+  //                      用于无表题的表；如 '2.3.1#0'。
+  //   ③ '节:<section-id>#<序号>'  同上但用 HTML section#id，作备选。
   // 顶层 default_font_size 供"自动降字号"用。带配置的表跳过自动缩放。
   var CFG = window.TABLE_COL_CONFIG || {};
   function normLabel(s) { return s.replace(/\s+/g, ''); }
   function pageChapter() {
     var m = location.pathname.match(/ch(\d+)\.html/i);
     return m ? 'ch' + m[1] : '';
+  }
+  // 无表题表的定位键：返回 [节号#序号, 节:<section-id>#序号] 候选
+  function sectionKeys(table) {
+    var sec = table.parentElement;
+    while (sec && sec.tagName !== 'SECTION') sec = sec.parentElement;
+    if (!sec) return [];
+    var tables = sec.querySelectorAll('table');
+    var idx = 0;
+    for (var i = 0; i < tables.length; i++) { if (tables[i] === table) { idx = i; break; } }
+    var keys = [];
+    // 节标题编号（直接子标题里的 2.3.1 一类），取最末一个数字编号
+    var head = sec.querySelector('h1, h2, h3, h4');
+    if (head) {
+      var hm = head.textContent.match(/\d+(?:\.\d+)+/);
+      if (hm) keys.push(normLabel(hm[0]) + '#' + idx);
+    }
+    if (sec.id) keys.push('节:' + normLabel(sec.id) + '#' + idx);
+    return keys;
   }
   function applyTableConfig() {
     document.querySelectorAll('.content table').forEach(function (t) { t.removeAttribute('data-col-config'); });
@@ -2279,15 +2240,32 @@ pred = model(batch) * y_std + y_mean       # 预测后反变换</code></pre>
       var prev = table.previousElementSibling;
       var cap = prev && prev.tagName === 'P' ? prev.textContent : '';
       var m = cap.match(/表\s*\d+\s*[-–]\s*\d+/);
-      if (!m) return;
-      var rule = norm[normLabel(m[0])];
+      // 定位键优先级：表题编号 → 节号#序号 → 节:<id>#序号
+      var rule = null;
+      if (m) rule = norm[normLabel(m[0])];
+      if (!rule) {
+        var cand = sectionKeys(table);
+        for (var k = 0; k < cand.length && !rule; k++) rule = norm[cand[k]];
+      }
       if (!rule) return;
-      var cols = rule.cols || [];
-      var cg = table.querySelector('colgroup');
-      if (cg) {
-        var colList = cg.querySelectorAll('col');
-        for (var i = 0; i < colList.length && i < cols.length; i++) {
-          colList[i].style.width = cols[i] + '%';
+      // cols 为对象 {列索引:百分比}，只覆盖指定的列，其余列留 auto；
+      // 兼容旧数组格式（整体百分比）。
+      var cols = rule.cols || {};
+      var ncol = 0;
+      var headRow = table.querySelector('tr');
+      if (headRow) ncol = headRow.querySelectorAll('th, td').length;
+      if (ncol) {
+        var cg = table.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          table.insertBefore(cg, table.firstChild);
+        }
+        cg.innerHTML = '';
+        for (var ci = 0; ci < ncol; ci++) {
+          var col = document.createElement('col');
+          var w = Array.isArray(cols) ? cols[ci] : cols[ci];
+          if (w !== undefined && w !== null) col.style.width = w + '%';
+          cg.appendChild(col);
         }
       }
       var wrap = rule.wrap_cols || [];
