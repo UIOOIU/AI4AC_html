@@ -800,7 +800,116 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="教学建议" class="level2">
 <h2>教学建议</h2>
 <p>建议学时为 10 学时，其中理论 6 学时、上机 4 学时。</p>
-<p>完整教学建议（数据线索、课时分配、上机脚本、常见卡点与课程思政落点）见书末电子附录《教学参考》第 3 章。</p>
+<p>本章的组织方式与前几章不同：<strong>它不先讲方法、再举例子，而是先造一份”病历”，再对着病历讲诊断。</strong> 具体做法是在一份真实的公开数据表（MoleculeNet 的 Lipophilicity 数据集，4200 条化合物，标签为 pH 7.4 下的 logD）上，用固定随机种子程序化注入 13 类已知缺陷，同时把每个缺陷的位置与真值写进一份”真值清单”（<code>data/defect_truth.csv</code>，共 1254 条记录）。这样一来，“清洗得准不准”就变成一个可以算出精确率与召回率的问题，而不是”看起来干净了”。</p>
+<p>这条设计线索贯穿 3.2 全节。授课时务必先讲清”为什么要有真值清单”——没有它，后面所有精确率、召回率的数字都无从谈起。</p>
+<p>各脚本在上机课上的实测耗时（本机 2 线程 CPU）：</p>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>对应节</th>
+<th>实测耗时</th>
+<th>是否建议现场跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fetch_lipo.py</code></td>
+<td>3.1.3</td>
+<td>9 s</td>
+<td>是（需联网）</td>
+</tr>
+<tr>
+<td><code>format_lab.py</code></td>
+<td>3.1.1</td>
+<td>2 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>type_survey.py</code></td>
+<td>3.1.2</td>
+<td>12 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>make_messy_data.py</code></td>
+<td>3.2 导语</td>
+<td>20 s</td>
+<td>是（后续脚本的前置）</td>
+</tr>
+<tr>
+<td><code>clean_format.py</code></td>
+<td>3.2.4</td>
+<td>2 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>clean_logic.py</code></td>
+<td>3.2.5</td>
+<td>10 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>clean_outliers.py</code></td>
+<td>3.2.3</td>
+<td>18 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>clean_duplicates.py</code></td>
+<td>3.2.2</td>
+<td>32 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>clean_noise.py</code></td>
+<td>3.2.6</td>
+<td>22 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>clean_missing.py</code></td>
+<td>3.2.1</td>
+<td>52 s</td>
+<td>是（临界，可预跑）</td>
+</tr>
+<tr>
+<td><code>feat_build.py</code></td>
+<td>3.3.1</td>
+<td>55 s</td>
+<td>建议预跑</td>
+</tr>
+<tr>
+<td><code>feat_encode.py</code></td>
+<td>3.3.2</td>
+<td>88 s</td>
+<td>建议预跑</td>
+</tr>
+<tr>
+<td><code>feat_transform.py</code></td>
+<td>3.3.3</td>
+<td>21 s</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>feat_select.py</code></td>
+<td>3.3.4</td>
+<td>3 min 39 s</td>
+<td>必须预跑</td>
+</tr>
+<tr>
+<td><code>feat_extract.py</code></td>
+<td>3.3.5</td>
+<td>4 min 11 s</td>
+<td>必须预跑</td>
+</tr>
+</tbody>
+</table>
+<p>单个上机单元（2 学时）建议只安排 <code>format_lab</code>、<code>type_survey</code>、<code>clean_format</code>、<code>clean_logic</code>、<code>clean_outliers</code> 五个脚本（合计约 45 s），把 <code>clean_missing</code> 之后的脚本作为课后作业。<code>feat_select</code> 与 <code>feat_extract</code> 之所以慢，是因为它们要在 12 个成分数与 5 折交叉验证上做网格，而每一格都要训一个随机森林——这正是”交叉验证很贵”的直观体验，可作为第 4 章讲交叉验证成本时的引子。</p>
+<p>本章的三个常见卡点：</p>
+<p><strong>第一，判重放在格式统一之前。</strong> 学生会先看到”完全重复 30 条”就去判重，结果一条也检不出来，因为某一列被注入的空格与单位串把数值变成了字符串，<code>"3.54"</code> 与 <code>3.54</code> 在 pandas 里判为不等。3.2.2 用一段”陷阱”代码专门演示这个坑。</p>
+<p><strong>第二，把”离群”当成”错误”。</strong> 数据里的极端值有两种：一种是记录错误，该改；一种是真实存在的极端样本，改了就是毁数据。3.2.3 给出了一个反向对照实验：在干净数据上削掉上下 5%，看下游 <span class="math inline">\(R^2\)</span> 掉多少。</p>
+<p><strong>第三，把”清洗”当成”改到指标好看”。</strong> 本章所有清洗决策都要在真值清单上结账。凡是”删完之后 <span class="math inline">\(R^2\)</span> 变高了”的说法，都要先问一句：删的是错误，还是让模型为难的样本？</p>
 <hr />
 </section>
 <section id="数据收集与分析化学中的数据类型" class="level2">
