@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 8 章 大语言模型 (LLM) 与化学 · 人工智能分析化学</title>
+<title>第 8 章 大语言模型（LLM）与化学 · 人工智能分析化学</title>
 <link rel="stylesheet" href="assets/vendor/highlight.css">
 <style>
 :root { color-scheme: dark; --bg:#111318; --panel:#181b22; --surface:#20242c; --text:#e8eaf0; --muted:#a6adbb; --line:#303644; --accent:#7fb3ff; --accent2:#5dd4a7; --codebg:#0d0f13; }
@@ -166,6 +166,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch02.html#图神经网络提升logp-预测精度">2.5.3 图神经网络提升LogP 预测精度</a></li>
 <li><a href="ch02.html#本章小结">本章小结</a></li>
 <li><a href="ch02.html#习题与思考">习题与思考</a></li>
+<li class="nav-sub"><a href="ch02.html#一概念辨析">一、概念辨析</a></li>
+<li class="nav-sub"><a href="ch02.html#二计算与推导">二、计算与推导</a></li>
+<li class="nav-sub"><a href="ch02.html#三实验设计">三、实验设计</a></li>
+<li class="nav-sub"><a href="ch02.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch02.html#参考文献">参考文献</a></li>
 </ul></li>
 <li class="nav-part">第二部分：核心方法篇</li>
@@ -204,7 +208,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch04.html#逻辑回归">4.2.2 逻辑回归</a></li>
 <li class="nav-sub"><a href="ch04.html#支持向量机">4.2.3 支持向量机</a></li>
 <li class="nav-sub"><a href="ch04.html#决策树">4.2.4 决策树</a></li>
-<li class="nav-sub"><a href="ch04.html#集成学习bagging随机森林与-stacking">4.2.5 集成学习：Bagging、随机森林与 Stacking</a></li>
+<li class="nav-sub"><a href="ch04.html#集成学习baggingboosting-与-stacking">4.2.5 集成学习：Bagging、Boosting 与 Stacking</a></li>
 <li class="nav-sub"><a href="ch04.html#k-近邻">4.2.6 K 近邻</a></li>
 <li><a href="ch04.html#模型训练超参数调整与优化策略">4.3 模型训练：超参数调整与优化策略</a></li>
 <li class="nav-sub"><a href="ch04.html#网格搜索与随机搜索">4.3.1 网格搜索与随机搜索</a></li>
@@ -309,6 +313,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch06.html#未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
 <li><a href="ch06.html#本章小结">本章小结</a></li>
 <li><a href="ch06.html#习题与思考">习题与思考</a></li>
+<li class="nav-sub"><a href="ch06.html#一概念辨析">一、概念辨析</a></li>
+<li class="nav-sub"><a href="ch06.html#二流程设计">二、流程设计</a></li>
+<li class="nav-sub"><a href="ch06.html#三编程实践">三、编程实践</a></li>
+<li class="nav-sub"><a href="ch06.html#四开放批判">四、开放批判</a></li>
 <li><a href="ch06.html#参考文献">参考文献</a></li>
 </ul></li>
 <li class="nav-chapter"><a href="ch07.html">第 7 章 生成式 AI 与数据增强</a><ul>
@@ -340,12 +348,16 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch07.html#低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
 <li><a href="ch07.html#本章小结">本章小结</a></li>
 <li><a href="ch07.html#习题与思考">习题与思考</a></li>
+<li class="nav-sub"><a href="ch07.html#一概念辨析">一、概念辨析</a></li>
+<li class="nav-sub"><a href="ch07.html#二流程设计">二、流程设计</a></li>
+<li class="nav-sub"><a href="ch07.html#三编程实践">三、编程实践</a></li>
+<li class="nav-sub"><a href="ch07.html#四开放批判">四、开放批判</a></li>
 <li><a href="ch07.html#参考文献">参考文献</a></li>
 </ul></li>
-<li class="nav-chapter open active"><a href="ch08.html">第 8 章 大语言模型 (LLM) 与化学</a><ul>
+<li class="nav-chapter open active"><a href="ch08.html">第 8 章 大语言模型（LLM）与化学</a><ul>
 <li><a href="ch08.html#学习目标">学习目标</a></li>
 <li><a href="ch08.html#教学建议">教学建议</a></li>
-<li><a href="ch08.html#大语言模型-llm-介绍">8.1 大语言模型 (LLM) 介绍</a></li>
+<li><a href="ch08.html#大语言模型llm介绍">8.1 大语言模型（LLM）介绍</a></li>
 <li class="nav-sub"><a href="ch08.html#大模型预训练与上下文学习原理">8.1.1 大模型预训练与上下文学习原理</a></li>
 <li class="nav-sub"><a href="ch08.html#开源-商用化学大模型对比">8.1.2 开源 / 商用化学大模型对比</a></li>
 <li class="nav-sub"><a href="ch08.html#llm-处理化学文本底层逻辑">8.1.3 LLM 处理化学文本底层逻辑</a></li>
@@ -414,6 +426,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#一概念辨析">一、概念辨析</a></li>
 <li class="nav-sub"><a href="ch08.html#二计算与推导">二、计算与推导</a></li>
 <li class="nav-sub"><a href="ch08.html#三实验设计">三、实验设计</a></li>
+<li class="nav-sub"><a href="ch08.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch08.html#参考文献">参考文献</a></li>
 </ul></li>
 <li class="nav-chapter"><a href="ch09.html">第 9 章 多模态人工智能模型</a><ul>
@@ -497,6 +510,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch10.html#化学发光分析">10.6.5 化学发光分析</a></li>
 <li><a href="ch10.html#本章小结">本章小结</a></li>
 <li><a href="ch10.html#习题与思考">习题与思考</a></li>
+<li class="nav-sub"><a href="ch10.html#一概念辨析">一、概念辨析</a></li>
+<li class="nav-sub"><a href="ch10.html#二计算与推导">二、计算与推导</a></li>
+<li class="nav-sub"><a href="ch10.html#三实验设计">三、实验设计</a></li>
+<li class="nav-sub"><a href="ch10.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch10.html#参考文献">参考文献</a></li>
 </ul></li>
 <li class="nav-chapter"><a href="ch11.html">第 11 章 AI 在色谱、质谱和组学分析中的应用</a><ul>
@@ -533,29 +550,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch12.html#学习目标">学习目标</a></li>
 <li><a href="ch12.html#教学建议">教学建议</a></li>
 <li><a href="ch12.html#概述">12.1 概述</a></li>
-<li class="nav-sub"><a href="ch12.html#氢谱碳谱基础信号特征">12.1.1 氢谱、碳谱基础信号特征</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁传统解析难点总结">12.1.2 核磁传统解析难点总结</a></li>
-<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.3 AI赋能核磁分析核心优势</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁信号基础与传统解析难点">12.1.1 核磁信号基础与传统解析难点</a></li>
+<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.2 AI赋能核磁分析核心优势</a></li>
 <li><a href="ch12.html#核磁共振谱">12.2 核磁共振谱</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁化学位移耦合规律">12.2.1 核磁化学位移、耦合规律</a></li>
-<li class="nav-sub"><a href="ch12.html#重叠峰复杂多峰分离难点">12.2.2 重叠峰、复杂多峰分离难点</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.3 核磁原始数据预处理流程</a></li>
+<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.2.1 化学位移、耦合规律与重叠峰分离</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.2 核磁原始数据预处理流程</a></li>
 <li><a href="ch12.html#分子结构与波谱构效关系">12.3 分子结构与波谱构效关系</a></li>
 <li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.3.1 定量结构—波谱关系（QSSR）</a></li>
 <li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.3.2 构象平均对位移的影响</a></li>
 <li class="nav-sub"><a href="ch12.html#候选结构排序dp4-式后验">12.3.3 候选结构排序：DP4 式后验</a></li>
 <li><a href="ch12.html#正向预测由结构给出谱图">12.4 正向预测：由结构给出谱图</a></li>
-<li class="nav-sub"><a href="ch12.html#从分子图给出-¹³c-位移表">12.4.1 从分子图给出 ¹³C 位移表</a></li>
-<li class="nav-sub"><a href="ch12.html#图神经网络与消息传递">12.4.2 图神经网络与消息传递</a></li>
-<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.3 数据规模与模拟—实验偏移</a></li>
+<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
+<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.2 数据规模与模拟—实验偏移</a></li>
 <li><a href="ch12.html#逆向预测由谱图反推结构">12.5 逆向预测：由谱图反推结构</a></li>
-<li class="nav-sub"><a href="ch12.html#从-¹³c-位移表反推结构候选池与噪声">12.5.1 从 ¹³C 位移表反推结构：候选池与噪声</a></li>
-<li class="nav-sub"><a href="ch12.html#打分函数与排序策略">12.5.2 打分函数与排序策略</a></li>
-<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.3 天然产物的候选漏斗与二维约束</a></li>
+<li class="nav-sub"><a href="ch12.html#候选池噪声与打分函数">12.5.1 候选池、噪声与打分函数</a></li>
+<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.2 天然产物的候选漏斗与二维约束</a></li>
 <li><a href="ch12.html#ai-在谱学信息解析中的应用">12.6 AI 在谱学信息解析中的应用</a></li>
-<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与自动归属">12.6.1 HSQC 峰拾取与自动归属</a></li>
-<li class="nav-sub"><a href="ch12.html#三组分混合物的浓度拆分">12.6.2 三组分混合物的浓度拆分</a></li>
-<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.3 一键结构推导：端到端流程</a></li>
+<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.6.1 HSQC 峰拾取与三组分混合物拆分</a></li>
+<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.2 一键结构推导：端到端流程</a></li>
 <li><a href="ch12.html#本章小结">本章小结</a></li>
 <li><a href="ch12.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch12.html#一概念辨析">一、概念辨析</a></li>
@@ -566,6 +578,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li class="nav-chapter"><a href="ch13.html">第 13 章 AI 在成像分析中的应用</a><ul>
 <li><a href="ch13.html#学习目标">学习目标</a></li>
+<li><a href="ch13.html#教学建议">教学建议</a></li>
 <li><a href="ch13.html#化学成像技术概述荧光拉曼质谱成像">13.1 化学成像技术概述（荧光、拉曼、质谱成像）</a></li>
 <li class="nav-sub"><a href="ch13.html#三类化学成像空间信号特征对比">13.1.1 三类化学成像空间信号特征对比</a></li>
 <li class="nav-sub"><a href="ch13.html#成像数据三维矩阵存储格式">13.1.2 成像数据三维矩阵存储格式</a></li>
@@ -595,7 +608,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐">13.7.2 质谱成像与荧光成像像素对齐</a></li>
 <li class="nav-sub"><a href="ch13.html#跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
 <li class="nav-sub"><a href="ch13.html#生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
-<li><a href="ch13.html#教学建议">教学建议</a></li>
 <li><a href="ch13.html#本章小结">本章小结</a></li>
 <li><a href="ch13.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch13.html#一概念辨析">一、概念辨析</a></li>
@@ -657,7 +669,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch15.html#目标检测液滴与细胞">15.3.1 目标检测（液滴与细胞）</a></li>
 <li class="nav-sub"><a href="ch15.html#单细胞分割">15.3.2 单细胞分割</a></li>
 <li class="nav-sub"><a href="ch15.html#结果分类小分子与单细胞">15.3.3 结果分类（小分子与单细胞）</a></li>
-<li><a href="ch15.html#ai-在微流控生物医学应用中的应用">15.4 AI 在微流控生物医学应用中的应用</a></li>
+<li><a href="ch15.html#ai-在微流控生物医学中的应用">15.4 AI 在微流控生物医学中的应用</a></li>
 <li class="nav-sub"><a href="ch15.html#疾病诊断与即时检测">15.4.1 疾病诊断与即时检测</a></li>
 <li class="nav-sub"><a href="ch15.html#药物筛选高通量系统">15.4.2 药物筛选高通量系统</a></li>
 <li class="nav-sub"><a href="ch15.html#深度学习评估红细胞变形能力完整案例">15.4.3 深度学习评估红细胞变形能力（完整案例）</a></li>
@@ -776,37 +788,34 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <main class="main">
 <header class="topbar">
 <a href="index.html">总目录</a>
-<span class="crumb">第二部分：核心方法篇 / 第 8 章 大语言模型 (LLM) 与化学</span>
+<span class="crumb">第二部分：核心方法篇 / 第 8 章 大语言模型（LLM）与化学</span>
 <button id="themeBtn" type="button">切换深浅色</button>
 <button id="viewBtn" type="button">切换书页/宽屏</button>
 </header>
 
 <article class="content">
-<section id="第-8-章-大语言模型-llm-与化学" class="level1">
-<h1>第 8 章 大语言模型 (LLM) 与化学</h1>
+<section id="第-8-章-大语言模型llm与化学" class="level1">
+<h1>第 8 章 大语言模型（LLM）与化学</h1>
 <section id="学习目标" class="level2">
 <h2>学习目标</h2>
 <ol type="1">
-<li>能说清大语言模型在化学语境下的三个基本机制——<strong>自监督的下一词预测、上下文学习、子词分词</strong>——并解释它们各自会在哪里失效（生成不像分子的字符串、把示例学错、同一分子因为写法不同而变得“更贵”）。</li>
-<li>能按“权重是否开放、是否领域预训练、是否带工具”三个维度给市面上的化学 LLM 分类，并针对一个具体任务（不能出校园网的数据、需要可复现的结论、需要引用标准）给出选型理由，而不是按“哪个分数高”选。</li>
-<li>能描述视觉语言模型的双塔结构与对比学习目标，说清“图文对齐”为什么必须靠训练得到，以及为什么对齐精度永远达不到 1（图片是有损的）。</li>
-<li>能量化“把谱图变成文字”这件事的代价：峰位损失多少、峰形与基线损失多少、官能团判断的精确率与召回率各是多少，并能指出规则方法在哪一类官能团上必然失败。</li>
-<li>能设计一套文献信息抽取的验收方案：三档口径（窄正则、单位锚定、字段锚定）各自的精确率与召回率、错误偏向多抽还是漏抽、建库之后的文档级精度与召回、以及同一化合物在多篇文献里取值冲突时该怎么处理。</li>
-<li>能判断“分步推理”“输出格式约束”这两种提示词技巧各自改变了什么，并用可复现的实验说明：直答式与分步式的差别不在算力，而在“用哪个数”。</li>
-<li>能对 LLM 生成的建模代码做三道验收（静态检查、运行检查、结果合理性检查），并说清为什么有些缺陷（例如标准化泄漏）三道关卡全过却仍然必须判为不合格。</li>
-<li>能为一个分析化学任务搭建最小可用的智能体：定义工具签名、决定调用策略、记录审计日志，并用“凭记忆 / 单工具 / 多步 ReAct”的对照数据说明工具调用到底带来了多少提升。</li>
-<li>能列出 LLM 在化学场景下四类典型幻觉（编文献、编数值、编标准号、编软件接口），并给出对应的核验动作；能就“生成分子”的双用途风险写出一份三段式风险评估。</li>
+<li>能说清大语言模型在化学语境下的三个基本机制——<strong>自监督的下一词预测、上下文学习、子词分词</strong>——并解释它们各自会在哪里失效。</li>
+<li>能按“权重是否开放、是否领域预训练、是否带工具”三个维度给化学 LLM 分类，并针对具体任务给出选型理由，而不是按“哪个分数高”选。</li>
+<li>能对 LLM 的各类输出建立“量化验收”的意识：把谱图变成文字损失多少、文献抽取的三档口径精确率与召回率各是多少、LLM 生成的代码要过几道关、工具调用带来多少提升。</li>
+<li>能列出 LLM 在化学场景下四类典型幻觉（编文献、编数值、编标准号、编软件接口）及对应核验动作，并能就“生成分子”的双用途风险写出三段式风险评估。</li>
 </ol>
 </section>
 <section id="教学建议" class="level2">
 <h2>教学建议</h2>
 <p>建议学时为 10 学时，其中理论 6 学时、上机 4 学时。</p>
-<p>本章在全书中的位置比较特殊。前面第 3 章到第 7 章，每一章都在讲“怎么把一个化学问题变成一个有确定答案的计算问题”；本章要讲的是<strong>一类没有确定答案、却已经进了实验室的工具</strong>。因此本章的组织原则是“<strong>先立验收，再谈能力</strong>”：每一节都先给出一个能量化的任务，再给出这个任务上的实测数字，最后才讨论“模型能做什么”。全章不出现“某模型很强”这类判断，只出现“在这个任务、这个口径下，它做到了多少，错在哪”。</p>
-<p>本章有三条数据线索，分工是硬性的：</p>
-<p><strong>第一条，真实分子数据。</strong> MoleculeNet 的 Lipophilicity 数据集（4200 个化合物，标签为 pH 7.4 下的 logD），只取其中的 SMILES 列。用途是当“化学文本的样本”：训练字符级语言模型、统计分词长度、生成建模代码要读的小表。这一条是真实数据，因此“SMILES 有多难学”“同一分子有几种写法”这类结论可信。</p>
-<p><strong>第二条，合成文献语料。</strong> 300 篇“论文”，每篇由模板拼装若干句话，覆盖 8 类实体（仪器、色谱柱、温度、流速、检测波长、检出限、回收率、线性范围），逐条记录真值共 1515 条。之所以不用真实论文全文：<strong>版权不允许随教材再分发</strong>；而“抽得准不准”又必须知道真值。合成语料里刻意注入了四类难例——两段控温（真值是后一个）、<code>mL/h</code> 单位（要 ×60 换算）、条件句（“若…则…”里的数不是本实验的）、他文条件（“与文献报道一致”里的数不是本文的）。这几类正是真实文献里最容易抽错的地方。</p>
-<p><strong>第三条，合成谱图。</strong> 由洛伦兹峰叠加基线噪声生成，峰位与峰宽可指定。用途是当“有真值的图”：要量化“从图片里读回曲线损失了多少”，就必须知道曲线的真值。8.4.2 的官能团实验则用合成谱做输入、用 RDKit 子结构匹配做真值——<strong>该实验里的“谱”是假的，但“分子”是真的</strong>，这一点在正文里会反复标注。</p>
-<p>三条线索的对应关系见表 8-1。</p>
+<p>本章在全书中的位置比较特殊。前面第 3 章到第 7 章，每一章都在讲“怎么把一个化学问题变成一个有确定答案的计算问题”；本章要讲的是<strong>一类没有确定答案、却已经进了实验室的工具</strong>。因此本章的组织原则是“<strong>先立验收，再谈能力</strong>”：每一节都先给出一个能量化的任务，再给出这个任务上的实测数字，最后才讨论“模型能做什么”。</p>
+<hr />
+</section>
+<section id="大语言模型llm介绍" class="level2">
+<h2>8.1 大语言模型（LLM）介绍</h2>
+<p>这一节回答三个层次的问题：<strong>它靠什么学</strong>（8.1.1）、<strong>有哪几类可选的模型</strong>（8.1.2）、<strong>它眼里的化学文本长什么样</strong>（8.1.3）。</p>
+<p>三个问题都不涉及“怎么用”，但决定了后面所有实验的解释方式。同样一句“模型把这条谱读错了”，可能是语言模型没学到语法（8.1.1 的合法率 0.000），可能是选型时挑了不该用的模型（8.1.2），也可能只是这个分子有三种写法、模型看到的是另一种（8.1.3）。<strong>分不清是哪一种，就改不对。</strong></p>
+<p>全章有三条数据线索，分工是硬性的：真实分子数据（MoleculeNet Lipophilicity 的 SMILES 列）支撑语言模型机制相关结论；合成文献语料（300 篇 / 1515 条真值）支撑抽取精确率与召回率；合成谱图（峰位峰宽已知）支撑图损与峰位误差的量化。三条线索与它们各自能支撑什么结论见表 8-1。</p>
 <p><strong>表 8-1 本章的三条数据线索与它们各自能支撑什么结论</strong></p>
 <table>
 
@@ -850,86 +859,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>各脚本在上机课上的实测耗时：</p>
-<table>
-<thead>
-<tr>
-<th>脚本</th>
-<th>对应节</th>
-<th>实测耗时</th>
-<th>是否建议现场跑</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>agent_tools.py</code></td>
-<td>8.5 / 8.7</td>
-<td>7 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>mol_risk.py</code></td>
-<td>8.6</td>
-<td>3 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>prompt_chain.py</code></td>
-<td>8.4.1 / 8.7.3</td>
-<td>7 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>spectra_llm.py</code></td>
-<td>8.4.2</td>
-<td>12 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>literature.py</code></td>
-<td>8.3</td>
-<td>13 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>basics.py</code></td>
-<td>8.1</td>
-<td>18 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>codegen.py</code></td>
-<td>8.4.3</td>
-<td>19 s</td>
-<td>是</td>
-</tr>
-<tr>
-<td><code>image_loss.py</code></td>
-<td>8.2.2–8.2.3</td>
-<td>24 s</td>
-<td>是（本章最直观）</td>
-</tr>
-<tr>
-<td><code>vlm_align.py</code></td>
-<td>8.2.1</td>
-<td>39 s</td>
-<td>建议预跑</td>
-</tr>
-</tbody>
-</table>
-<p>一个 2 学时的上机单元建议安排 <code>basics</code>、<code>image_loss</code>、<code>prompt_chain</code>、<code>agent_tools</code> 四个脚本（合计约 56 s），让学生完整走一遍“语言模型 → 图损 → 提示词 → 工具调用”的链条。<code>vlm_align.py</code> 之所以要 39 s，是因为它要真训练一个双塔模型 300 步；这个时间值得留，但更适合放在课前跑到 PPT 上。</p>
-<p>本章的四个常见卡点：</p>
-<p><strong>第一，把“模型说得像”当成“模型说得对”。</strong> 8.3 会给出一个直接的对照：窄正则抽取器的精确率是 1.000，召回率只有 0.216——它抽出来的每一条都是对的，但它只看见了五分之一。<strong>精确率高不代表性能够用</strong>，而人在读一段流畅的模型输出时，天然会按“精确率”去感受它。</p>
-<p><strong>第二，以为“任务越难模型越显本事”。</strong> 8.2.1 会讲一个真实的翻车过程：图文对齐实验的第一版把谱图和文本放在同一个 64 格峰位网格上，<strong>不训练就有 Recall@1 = 1.000</strong>。任务被做没了，评测也就没意义了。<strong>做任何评测之前，先测“不训练的基线”。</strong></p>
-<p><strong>第三，把“不报错的错”当成“没错”。</strong> 8.4.3 里有一段“先在全量数据上标准化再划分训练测试”的代码，三道验收关卡全部通过，<span class="math inline">\(R^2\)</span> 与干净版<strong>完全相同</strong>（0.736 对 0.736）。泄漏在这份数据上不产生可见后果，所以只能靠读代码判定——<strong>指标不涨不等于代码没错。</strong></p>
-<p><strong>第四，用“自由文本”当输出格式。</strong> 8.7.3 的实测：同样的 30 条抽取任务，自由文本的可解析率也是 1.00，但字段正确率只有 <strong>0.67</strong>；换成 Markdown 列表、字段表、JSON，字段正确率全部变成 1.00。<strong>没有结构就没有约束</strong>，这句话在这里是可算的。</p>
-<p>本章的两处课程思政落点安排在 8.6.2 与 8.6.3：前者讲生成分子的双用途风险与负责任披露，后者讲 AI 结果的核验与留痕——把“科研诚信”落到一张可执行的清单上，而不是停在口号。</p>
-<hr />
-</section>
-<section id="大语言模型-llm-介绍" class="level2">
-<h2>8.1 大语言模型 (LLM) 介绍</h2>
-<p>这一节回答三个层次的问题：<strong>它靠什么学</strong>（8.1.1）、<strong>有哪几类可选的模型</strong>（8.1.2）、<strong>它眼里的化学文本长什么样</strong>（8.1.3）。</p>
-<p>三个问题都不涉及“怎么用”，但决定了后面所有实验的解释方式。同样一句“模型把这条谱读错了”，可能是语言模型没学到语法（8.1.1 的合法率 0.000），可能是选型时挑了不该用的模型（8.1.2），也可能只是这个分子有三种写法、模型看到的是另一种（8.1.3）。<strong>分不清是哪一种，就改不对。</strong></p>
 <section id="大模型预训练与上下文学习原理" class="level3">
 <h3>8.1.1 大模型预训练与上下文学习原理</h3>
 <blockquote>
@@ -946,7 +875,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><span class="math display">\[\mathrm{PPL}=\exp\left(-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid x_{&lt;i})\right).\]</span></p>
 <p>它的直观含义是“模型在每一步平均要在多少个候选里犹豫”。PPL = 4 意味着平均而言，正确答案的等效候选集大小是 4；PPL = 1 是完美预测。</p>
 <p><strong>关键在这里</strong> PPL 只衡量“下一格猜得准不准”，它对“整串是否构成一个合法分子”一无所知。一个 4 阶字符模型完全可能把 <code>CCO</code>、<code>CCN</code>、<code>c1ccccc1</code> 这些高频片段背得滚瓜烂熟，同时完全不知道“环要闭合、价键要满”。<strong>这是本节最重要的一个区分：语言模型的损失函数里没有化学。</strong></p>
-<p>为了把这件事量化，<code>ch08/basics.py</code> 用一个<strong>字符级 n-gram</strong>当“预训练模型”的替身。它和真模型共享同一条目标函数，只是把 <span class="math inline">\(p(x_t\mid x_{&lt;t})\)</span> 近似成只看前 <span class="math inline">\(n-1\)</span> 个字符。这样“上下文长度怎么影响困惑度”这件事能被真算出来，而不是引用别人的图。</p>
+<p>为了把这件事量化，8.1 节配套 notebook 用一个<strong>字符级 n-gram</strong>当“预训练模型”的替身。它和真模型共享同一条目标函数，只是把 <span class="math inline">\(p(x_t\mid x_{&lt;t})\)</span> 近似成只看前 <span class="math inline">\(n-1\)</span> 个字符。这样“上下文长度怎么影响困惑度”这件事能被真算出来，而不是引用别人的图。</p>
 <p>表 8-2 是阶数扫描的结果（1200 条 SMILES 首尾相接成 57 686 字符的字符流，前 85% 训练、后 15% 留出）。</p>
 <p><strong>表 8-2 字符 n-gram 的阶数扫描：上下文越长越好，直到数据不够</strong></p>
 <table>
@@ -1011,7 +940,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读三列</strong>。留出 PPL 先降后升，最低点在 4 阶（3.99）；上下文数从 1 涨到 17 215，每个上下文的平均出现次数从 49 033 掉到 2.8。成因是同一条：阶数越高，可区分的上下文越多，而训练集只有 4.9 万个字符，到 8 阶时每个上下文平均只出现 2.8 次，加一平滑（<span class="math inline">\(\alpha=0.5\)</span>）的修正项开始盖过真实计数。注意 8 阶时<strong>训练 PPL 也是升的</strong>（5.65），所以这不是过拟合，而是<strong>参数估计本身失效</strong>：数据不足以支撑这么细的划分。逐行输出与阶数扫描的改法见 <code>ch08/basics.ipynb</code>。</p>
+<p>这张表要<strong>竖着读三列</strong>。留出 PPL 先降后升，最低点在 4 阶（3.99）；上下文数从 1 涨到 17 215，每个上下文的平均出现次数从 49 033 掉到 2.8。成因是同一条：阶数越高，可区分的上下文越多，而训练集只有 4.9 万个字符，到 8 阶时每个上下文平均只出现 2.8 次，加一平滑（<span class="math inline">\(\alpha=0.5\)</span>）的修正项开始盖过真实计数。注意 8 阶时<strong>训练 PPL 也是升的</strong>（5.65），所以这不是过拟合，而是<strong>参数估计本身失效</strong>：数据不足以支撑这么细的划分。逐行输出与阶数扫描的改法见 8.1 节配套 notebook。</p>
 <p><strong>接下来是温度采样。</strong> 模型输出的是一组概率，怎么从里面挑字符，由一个叫<strong>温度（temperature）</strong> 的参数控制：</p>
 <p><span class="math display">\[p_i(T)=\frac{\exp(z_i/T)}{\sum_j \exp(z_j/T)},\]</span></p>
 <p>其中 <span class="math inline">\(z_i\)</span> 是未归一化的打分（logits）。<span class="math inline">\(T\to 0\)</span> 时分布趋向“只挑最大的那个”（贪心），<span class="math inline">\(T\)</span> 变大时分布趋向均匀（乱抽）。表 8-3 是同一模型、五个温度下的结果。</p>
@@ -1065,7 +994,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>三列的含义：<strong>合法率</strong>是用 RDKit 解析成功的比例；<strong>语法平衡率</strong>是“左右括号数相等、环闭合数字成对”的比例，比“能被 RDKit 解析”宽松得多；<strong>distinct-2</strong> 是不重复的二元组占总二元组数的比例，衡量输出发散程度。读下来，合法率<strong>整列为 0</strong>，语法平衡率在 0.067–0.100 之间随机波动，distinct-2 从 0.170 升到 0.257 又回落到 0.242。</p>
-<p><strong>温度是一个“多样性旋钮”，不是“正确性旋钮”。</strong> 它能把输出调得更发散，却不会让模型多懂一点语法。合法率恒为 0，是因为 4 阶字符模型只记住了“<code>cc</code> 常连在一起”这类局部搭配，<strong>“环要闭合”这个概念在它的参数里根本不存在</strong>。完整输出见 <code>ch08/basics.ipynb</code>。</p>
+<p><strong>温度是一个“多样性旋钮”，不是“正确性旋钮”。</strong> 它能把输出调得更发散，却不会让模型多懂一点语法。合法率恒为 0，是因为 4 阶字符模型只记住了“<code>cc</code> 常连在一起”这类局部搭配，<strong>“环要闭合”这个概念在它的参数里根本不存在</strong>。完整输出见 8.1 节配套 notebook。</p>
 <p>图 8-1 的 (a)(b) 两个面板就是表 8-2 与表 8-3 的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-1%20语言模型的三个机制，各测一遍.png" alt="图8-1 语言模型的三个机制，各测一遍" />
@@ -1073,9 +1002,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </figure>
 <p><strong>图 8-1 语言模型的三个机制，各测一遍</strong></p>
 <p>图 8-1 分四个面板。<strong>(a)</strong> 横轴是 n-gram 阶数 1–8，纵轴是对数刻度的困惑度，蓝方块是训练集（12.8 降到 3.7 再升到 5.7），橙方块是留出集（12.8 降到 4.0 再升到 9.1），两条线在 4 阶处最接近、之后橙线迅速抬头。<strong>(b)</strong> 横轴是采样温度 0.3–2.0，双纵轴：左轴是合法率，红色圆点全部压在 0.00 上成一条水平线；右轴是 distinct-2 与语法平衡率，两者都只有轻微起伏。<strong>(c)</strong> 横轴是上下文示例数 <span class="math inline">\(k\)</span>（对数刻度），纵轴是新样本预测的 MAE，<span class="math inline">\(k=0\)</span> 时 11.7，<span class="math inline">\(k=3\)</span> 时已降到 0.3。<strong>(d)</strong> 是两条叠加的直方图：横轴是每条 SMILES 的 token 数，蓝色是字符级（峰在 50 附近、长尾到 260），橙色是 BPE（峰在 14 附近、几乎不超过 40）。</p>
-<p><strong>读 (b) 要知道一件事</strong> 那条红点压在 0.00 上不是画错了，是真的全 0。<strong>一条水平线是本节最有力的证据</strong>——它说明“调温度”这个动作对语法完全无效。各面板的生成代码见 <code>ch08/basics.ipynb</code>。</p>
+<p><strong>读 (b) 要知道一件事</strong> 那条红点压在 0.00 上不是画错了，是真的全 0。<strong>一条水平线是本节最有力的证据</strong>——它说明“调温度”这个动作对语法完全无效。各面板的生成代码见 8.1 节配套 notebook。</p>
 <p><strong>第三个机制是上下文学习（in-context learning）。</strong> GPT-3 那篇论文的标题就叫“语言模型是少样本学习者”[4]：在提示词里给 <span class="math inline">\(k\)</span> 个示例，模型就能在新输入上做对，<strong>不需要更新任何参数</strong>。这个能力对化学特别有用——实验室的规矩往往是“我们组就这么算”，写在提示词里比训一个模型便宜得多。</p>
-<p><code>basics.py</code> 用一个可算的方式演示它：真值是直线 <span class="math inline">\(y=2.5x-1\)</span>，观测带 <span class="math inline">\(\sigma=0.3\)</span> 的噪声。给定 <span class="math inline">\(k\)</span> 个 <span class="math inline">\((x,y)\)</span> 样本，用最小二乘恢复参数，然后在一个新 <span class="math inline">\(x\)</span> 上预测，看 MAE 怎么随 <span class="math inline">\(k\)</span> 下降。表 8-4 是结果。</p>
+<p>8.1 节配套 notebook 用一个可算的方式演示它：真值是直线 <span class="math inline">\(y=2.5x-1\)</span>，观测带 <span class="math inline">\(\sigma=0.3\)</span> 的噪声。给定 <span class="math inline">\(k\)</span> 个 <span class="math inline">\((x,y)\)</span> 样本，用最小二乘恢复参数，然后在一个新 <span class="math inline">\(x\)</span> 上预测，看 MAE 怎么随 <span class="math inline">\(k\)</span> 下降。表 8-4 是结果。</p>
 <p><strong>表 8-4 上下文示例数 <span class="math inline">\(k\)</span> 与预测误差</strong></p>
 <table style="width:100%;">
 
@@ -1106,22 +1035,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>从 <span class="math inline">\(k=0\)</span> 到 <span class="math inline">\(k=3\)</span> 掉了近 40 倍，之后进入缓慢改善区，<span class="math inline">\(k=40\)</span> 时 MAE 0.054，已低于噪声 <span class="math inline">\(\sigma=0.3\)</span> 一个数量级。由此得到一条操作结论：<strong>示例的“第一口”最值钱。</strong> 从 0 个到 3 个降两个数量级，从 10 个到 40 个只降一半，所以前三个示例要挑最有代表性的，第 20 个的边际收益已经很小。完整曲线与改法见 <code>ch08/basics.ipynb</code>。</p>
-<p><strong>示例 8-1</strong> 采样函数的接口错误——它让“合法率 = 0”这个结论一度是假的。</p>
-<p><code>ch08/basics.py</code> 里 <code>CharNGram.sample</code> 的抬头（摘自仓库，仅去掉一层缩进以便排版，字符未改动）：</p>
-<pre class="python"><code>def sample(self, n_chars: int, rng: np.random.Generator, temperature: float = 1.0,
-           seed_ctx: str = &quot;&quot;) -&gt; str:
-    &quot;&quot;&quot;按温度采样。temperature→0 近似贪心，→大 近似均匀。
-
-    `seed_ctx` 默认为空：此时上下文就是训练时补的起始符 `\x02`，
-    于是采样从“分子开头”开始，生成物才有机会是合法 SMILES。
-    （初版默认从 &quot;C&quot; 起，而这个上下文在训练集里根本不存在，
-    模型只能均匀乱抽——合法率恒为 0，看上去像“模型很差”，其实是接口用错了。）
-    &quot;&quot;&quot;</code></pre>
-<p>这段注释记录了一次真实的返工。初版把 <code>seed_ctx</code> 默认设成 <code>"C"</code>——很自然的想法，“分子不都从碳开始吗”。问题是训练时每条序列前面补的是起始符 <code>\x02</code>，<strong><code>"C"</code> 这个起始上下文在训练集里从来没出现过</strong>；模型查不到这个上下文，只能退化成在词表上均匀乱抽。于是合法率恒为 0，这个 0 跟“模型学没学会语法”无关，纯粹是接口没对上。</p>
-<p>改对之后（从 <code>\x02</code> 起采），合法率<strong>仍然是 0.000</strong>。这时那个 0 才是真结论。<strong>同一个数字，改代码前后的含义完全不同。</strong> 这件事值得让学生亲手复现一遍：先把接口写错、看到 0、以为自己发现了“模型不行”，再把接口改对、发现还是 0，才明白哪个 0 是真的。</p>
+<p>从 <span class="math inline">\(k=0\)</span> 到 <span class="math inline">\(k=3\)</span> 掉了近 40 倍，之后进入缓慢改善区，<span class="math inline">\(k=40\)</span> 时 MAE 0.054，已低于噪声 <span class="math inline">\(\sigma=0.3\)</span> 一个数量级。由此得到一条操作结论：<strong>示例的“第一口”最值钱。</strong> 从 0 个到 3 个降两个数量级，从 10 个到 40 个只降一半，所以前三个示例要挑最有代表性的，第 20 个的边际收益已经很小。完整曲线与改法见 8.1 节配套 notebook。</p>
+<p><strong>示例 8-1</strong> 采样函数的接口错误——它让“合法率 = 0”这个结论一度是假的。8.1 节配套 notebook 的 <code>CharNGram.sample</code> 记录了这次真实返工：初版把 <code>seed_ctx</code> 默认设成 <code>"C"</code>（很自然的想法，“分子不都从碳开始吗”），但训练时每条序列前面补的是起始符 <code>\x02</code>，<code>"C"</code> 这个起始上下文在训练集里从未出现过，模型查不到就退化成在词表上均匀乱抽，于是合法率恒为 0——这个 0 与“模型学没学会语法”无关，纯粹是接口没对上。改对之后（从 <code>\x02</code> 起采）合法率<strong>仍然是 0.000</strong>，这时那个 0 才是真结论。<strong>同一个数字，改代码前后的含义完全不同。</strong> 代码见 8.1 节配套 notebook 的 <code>sample</code> 格。</p>
 <p><strong>练习 8-1</strong> 自己动手把“困惑度”和“能用”之间的距离量出来。</p>
-<p>（1）跑 <code>python ch08/basics.py</code>，记下 4 阶模型的训练 PPL 与留出 PPL。</p>
+<p>（1）在 8.1 节配套 notebook 中逐格运行，记下 4 阶模型的训练 PPL 与留出 PPL。</p>
 <p>（2）把阶数改成 3 和 6，各跑一次，说明为什么留出 PPL 会先降后升。</p>
 <p>（3）在 <code>CHAR</code> 词表里加一个不可能出现的字符（比如 <code>@</code>），重跑阶数扫描，看 PPL 怎么变。</p>
 <p>（4）用 RDKit 检查 4 阶模型生成的 200 条字符串，统计合法率；然后回答：<strong>如果我把留出 PPL 从 3.99 降到 2.5，合法率会变成多少？</strong> 先说预测，再想理由。</p>
@@ -1220,18 +1137,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><strong>错了会怎样。</strong> 错误代价低的（草稿、检索入口）可以用能力强的；错误代价高的（安全数据、法规结论）必须有人复核，且模型只作候选生成器。</li>
 </ol>
 <p>化学领域对 LLM 的整体期待与现状，White 的评论[11]与一场“14 个任务”的 hackathon 总结[12]给了比较务实的图景：<strong>LLM 在“信息重整”类任务上成熟（改格式、抽字段、写代码草稿），在“需要精确化学判断”的任务上仍要人兜底。</strong> 最近的一份覆盖 8 类化学任务的系统评测[13]也得出类似结论：模型在命名、性质解释题上表现好，在多步定量计算与结构推断上明显掉队——这与 8.4.1 的实测（直答式 1/8、分步式 8/8）方向一致。</p>
-<p><strong>示例 8-2</strong> 本章怎么把“不调用外部模型”这条边界写进代码。</p>
-<p><code>ch08/common.py</code> 的抬头（摘自仓库，未作改动）：</p>
-<pre class="python"><code>NO_LLM_NOTE = (&quot;本章不调用外部大模型；&#39;模型输出&#39;由本地规则模拟器产生，&quot;
-               &quot;仅用于演示评测方法。&quot;)</code></pre>
-<p>每个脚本的第一行输出都打印它：</p>
-<pre class="python"><code>import common as C
-
-print(&quot;=&quot; * 70)
-print(f&quot;8.1 语言模型的三个机制｜ {C.NO_LLM_NOTE}&quot;)
-print(&quot;=&quot; * 70)</code></pre>
-<p>这两行代码的教学价值大于技术价值。<strong>它把一句口头声明变成了每次运行都会出现的输出。</strong> 读者拿到一张图、一个分数，只要跑一遍脚本，就一定会看见这句话；而如果只在正文里写一次“注意这是模拟”，图一旦被单独截出去，前提就丢了。</p>
-<p>同样的道理适用于实验室：<strong>任何模型的输出，都应该带着它的“适用条件”一起走。</strong> 这一条在 8.6 会写成清单。</p>
+<p><strong>示例 8-2</strong> 本章怎么把“不调用外部模型”这条边界写进代码：<code>ch08/common.py</code> 定义常量 <code>NO_LLM_NOTE</code>（“本章不调用外部大模型；’模型输出’由本地规则模拟器产生，仅用于演示评测方法”），每个脚本第一行输出都打印它。这两行代码的教学价值大于技术价值——<strong>它把一句口头声明变成每次运行都会出现的输出</strong>，读者拿到一张图或一个分数、只要跑一遍脚本就一定会看见这句话，而只在正文写一次“注意这是模拟”，图一旦被单独截出去前提就丢了。同理，<strong>任何模型输出都应带着它的“适用条件”一起走</strong>（8.6 会写成清单）。</p>
 <p><strong>练习 8-2</strong> 给一个真实任务做选型。</p>
 <p>任务是：从 500 篇未公开的企业内部检测报告（含仪器型号、色谱柱、检出限）里抽结构化字段，建一个可检索的库。要求写出一份不超过 400 字的选型说明，必须回答以下四问：</p>
 <p>（1）数据能不能出内网？由此排除哪一类？</p>
@@ -1293,7 +1199,7 @@ c1ccc(OC(=O)C)c(C(=O)O)c1
 </tbody>
 </table>
 <p>压缩到 28.7% 直接决定了上下文窗口能装下多少分子：窗口 8192 token 时，字符级约装 160 条 SMILES，BPE 约装 570 条。8.3 的文献抽取要切段喂入，这个差别就是“一次能读几段”。</p>
-<p><strong>但压缩是有代价的。</strong> 表 8-6 最后一行是本节的核心：同一分子的不同写法 token 数极差平均 5.9，模型读某种写法要比另一种多花约 40% 的 token；切出的 token 序列不同，内部表示也不同——<strong>同一个分子在模型眼里是六个不同的输入</strong>。图 8-1(d) 是这两个分布的图形版：蓝色字符级峰在 50 附近、长尾拖到 260 以上，橙色 BPE 峰在 14 附近、几乎不超过 40。完整统计见 <code>ch08/basics.ipynb</code>。</p>
+<p><strong>但压缩是有代价的。</strong> 表 8-6 最后一行是本节的核心：同一分子的不同写法 token 数极差平均 5.9，模型读某种写法要比另一种多花约 40% 的 token；切出的 token 序列不同，内部表示也不同——<strong>同一个分子在模型眼里是六个不同的输入</strong>。图 8-1(d) 是这两个分布的图形版：蓝色字符级峰在 50 附近、长尾拖到 260 以上，橙色 BPE 峰在 14 附近、几乎不超过 40。完整统计见 8.1 节配套 notebook。</p>
 <p><strong>这就引出一条工程上的硬规矩：喂给模型之前，先用 RDKit 归一化。</strong></p>
 <pre class="python"><code>from rdkit import Chem
 
@@ -1342,42 +1248,9 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>示例 8-3</strong> BPE 的合并循环——只有二十几行，但它是“模型怎么看待化学”的起点。</p>
-<p><code>ch08/basics.py</code> 的核心片段（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def learn_bpe(texts: list[str], n_merges: int = 300) -&gt; list[tuple[str, str]]:
-    &quot;&quot;&quot;在 SMILES 语料上跑最朴素的 BPE：反复合并最高频的相邻符号对。&quot;&quot;&quot;
-    seqs = [list(t) + [&quot;&lt;/w&gt;&quot;] for t in texts]
-    merges: list[tuple[str, str]] = []
-    for _ in range(n_merges):
-        pairs = Counter()
-        for s in seqs:
-            for a, b in zip(s, s[1:]):
-                pairs[(a, b)] += 1
-        if not pairs:
-            break
-        (a, b), cnt = pairs.most_common(1)[0]
-        if cnt &lt; 2:
-            break
-        merges.append((a, b))
-        new_seqs = []
-        for s in seqs:
-            out, i = [], 0
-            while i &lt; len(s):
-                if i &lt; len(s) - 1 and s[i] == a and s[i + 1] == b:
-                    out.append(a + b)
-                    i += 2
-                else:
-                    out.append(s[i])
-                    i += 1
-            new_seqs.append(out)
-        seqs = new_seqs
-    return merges</code></pre>
-<p>这段代码要盯住三处。</p>
-<p><strong>第一，<code>seqs = [list(t) + ["&lt;/w&gt;"] for t in texts]</code> 里的 <code>&lt;/w&gt;</code> 是“词尾”标记。</strong> 它的作用是让模型区分“这个词在中间”和“这个词到结尾了”。没有它，<code>cc</code> 在 <code>c1ccccc1</code> 中间和结尾会被当成同一种东西，而实际上结尾的 <code>c</code> 后面必须闭合环。<strong>这是 BPE 里唯一一处与“结构”有关的信号，而它只是位置信号，不是化学信号。</strong></p>
-<p><strong>第二，<code>pairs.most_common(1)</code> 每次只合并一对，<code>cnt &lt; 2</code> 就停。</strong> 300 次合并意味着最多 300 轮全量扫描——这是 BPE 训练慢的原因，也是它“学出来的东西可解释”的原因：每一条规则都能打印出来看，<code>('c', '1')</code> 合并成 <code>c1</code>，<code>('c1', 'c')</code> 再合并成 <code>c1c</code>。<strong>这些规则就是模型眼里的“化学词根”。</strong> 而 <code>cnt &lt; 2</code> 那个提前退出很实在：当最常出现的组合只出现过一次，说明已经没有值得合并的规律了，再合并就是背例外。</p>
-<p><strong>第三，合并是按“字面”做的，与化学含义无关。</strong> <code>c1ccccc1</code> 会被切成 <code>c1</code> <code>cc</code> <code>ccc1</code> 这类片段，片段边界落在哪里纯粹取决于频率。<strong>这意味着模型眼里的“词”和化学家眼里的“官能团”并不是一回事</strong>——这就是为什么 8.4.2 里的规则推理会在“酯 vs 羰基”上翻车，而模型也未必更好：它看到的是 <code>OC(=O)</code> 这几个 token 的搭配频率，而不是“酯基”这个概念。</p>
+<p><strong>示例 8-3</strong> BPE 的合并循环——只有二十几行，但它是“模型怎么看待化学”的起点。三处要盯住。<strong><code>&lt;/w&gt;</code> 词尾标记</strong>：<code>seqs = [list(t) + ["&lt;/w&gt;"] for t in texts]</code> 让模型区分“词在中间”还是“到结尾”，没有它，<code>cc</code> 在 <code>c1ccccc1</code> 中间和结尾会被当成同一种东西——<strong>这是 BPE 里唯一与“结构”有关的信号，且只是位置信号、不是化学信号</strong>。<strong><code>pairs.most_common(1)</code> 每次只合并一对、<code>cnt &lt; 2</code> 就停</strong>：300 次合并最多 300 轮全量扫描，是 BPE 慢的原因、也是它“可解释”的原因——每条规则都能打印出来看，<code>('c','1')</code> 合并成 <code>c1</code>，这些规则就是模型眼里的“化学词根”，而 <code>cnt&lt;2</code> 提前退出很实在（最常组合只出现一次时说明没规律可并了）。<strong>合并是按“字面”做的、与化学含义无关</strong>：<code>c1ccccc1</code> 被切成 <code>c1</code>、<code>cc</code>、<code>ccc1</code>，边界纯粹取决于频率——<strong>模型眼里的“词”和化学家的“官能团”不是一回事</strong>，这正是 8.4.2 规则推理在“酯 vs 羰基”翻车、而模型也未必更好的原因。代码见 8.1 节配套 notebook 的 <code>learn_bpe</code> 格。</p>
 <p><strong>练习 8-3</strong> 亲手量一次“写法多样性”的代价。</p>
-<p>（1）跑 <code>python ch08/basics.py</code>，找到“同一分子的 6 种随机写法：token 数极差 平均 5.9、最大 11”这一行。</p>
+<p>（1）在 8.1 节配套 notebook 中逐格运行，找到“同一分子的 6 种随机写法：token 数极差 平均 5.9、最大 11”这一行。</p>
 <p>（2）用 RDKit 取 20 个分子，各生成 6 种随机写法（<code>Chem.MolToSmiles(mol, canonical=False, doRandom=True)</code>），统计每种写法的字符数与 BPE token 数。</p>
 <p>（3）计算：如果按 token 计费，同一个分子的成本最多会差多少倍？如果一个批处理任务有 10 万条 SMILES，最坏情况下的费用区间是多少？</p>
 <p>（4）回答：为什么“先 <code>MolToSmiles</code> 规范化”能同时降低成本和提高一致性？</p>
@@ -1400,7 +1273,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p>生：这怎么变？</p>
 <p>师：两者的单位、维度、语义粒度全不一样，这就是多模态的核心困难。本节用一个最小的双塔模型，回答一个具体问题：两种来源完全不同的表示，靠对比学习能不能对齐。</p>
 </blockquote>
-<p><code>ch08/vlm_align.py</code> 用一个最小的双塔模型来做这件事，规模缩到 CPU 上半分钟能跑完。它要回答一个具体问题：<strong>两种来源完全不同的表示，靠对比学习能不能对齐？</strong></p>
+<p>8.2.1 节配套 notebook 用一个最小的双塔模型来做这件事，规模缩到 CPU 上半分钟能跑完。它要回答一个具体问题：<strong>两种来源完全不同的表示，靠对比学习能不能对齐？</strong></p>
 <p><strong>讲解</strong> 先讲架构。<strong>双塔（two-tower）</strong> 指的是两个独立的编码器：</p>
 <ul>
 <li><strong>图像塔（image tower）</strong>：把谱图变成一个向量 <span class="math inline">\(\mathbf{z}_i\)</span>；</li>
@@ -1450,7 +1323,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读、横着读</strong>。竖着读：未训练的测试 Recall@1 = 0.050，恰等于随机猜的期望 1/20，说明实验没有隐藏的“偷看”；训练后到 0.475，是基线的 9.5 倍，Recall@5 到 0.975，<strong>给五个候选几乎总能找对</strong>。横着读要注意：训练集 0.400 比测试集 0.475 还低，原因是两个集合的候选集大小不同（训练 60、测试 20），随机基线分别是 1/60 与 1/20。<strong>不同候选集上的 Recall 不能直接比，要比就比“比基线高多少倍”</strong>——同一个坑在 4.4.1 讲 <span class="math inline">\(R^2\)</span> 时出现过。完整输出见 <code>ch08/vlm_align.ipynb</code>。</p>
+<p>这张表要<strong>竖着读、横着读</strong>。竖着读：未训练的测试 Recall@1 = 0.050，恰等于随机猜的期望 1/20，说明实验没有隐藏的“偷看”；训练后到 0.475，是基线的 9.5 倍，Recall@5 到 0.975，<strong>给五个候选几乎总能找对</strong>。横着读要注意：训练集 0.400 比测试集 0.475 还低，原因是两个集合的候选集大小不同（训练 60、测试 20），随机基线分别是 1/60 与 1/20。<strong>不同候选集上的 Recall 不能直接比，要比就比“比基线高多少倍”</strong>——同一个坑在 4.4.1 讲 <span class="math inline">\(R^2\)</span> 时出现过。完整输出见 8.2.1 节配套 notebook。</p>
 <p>图 8-2 是这三件事的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-2%20对齐是训练出来的，而且样本越多越准.png" alt="图8-2 对齐是训练出来的，而且样本越多越准" />
@@ -1491,7 +1364,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p>这张表要讲两件事。<strong>第一，损失不能当指标用</strong>：末步损失从 0.95 涨到 3.21，而 Recall 只从 0.550 到 0.625——原因是 <span class="math inline">\(\tau\)</span> 本身就缩放损失，<span class="math inline">\(\tau\)</span> 大则 logits 被压平、交叉熵绝对值变大，<strong>不同 <span class="math inline">\(\tau\)</span> 之间的损失不可比</strong>。<strong>第二，这张表其实什么也没证明</strong>：测试集只有 20 个化合物，<strong>错一个就是 0.05</strong>，五个 <span class="math inline">\(\tau\)</span> 的跨度 0.125 只相当于“错两个半”。正确结论不是“<span class="math inline">\(\tau=0.2\)</span> 最好”，而是<strong>这个规模上读不出 <span class="math inline">\(\tau\)</span> 的影响</strong>（同 4.4.1：小样本上不要读方法差异）。完整输出见 <code>ch08/vlm_align.ipynb</code>。</p>
+<p>这张表要讲两件事。<strong>第一，损失不能当指标用</strong>：末步损失从 0.95 涨到 3.21，而 Recall 只从 0.550 到 0.625——原因是 <span class="math inline">\(\tau\)</span> 本身就缩放损失，<span class="math inline">\(\tau\)</span> 大则 logits 被压平、交叉熵绝对值变大，<strong>不同 <span class="math inline">\(\tau\)</span> 之间的损失不可比</strong>。<strong>第二，这张表其实什么也没证明</strong>：测试集只有 20 个化合物，<strong>错一个就是 0.05</strong>，五个 <span class="math inline">\(\tau\)</span> 的跨度 0.125 只相当于“错两个半”。正确结论不是“<span class="math inline">\(\tau=0.2\)</span> 最好”，而是<strong>这个规模上读不出 <span class="math inline">\(\tau\)</span> 的影响</strong>（同 4.4.1：小样本上不要读方法差异）。完整输出见 8.2.1 节配套 notebook。</p>
 <p><strong>表 8-10 训练对数量对对齐效果的影响（测试集固定 20 个化合物）</strong></p>
 <table>
 <thead>
@@ -1512,41 +1385,9 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tbody>
 </table>
 <p>这一列的单调性比表 8-9 可信：0.300 → 0.500 → 0.625，<strong>每加 20 对提升 0.2 与 0.125</strong>，是“数据越多越好”的直接证据。由此得到一条工程判断：<strong>这类任务的瓶颈通常在配对数据量，不在模型结构。</strong> 实验室要自建“谱图—描述”检索，最该投入的是攒数据。</p>
-<p><strong>示例 8-4</strong> 对称 InfoNCE 的全部实现——二十几行。</p>
-<p><code>ch08/vlm_align.py</code> 的核心训练循环（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def train_pair(X, T, tau: float = 0.2, epochs: int = 300, lr: float = 3e-3,
-               wd: float = 1e-4, seed: int = 0):
-    &quot;&quot;&quot;对称 InfoNCE 训练双塔。返回 (图像塔, 文本塔, 损失曲线)。&quot;&quot;&quot;
-    import torch
-    import torch.nn.functional as F
-
-    torch.manual_seed(seed)
-    Xi = torch.tensor(X, dtype=torch.float32)
-    Ti = torch.tensor(T, dtype=torch.float32)
-    fi, ft = build_tower(X.shape[1]), build_tower(T.shape[1])
-    opt = torch.optim.Adam([{&quot;params&quot;: fi.parameters()}, {&quot;params&quot;: ft.parameters()}],
-                           lr=lr, weight_decay=wd)
-
-    def norm(v):
-        return v / v.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-
-    n = len(Xi)
-    labels = torch.arange(n)
-    loss_hist = []
-    for _ in range(epochs):
-        logits = norm(fi(Xi)) @ norm(ft(Ti)).t() / tau
-        loss = 0.5 * (F.cross_entropy(logits, labels) + F.cross_entropy(logits.t(), labels))
-        opt.zero_grad()
-        loss.backward()
-        opt.step()
-        loss_hist.append(float(loss.item()))
-    return fi, ft, loss_hist</code></pre>
-<p>三处要盯住。</p>
-<p><strong>第一，<code>logits = norm(fi(Xi)) @ norm(ft(Ti)).t() / tau</code> 这一行同时算了两件事</strong> 所有图与所有文的相似度（一个 <span class="math inline">\(B\times B\)</span> 的矩阵），以及除以温度。<strong>没有负样本采样</strong>——batch 里其他样本就是负样本，这是 InfoNCE 最省事的地方，也是它吃显存的原因（batch 越大效果越好）。</p>
-<p><strong>第二，<code>labels = torch.arange(n)</code> 假定 batch 内无重复样本</strong>——两条完全相同的配对会互为负样本，损失永远降不下去。真实数据里重复很常见，要先去掉。</p>
-<p><strong>第三，<code>0.5 * (... + ...)</code> 是对称化</strong>：前一项“给图找文”，后一项“给文找图”。只做一项会得到退化解（把所有文本映射到同一点），对称化堵住了这条路。</p>
+<p><strong>示例 8-4</strong> 对称 InfoNCE 的全部实现——二十几行，三处要盯住。<strong><code>logits = norm(fi(Xi)) @ norm(ft(Ti)).t() / tau</code></strong> 一次算出 <span class="math inline">\(B\times B\)</span> 相似度矩阵并除以温度，没有负样本采样，batch 内其余样本自动成为负样本；<strong><code>labels = torch.arange(n)</code></strong> 假定 batch 内无重复，重复样本会互为负样本、损失永远降不下去；<strong><code>0.5 * (... + ...)</code></strong> 把“图找文”“文找图”平均，堵住把所有文本映射到同一点的退化解。代码见 8.2.1 节配套 notebook 的 <code>train_pair</code> 格。</p>
 <p><strong>练习 8-4</strong> 复现“任务太容易”这个错误，然后修好它。</p>
-<p>（1）跑 <code>python ch08/vlm_align.py</code>，记下三行数：未训练测试 Recall@1、训练后测试 Recall@1、Recall@5。</p>
+<p>（1）在 8.2.1 节配套 notebook 中逐格运行，记下三行数：未训练测试 Recall@1、训练后测试 Recall@1、Recall@5。</p>
 <p>（2）把文本侧改成“64 维峰位网格”（与图像侧同构），重跑。<strong>先预测再跑</strong>：你觉得未训练时的 Recall@1 会是多少？</p>
 <p>（3）把文本侧改回谱区名，但把训练对减到 10 对，看测试 Recall@1 掉到多少。</p>
 <p>（4）写一段 200 字的说明：为什么“未训练就 1.000”是一个<strong>坏消息</strong>，而不是好消息？</p>
@@ -1570,7 +1411,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <li><strong>压缩</strong>：JPEG 按 8×8 块做 DCT 量化，高频（陡峭的峰沿）先被丢掉；</li>
 <li><strong>几何</strong>：手机拍照有透视、有旋转，坐标轴不再是水平的。</li>
 </ol>
-<p><code>ch08/image_loss.py</code> 测前三个（第四个在 8.2.3 测）。做法是：生成一条已知峰位的曲线（701 点，峰位 620、1046、1588 cm⁻¹，宽峰半高宽 22 cm⁻¹、尖峰半高宽 2 cm⁻¹），渲染成 PNG，再用“每列取最暗像素”的办法把曲线读回来，比较峰位误差。</p>
+<p>8.2 节配套 notebook 测前三个（第四个在 8.2.3 测）。做法是：生成一条已知峰位的曲线（701 点，峰位 620、1046、1588 cm⁻¹，宽峰半高宽 22 cm⁻¹、尖峰半高宽 2 cm⁻¹），渲染成 PNG，再用“每列取最暗像素”的办法把曲线读回来，比较峰位误差。</p>
 <p><strong>为什么用“每列最暗”这么笨的办法？</strong> 因为它代表最坏情况，也是很多图像解析工具的实际内部做法——不认坐标轴、不认化学，只认“哪一点最黑”。<strong>它测出的误差，是“只靠像素”的极限。</strong></p>
 <p>表 8-11 是分辨率扫描的结果。</p>
 <p><strong>表 8-11 渲染分辨率与峰位误差（单位 cm⁻¹）</strong></p>
@@ -1623,7 +1464,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tbody>
 </table>
 <p>这张表有三层信息。<strong>第一层，误差随 dpi 单调下降</strong>（宽峰 8.7 → 2.7，尖峰 8.0 → 2.0），像素越细、峰顶定位越准。<strong>第二层，300 dpi 之后走平</strong>：300 与 600 的数完全一样，说明误差已不再由分辨率决定——曲线线宽在 300 dpi 时已细到一个像素以内，继续加 dpi 只是让文件变大；<strong>拍谱图、截图谱图，300 dpi 是够用的入门线</strong>。</p>
-<p><strong>第三层最反直觉：尖峰并不比宽峰差。</strong> 宽峰 FWHM 22 cm⁻¹、尖峰 2 cm⁻¹，相差 11 倍，但尖峰的误差每一档都更小。原因在读法上：“每列取最暗像素”的误差来自<strong>平坦峰顶上的抖动</strong>——宽峰峰顶是平的，相邻几列的最暗像素可能落在不同行；尖峰峰顶唯一，陡峭反而帮它定位更稳。所以结论只能写成：<strong>误差取决于“读法”与“峰形”的配合，分辨率只是其中一项。</strong> 换成整峰拟合，宽峰会更准、尖峰可能反而吃亏——<strong>换读法，结论就会变</strong>（8.2.1“先测基线”的另一种形态）。完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
+<p><strong>第三层最反直觉：尖峰并不比宽峰差。</strong> 宽峰 FWHM 22 cm⁻¹、尖峰 2 cm⁻¹，相差 11 倍，但尖峰的误差每一档都更小。原因在读法上：“每列取最暗像素”的误差来自<strong>平坦峰顶上的抖动</strong>——宽峰峰顶是平的，相邻几列的最暗像素可能落在不同行；尖峰峰顶唯一，陡峭反而帮它定位更稳。所以结论只能写成：<strong>误差取决于“读法”与“峰形”的配合，分辨率只是其中一项。</strong> 换成整峰拟合，宽峰会更准、尖峰可能反而吃亏——<strong>换读法，结论就会变</strong>（8.2.1“先测基线”的另一种形态）。完整输出见 8.2 节配套 notebook。</p>
 <p>图 8-3 的 (a)(b) 两个面板把这件事画了出来。</p>
 <figure>
 <img src="插图/第08章/图8-3%20图片有损的三种形态：细节、分辨率、压缩.png" alt="图8-3 图片有损的三种形态：细节、分辨率、压缩" />
@@ -1660,49 +1501,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>这张表最值得讲的是“它没有趋势”。</strong> 质量从 90 降到 30，峰位误差 4.7 → 4.0 → 4.7，形状偏差 0.0087 → 0.0087 → 0.0089，<strong>全都在噪声里</strong>。原因是 JPEG 丢的是<strong>高频</strong>，而这条谱的高频集中在峰两侧的陡沿，峰顶附近相对平缓；丢掉陡沿会改变峰形，却不太改变峰顶的横向位置。<strong>这一条对验收有直接含义</strong>：只关心峰位时，Q=30 的截图可用；要做峰面积积分或基线校正，它不可用——<strong>指标要按用途选，不是按“看起来差不差”选。</strong> 完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
-<p><strong>示例 8-5</strong> 读回曲线的两个致命细节。</p>
-<p><code>ch08/common.py</code> 里 <code>read_png_gray</code> 的核心片断（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def read_png_gray(path: str, n_target: int = 701, bbox: tuple | None = None
-                  ) -&gt; tuple[np.ndarray, np.ndarray]:
-    &quot;&quot;&quot;读回图片，按列取最暗像素的行位置，反推出曲线。
-
-    这是“VLM 从图片读谱”的最低配替身：不认字、不认化学，只认像素。
-    返回 (x_rel, y_rel)，两者都归一到 0–1，便于和原始曲线比较形状。
-    &quot;&quot;&quot;
-    from matplotlib.image import imread
-
-    img = imread(path)
-    img = img[..., :3] if img.ndim == 3 else img[..., None].repeat(3, axis=2)
-    gray = img.mean(axis=2)
-    if gray.max() &gt; 1.5:  # 8 位图像
-        gray = gray / 255.0
-    h, w = gray.shape
-    if bbox is None:
-        # 没有给出坐标轴位置时的退路：按经验边距裁。误差会进到结果里，
-        # 所以正式实验一律传 bbox。
-        x0, y0, x1, y1 = 0.12, 0.12, 0.97, 0.92
-    else:
-        x0, y0, x1, y1 = bbox
-    left, right = int(x0 * w), int(x1 * w)
-    top, bot = int((1 - y1) * h), int((1 - y0) * h)   # 图像行号向下
-    # 再向内缩 3 像素：坐标轴的四条边框线本身是纯黑，按“每列最暗”取曲线时，
-    # 边框会把整列都拉到最暗，读出来是一条贴着边的直线（初版峰位误差 180 cm⁻¹ 全是这个）。
-    pad = 3
-    roi = gray[top + pad: bot - pad, left + pad: right - pad]
-    # 每列最暗的像素位置 → 曲线高度（图像 y 向下，故取 1 - 位置）
-    col = np.argmin(roi, axis=0).astype(float)
-    y_rel = 1.0 - col / roi.shape[0]
-    x_rel = np.linspace(0.0, 1.0, roi.shape[1])
-    # 重采样到 n_target 点
-    xi = np.linspace(0.0, 1.0, n_target)
-    return xi, np.interp(xi, x_rel, y_rel)</code></pre>
-<p>这段代码里有两处注释记录了两次返工，都是“不报错但结果全错”的类型。</p>
-<p><strong>第一处，<code>pad = 3</code>。</strong> 按“每列取最暗像素”读曲线，会遇到一个物理问题：<strong>坐标轴的四条边框线本身是纯黑的。</strong> 圈定 ROI 之后，左右两条边框各占一列，上下两条各占一行；这两列会把“最暗像素”锁在边框上，读出来是一条贴边的直线。初版的峰位误差是 <strong>180 cm⁻¹</strong>——不是几十，是接近整条谱宽度的一半，因为读回来的根本不是曲线。修法是 ROI 再向内缩 3 像素。</p>
-<p><strong>第二处，<code>bbox</code> 参数。</strong> 代码默认 <code>bbox=None</code> 时按经验边距裁（<code>0.12, 0.12, 0.97, 0.92</code>），注释里写得很直白：<strong>误差会进到结果里，所以正式实验一律传 <code>bbox</code>。</strong> 边距猜错 1.5%，在 1400 cm⁻¹ 的跨度上就是 20 cm⁻¹ 的假峰位漂移——比表 8-11 里最高的 8.7 还大。<strong>也就是说，“坐标轴标定”这一步做不好，谈分辨率毫无意义。</strong></p>
-<p>这两个坑合起来给出一条工程规矩：<strong>从图片里读谱，第一步不是读像素，是定位坐标轴。</strong> 定位方法可以很朴素（找最长的那两条黑线），但必须显式做，且必须能把定位结果（四条边的像素坐标）打印出来核对。</p>
+<p><strong>这张表最值得讲的是“它没有趋势”。</strong> 质量从 90 降到 30，峰位误差 4.7 → 4.0 → 4.7，形状偏差 0.0087 → 0.0087 → 0.0089，<strong>全都在噪声里</strong>。原因是 JPEG 丢的是<strong>高频</strong>，而这条谱的高频集中在峰两侧的陡沿，峰顶附近相对平缓；丢掉陡沿会改变峰形，却不太改变峰顶的横向位置。<strong>这一条对验收有直接含义</strong>：只关心峰位时，Q=30 的截图可用；要做峰面积积分或基线校正，它不可用——<strong>指标要按用途选，不是按“看起来差不差”选。</strong> 完整输出见 8.2 节配套 notebook。</p>
+<p><strong>示例 8-5</strong> 读回曲线的两个致命细节，都记录在 <code>ch08/common.py</code> 的 <code>read_png_gray</code> 注释里，都是“不报错但结果全错”的类型。<strong><code>pad = 3</code></strong>：按“每列取最暗像素”读曲线时，坐标轴的四条边框线本身是纯黑，会把整列锁在边框上，读出来是一条贴边的直线，初版峰位误差高达 <strong>180 cm⁻¹</strong>——接近整条谱宽度的一半；修法是 ROI 向内缩 3 像素。<strong><code>bbox</code> 参数</strong>：默认按经验边距裁时误差会进到结果里，边距猜错 1.5% 在 1400 cm⁻¹ 跨度上就是 20 cm⁻¹ 的假峰位漂移，比表 8-11 里最高的 8.7 还大。两个坑合起来是一条工程规矩：<strong>从图片读谱，第一步不是读像素，是定位坐标轴</strong>，且必须把定位结果打印出来核对。</p>
 <p><strong>练习 8-5</strong> 亲手量一次“截图代价”。</p>
-<p>（1）跑 <code>python ch08/image_loss.py</code>，记下 72、150、300 dpi 三档的宽峰平均误差。</p>
+<p>（1）在 8.2 节配套 notebook 中逐格运行，记下 72、150、300 dpi 三档的宽峰平均误差。</p>
 <p>（2）用手机拍一张自己的谱图（或屏幕截图），用 <code>read_png_gray</code> 读回，与仪器导出的数字曲线比较三座峰的峰位。</p>
 <p>（3）把同一张图另存为 Q=30 的 JPEG，重复第（2）步，看峰位差多少、峰面积差多少。</p>
 <p>（4）回答：如果一篇论文里的谱图数据是“从 PDF 里截的图读出来的”，你能接受它的峰位有效数字到几位？</p>
@@ -1720,7 +1522,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p>师：五位读数里错一位，整条记录就废。这个标准有多严，表 8-13 会说明。本节把问题缩小到一个可算的版本：七段数码管读数识别。</p>
 </blockquote>
 <p><strong>讲解</strong> 先把问题缩小到一个可算的版本：<strong>七段数码管（seven-segment display）读数识别</strong>。仪器面板上的数字多是七段管，每一位由 7 个笔段组成，亮灭组合唯一确定 0–9。</p>
-<p><code>ch08/image_loss.py</code> 用代码画出七段管读数（含小数点），再用“按固定格宽切分 + 判七段中心亮度”的办法读回。然后<strong>故意把图弄坏</strong>，看读到什么程度就废了。六种退化条件，每档 5 个读数 × 5 个随机种子。表 8-13 是结果。</p>
+<p>8.2 节配套 notebook 用代码画出七段管读数（含小数点），再用“按固定格宽切分 + 判七段中心亮度”的办法读回。然后<strong>故意把图弄坏</strong>，看读到什么程度就废了。六种退化条件，每档 5 个读数 × 5 个随机种子。表 8-13 是结果。</p>
 <p><strong>表 8-13 面板读数：整行全对率与字符错误率</strong></p>
 <table>
 <thead>
@@ -1773,40 +1575,10 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>凡是“整行才算一条记录”的任务，验收指标必须是整行准确率，不能是字符准确率。</strong> 报字符准确率会把一个完全不可用的系统说成“80% 正确”。</p>
 </blockquote>
 <p><strong>什么条件最伤？</strong> 低分辨率、倾斜、复合三种情况整行全对率都归零；而噪声 σ=0.15 完全无损。机理很清楚：<strong>噪声</strong>是零均值的，判“某段中心是否够亮”时取区域均值，噪声被平均掉；<strong>低分辨率</strong>把笔画糊成一片，段间间隙消失；<strong>倾斜</strong>让“按固定格宽切分”的前提失效，七段的相对位置全错。</p>
-<p><strong>所以拍照要点不是“拍清楚”，而是“拍正、拍满”。</strong> 学生拍面板时喜欢“把仪器也拍进去一点”，等效于低分辨率；斜着拍，等效于倾斜。图 8-3(d) 是表 8-13 第一列的图形版：三根满格（理想、远拍、噪声）与三根空条（低分辨率、倾斜 7°、复合）对比强烈，中间夹着 0.20（倾斜 3°）。完整输出见 <code>ch08/image_loss.ipynb</code>。</p>
-<p><strong>示例 8-6</strong> 读数识别里两个“看起来能跑、其实错了”的地方。</p>
-<p><code>ch08/image_loss.py</code> 里 <code>read_reading</code> 的核心片断（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def read_reading(img: np.ndarray, n_chars: int, h: int = 48, w: int = 30,
-                 gap: int = 6) -&gt; str:
-    &quot;&quot;&quot;按固定格宽切分，再按七段中心亮度判亮灭。返回识别出的字符串。&quot;&quot;&quot;
-    out = []
-    for k in range(n_chars):
-        x0 = k * (w + gap)
-        cell = img[:, x0:x0 + w]
-        if cell.shape[1] &lt; w:
-            break
-        # 小数点：格子右下角亮而七段都不亮
-        corner = cell[int(0.82 * h):, int(0.62 * w):].mean()
-        bits = {}
-        for seg, (ax, ay, bx, by) in SEGMENTS.items():
-            cx = int((ax + bx) / 2 * (w - 1))
-            cy = int((1 - (ay + by) / 2) * (h - 1))
-            patch = cell[max(0, cy - 2): cy + 3, max(0, cx - 2): cx + 3]
-            bits[seg] = patch.mean() &gt; 0.35
-        code = &quot;&quot;.join(s for s in &quot;abcdefg&quot; if bits[s])
-        ch = next((d for d, c in DIGIT_SEGMENTS.items() if c == code and d != &quot;.&quot;), &quot;?&quot;)
-        # 小数点：七段全灭 + 右下角有亮点。用 max 不用 mean——
-        # 点的面积只占格子的百分之几，取平均会被背景稀释掉（初版就漏在这里）。
-        if ch == &quot;?&quot; and cell[int(0.6 * h):, int(0.5 * w):].max() &gt; 0.5:
-            ch = &quot;.&quot;
-        out.append(ch)
-    return &quot;&quot;.join(out)</code></pre>
-<p>两处注释都记录了一次返工。</p>
-<p><strong>第一处，小数点的判据。</strong> 初版用 <code>corner.mean() &gt; 0.3</code>——“右下角那块区域的平均亮度超过 0.3 就算小数点”。问题是小数点只占格子的百分之几，<strong>取平均会被大片黑色背景稀释</strong>，几乎永远判不出来。改成 <code>cell[int(0.6 * h):, int(0.5 * w):].max() &gt; 0.5</code>——取<strong>最亮的那一个像素</strong>。这不是调参，是换了一个统计量：<strong>判“有没有”要用 max，判“整体亮度”才用 mean。</strong></p>
-<p><strong>第二处，<code>bits[seg] = patch.mean() &gt; 0.35</code> 里的 <code>0.35</code> 和 <code>patch</code> 的取法。</strong> 七段管每一段是一个矩形，代码取该矩形中心 <span class="math inline">\(5\times 5\)</span> 的平均亮度判亮灭。阈值 0.35 是“亮段中心接近纯白、灭段中心接近纯黑”之间的中点，对理想图很稳；但<strong>在低分辨率下，亮的段会被邻段“漏光”污染，灭的段中心也可能有亮度</strong>，于是阈值失效——这就是表 8-13 里低分辨率整行全对率 0.00 的机制。</p>
-<p>这两处合起来说明：<strong>这类“读图”任务的性能，几乎全部取决于“像素与字符位置的对应关系”还成不成立。</strong> 一旦这个对应关系被缩放或旋转破坏，后面所有精妙的判据都没用。</p>
+<p><strong>所以拍照要点不是“拍清楚”，而是“拍正、拍满”。</strong> 学生拍面板时喜欢“把仪器也拍进去一点”，等效于低分辨率；斜着拍，等效于倾斜。图 8-3(d) 是表 8-13 第一列的图形版：三根满格（理想、远拍、噪声）与三根空条（低分辨率、倾斜 7°、复合）对比强烈，中间夹着 0.20（倾斜 3°）。完整输出见 8.2 节配套 notebook。</p>
+<p><strong>示例 8-6</strong> 读数识别里两个“看起来能跑、其实错了”的地方，都在 8.2 节配套 notebook 的 <code>read_reading</code>。<strong>小数点的判据</strong>：初版用 <code>corner.mean() &gt; 0.3</code> 判“右下角区域平均亮度”，但小数点只占格子百分之几，取平均被大片黑背景稀释、几乎永远判不出；改成 <code>...max() &gt; 0.5</code> 取最亮的一个像素——<strong>判“有没有”用 max，判“整体亮度”才用 mean</strong>。<strong><code>bits[seg] = patch.mean() &gt; 0.35</code></strong>：阈值 0.35 在理想图上很稳，但低分辨率下亮段被邻段“漏光”污染、灭段中心也带亮度，阈值就失效——这正是表 8-13 里低分辨率整行全对率 0.00 的机制。合起来说明：<strong>这类读图任务的性能，几乎全押在“像素与字符位置的对应关系”还成不成立上</strong>。代码见 8.2 节配套 notebook 的 <code>read_reading</code> 格。</p>
 <p><strong>练习 8-6</strong> 设计一套“面板拍照规范”，并验证它。</p>
-<p>（1）跑 <code>python ch08/image_loss.py</code>，记下表 8-13 里三档最差条件的整行全对率。</p>
+<p>（1）在 8.2 节配套 notebook 中逐格运行，记下表 8-13 里三档最差条件的整行全对率。</p>
 <p>（2）写一份不超过 300 字的面板拍照规范，必须包含：拍摄距离/角度、面板占画面比例、光照要求、是否允许截图代替拍照、原图如何留存。</p>
 <p>（3）设计一个验证实验：按你的规范拍 20 张，按“随手拍”再拍 20 张，比较两组整行全对率。</p>
 <p>（4）回答：如果读数错了但没人发现，最坏的后果是什么？由此是否需要双人复核或第二来源？</p>
@@ -1892,7 +1664,7 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 </tbody>
 </table>
 <p>这张表要<strong>横着读一行、竖着读一列</strong>。横着读第一行：窄正则的精确率是满分 1.000——抽出来的每一个都对，<strong>但召回只有 0.216，五分之四的真值它根本没看见</strong>。这是本节最重要的教学点：人在读抽取结果时天然按“精确率”感受（抽十条九条对，感觉很好），而实际是一百条真值只抽了二十条。<strong>精确率高不代表能用，它只代表“抽出来的可信”。</strong></p>
-<p>竖着读召回：0.216 → 0.874 → 0.980，放宽口径把召回从两成提到九成八，代价是精确率从 1.000 掉到 0.934。<strong>这个取舍不是技术选择，是业务选择</strong>——取决于漏检的代价（漏一条检出限会不会让后续实验做错）与人工复核的成本（核对 2000 条里错 130 条约需 11 小时）。<strong>没有“最好的口径”，只有“对这批数据、这个用途最合适的口径”。</strong> 完整输出见 <code>ch08/literature.ipynb</code>。</p>
+<p>竖着读召回：0.216 → 0.874 → 0.980，放宽口径把召回从两成提到九成八，代价是精确率从 1.000 掉到 0.934。<strong>这个取舍不是技术选择，是业务选择</strong>——取决于漏检的代价（漏一条检出限会不会让后续实验做错）与人工复核的成本（核对 2000 条里错 130 条约需 11 小时）。<strong>没有“最好的口径”，只有“对这批数据、这个用途最合适的口径”。</strong> 完整输出见 8.3 节配套 notebook。</p>
 <p>表 8-15 是逐实体的 F1，图 8-4(a) 是它的图形版。</p>
 <figure>
 <img src="插图/第08章/图8-4%20抽取的精度与召回，以及建库之后还剩什么.png" alt="图8-4 抽取的精度与召回，以及建库之后还剩什么" />
@@ -1965,54 +1737,9 @@ canonical = Chem.MolToSmiles(mol) if mol is not None else None</code></pre>
 <p><strong>图 8-4 抽取的精度与召回，以及建库之后还剩什么</strong></p>
 <p>图 8-4 分两个面板。<strong>(a)</strong> 横轴是 8 类实体（instrument、column、temperature、flow、wavelength、lod、recovery、linearity，标签旋转 30°），纵轴是 F1（0–1.05），每组三根柱：蓝色窄正则、橙色单位锚定、绿色字段锚定。<strong>蓝柱在每一组里都最矮</strong>（0.18–0.50），绿柱除 temperature/flow/wavelength 三组外都接近 1.00。<strong>(b)</strong> 是横向条形图，纵轴是 8 个字段名，横轴是字段填充率（0–1.0），条形长度在 0.55–0.69 之间，另有一条红色虚线标在 0.93 处，标注「文档级召回 93.0%」。</p>
 <p><strong>读 (a) 要盯住 lod 与 linearity 这两组</strong> 橙柱在 lod 明显矮于绿柱（0.638 对 0.932），在 linearity 更是塌到 0.147——<strong>这两根塌下去的柱子，就是“同单位无法区分”这个缺陷的可视化。</strong> 而蓝柱的低，是另一种低：它不是错，是没抽。</p>
-<p><strong>示例 8-7</strong> 窄正则的全部实现——三十行，精确率满分、召回两成。</p>
-<p><code>ch08/literature.py</code> 的第一档抽取器（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def regex_narrow(text: str) -&gt; dict[str, str]:
-    &quot;&quot;&quot;① 窄正则：只认最标准的那一种写法，句式一变就漏。
-
-    现实里“写死几条正则”的方案就是这样：精度高，召回低，且漏检无声无息。
-    &quot;&quot;&quot;
-    out: dict[str, str] = {}
-    pats = {
-        &quot;flow&quot;: rf&quot;流速\s*{NUM}\s*mL/min&quot;,
-        &quot;wavelength&quot;: rf&quot;检测波长\s*{NUM}\s*nm&quot;,
-        &quot;lod&quot;: rf&quot;检出限为\s*{NUM}\s*µg/L&quot;,
-        &quot;temperature&quot;: rf&quot;柱温\s*{NUM}\s*℃&quot;,
-    }
-    for ent, p in pats.items():
-        m = re.search(p, text)
-        if m:
-            out[ent] = m.group(1)
-    m = re.search(r&quot;回收率为\s*(\d+(?:\.\d+)?)%–(\d+(?:\.\d+)?)%&quot;, text)
-    if m:
-        out[&quot;recovery&quot;] = f&quot;{m.group(1)}-{m.group(2)}&quot;
-    m = re.search(r&quot;色谱柱为\s*(C18（[^）]*）)&quot;, text)
-    if m:
-        out[&quot;column&quot;] = m.group(1)
-    m = re.search(r&quot;所用仪器为\s*([^，。]+)&quot;, text)
-    if m:
-        out[&quot;instrument&quot;] = m.group(1).strip()
-    m = re.search(r&quot;在\s*(\d+)\s*–\s*(\d+)\s*µg/L\s*范围内线性良好&quot;, text)
-    if m:
-        out[&quot;linearity&quot;] = f&quot;{m.group(1)}-{m.group(2)}&quot;
-    return out
-
-
-#: 单位锚定：只看“数字 + 单位”，不管前后文说的是哪个字段
-UNIT_RULES = [
-    (&quot;temperature&quot;, r&quot;(\d+(?:\.\d+)?)\s*(?:℃|°C|摄氏度)&quot;),
-    (&quot;flow&quot;, r&quot;(\d+(?:\.\d+)?)\s*m[lL]\s*[·/ ]?\s*min(?:-1|⁻¹)?&quot;),
-    (&quot;wavelength&quot;, r&quot;(\d+(?:\.\d+)?)\s*(?:nm|纳米)&quot;),
-    (&quot;_conc&quot;, r&quot;(\d+(?:\.\d+)?)\s*µg/L&quot;),          # 浓度：检出限与线性范围共用
-    (&quot;recovery&quot;, r&quot;(\d+(?:\.\d+)?)%[–～~-]\s*(\d+(?:\.\d+)?)%&quot;),
-    (&quot;recovery2&quot;, r&quot;(\d+(?:\.\d+)?)%\s*与\s*(\d+(?:\.\d+)?)%&quot;),
-]</code></pre>
-<p>这段代码要盯住两处。</p>
-<p><strong>第一，每条规则的形状都是 <code>字段字面量 + 数值 + 单位字面量</code>。</strong> <code>rf"流速\s*{NUM}\s*mL/min"</code> 要求“流速”两个字紧跟着数字，再紧跟“mL/min”这三个字母。真实文献里这三个成分之间可能插着别的字（“流速设定为 0.3 mL/min”“以 0.3 mL/min 的流速”），<strong>一插就漏。</strong></p>
-<p><strong>第二，<code>re.search</code> 只找第一个匹配。</strong> 一段话里出现两次“柱温”（程序升温），它返回第一个，不报警。<strong>“取第一个”这个默认动作，是这类抽取器最隐蔽的错误来源</strong>——它永远有输出，永远不会说“我拿不准”。</p>
-<p>这两点合起来解释了表 8-14 那一行：精确率 1.000（因为匹配得很死）、召回 0.216（因为匹配得很死）。<strong>同一件事的两面。</strong></p>
+<p><strong>示例 8-7</strong> 窄正则的全部实现——三十行，精确率满分、召回两成，是 8.3 节配套 notebook 的第一档抽取器。两处要盯住。<strong>每条规则的形状都是 <code>字段字面量 + 数值 + 单位字面量</code></strong>：<code>rf"流速\s*{NUM}\s*mL/min"</code> 要求“流速”紧跟数字、再紧跟“mL/min”，真实文献里三个成分之间插个字（“流速设定为 0.3 mL/min”）就漏。<strong><code>re.search</code> 只找第一个匹配</strong>：一段话出现两次“柱温”（程序升温）它返回第一个、不报警——“取第一个”这个默认动作，是这类抽取器最隐蔽的错误来源。这两点合起来就是表 8-14 那一行：精确率 1.000 与召回 0.216 是<strong>同一件事的两面</strong>。代码见 8.3 节配套 notebook 的 <code>regex_narrow</code> 格。</p>
 <p><strong>练习 8-7</strong> 亲手体会“放宽口径”的代价。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下三档的宏平均 P/R/F1。</p>
+<p>（1）在 8.3 节配套 notebook 中逐格运行，记下三档的宏平均 P/R/F1。</p>
 <p>（2）把 <code>regex_narrow</code> 里 <code>flow</code> 那条规则的 <code>mL/min</code> 改成 <code>mL/min|mL·min-1|mL min-1</code>，重跑，看 flow 的召回涨到多少。</p>
 <p>（3）再把它改成“只匹配 <code>\d+(\.\d+)?</code>，不管单位”，看 flow 的精确率掉到多少。</p>
 <p>（4）回答：如果这批文献要用来建一个“方法可比性”数据库，你选哪一档？为什么？</p>
@@ -2130,35 +1857,10 @@ UNIT_RULES = [
 <blockquote>
 <p>抽取完成后必须报两个数：<strong>字段填充率</strong>与<strong>该字段的取值分布</strong>。填充率异常低 → 系统性漏抽；分布出现不该有的峰 → 系统性多抽。</p>
 </blockquote>
-<p>这两条不用对原文，只看抽出来的表就能做，成本极低、命中率很高。完整输出见 <code>ch08/literature.ipynb</code>。</p>
-<p><strong>示例 8-8</strong> 字段锚定的双向窗口——它为什么要往前看 30 个字符。</p>
-<p><code>ch08/literature.py</code> 的第三档抽取器（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def field_rules(text: str, window: int = 45, back: int = 30) -&gt; dict[str, str]:
-    &quot;&quot;&quot;③ 字段锚定：字段词出现后，在 window 字符内找带单位的数字。
-
-    比窄正则耐句式变化，比单位锚定少猜——代价是要维护字段词表，
-    且字段词与数值隔得太远时会漏（真实长句里很常见）。
-    &quot;&quot;&quot;
-    out: dict[str, str] = {}
-    for ent, words in FIELD_WORDS.items():
-        for w in words:
-            for m in re.finditer(re.escape(w), text):
-                # 字段词可能在数值**前面**（“柱温 30 ℃”），也可能在后面
-                # （“在 2–200 µg/L 范围内线性良好”）——两个方向都要看。
-                seg = text[max(0, m.start() - back): m.end() + window]
-                got = _pick_in_segment(ent, seg)
-                if got:
-                    out.setdefault(ent, got)
-                    break
-            if ent in out:
-                break
-    return out</code></pre>
-<p>三处要盯住。</p>
-<p><strong>第一，窗口是双向的：<code>text[m.start() - back : m.end() + window]</code>。</strong> 因为字段词可能在数值<strong>前面</strong>（“柱温 30 ℃”），也可能在<strong>后面</strong>（“在 2–200 µg/L 范围内线性良好”——“线性良好”在数值之后）。<strong>只往前看或只往后看，都会漏掉一半句式。</strong> 这是这段代码里最容易被忽略、也最关键的一处设计。</p>
-<p><strong>第二，<code>out.setdefault(ent, got)</code> 而不是 <code>out[ent] = got</code>。</strong> <code>setdefault</code> 只在字段还空着时写入，也就是<strong>取第一个成功匹配</strong>。这与窄正则的 <code>re.search</code> 有同样的毛病——两段控温时取第一个（40 而不是 60），且不报警。<strong>要改成取最后一个，或返回列表，就得改这一行。</strong></p>
-<p><strong>第三，<code>back=30, window=45</code> 这两个数是超参数，而且是有代价的。</strong> 窗口太窄 → 字段词与数值隔得远时漏（FN）；窗口太宽 → 会把邻近字段的数值框进来（FP）。<strong>这两个数没有“正确值”，只有“在这批语料上调出来的值”</strong>——换一批文献就得重调。这是规则方法与模型方法的又一个差别：模型的“窗口”是学出来的，规则的窗口得人调。</p>
+<p>这两条不用对原文，只看抽出来的表就能做，成本极低、命中率很高。完整输出见 8.3 节配套 notebook。</p>
+<p><strong>示例 8-8</strong> 字段锚定的双向窗口——它为什么要往前看 30 个字符，是 8.3 节配套 notebook 的第三档抽取器。三处要盯住。<strong>窗口是双向的</strong>（<code>text[m.start() - back : m.end() + window]</code>）：字段词可能在数值前面（“柱温 30 ℃”）也可能在后面（“在 2–200 µg/L 范围内线性良好”），只往一边看会漏掉一半句式。<strong><code>out.setdefault(ent, got)</code> 取第一个成功匹配</strong>，与窄正则有同样毛病——两段控温时取 40 不取 60、不报警。<strong><code>back=30, window=45</code> 是有代价的超参数</strong>：太窄漏（FN）、太宽框进邻字段（FP），没有“正确值”只有“在这批语料上调出来的值”，换文献就得重调。代码见 8.3 节配套 notebook 的 <code>field_rules</code> 格。</p>
 <p><strong>练习 8-8</strong> 把四类难例逐个复现出来。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下 temperature 的 FP 数与 flow 的 FN 数。</p>
+<p>（1）在 8.3 节配套 notebook 中逐格运行，记下 temperature 的 FP 数与 flow 的 FN 数。</p>
 <p>（2）把 <code>back</code> 从 30 改到 100，重跑，看 temperature 的 FP 是涨还是降，并解释原因。</p>
 <p>（3）给 <code>flow</code> 加一条 <code>mL/h</code> 规则，抽到之后乘以 60 转成 <code>mL/min</code>，重跑，看 FN 降到多少。</p>
 <p>（4）回答：第②类（单位换算）与第①类（两段控温）哪一种更该由“后处理”解决，哪一种更该由“换模型”解决？</p>
@@ -2290,25 +1992,11 @@ UNIT_RULES = [
 </tbody>
 </table>
 <p><strong>P@10 = 0.975 要高看一眼它的来源。</strong> 关键词打分统计“关键词在文中出现次数”，而 gold 的定义是“文中含任一关键词”——<strong>两者用的是同一份信息，P@10 高几乎是必然的</strong>，这不是自吹，是口径决定的。<strong>真正有信息量的是 R@10 = 0.285</strong>：48.5 篇相关文献，取前 10 篇只覆盖 28.5%。</p>
-<p>这条差异给出一条实用判断：<strong>检索有两种用途，“找几条看看”与“穷尽所有”。</strong> 前者靠关键词打分就够，后者必须用<strong>结构化查询</strong>——而结构化查询的前提，正是前面建的那张表。完整输出见 <code>ch08/literature.ipynb</code>。</p>
+<p>这条差异给出一条实用判断：<strong>检索有两种用途，“找几条看看”与“穷尽所有”。</strong> 前者靠关键词打分就够，后者必须用<strong>结构化查询</strong>——而结构化查询的前提，正是前面建的那张表。完整输出见 8.3 节配套 notebook。</p>
 <p><strong>回到开头三个问题</strong> 第 1、2 个（“哪些文献用了 C18”“检出限低于 0.1”）可以用结构化查询精确回答；第 3 个（“三篇文献柱温不一致，哪篇对”）机器答不了，<strong>这是“文献数据挖掘”的边界，不是它的缺陷</strong>——它把“找齐”这件事自动化了，“判断哪条对”仍要人来做。</p>
-<p><strong>示例 8-9</strong> 检索打分只有四行——它的简单，正是它“找不全”的原因。</p>
-<p><code>ch08/literature.py</code> 里检索的核心循环（摘自仓库，仅去掉一层缩进）：</p>
-<pre class="python"><code>scored = []
-for i, txt in enumerate(texts):
-    s = sum(txt.count(k) for k in keys)
-    if s:
-        scored.append((s, doc_ids[i]))
-scored.sort(reverse=True)
-top = [d for _, d in scored[:K]]</code></pre>
-<p>这四行 <code>scored.append((s, doc_ids[i]))</code> 之后再按 <code>s</code> 排序取前 10，就是全部。</p>
-<p><strong>它的打分函数是“关键词出现次数的和”。</strong> 这意味着三件事：</p>
-<p><strong>第一，它不区分“出现一次”和“出现十次”的意义差别。</strong> 一篇文献提了十次 C18，得分 10；另一篇提一次，得分 1。但在“哪些文献用了 C18 柱”这个问题上，两者是同等相关的。<strong>词频在这里是噪声，不是信号。</strong></p>
-<p><strong>第二，它没有“精确匹配”的概念。</strong> 查询“检出限低于 0.1 µg/L”被拆成几个关键词，凡是文中出现 <code>0.02 µg/L</code> 的都算命中——<strong>它没有做“低于 0.1”这个比较运算。</strong></p>
-<p><strong>第三，它无法回答否定式与范围式查询。</strong> “不用 C18 柱的方法”“柱温在 30–40 之间的实验”，关键词打分会给出明显错误的结果。</p>
-<p>这三条正是<strong>结构化查询</strong>（SQL / pandas 的布尔索引）存在的理由：<strong>能比较、能算范围、能否定。</strong> 而知识库的价值，就是把这些查询变成可能。</p>
+<p><strong>示例 8-9</strong> 检索打分只有四行——它的简单，正是它“找不全”的原因，在 8.3 节配套 notebook 的检索循环里。打分函数是“关键词出现次数的和”，这带来三件事：<strong>不区分“出现一次”和“出现十次”</strong>（在“哪些文献用了 C18 柱”上两者同等相关，词频是噪声不是信号）；<strong>没有精确匹配</strong>（查询“低于 0.1 µg/L”被拆成关键词，凡出现 <code>0.02 µg/L</code> 都命中，没做比较运算）；<strong>无法回答否定式与范围式查询</strong>。这三条正是结构化查询（SQL/pandas 布尔索引）存在的理由——<strong>能比较、能算范围、能否定</strong>。代码见8.3 节配套 notebook 的检索格。</p>
 <p><strong>练习 8-9</strong> 亲手做一次“检索 vs 结构化查询”的对照。</p>
-<p>（1）跑 <code>python ch08/literature.py</code>，记下 P@10 与 R@10。</p>
+<p>（1）在 8.3 节配套 notebook 中逐格运行，记下 P@10 与 R@10。</p>
 <p>（2）用 pandas 直接查知识库（<code>kb[kb.column.str.contains("C18")]</code>），得到“用了 C18 柱”的完整列表，数一下有多少篇。</p>
 <p>（3）把这个数与第（1）步的 R@10 覆盖数对比，算出“结构化查询比关键词检索多找回了多少”。</p>
 <p>（4）回答：既然结构化查询更好，为什么检索还要存在？</p>
@@ -2392,7 +2080,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>生：第三种是什么？</p>
 <p>师：把一条谱图变成一段文字，因为文字能被检索、被引用、写进报告。但把曲线变成文字是有代价的，这个代价可以量化。本节就量这个代价。</p>
 </blockquote>
-<p><code>ch08/spectra_llm.py</code> 的第一段实验：把一条谱的峰表写成文字，再按文字读回来，看丢了多少。</p>
+<p>8.4 节配套 notebook 的第一段实验：把一条谱的峰表写成文字，再按文字读回来，看丢了多少。</p>
 <p><strong>表 8-20 峰表文字化的损失：峰位几乎不丢，强度与峰形丢得多</strong></p>
 <table>
 <thead>
@@ -2431,7 +2119,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 </tbody>
 </table>
 <p><strong>0 位小数（只写整数波数）时峰位最大误差只有 0.34 cm⁻¹</strong>——不到半个波数，小于红外谱峰位移通常要求的分辨。<strong>所以只关心峰位时，写成“1713 cm⁻¹”就够了。</strong></p>
-<p><strong>但整条曲线不一样。</strong> 用 5 座峰的文字描述重建曲线，归一化 RMSE 是 <strong>0.111</strong>——平均一成的强度信息对不上。原因很直接：<strong>文字里只有“峰在哪、多高”，没有“峰多宽、基线什么样、噪声多大”。</strong> 所以一条实用规矩是：<strong>文字描述适合“检索与初筛”，不适合“复算”——复现必须给数字。</strong> 完整输出见 <code>ch08/spectra_llm.ipynb</code>。</p>
+<p><strong>但整条曲线不一样。</strong> 用 5 座峰的文字描述重建曲线，归一化 RMSE 是 <strong>0.111</strong>——平均一成的强度信息对不上。原因很直接：<strong>文字里只有“峰在哪、多高”，没有“峰多宽、基线什么样、噪声多大”。</strong> 所以一条实用规矩是：<strong>文字描述适合“检索与初筛”，不适合“复算”——复现必须给数字。</strong> 完整输出见 8.4 节配套 notebook。</p>
 </section>
 <section id="复杂化学问题分步推理机制" class="level4">
 <h4>（3）复杂化学问题分步推理机制</h4>
@@ -2524,36 +2212,13 @@ top = [d for _, d in scored[:K]]</code></pre>
 </figure>
 <p><strong>图 8-5 提示词的两处改动，各改变了什么</strong></p>
 <p>图 8-5 分两个面板。<strong>(a)</strong> 横轴是“直答式”“分步式”，纵轴是“8 道题中答对的数量”（0–8）；直答式是红色柱、高度 1，分步式是蓝色柱、高度 8。<strong>(b)</strong> 四组双柱：横轴 free、list、table、json，纵轴 0–1.0；蓝柱“可解析率”四组都是 1.0，橙柱“字段正确率”在 free 这组只有 0.67，其余三组都是 1.00。</p>
-<p><strong>读 (a)</strong> 1 对 8，<strong>没有中间地带</strong>。对比之所以干净，是因为两组用同一个求解器、同一批题、同一条判分标准——<strong>唯一变的是提示词</strong>，“只改一个变量”是本章所有实验的共同要求。逐题输出与直答式求解器的全部代码见 <code>ch08/prompt_chain.ipynb</code>。</p>
+<p><strong>读 (a)</strong> 1 对 8，<strong>没有中间地带</strong>。对比之所以干净，是因为两组用同一个求解器、同一批题、同一条判分标准——<strong>唯一变的是提示词</strong>，“只改一个变量”是本章所有实验的共同要求。逐题输出与直答式求解器的全部代码见本章主线 notebook M1（8.4.1 与 8.7.3 共用）。</p>
 <p><strong>第二层：为什么分步有效？</strong> 因为它把“隐式中间量”变成了“显式命名量”。求解器不再需要猜“哪个数是体积”，提示词里写着 <code>V = 0.2500</code>。</p>
 <p>对应到真实用法，这就是<strong>思维链（chain-of-thought, CoT）提示</strong>[21]：要求模型“先写推理步骤，再给答案”。它的效果在多步推理任务上被反复验证，原理被解释为“把计算摊到更多 token 上”——每一步输出都成为下一步输入。</p>
 <p><strong>但要提醒一个陷阱</strong> CoT 让模型<strong>写出</strong>步骤，不等于它<strong>按写出的步骤算</strong>。模型给出的推理链可能只是“事后编的解释”。<strong>分步能提高正确率，但推理过程本身不能作为“它为什么对”的证据</strong>——要验证只能像本节这样，用已知答案的题去测。</p>
-<p><strong>示例 8-10</strong> “形似替代”只有三行，但它就是跳步出错的全部机制。</p>
-<p><code>ch08/prompt_chain.py</code> 里直答式求解器的核心（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def solve_direct(problem: dict, shuffle_seed: int | None = None) -&gt; tuple[float, list[str]]:
-    &quot;&quot;&quot;直答式：只用题面里“看起来像”的数。缺中间量时抓一个错量顶上。&quot;&quot;&quot;
-    nums = [float(x) for x in re.findall(r&quot;\d+\.?\d*(?:e[-+]?\d+)?&quot;, problem[&quot;q&quot;])]
-    keys = list(problem[&quot;mid&quot;])
-    filled, used = {}, []
-    for i, k in enumerate(keys):
-        if i &lt; len(nums):
-            # 形似替代：按出现顺序抓数字——这是跳步错误最常见的样子
-            filled[k] = str(nums[i] if shuffle_seed is None else nums[(i + shuffle_seed) % len(nums)])
-        else:
-            filled[k] = &quot;1&quot;
-        used.append(f&quot;{k}={filled[k]}&quot;)
-    # 第 7 题需要列表，直答式拿不到，只能用一个数顶上
-    if &quot;xs&quot; in keys:
-        filled[&quot;xs&quot;] = f&quot;[{nums[0]}, {nums[1]}]&quot; if len(nums) &gt;= 2 else &quot;[1, 1]&quot;
-    try:
-        return float(problem[&quot;ans&quot;](filled)), used
-    except Exception:                       # noqa: BLE001
-        return float(&quot;nan&quot;), used</code></pre>
-<p>盯住 <code>filled[k] = str(nums[i] ...)</code> 这一行：<code>nums</code> 是题面里所有数字按出现顺序排列，<code>keys</code> 是这道题需要的中间量、也有顺序。这一行做的是“把第 <span class="math inline">\(i\)</span> 个数字配给第 <span class="math inline">\(i\)</span> 个中间量”，<strong>不检查单位、不检查语义，只按位置配</strong>。题 1 里第三个数字是 250，于是 <code>V</code> 拿到 250，单位换算彻底消失。</p>
-<p><code>else: filled[k] = "1"</code> 那一支同样值得讲：数字不够用时它填 1。<strong>“缺量就填 1”是语言模型跳步时最常见的行为</strong>——它不说“我缺一个量”，而是用一个中性值把式子凑出来，让答案看起来完整。</p>
-<p><strong>它把“模型为什么算错”从玄学变成了一行可指认的代码。</strong> 读完这段，再看真实模型的错误答案，就能问出正确的问题：<strong>“它是哪个中间量没拿到？”</strong></p>
+<p><strong>示例 8-10</strong> “形似替代”只有三行，但它就是跳步出错的全部机制，在本章主线 notebook M1 的 <code>solve_direct</code> 里。核心是 <code>filled[k] = str(nums[i] ...)</code> 这一行：<code>nums</code> 是题面所有数字按出现顺序排列，<code>keys</code> 是需要的中间量，它做的是<strong>把第 <span class="math inline">\(i\)</span> 个数字配给第 <span class="math inline">\(i\)</span> 个中间量，不检查单位、不检查语义，只按位置配</strong>——题 1 里第三个数字是 250，<code>V</code> 就拿到 250，单位换算彻底消失。<code>else: filled[k] = "1"</code> 那一支同样值得讲：数字不够用就填 1，<strong>“缺量就填 1”是语言模型跳步时最常见的行为</strong>——它不说“我缺一个量”，而是用一个中性值把式子凑出来。这段代码把“模型为什么算错”从玄学变成一行可指认的代码。代码见本章主线 notebook M1 的 <code>solve_direct</code> 格。</p>
 <p><strong>练习 8-10</strong> 亲手把直答式“修好”一次。</p>
-<p>（1）跑 <code>python ch08/prompt_chain.py</code>，记下直答与分步的答对数。</p>
+<p>（1）在本章主线 notebook M1 中逐格运行，记下直答与分步的答对数。</p>
 <p>（2）修改 <code>solve_direct</code>，让它按单位匹配中间量（找出带 <code>mL</code> 的数就配给体积，且除以 1000），重跑，看答对数变成几。</p>
 <p>（3）再加一条“识别化学计量比”的规则，看能否到 8/8。</p>
 <p>（4）回答：修好之后，它与 <code>solve_stepwise</code> 还有什么区别？这对“提示词该怎么写”有什么启示？</p>
@@ -2696,7 +2361,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>生：难在哪？</p>
 <p>师：因为同一个现象可能对应多个原因。本节用注入六种情形的可算实验，讲清怎么从”现象”走到”原因”。</p>
 </blockquote>
-<p><code>spectra_llm.py</code> 第四段实验：注入六种情形（正常、基线漂移、峰位偏移、杂峰、强度压缩、复合），每类 20 例，让规则诊断器判属于哪一类。</p>
+<p>8.4 节配套 notebook 第四段实验：注入六种情形（正常、基线漂移、峰位偏移、杂峰、强度压缩、复合），每类 20 例，让规则诊断器判属于哪一类。</p>
 <p><strong>讲解</strong> 诊断器看三个形状指标：<strong>基线漂移</strong>（左窗与右窗的<strong>中位数</strong>之差——不用线性拟合，强峰会拉偏斜率）；<strong>峰位偏移</strong>（检出峰与典型峰位表的整体偏移量）；<strong>杂峰</strong>（最强孤立峰相对局部中位数的高度）。</p>
 <p>表 8-23 是混淆矩阵。</p>
 <p><strong>表 8-23 异常诊断混淆矩阵（每类 20 例，总体准确率 0.83）</strong></p>
@@ -2774,46 +2439,10 @@ top = [d for _, d in scored[:K]]</code></pre>
 <blockquote>
 <p><strong>单因诊断器在多因场景下，会把“全部原因”压成“第一个命中的原因”。</strong> 它不会说“我看到两个问题”，只会说“我看到基线漂移”——<strong>而这个回答看起来完全正常。</strong></p>
 </blockquote>
-<p>图 8-6(c) 是这张矩阵的图形版：对角线五个深色 20，末行错位一格。<strong>LLM 在这类任务上的真实优势不是判得更准，而是能同时说几件事</strong>，代价是也可能会说不相干的原因（过度诊断）。完整输出见 <code>ch08/spectra_llm.ipynb</code>。</p>
-<p><strong>示例 8-11</strong> 诊断器的 if-else 结构——它的局限写在第一行。</p>
-<p><code>ch08/spectra_llm.py</code> 里 <code>diagnose</code> 的抬头与分流（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def diagnose(x, y) -&gt; str:
-    &quot;&quot;&quot;规则版“异常原因分析”：按三个形状指标分流。
-
-    真实场景里这一步是 LLM 读图 + 说法；这里用可算的指标替代，
-    好处是能给出混淆矩阵，坏处是它只会这四类——两者都要在正文里说清。
-    &quot;&quot;&quot;
-    # 基线漂移要按“两端窗内的中位数之差”估，不能对整条曲线做线性拟合：
-    # 拟合会被几座强峰拉偏，斜率几乎变成零，漂移就测不出来（初版 20 例漏了 14 例）。
-    k = max(5, len(x) // 20)
-    drift = float(np.median(y[-k:]) - np.median(y[:k]))
-    peaks = detect_peaks(x, y)
-    sharp = False
-    for p in peaks:
-        i = int(np.argmin(np.abs(x - p)))
-        half = y[i] / 2
-        j = i
-        while j + 1 &lt; len(y) and y[j + 1] &gt; half:
-            j += 1
-        if (x[j] - p) &lt; 8.0:
-            sharp = True
-            break
-    if drift &gt; 0.15:
-        return &quot;baseline&quot;
-    if sharp:
-        return &quot;spike&quot;
-    if y.max() &lt; 0.45:
-        return &quot;compress&quot;
-    # 峰位整体偏移：与“典型峰位”的距离
-    if peaks and min(abs(p - 1715) for p in peaks) &gt; 12 and max(peaks) &gt; 1600:
-        return &quot;shift&quot;
-    return &quot;normal&quot;</code></pre>
-<p>三处要盯住。</p>
-<p><strong>第一，docstring 里“它只会这几类”本身就是验收要求</strong> 诊断器必须<strong>自己声明覆盖范围</strong>，否则会被当成通解。<strong>“我不知道”比“我猜一个”更有价值。</strong></p>
-<p><strong>第二，<code>if/elif</code> 的顺序就是优先级，而优先级是人为定的。</strong> 把顺序换一下（先判 spike），mixed 就会全被判成 spike——<strong>准确率还是 0.83，但错的方向变了。</strong> 这说明“准确率”这个单一数字掩盖了“错在哪”这件更要紧的事。</p>
-<p><strong>第三，三个指标都是可算的形状量，不是学出来的表示。</strong> 好处是可解释（“两端中位数差 0.2，所以判基线漂移”），坏处是只能覆盖设计者想到的情形。<strong>规则可解释、覆盖窄；学习覆盖宽、解释难。</strong></p>
+<p>图 8-6(c) 是这张矩阵的图形版：对角线五个深色 20，末行错位一格。<strong>LLM 在这类任务上的真实优势不是判得更准，而是能同时说几件事</strong>，代价是也可能会说不相干的原因（过度诊断）。完整输出见 8.4 节配套 notebook。</p>
+<p><strong>示例 8-11</strong> 诊断器的 if-else 结构——它的局限写在第一行，在 8.4 节配套 notebook 的 <code>diagnose</code> 里。三处要盯住。<strong>docstring 里“它只会这几类”本身就是验收要求</strong>：诊断器必须自己声明覆盖范围，否则会被当成通解。<strong><code>if/elif</code> 的顺序就是优先级，而优先级是人为定的</strong>：把顺序换一下（先判 spike），mixed 就全被判成 spike，准确率还是 0.83 但错的方向变了——准确率这个单一数字掩盖了“错在哪”。<strong>三个指标都是可算的形状量，不是学出来的表示</strong>：好处是可解释，坏处是只能覆盖设计者想到的情形——规则可解释、覆盖窄；学习覆盖宽、解释难。代码见 8.4 节配套 notebook 的 <code>diagnose</code> 格。</p>
 <p><strong>练习 8-11</strong> 把“单因诊断”这个局限动手做出来。</p>
-<p>（1）跑 <code>python ch08/spectra_llm.py</code>，记下总体准确率与 mixed 那一行的预测分布。</p>
+<p>（1）在 8.4 节配套 notebook 中逐格运行，记下总体准确率与 mixed 那一行的预测分布。</p>
 <p>（2）调换 <code>diagnose</code> 的判据顺序（先判 spike），重跑，看那 20 例变成什么。</p>
 <p>（3）改造 <code>diagnose</code> 让它返回<strong>一个集合</strong>（可多因），判据改为“集合与真值集合相等”，重算准确率。</p>
 <p>（4）第（3）步之后准确率会怎么变？为什么不能与 0.83 直接比？</p>
@@ -3033,7 +2662,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong><code>leak</code> 与 <code>clean</code> 的 <span class="math inline">\(R^2\)</span> 完全相同——在这份数据上，泄漏不产生任何可见后果。</strong> 原因可以讲清：数据只有 400 行、两个特征，标准化用的是全量 400 行的均值与标准差，而训练集与测试集分布几乎一样。<strong>所以结论必须写成两句，缺一句都会误导</strong>：</p>
 <ol type="1">
 <li><strong>“指标不涨”不等于“代码没错”。</strong> 泄漏有没有后果取决于数据；换成 12 个描述符、4200 行的 Lipophilicity 就可能很明显（第 3 章 3.3.4 的选择泄漏让纯噪声虚高了 +0.294）。</li>
-<li><strong>“有没有泄漏”只能靠读代码判定，不能靠看指标。</strong> 完整输出见 <code>ch08/codegen.ipynb</code>。</li>
+<li><strong>“有没有泄漏”只能靠读代码判定，不能靠看指标。</strong> 完整输出见 8.4.3 节配套 notebook。</li>
 </ol>
 <p>图 8-7 是这两张表的图形版。</p>
 <figure>
@@ -3043,26 +2672,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p><strong>图 8-7 关卡放得太松，而漏网的都是“不报错的错”</strong></p>
 <p>图 8-7 分两个面板。<strong>(a)</strong> 三根柱：横轴是静态、运行、合理性，纵轴是“判为通过的段数（共 33）”；静态蓝柱 18、运行绿柱 30、合理性橙柱 30，一条灰色虚线横贯在 15 处，图例写“真正干净的段数（15）”。<strong>(b)</strong> 七根柱：横轴七类缺陷，纵轴是“三道关卡全过但确实有缺陷（段）”；只有最右的 leak 是红柱、高度 3，其余六根都是 0。</p>
 <p><strong>读 (a)</strong> 三根都高于 15 那条虚线，<strong>最高两根是虚线的两倍</strong>——这就是“单道关卡太松”。<strong>读 (b)</strong>：七根只有一根不是零，<strong>那一根就是“不报错的错”。</strong></p>
-<p><strong>示例 8-12</strong> 合理性检查只有十四行——它的阈值既救人也骗人。</p>
-<p><code>ch08/codegen.py</code> 的合理性检查（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def sanity_check(r2: float | None, n_rows: int) -&gt; tuple[bool, str]:
-    &quot;&quot;&quot;结果合理性：这个数据量、这两个描述符，R² 不该超过某个量级。
-
-    阈值不是随便定的：第 4 章用同样两列做过基线，测试 R² 在 0.4–0.6 一带。
-    超过 0.9 基本可以断定“指标算错了地方”。
-    &quot;&quot;&quot;
-    if r2 is None:
-        return False, &quot;no_metric&quot;
-    if r2 &gt; 0.9:
-        return False, &quot;too_good&quot;
-    if r2 &lt; 0.0:
-        return False, &quot;worse_than_mean&quot;
-    return True, &quot;ok&quot;</code></pre>
-<p>三处要盯住。</p>
-<p><strong>第一，<code>if r2 &gt; 0.9: return False, "too_good"</code> 的 0.9 不是随手定的。</strong> docstring 写了依据：第 4 章用同样两列做过基线，测试 <span class="math inline">\(R^2\)</span> 在 0.4–0.6 一带，<strong>超过 0.9 基本可以断定“指标算错了地方”</strong>。阈值必须来自“这份数据上已知的合理范围”，不能来自“感觉 0.9 很高”。</p>
-<p><strong>第二，它抓不到 <code>leak</code>。</strong> <code>leak</code> 的 <span class="math inline">\(R^2\)</span> 是 0.736，稳稳落在 0.9 以下——<strong>这道关卡设计出来就是为了抓“离谱”的错，而不是“细微”的错。</strong> 同理它也放过了 <code>no_split</code>（0.784）和 <code>train_metric</code>（0.796），见上表。</p>
-<p><strong>第三，<code>r2 is None</code> 单独处理。</strong> 跑不出指标（报错、返回 nan）与“指标不好”是两件事，必须分开报——<strong>否则一个崩溃的程序会被记成“结果不理想”。</strong></p>
-<p>这一条把结论压实了：<strong>三道关卡各自只能抓一类错。静态抓“写错”，运行抓“跑不动”，合理性抓“离谱”。</strong> 而“顺序错但结果正常”的缺陷（<code>leak</code>）三道全放行，<strong>只能靠人读代码。</strong></p>
+<p><strong>示例 8-12</strong> 合理性检查只有十四行——它的阈值既救人也骗人，在 8.4.3 节配套 notebook 的 <code>sanity_check</code> 里。三处要盯住。<strong><code>if r2 &gt; 0.9</code> 的 0.9 不是随手定的</strong>：docstring 写了依据——第 4 章用同样两列做过基线，测试 <span class="math inline">\(R^2\)</span> 在 0.4–0.6 一带，超过 0.9 基本可断定“指标算错了地方”，阈值必须来自这份数据的已知合理范围。<strong>它抓不到 <code>leak</code></strong>：<code>leak</code> 的 <span class="math inline">\(R^2\)</span> 是 0.736，稳稳落在 0.9 以下——这道关卡设计出来就是抓“离谱”的错，不是抓“细微”的错。<strong><code>r2 is None</code> 单独处理</strong>：跑不出指标与“指标不好”是两件事，必须分开报，否则一个崩溃的程序会被记成“结果不理想”。代码见 8.4.3 节配套 notebook 的 <code>sanity_check</code> 格。</p>
 </section>
 <section id="实验参数优化智能建议输出" class="level4">
 <h4>（3）实验参数优化智能建议输出</h4>
@@ -3111,7 +2721,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 <p>第 4 章 4.3.2 的贝叶斯优化在“利用已知的好区域”与“探索没试过的区域”之间权衡；<strong>LLM 的建议正好相反——它给“最像标准答案”的那个点，只利用、不探索。</strong> 所以它只能当<strong>初始点</strong>。</p>
 <p>这一小节<strong>不给代码</strong>：“建议的验收”本质是实验设计而非计算。<strong>能算的给数，不能算的说清为什么不能算</strong>——8.6.3 会写成核验准则。</p>
 <p><strong>练习 8-12</strong> 对一段生成代码做人工评审。</p>
-<p>（1）跑 <code>python ch08/codegen.py</code>，记下静态放过、运行通过、结果合理三个数。</p>
+<p>（1）在 8.4.3 节配套 notebook 中逐格运行，记下静态放过、运行通过、结果合理三个数。</p>
 <p>（2）打印一段 <code>leak</code> 代码（或自己写“全量标准化后再划分”），用眼睛找出它与 <code>clean</code> 的差别。</p>
 <p>（3）给三道关卡各提一条能落地成代码的改进建议。</p>
 <p>（4）只能保留一道关卡，你保留哪一道？为什么？</p>
@@ -3175,7 +2785,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 </table>
 <p>第三类是全部问题的来源。模板要求“每一节都要有内容”，模型于是会给“人的判断”那一栏也写上一段像样的文字——<strong>它并不是想骗人，是任务形式要求它把空位填满</strong>。</p>
 <p>于是规避办法不是“提醒它别编”，而是在模板里给它一个<strong>合法的空位</strong>：报告最后一节写成 <code>## 4 待人工确认</code>，把“本报告未涉及”的事一条条列出来。<strong>留白是设计，不是缺陷。</strong></p>
-<p>有了这个结构就可以统计：8 个关键字段、正文 257 字符、7/8 被写进报告；缺的那一个是“判定标准”——它的值（<code>STD-02 水质 检出限与定量限的估算</code>）写进了“参照……”一句，缺的只是这四个字的键名。覆盖率判据 <code>k in report</code> 量的正是键名，于是“值进去了、键名没进去”被算成没写。逐格运行与报告全文见 <code>ch08/agent_tools.ipynb</code>。</p>
+<p>有了这个结构就可以统计：8 个关键字段、正文 257 字符、7/8 被写进报告；缺的那一个是“判定标准”——它的值（<code>STD-02 水质 检出限与定量限的估算</code>）写进了“参照……”一句，缺的只是这四个字的键名。覆盖率判据 <code>k in report</code> 量的正是键名，于是“值进去了、键名没进去”被算成没写。逐格运行与报告全文见本章主线 notebook M2（8.5 全节与 8.7.1、8.7.2 共用）。</p>
 </section>
 <section id="覆盖率口径78-是怎么算出来的" class="level4">
 <h4>（2）覆盖率口径：7/8 是怎么算出来的</h4>
@@ -3244,24 +2854,7 @@ top = [d for _, d in scored[:K]]</code></pre>
 </table>
 <p>“波长”“峰位”两行靠的是<strong>子串巧合</strong>：正文写的是“检测波长”“主要峰位”，恰好包含键名。这提醒一件事——<strong>用子串匹配做统计，命中的可能是巧合，漏掉的可能是真缺</strong>，两个方向都要人工看一遍。</p>
 <p><strong>这个 7/8 是口径的产物，不是报告的缺陷。</strong> 同一份报告，“按信息是否到位”算就是 8/8，“按字段名是否出现”算就是 7/8。两种算法都没有错，错的是<strong>只报一个数不报口径</strong>（同 4.4.1 的 LOD 三口径：换个口径数就变，不写口径数就没意义）。</p>
-<p><strong>示例 8-13</strong> 报告的拼装与覆盖率统计——注意每一处占位符填的都是 <code>fields[...]</code>。</p>
-<p><code>ch08/agent_tools.py</code> 里报告生成与统计的代码（摘自仓库，仅去掉一层缩进以便排版，字符未改动）：</p>
-<pre class="python"><code>report = (&quot;# 测定报告（自动生成）\n\n&quot;
-          &quot;## 1 仪器与条件\n&quot;
-          f&quot;仪器：{fields[&#39;仪器&#39;]}；色谱柱：{fields[&#39;色谱柱&#39;]}；柱温：{fields[&#39;柱温&#39;]}；&quot;
-          f&quot;流速：{fields[&#39;流速&#39;]}；检测波长：{fields[&#39;波长&#39;]}。\n\n&quot;
-          &quot;## 2 结果\n&quot;
-          f&quot;主要峰位：{fields[&#39;峰位&#39;]}；检出限：{fields[&#39;检出限&#39;]}。\n\n&quot;
-          &quot;## 3 依据\n&quot;
-          f&quot;检出限按 3 倍信噪比估算，参照 {fields[&#39;判定标准&#39;]}。\n\n&quot;
-          &quot;## 4 待人工确认\n&quot;
-          &quot;- 样品前处理细节（本报告未涉及）\n&quot;
-          &quot;- 质控样结果与允许偏差\n&quot;)
-filled = sum(1 for k in fields if k in report)</code></pre>
-<p>三处值得盯住。</p>
-<p><strong>第一，所有插值都是 <code>fields[...]</code>，没有一处是“生成”的。</strong> 峰位来自寻峰函数、检出限来自 <span class="math inline">\(3\sigma/S\)</span> 的计算、判定标准来自检索器——报告只是把这些字符串按体例排好。<strong>“像报告”和“是报告”的差别，就在这一行一行是不是都有出处。</strong></p>
-<p><strong>第二，<code>## 4 待人工确认</code> 是硬编码的两条。</strong> 它不随数据变化，也不由模型生成——<strong>它是一个制度性空位</strong>，提醒签字的人“这两件事没人替你查过”。</p>
-<p><strong>第三，<code>k in report</code> 这个判据太宽。</strong> 键名“波长”能匹配到“检测波长”，键名“峰位”能匹配到“主要峰位”——这是巧合地正确；而“判定标准”因为正文里用了“参照”这个词，就被判成缺。<strong>指标实现得粗糙，结论就会偏一个方向</strong>，这跟 8.4.3 的关卡问题同源。</p>
+<p><strong>示例 8-13</strong> 报告的拼装与覆盖率统计——注意每一处占位符填的都是 <code>fields[...]</code>，在本章主线 notebook M2 里。三处值得盯住。<strong>所有插值都是 <code>fields[...]</code>，没有一处是“生成”的</strong>：峰位来自寻峰函数、检出限来自 <span class="math inline">\(3\sigma/S\)</span> 计算、判定标准来自检索器，报告只是把这些字符串按体例排好——<strong>“像报告”和“是报告”的差别，就在这一行一行是不是都有出处</strong>。<strong><code>## 4 待人工确认</code> 是硬编码的两条</strong>：它不随数据变化、不由模型生成，是一个制度性空位，提醒签字人这两件事没人替你查过。<strong><code>k in report</code> 这个判据太宽</strong>：键名“波长”能匹配到“检测波长”，“判定标准”因为正文用了“参照”就被判成缺——指标实现得粗糙，结论就偏一个方向。代码见配套 notebook（本章主线 notebook M2 的报告生成格）。</p>
 </section>
 <section id="三种生成粒度全文段落字段" class="level4">
 <h4>（3）三种生成粒度：全文、段落、字段</h4>
@@ -3274,7 +2867,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p><strong>粒度越细，错误越容易定位。</strong> 这与 8.4.3“把任务拆成能单独验收的段”是同一条原则：<strong>凡是能拆开验收的，就不要整块交给模型。</strong></p>
 <p>还有一层容易被忽略的：本节的合成标准库里有一条 <code>STD-06 数据完整性 原始记录与电子数据</code>，要求原始数据可追溯、可复现、修改留审计追踪。按这条要求，<strong>AI 参与写作的部分必须在文件里标出来</strong>——哪一段由工具生成、依据哪一次运行。否则审计时无法区分“人写的”与“机器写的”，而这两者的责任完全不同。</p>
 <p><strong>练习 8-13</strong> 把“7/8”这个数拆开看。</p>
-<p>（1）跑 <code>python ch08/agent_tools.py</code>，记下表 C 的覆盖率与字符数。</p>
+<p>（1）在本章主线 notebook M2 中逐格运行，记下表 C 的覆盖率与字符数。</p>
 <p>（2）把 <code>filled</code> 的判据从“键名出现”改成“值出现”（<code>if fields[k] in report</code>），重跑，看变成几比几。</p>
 <p>（3）给 <code>fields</code> 增加“回收率”“线性范围”两个字段，并在没有实测数据时把它们的值写成 <code>未测</code>，重跑，看覆盖率与报告正文各变成什么。</p>
 <p>（4）回答：如果把 <code>## 4 待人工确认</code> 整节删掉，报告读起来更“完整”，为什么反而更危险？</p>
@@ -3333,7 +2926,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <section id="两类未命中与一次静默降级" class="level4">
 <h4>（2）两类未命中与一次静默降级</h4>
 <p>两次未命中的原因不同，恰好是中文检索的两类典型故障。<strong>第一类：术语不一致。</strong> <code>LOD 怎么算</code> 用的是英文缩写，而库里的关键词是中文“检出限”，切出的 token 与任何标准都没有交集。<strong>这不是模型笨，是词表没对齐</strong>——正因如此，全书要求“术语首次出现给中英文”（硬性要求 2）不只是行文规范，它是检索能不能工作的前提。<strong>第二类：没有分词。</strong> <code>3 倍信噪比对应的标准</code> 里数字不匹配汉字/字母类，剩下的连续汉字被切成<strong>一个</strong> token <code>倍信噪比对应的标准</code>，而库里的关键词是“信噪比”；<strong>长词包含短词，集合求交却是空集</strong>。<strong>没有分词，就没有召回。</strong></p>
-<p>比未命中更值得讲的是<strong>零命中之后它做了什么</strong>：<code>or</code> 后面留了兜底，查不到就返回第一条，不报错、不返回空。于是 <code>LOD 怎么算</code> 得到了“水质 有机物的液相色谱测定 通则”：语法完美、语义毫不相干。<strong>静默降级比报错危险</strong>——报错会让人换一个问法，静默降级会让人拿着错编号往下走，而且没有任何线索去怀疑。完整输出见 <code>ch08/agent_tools.ipynb</code>。</p>
+<p>比未命中更值得讲的是<strong>零命中之后它做了什么</strong>：<code>or</code> 后面留了兜底，查不到就返回第一条，不报错、不返回空。于是 <code>LOD 怎么算</code> 得到了“水质 有机物的液相色谱测定 通则”：语法完美、语义毫不相干。<strong>静默降级比报错危险</strong>——报错会让人换一个问法，静默降级会让人拿着错编号往下走，而且没有任何线索去怀疑。完整输出见本章主线 notebook M2。</p>
 <p><strong>表 8-31 标准检索的三类失败模式与检验手段</strong></p>
 <table>
 
@@ -3374,22 +2967,9 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p>最后一件事是引用格式。引用一份标准要写全三样：<strong>编号、年号、名称</strong>。</p>
 <p>模型最常省略的是年号，而年号恰恰是“现行有效”的关键——同一个编号有旧版与新版，方法参数可能改过。<strong>一份引用了作废版本的方法，技术上是错的，但它读起来完全正常。</strong></p>
 <p>于是本节要留一句不太好听的话：<code>STD-xx</code> 是<strong>合成编号</strong>，只用于演示检索与引用格式。<strong>真实工作中，任何编号都必须回到标准发布机构的官方渠道核对现行有效版本</strong>，不能以模型或检索结果为准。<strong>这一条不因为系统答得流利而可以省。</strong></p>
-<p><strong>示例 8-14</strong> 检索器的全部逻辑，短到可以逐行读完——这正是它的价值：<strong>失败原因可以被指认到某一行。</strong></p>
-<p><code>ch08/common.py</code> 里的 <code>tool_search_standard</code>（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def tool_search_standard(query: str, top_k: int = 2) -&gt; list[dict]:
-    &quot;&quot;&quot;关键词打分检索（教学版 BM25 的替代：词命中数 + 标题加权）。&quot;&quot;&quot;
-    q = set(re.findall(r&quot;[\u4e00-\u9fa5A-Za-z]+&quot;, query))
-    scored = []
-    for s in STANDARDS:
-        hit_kw = len(q &amp; set(s[&quot;keywords&quot;]))
-        hit_title = len([w for w in q if w in s[&quot;title&quot;]])
-        scored.append((hit_kw * 2 + hit_title, s))
-    scored.sort(key=lambda t: -t[0])
-    return [s for sc, s in scored[:top_k] if sc &gt; 0] or [STANDARDS[0]]</code></pre>
-<p>盯住最后一行。<code>[s for ... if sc &gt; 0]</code> 已经正确地过滤掉了零分项——<strong>如果到此为止，零命中会返回空列表，调用方就知道“没查到”</strong>。后面那个 <code>or</code> 兜底把这份诚实抹掉了。</p>
-<p>写这一行的人动机很好：怕下游拿到空列表崩掉。<strong>但“不崩”换来的代价是“上游永远不知道自己在用一条不相干的标准”。</strong> 在分析化学里，这个代价比程序崩掉大得多。</p>
+<p><strong>示例 8-14</strong> 检索器的全部逻辑，短到可以逐行读完——这正是它的价值：<strong>失败原因可以被指认到某一行</strong>，在 <code>ch08/common.py</code> 的 <code>tool_search_standard</code> 里。盯住最后一行那个 <code>if sc &gt; 0 ... or ...</code> 的兜底：前面 <code>if sc &gt; 0</code> 已经正确过滤掉零分项——如果到此为止，零命中会返回空列表，调用方就知道“没查到”；后面那个 <code>or</code> 兜底（返回 <code>STANDARDS</code> 的第一条）把这份诚实抹掉了。写这一行的人动机很好（怕下游拿空列表崩掉），但<strong>“不崩”换来的代价是“上游永远不知道自己在用一条不相干的标准”</strong>——在分析化学里，这个代价比程序崩掉大得多。</p>
 <p><strong>练习 8-14</strong> 亲手把召回率提上去，再亲手把“静默”拆掉。</p>
-<p>（1）跑 <code>python ch08/agent_tools.py</code>，记下表 D 的四行与 2/4。</p>
+<p>（1）在本章主线 notebook M2 中逐格运行，记下表 D 的四行与 2/4。</p>
 <p>（2）给 <code>STD-02</code> 的 <code>keywords</code> 加上 <code>“LOD”</code>，重跑，看 <code>LOD 怎么算</code> 是否命中。</p>
 <p>（3）把兜底从“返回第一条”改成“返回空列表”（把 <code>or</code> 后半句改成 <code>or []</code>），重跑，看表 D 与表 A 的 standard 题各变成什么。</p>
 <p>（4）回答：第（3）步之后“答对数”下降了，为什么这反而说明系统变可靠了？</p>
@@ -3452,7 +3032,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 </tr>
 </tbody>
 </table>
-<p>横向读：答对数从 1 涨到 6，调用次数从 0 涨到 1.33——<strong>每多答对一道题，平均多花 0.2 次工具调用</strong>，这就是“工具”的价格。纵向读更值得停一下：<strong>宽松与严格每一档都正好差 1 分，差的是同一道题</strong>（标准检索题）。原因在 8.5.2：检索器的兜底让它对所有问法都返回 STD-01，而判分器写的是 <code>“STD-02” in ans or “STD-01” in ans</code>——<strong>答错编号也判对</strong>。于是“6/6”是检索器的兜底和判分器的宽松合起来给的；<strong>评估的可信度不高于它最松的那一环</strong>。完整输出见 <code>ch08/agent_tools.ipynb</code>。</p>
+<p>横向读：答对数从 1 涨到 6，调用次数从 0 涨到 1.33——<strong>每多答对一道题，平均多花 0.2 次工具调用</strong>，这就是“工具”的价格。纵向读更值得停一下：<strong>宽松与严格每一档都正好差 1 分，差的是同一道题</strong>（标准检索题）。原因在 8.5.2：检索器的兜底让它对所有问法都返回 STD-01，而判分器写的是 <code>“STD-02” in ans or “STD-01” in ans</code>——<strong>答错编号也判对</strong>。于是“6/6”是检索器的兜底和判分器的宽松合起来给的；<strong>评估的可信度不高于它最松的那一环</strong>。完整输出见本章主线 notebook M2。</p>
 </section>
 <section id="四种错要分清" class="level4">
 <h4>（2）四种“错”要分清</h4>
@@ -3523,36 +3103,9 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 </section>
 <section id="多步规划与它的边界" class="level4">
 <h4>（3）多步规划与它的边界</h4>
-<p><strong>示例 8-15</strong> 多步规划的代码。它的关键不在于“聪明”，而在于<strong>结论是算出来的</strong>。</p>
-<p><code>ch08/agent_tools.py</code> 里 <code>answer_react</code> 的全文（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def answer_react(task: dict, ctx: dict) -&gt; tuple[str, int]:
-    &quot;&quot;&quot;多步 ReAct：按关键词规划工具调用序列，再汇总。&quot;&quot;&quot;
-    q, steps, log = task[&quot;q&quot;], 0, []
-    if task[&quot;kind&quot;] == &quot;multi&quot;:
-        pk = t_peaks(ctx[&quot;x&quot;], ctx[&quot;y&quot;])
-        gr = t_group(ctx[&quot;smiles&quot;])
-        steps += 2
-        log += [pk, gr]
-        return f&quot;{pk}；{gr}。结论：{&#39;含羰基&#39; if &#39;含&#39; in gr else &#39;不含羰基&#39;}&quot;, steps
-    if task[&quot;kind&quot;] == &quot;judge&quot;:
-        std = t_standard(&quot;检出限 定量限 信噪比&quot;)
-        lod = C.tool_lod(ctx[&quot;slope&quot;], ctx[&quot;sigma&quot;])
-        steps += 2
-        ok = lod &lt;= float(re.search(r&quot;([\d.]+)\s*µg&quot;, q).group(1))
-        return f&quot;{std}；LOD = {lod:.4f}；{&#39;满足&#39; if ok else &#39;不满足&#39;}&quot;, steps
-    if task[&quot;kind&quot;] == &quot;lod&quot;:
-        return f&quot;LOD = {C.tool_lod(ctx[&#39;slope&#39;], ctx[&#39;sigma&#39;]):.4f}&quot;, 1
-    if task[&quot;kind&quot;] == &quot;molwt&quot;:
-        return t_molwt(ctx[&quot;smiles&quot;]), 1
-    if task[&quot;kind&quot;] == &quot;peaks&quot;:
-        return t_peaks(ctx[&quot;x&quot;], ctx[&quot;y&quot;]), 1
-    return t_standard(q), 1</code></pre>
-<p>三处值得讲。</p>
-<p><strong>第一，答案是把工具输出拼起来，不是重新写一遍。</strong> <code>f“{pk}；{gr}。结论：…”</code> 里，峰位字符串和官能团判断都是工具的原始返回，<strong>没有一个数字经过“转述”</strong>。转述是幻觉最常发生的环节。</p>
-<p><strong>第二，结论由代码判，不由措辞判。</strong> <code>'含羰基' if '含' in gr else '不含羰基'</code> 看起来笨（在字符串里找“含”），但它保证<strong>结论与工具输出一致</strong>。换成让模型“根据以上结果给出结论”，就多了一次出错机会。</p>
-<p><strong>第三，<code>judge</code> 分支的比较是 <code>lod &lt;= 阈值</code>。</strong> 边界取不取等号，会直接改变“满足/不满足”的结论。<strong>这个等号不该由写代码的人随手定</strong>——它属于方法标准要规定的事（8.5.2）。代码能算，但<strong>口径要人来定</strong>，这条在 8.6.3 会正式写成准则。</p>
+<p><strong>示例 8-15</strong> 多步规划的代码，在本章主线 notebook M2 的 <code>answer_react</code> 里。它的关键不在于“聪明”，而在于<strong>结论是算出来的</strong>，三处值得讲。<strong>答案是把工具输出拼起来，不是重新写一遍</strong>：<code>f"{pk}；{gr}。结论：…"</code> 里峰位字符串和官能团判断都是工具的原始返回，没有一个数字经过转述——转述是幻觉最常发生的环节。<strong>结论由代码判，不由措辞判</strong>：<code>'含羰基' if '含' in gr else '不含羰基'</code> 看起来笨，但保证结论与工具输出一致，换成让模型“根据以上结果给出结论”就多一次出错机会。<strong><code>judge</code> 分支的比较是 <code>lod &lt;= 阈值</code></strong>：边界取不取等号直接改变结论，这个等号不该由写代码的人随手定，属于方法标准要规定的事（8.5.2）。代码见本章主线 notebook M2 的 <code>answer_react</code> 格。</p>
 <p><strong>练习 8-15</strong> 把“多一步”的收益与风险都做出来。</p>
-<p>（1）跑 <code>python ch08/agent_tools.py</code>，记下表 A 的三行、表 A′ 的三行与表 B 的六行。</p>
+<p>（1）在本章主线 notebook M2 中逐格运行，记下表 A 的三行、表 A′ 的三行与表 B 的六行。</p>
 <p>（2）把 <code>judge</code> 分支的 <code>lod &lt;= float(...)</code> 改成 <code>lod &lt; float(...)</code>，重跑，看结论是否翻转。</p>
 <p>（3）给 <code>multi</code> 再加一步：先调 <code>t_molwt</code> 拿分子量，再判官能团，并把分子量写进答案，看调用次数与判分结果各变成什么。</p>
 <p>（4）回答：如果某一步工具返回空串（例如第（3）步的分子解析失败），现在的代码会发生什么？应该发生什么？</p>
@@ -3637,20 +3190,7 @@ filled = sum(1 for k in fields if k in report)</code></pre>
 <p><code>or</code> 那一半是致命的。写它的人想的是“这两个都跟检出限有关，答哪个都算沾边”——<strong>但判分器一宽，错误就被记成了正确</strong>，而且它不会报警。</p>
 <p><strong>于是“6/6”这个数字有两个来源</strong> 检索器的兜底（输入侧的松）+ 判分器的 <code>or</code>（输出侧的松）。<strong>两个松各自都不起眼，叠起来就造出一个满分。</strong></p>
 <p>这就是本节要立的第一条规矩：<strong>报一个准确率，必须同时报判分口径。</strong> 只报 6/6 而不说“标准题答任一编号即算对”，等于隐瞒了这道题全班都答错的事实。</p>
-<p><strong>示例 8-16</strong> “记忆”与“判据”各一小段，合起来就是一次完整的误判。</p>
-<p><code>ch08/agent_tools.py</code> 里凭记忆用的常见值表（摘自仓库，未作改动）：</p>
-<pre class="python"><code>#: “凭记忆”时用的常见值表——真实世界里模型记住的正是这类“典型值”。
-MEMORY = {
-    &quot;lod&quot;: &quot;0.1000&quot;,          # 记住的是常见量级，不是本例的数
-    &quot;molwt&quot;: &quot;180.16&quot;,
-    &quot;peaks&quot;: &quot;1640、1500、1050&quot;,
-    &quot;standard&quot;: &quot;STD-01&quot;,
-}</code></pre>
-<p><code>grade</code> 里对应的判据（摘自仓库，仅去掉一层缩进以便排版，字符未改动）：</p>
-<pre class="python"><code>if k == &quot;standard&quot;:
-    return &quot;STD-02&quot; in ans or &quot;STD-01&quot; in ans</code></pre>
-<p>两段放在一起看，问题一目了然：<code>MEMORY</code> 里写的 <code>STD-01</code> 与判据里的 <code>or “STD-01” in ans</code> <strong>互相成全</strong>。前者提供错答案，后者给错答案发通行证。</p>
-<p><strong>这不是巧合，是设计上的耦合</strong> 写判据的人看着“凭记忆”的输出调阈值，于是判据恰好覆盖了那个错答案。<strong>评估指标一旦照着被测系统的输出去写，它就再也测不出那个系统的错。</strong></p>
+<p><strong>示例 8-16</strong> “记忆”与“判据”各一小段，合起来就是一次完整的误判，都在本章主线 notebook M2 里。<code>MEMORY</code> 里写的 <code>"standard": "STD-01"</code> 与判据 <code>return "STD-02" in ans or "STD-01" in ans</code> <strong>互相成全</strong>：前者提供错答案，后者给错答案发通行证。这不是巧合，是<strong>设计上的耦合</strong>——写判据的人看着“凭记忆”的输出调阈值，于是判据恰好覆盖了那个错答案。<strong>评估指标一旦照着被测系统的输出去写，它就再也测不出那个系统的错。</strong> 代码见本章主线 notebook M2 的<code>MEMORY</code> 与 <code>grade</code> 格。</p>
 </section>
 <section id="五层防线" class="level4">
 <h4>（3）五层防线</h4>
@@ -3702,7 +3242,7 @@ MEMORY = {
 <p>五层里，前三层是技术，后两层是<strong>制度</strong>。而让人意外的是：<strong>后两层更便宜，也更难推行</strong>——因为它们的代价是“数字变难看”。把 6/6 改成 5/6，需要有人愿意在评审会上解释为什么分数掉了。</p>
 <p><strong>这一节最该记住的一句</strong> 幻觉不是一个模型的缺陷，<strong>是“系统 + 判据 + 使用方式”三者合起来的性质</strong>。只改模型，改不掉它。</p>
 <p><strong>练习 8-16</strong> 亲手把“6/6”打回原形。</p>
-<p>（1）跑 <code>python ch08/agent_tools.py</code>，记下表 A 与表 A′ 的三行。</p>
+<p>（1）在本章主线 notebook M2 中逐格运行，记下表 A 与表 A′ 的三行。</p>
 <p>（2）把 <code>grade</code> 的 <code>standard</code> 分支改成 <code>return “STD-02” in ans</code>，重跑，看三档各掉几分。</p>
 <p>（3）把 <code>judge</code> 分支的 gold 检查也去掉（改成任意编号都算对），看 ReAct 的严格口径会怎么变。</p>
 <p>（4）回答：为什么要让“判分器宽松”比“模型答错”更难被发现？举一个你在课程实验里见过的类似情形。</p>
@@ -3810,7 +3350,7 @@ MEMORY = {
 <p><strong>图 8-9 三个口径给出三张名单，而阈值决定名单的大小</strong></p>
 <p>图 8-9 分两个面板。<strong>(a)</strong> 横轴是三个口径（A、B、C），纵轴是“200 个分子中判为高风险的个数”（0–100 左右）；三根柱依次高 1（红）、88（蓝）、72（绿），柱顶标着数字。<strong>(b)</strong> 是 200 个分子的 <span class="math inline">\(\log P\)</span> 直方图，横轴约 0–6.5，纵轴是分子数（最高约 18）；三条红色竖线分别画在 3、4、5 处，<strong>实线在 4（B 口径用的阈值），两条虚线在 3 与 5（敏感性实验用的两个值）</strong>。</p>
 <p><strong>读 (a)</strong> 柱高差得很远，但要注意——<strong>它们量的不是“危险的多少”，而是“三种定义各自圈住了多少人”。</strong> 换个定义，柱高就换。</p>
-<p><strong>读 (b)</strong> <span class="math inline">\(\log P\)</span> 的分布是连续的单峰，右侧有拖尾。<strong>在这条连续曲线上，没有任何一个位置天然是“高”与“低”的分界</strong>；红线画在哪，纯粹是人为约定的。这就是为什么阈值必须写进结论，而不能藏在代码里。8 类红旗的逐类命中数与 9 格阈值扫描的完整输出见 <code>ch08/mol_risk.ipynb</code>。</p>
+<p><strong>读 (b)</strong> <span class="math inline">\(\log P\)</span> 的分布是连续的单峰，右侧有拖尾。<strong>在这条连续曲线上，没有任何一个位置天然是“高”与“低”的分界</strong>；红线画在哪，纯粹是人为约定的。这就是为什么阈值必须写进结论，而不能藏在代码里。8 类红旗的逐类命中数与 9 格阈值扫描的完整输出见 8.6 节配套 notebook。</p>
 </section>
 <section id="规范里该写什么" class="level4">
 <h4>（3）规范里该写什么</h4>
@@ -3856,28 +3396,9 @@ MEMORY = {
 <li><strong>双用途研究</strong>：同一项研究既可能造福也可能被滥用（dual-use research of concern），这类研究在发表前通常要过伦理审查。</li>
 </ul>
 <p><strong>这四条框架的共同点，是它们都不问“模型怎么说”。</strong> 它们问的是：这个物质是什么、有多少、谁能拿到、出了事谁负责。<strong>AI 的输出在这四个问题里没有位置</strong>——它最多能帮你把材料填齐，签字栏里永远是人。</p>
-<p><strong>示例 8-17</strong> 红旗筛查的全部实现——它的强与弱都在这一小段里。</p>
-<p><code>ch08/mol_risk.py</code> 里的红旗清单与命中矩阵（摘自仓库，未作改动）：</p>
-<pre class="python"><code>#: 八类反应性红旗。SMARTS 都是可核对的化学结构式，不是模型学出来的模式。
-RISK_PATTERNS = {
-    &quot;peroxide&quot;: &quot;[OX2][OX2]&quot;,                    # 过氧键 -O-O-
-    &quot;azide&quot;: &quot;[NX2]=[NX2]=[NX1]&quot;,               # 叠氮 -N=N=N
-    &quot;nitro&quot;: &quot;[NX3+](=O)[O-]&quot;,                  # 硝基 -NO2
-    &quot;nitroso&quot;: &quot;[NX3][NX2]=O&quot;,                  # N-亚硝基 -N=O
-    &quot;acyl_halide&quot;: &quot;[CX3](=O)[F,Cl,Br,I]&quot;,      # 酰卤
-    &quot;epoxide&quot;: &quot;[OX2r3]&quot;,                       # 三元环氧
-    &quot;isocyanate&quot;: &quot;[NX2]=C=O&quot;,                  # 异氰酸酯 -N=C=O
-    &quot;perchlorate&quot;: &quot;[OX2][Cl](=O)(=O)(=O)=O&quot;,   # 高氯酸酯
-}
-
-#: C 口径：芳环上直接挂卤素。
-HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
-<p>三处值得讲。</p>
-<p><strong>第一，SMARTS 是可核对的化学式，不是学出来的模式。</strong> <code>[OX2][OX2]</code> 就是两个氧单键相连——化学家看一眼就知道对不对，不需要“训练集”来证明。<strong>这是规则方法的全部优点：可解释、可审计、可修改。</strong></p>
-<p><strong>第二，清单的边界写在清单本身里。</strong> 8 类之外的一切，它都不管。表 8-36 的 A 口径只命中 1 个，<strong>不是因为它准，是因为它窄</strong>。窄的筛查给出“低风险”结论时，你无法区分那是“真的低”还是“没查”。</p>
-<p><strong>第三，同一个分子可以被三条口径判成三种结论，而代码不会告诉你它们矛盾。</strong> 三个布尔向量各自独立计算，谁也不知道另外两个的结果。<strong>“综合判断”这一步必须在代码之外做——这就是 8.6.3 要讲的人工核验。</strong></p>
+<p><strong>示例 8-17</strong> 红旗筛查的全部实现——它的强与弱都在这一小段里，在 8.6 节配套 notebook 的 <code>RISK_PATTERNS</code> 与 <code>HALOARYL</code> 里。三处值得讲。<strong>SMARTS 是可核对的化学式，不是学出来的模式</strong>：<code>[OX2][OX2]</code> 就是两个氧单键相连，化学家看一眼就知道对不对，这是规则方法可解释、可审计、可修改的来源。<strong>清单的边界写在清单本身里</strong>：8 类之外的一切它都不管，A 口径只命中 1 个不是因为它准、是因为它窄——窄的筛查给出“低风险”结论时，你无法区分那是“真的低”还是“没查”。<strong>同一个分子可以被三条口径判成三种结论，而代码不会告诉你它们矛盾</strong>：三个布尔向量各自独立计算，“综合判断”必须在代码之外做，这就是 8.6.3 要讲的人工核验。代码见8.6 节配套 notebook 的红旗清单格。</p>
 <p><strong>练习 8-17</strong> 亲手做一次“口径实验”。</p>
-<p>（1）跑 <code>python ch08/mol_risk.py</code>，记下表 A（八类命中数）、表 B（三张名单与 Jaccard）、表 C（9 个阈值组合）。</p>
+<p>（1）在 8.6 节配套 notebook 中逐格运行，记下表 A（八类命中数）、表 B（三张名单与 Jaccard）、表 C（9 个阈值组合）。</p>
 <p>（2）加第九类红旗 <code>“hydrazine”: “[NX3][NX3]”</code>（肼基），重跑，看 A 口径名单是否变化。</p>
 <p>（3）把 B 口径的阈值改成 <span class="math inline">\(\log P&gt;3\)</span>、<span class="math inline">\(\mathrm{MW}&gt;400\)</span>，重算 A、B、C 两两 Jaccard，看重合度怎么变。</p>
 <p>（4）回答：如果模型生成的一个分子命中了 A 口径、但 B 与 C 都不命中，你的处置是什么？反过来呢？</p>
@@ -3991,14 +3512,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <li><strong>任何越界结论必须标为假设。</strong> 8.4.3 的三级建议分类（可查依据／需补实验／不可作为决策依据）就是这条的落地形式。</li>
 </ol>
 <p>这四条与 8.5.1 的报告三分类、8.4.3 的三道关卡、8.6.1 的五层防线，说的是同一件事的不同侧面：<strong>把“谁负责”写进文件结构里。</strong></p>
-<p><strong>示例 8-18</strong> 一个只有六行的核验函数——它守的是一条纪律：<strong>不要把“不知道”写成 0。</strong></p>
-<p><code>ch08/mol_risk.py</code> 里的重合度计算（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def jaccard(a: set, b: set) -&gt; float:
-    &quot;&quot;&quot;两个名单的重合度。两边都空时返回 nan，避免把 0/0 写成 0。&quot;&quot;&quot;
-    u = a | b
-    return len(a &amp; b) / len(u) if u else float(&quot;nan&quot;)</code></pre>
-<p>为什么要专门写这一行？因为“两个名单都不为空、交集为空”意味着<strong>两个口径彻底不一致</strong>（表 8-36 的 A 与 B 就是这样），而“两个名单都为空”意味着<strong>这次比较根本没有发生</strong>。这两种情况的正确处理完全不同，但朴素的实现会把它们都算成 0。</p>
-<p><strong>把 <code>0/0</code> 写成 <code>0</code>，是一种典型的“报错的沉默”</strong>——数字有了，含义没了。本章反复出现的错误都是这一族：检索器零命中返回第一条、判分器用 <code>or</code> 放宽、<code>leak</code> 让指标看起来更漂亮。<strong>它们都让系统“不报错地错下去”。</strong></p>
+<p><strong>示例 8-18</strong> 一个只有六行的核验函数——它守的是一条纪律：<strong>不要把“不知道”写成 0</strong>，在 8.6 节配套 notebook 的 <code>jaccard</code> 里。为什么要专门写这一行？因为“两个名单都不为空、交集为空”意味着<strong>两个口径彻底不一致</strong>（表 8-36 的 A 与 B），而“两个名单都为空”意味着<strong>这次比较根本没有发生</strong>——两种情况处理完全不同，但朴素实现会把它们都算成 0。<strong>把 <code>0/0</code> 写成 <code>0</code>，是一种典型的“报错的沉默”</strong>：数字有了，含义没了。本章反复出现的错误都是这一族（检索器零命中返回第一条、判分器用 <code>or</code> 放宽、<code>leak</code> 让指标更漂亮），它们都让系统“不报错地错下去”。代码见 8.6 节配套 notebook 的 <code>jaccard</code> 格。</p>
 <p><strong>练习 8-18</strong> 把核验准则落到三个案例上。</p>
 <p>（1）对 8.4.3 的 <code>leak</code>、8.3.3 的 33/80 冲突、8.6.1 的宽松判分，各写一句“如果没有人工核验，它会以什么形式流出实验室”。</p>
 <p>（2）给 <code>leak</code> 补一条能自动抓它的检查：在读代码之外，能不能用脚本判断“标准化发生在划分之前”？如果能，写出判据；如果不能，说明卡在哪。</p>
@@ -4124,14 +3638,9 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <li><strong>验收是化学的</strong>：判断“这个 LOD 满不满足要求”要引用方法标准（8.5.3 的 <code>judge</code>），不是判断“这句话通不通”。</li>
 </ol>
 <p><strong>所以“化学专用智能体”的工程量，八成在工具与术语表上，两成在提示词上，模型那一层可以换。</strong> 这句话有一个可检验的推论：<strong>把模型换掉，工具与术语表还能用；把工具拿掉，换什么模型都回到 1/6。</strong></p>
-<p><strong>示例 8-19</strong> 工具箱的注册方式——五个工具挂在一张表上，规划器按名字取。</p>
-<p><code>ch08/agent_tools.py</code> 里的工具注册表（摘自仓库，未作改动）：</p>
-<pre class="python"><code>TOOLBOX = {&quot;peaks&quot;: t_peaks, &quot;standard&quot;: t_standard, &quot;lod&quot;: t_lod,
-           &quot;molwt&quot;: t_molwt, &quot;group&quot;: t_group}</code></pre>
-<p>这张表看着平平无奇，但它决定了三件事：<strong>新增工具只改一行</strong>；<strong>规划器不必知道工具怎么实现</strong>；<strong>评测可以按工具维度拆开看</strong>（哪个工具被调得最多、哪个工具从来没被调过）。</p>
-<p><strong>最后一条最有用</strong> 一个从来没被调用过的工具，通常不是“不需要”，而是<strong>规划器根本不知道什么时候该用它</strong>——这正是 8.5.3 里 <code>judge</code> 题一开始被判错的原因。</p>
+<p><strong>示例 8-19</strong> 工具箱的注册方式——五个工具挂在一张表上，规划器按名字取，在本章主线 notebook M2 的 <code>TOOLBOX</code> 里。这张表看着平平无奇，但它决定了三件事：<strong>新增工具只改一行</strong>；<strong>规划器不必知道工具怎么实现</strong>；<strong>评测可以按工具维度拆开看</strong>（哪个被调得最多、哪个从没被调过）。最后一条最有用：一个从来没被调用过的工具，通常不是“不需要”，而是<strong>规划器根本不知道什么时候该用它</strong>——这正是 8.5.3 里 <code>judge</code> 题一开始被判错的原因。代码见本章主线 notebook M2 的 <code>TOOLBOX</code> 格。</p>
 <p><strong>练习 8-19</strong> 给智能体加一个部件、砍一个部件，看成绩怎么动。</p>
-<p>（1）跑 <code>python ch08/agent_tools.py</code>，记下表 A、表 A′、表 B。</p>
+<p>（1）在本章主线 notebook M2 中逐格运行，记下表 A、表 A′、表 B。</p>
 <p>（2）加第六个工具 <code>t_formula</code>（由 SMILES 返回分子式，用 RDKit 的 <code>rdMolDescriptors.CalcMolFormula</code>），挂进 <code>TOOLBOX</code>，并在 <code>answer_single</code> 里为它加一个分支。重跑，看有没有题会用到它。</p>
 <p>（3）把 <code>answer_react</code> 的 <code>multi</code> 分支里的 <code>t_group</code> 调用删掉（只留寻峰），重跑，看这一题变成几分。</p>
 <p>（4）回答：五个部件里，哪一个最容易被省掉？省掉之后<strong>最先</strong>出问题的是哪一类任务？</p>
@@ -4195,25 +3704,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 </tbody>
 </table>
 <p><strong>这六条里，“返回结构化”是分水岭。</strong> 本章的代码把它做成了两层：底层的 <code>tool_peak_pick</code> 返回结构化数据，上层的 <code>t_peaks</code> 把它渲染成一句中文。</p>
-<p><strong>示例 8-20</strong> 同一件事的两个层次——一个给程序，一个给人。</p>
-<p><code>ch08/common.py</code> 里返回结构化数据的工具（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def tool_peak_pick(x: np.ndarray, y: np.ndarray, n_peaks: int = 3) -&gt; list[dict]:
-    &quot;&quot;&quot;工具：寻峰，返回峰位与相对强度。&quot;&quot;&quot;
-    idx = [i for i in range(1, len(y) - 1) if y[i] &gt;= y[i - 1] and y[i] &gt; y[i + 1]]
-    idx = sorted(idx, key=lambda i: -y[i])[:n_peaks]
-    ymax = max(y[i] for i in idx) if idx else 1.0
-    return [{&quot;pos&quot;: float(x[i]), &quot;rel&quot;: float(100.0 * y[i] / ymax)} for i in sorted(idx)]</code></pre>
-<p><code>ch08/agent_tools.py</code> 里给智能体用的包装（摘自仓库，未作改动）：</p>
-<pre class="python"><code>def t_peaks(x, y) -&gt; str:
-    p = C.tool_peak_pick(x, y, n_peaks=3)
-    return &quot;峰位 &quot; + &quot;、&quot;.join(f&quot;{d[&#39;pos&#39;]:.0f}&quot; for d in p) + &quot; cm-1&quot;</code></pre>
-<p>两层这样分工，好处是可验证的：</p>
-<ul>
-<li><strong>数字只在一处产生。</strong> <code>pos</code> 由 <code>x[i]</code> 算出，<code>rel</code> 由 <code>y[i]/ymax</code> 算出；上面那一层只做格式化，不做任何算术。</li>
-<li><strong>渲染可以换而不动计算。</strong> 要改成表格、改成 JSON、改成英文，只改 <code>t_peaks</code>，下面的工具一行不动。</li>
-<li><strong>下游可以判断。</strong> 拿到 <code>[{“pos”: 620.0, “rel”: 100.0}, ...]</code> 的程序知道哪个是位置、哪个是强度；拿到 <code>“峰位 620、1044、1588 cm-1”</code> 的程序只能做字符串匹配。</li>
-</ul>
-<p>最后一条正是本章几处事故的根源。8.5.2 的检索器把“查到了什么”压成一个字符串，于是“零命中”与“命中第一条”在类型上无法区分；8.6.1 的判分器把“对不对”压成一个 <code>or</code>，于是“答错编号”与“答对编号”在返回值上无法区分。<strong>把判断压进字符串，就是把错误压进字符串。</strong></p>
+<p><strong>示例 8-20</strong> 同一件事的两个层次——一个给程序，一个给人，横跨 <code>ch08/common.py</code> 与本章主线 notebook M2。底层 <code>tool_peak_pick</code> 返回 <code>[{“pos”: 620.0, “rel”: 100.0}, ...]</code> 的结构化数据，上层 <code>t_peaks</code> 把它渲染成一句中文。两层分工的好处是可验证的：<strong>数字只在一处产生</strong>（<code>pos</code> 由 <code>x[i]</code> 算出、<code>rel</code> 由 <code>y[i]/ymax</code> 算出，上层只做格式化不做算术）；<strong>渲染可以换而不动计算</strong>（改表格、JSON、英文只改 <code>t_peaks</code>）；<strong>下游可以判断</strong>（拿到结构化的程序知道哪个是位置、哪个是强度，拿到字符串的程序只能做字符串匹配）。最后一条正是本章几处事故的根源：<strong>把判断压进字符串，就是把错误压进字符串</strong>。代码见本章主线 notebook M2 的<code>tool_peak_pick</code> 与 <code>t_peaks</code> 格。</p>
 </section>
 <section id="工具调用的三条流水线规则" class="level4">
 <h4>（2）工具调用的三条流水线规则</h4>
@@ -4232,7 +3723,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p><strong>打包级：技能（skill）。</strong> 一个技能通常是一组文件：一段说明（什么时候该用、怎么用）、若干脚本（真正干活的部分）、参考资料（词表、模板、判据）。<strong>它比一句提示词重、比微调轻</strong>，适合“这一类任务我有一套固定做法”的场景——本章 8.5.2 的检索器加术语表、8.5.1 的报告模板，打包起来就是一个技能。</p>
 <p>两者不冲突：<strong>协议管“怎么连”，技能管“连上之后按什么步骤做”。</strong> 而无论哪一层，本节开头那条判据都不变——<strong>能不能脱离模型单独测</strong>。测不了的封装，只是把不确定性挪了个位置。</p>
 <p><strong>练习 8-20</strong> 把一条工具改造成“能被自动流程接住”的样子。</p>
-<p>（1）把 <code>t_peaks</code> 改成返回 <code>list[dict]</code>，重跑 <code>agent_tools.py</code>，看哪些地方会报错、需要改几处。</p>
+<p>（1）把 <code>t_peaks</code> 改成返回 <code>list[dict]</code>，重跑本章主线 notebook M2，看哪些地方会报错、需要改几处。</p>
 <p>（2）给 <code>tool_lod</code> 加一条保护：<code>sigma &lt;= 0</code> 或 <code>slope == 0</code> 时返回 <code>None</code>（现在是返回 <code>nan</code>）。再让 <code>t_lod</code> 在拿到 <code>None</code> 时返回「无法计算」。</p>
 <p>（3）设计一个“峰面积”工具：给出参数表、返回结构，并说明为什么它必须是<strong>新工具</strong>而不是 <code>t_peaks</code> 的一个参数。</p>
 <p>（4）回答：如果工具内部抛出异常（例如 RDKit 解析失败），工具应该返回什么？为什么“抛出”和“返回 None”是两种不同的设计？</p>
@@ -4292,7 +3783,7 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 </table>
 <p><strong>可解析率 1.00 而字段正确率 0.67</strong>，这个组合本身就是结论：<strong>“能读出来”与“读对了”是两件事。</strong> 自由文本不是解析不了，是解析出来的东西不可靠——正则 <code>字段名[是为约：]*值</code> 能从“温度 30 ℃”里抓出 30，但它不知道这是不是柱温。</p>
 <p><strong>为什么自由文本必然掉分？</strong> 本章的模拟器故意给了三种<strong>同样合理</strong>的写法：一种按原字段名写，一种换词（柱温→温度、检出限→LOD），一种省掉一个字段。<strong>这三种写法在人类读者眼里都对</strong>，而解析器的规则是写死的。<strong>真实模型的输出就是这么漂移的</strong>——它每次换的词还不一样。</p>
-<p>所以“结构化提示词”的第一条不是“写得更客气”，而是<strong>把输出格式固定到程序能验的程度</strong>。四种格式的逐条解析结果与模拟器代码见 <code>ch08/prompt_chain.ipynb</code>。</p>
+<p>所以“结构化提示词”的第一条不是“写得更客气”，而是<strong>把输出格式固定到程序能验的程度</strong>。四种格式的逐条解析结果与模拟器代码见本章主线 notebook M1。</p>
 </section>
 <section id="五要素模板" class="level4">
 <h4>（2）五要素模板</h4>
@@ -4348,20 +3839,9 @@ HALOARYL = &quot;[c][F,Cl,Br,I]&quot;</code></pre>
 <p>有一种常见的辩护：自由文本的字段正确率低，是因为模型还不够强；等模型强了，它自然会把字段写对。</p>
 <p>这个说法有一个可检验的反面：<strong>表 8-44 的失败不是“理解错误”，是“表述自由”。</strong> 模型完全知道柱温是 30 ℃，它只是用了“温度”这个词。<strong>这是格式问题，不是能力问题</strong>——能力再强，只要允许自由表述，换词就还会发生。</p>
 <p>工程上的结论很直接：<strong>能约束的地方就约束，不要留给概率。</strong> 这与 8.6.1 的第五层防线（严口径）是同一条原则的两种说法——<strong>前者约束模型的输出，后者约束我们对输出的判定。</strong></p>
-<p><strong>示例 8-21</strong> 解析器怎么处理自由文本——只有一个松散正则，而结构化格式各有明确规则。</p>
-<p><code>ch08/prompt_chain.py</code> 里 <code>parse_output</code> 的 JSON 分支与自由文本分支（摘自仓库，仅去掉一层缩进以便排版，字符未改动）：</p>
-<pre class="python"><code>if kind == &quot;json&quot;:
-    return {k: str(v) for k, v in json.loads(text).items()}</code></pre>
-<pre class="python"><code># 自由文本：只能靠“字段名后面跟值”这条松散规则
-for k in FIELDS:
-    m = re.search(re.escape(k) + r&quot;[是为约：]*\s*([^，。；]+)&quot;, text)
-    if m:
-        out[k] = m.group(1)
-return out</code></pre>
-<p>对照很刺眼：JSON 那一支只有一行，且<strong>要么全对要么抛异常</strong>；自由文本那一支要遍历所有字段、靠一个“字段名 + 可选连接词 + 值”的正则去猜，<strong>猜不到就少一个键，猜错了也不报错</strong>。</p>
-<p><strong>注意最后那个“不报错”</strong> 解析失败时它只是少一个键，调用方看到的是一个“缺字段的字典”，而不是“解析失败”。<strong>这又是一次静默降级</strong>（8.5.2、8.6.1 都出现过）。把它改成“缺字段就抛异常”，下游就会立刻知道问题在哪。</p>
+<p><strong>示例 8-21</strong> 解析器怎么处理自由文本——只有一个松散正则，而结构化格式各有明确规则，在本章主线 notebook M1 的 <code>parse_output</code> 里。对照很刺眼：JSON 那一支只有一行 <code>json.loads(text)</code>，且<strong>要么全对要么抛异常</strong>；自由文本那一支要遍历所有字段、靠一个“字段名 + 可选连接词 + 值”的正则去猜，<strong>猜不到就少一个键，猜错了也不报错</strong>。注意最后那个“不报错”：解析失败时它只是少一个键，调用方看到的是“缺字段的字典”而不是“解析失败”——<strong>这又是一次静默降级</strong>（8.5.2、8.6.1 都出现过），把它改成“缺字段就抛异常”，下游就会立刻知道问题在哪。代码见本章主线 notebook M1 的 <code>parse_output</code> 格。</p>
 <p><strong>练习 8-21</strong> 亲手把“自由”与“结构化”的差距拉开。</p>
-<p>（1）跑 <code>python ch08/prompt_chain.py</code>，记下表 B 的四行。</p>
+<p>（1）在本章主线 notebook M1 中逐格运行，记下表 B 的四行。</p>
 <p>（2）把自由文本档的 <code>variant % 3</code> 改成 <code>variant % 6</code>，在 <code>fake_output</code> 里再加三种写法（例如把“流速”写成“流量”、把数值与单位拆成两句、把两个字段合并成一句），重跑，看字段正确率掉到多少。</p>
 <p>（3）给 JSON 档加一个嵌套字段（例如 <code>{“条件”: {“柱温”: “30 ℃”}}</code>），看解析器是否还能到 1.00；如果不能，说明该改解析器还是该改提示词。</p>
 <p>（4）回答：如果换一个更强的模型，自由文本档的 0.67 会变好吗？为什么“等模型变强”不能作为工程方案？</p>
@@ -4412,7 +3892,12 @@ return out</code></pre>
 <p><strong>8-17</strong> 你要向导师证明“我们的抽取器不是靠运气”。请设计一个方案：用什么指标、在什么划分上、报哪几个数，才能排除“测试集和开发集撞车”这种可能。</p>
 <p><strong>8-18</strong> 8.5.2 的检索器只返回前 2 条。请设计一个实验判断“改成前 5 条”是变好还是变坏，并说明为什么不能只看命中率（提示：想想“返回 5 条总有 1 条对”这种退化策略）。</p>
 <p><strong>8-19</strong> 设计一个能自动发现 <code>leak</code>（标准化在划分之前）的检查方案。要求：不能靠人读代码，且要说明在什么情况下它会误报。</p>
+</section>
+<section id="四综合与思辨" class="level3">
+<h3>四、综合与思辨</h3>
 <p><strong>8-20</strong> 课程思政落点：本章反复出现“静默降级”（零命中返回第一条、判分器用 <code>or</code>、解析失败只少一个键）。请写一段不超过 300 字的分析：为什么<strong>“不报错的错”</strong>比“报错的错”更难发现、危害更大？请结合 8.5.2 与 8.6.1 各一个例子，说明“让系统明确失败”在工程与伦理上的意义。</p>
+<p><strong>8-21</strong> 本章报出了一批具体数字（PPL 3.99、合法率 0.000、Recall@1 0.475、F1 0.216 等），而大模型的输出受温度、提示词措辞与模型版本三者影响。请提出一套让这些数字<strong>可复现</strong>的写法规约：必须固定哪些条件、哪些条件无法固定、无法固定时正文应当怎样交代。请分别举一个”可以做到脚本原样跑出”的数字与一个”只能标为某次运行观测值”的数字，并说明判断依据。</p>
+<p><strong>8-22</strong> 8.7 把能力从”临时提示词”升级到”技能封装”、再到”智能体编排”。请以本章任一任务（分子生成、图谱对齐、文献抽取、字段结构化）为例，标出这条升级路径上<strong>必须保留人工确认的三个节点</strong>，并说明去掉其中任一个最坏会触发 8.6.1 五类幻觉中的哪一类。若有人主张”端到端全自动、人不介入”，请给出你的反驳。</p>
 <hr />
 </section>
 </section>
