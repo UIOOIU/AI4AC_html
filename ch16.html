@@ -830,9 +830,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="量化为什么通常不毁掉线性模型" class="level4">
 <h4>（1）量化为什么通常不毁掉线性模型</h4>
 <p><strong>量化（quantization）</strong> 是把浮点权重换成低位宽整数表示。设权重向量为 <span class="math inline">\(\mathbf{w}\)</span>，取一个缩放因子 <span class="math inline">\(s=\max_i|w_i|/127\)</span>，则整数量 <span class="math inline">\(q_i=\mathrm{round}(w_i/s)\in[-127,127]\)</span>，推理时用 <span class="math inline">\(s\,q_i\)</span> 代替 <span class="math inline">\(w_i\)</span>。误差最多是 <span class="math inline">\(s/2\)</span>，只要权重之间量级不悬殊，<span class="math inline">\(s\)</span> 就不会被某一个大系数拉坏。</p>
-<p>实现见 16.1.1 节配套 notebook（嵌入式部署）的 <code>quantize_weights</code> 格：偏置仍保留 float64，这点必须写清，否则字节数对不上。</p>
-<p><strong>示例 16-1</strong> 用 16.1.1 节配套 notebook（嵌入式部署）在同一批模拟谱上比较 2/4/6/8 特征：<span class="math inline">\(k=8\)</span> 时 int8 把 72 字节压到 16 字节，RMSE 只从 0.0850 变到 0.0852，最大绝对误差却从 0.4388 升到 0.4400，单次推理 2.976 µs。实现见该 notebook 的 <code>quantize_weights</code> 格。</p>
-<p>16.1.1 节配套 notebook 用模拟数据流的前 500 点训练、后 700 点测试（<strong>时序划分，不打乱</strong>），特征由 <code>feat8()</code> 从谱上直接算出：两个吸收带的均值、全谱最大值、两端基线、右左斜率、全谱标准差、全谱积分、两带之比。扫描特征数 <span class="math inline">\(k=2,4,6,8\)</span>，结果如下。</p>
+<p>实现见配套实验（嵌入式部署）的 <code>quantize_weights</code> 格：偏置仍保留 float64，这点必须写清，否则字节数对不上。</p>
+<p><strong>示例 16-1†</strong> 用配套实验（嵌入式部署）在同一批模拟谱上比较 2/4/6/8 特征：<span class="math inline">\(k=8\)</span> 时 int8 把 72 字节压到 16 字节，RMSE 只从 0.0850 变到 0.0852，最大绝对误差却从 0.4388 升到 0.4400，单次推理 2.976 µs。</p>
+<p>配套实验用模拟数据流的前 500 点训练、后 700 点测试（<strong>时序划分，不打乱</strong>），特征由 <code>feat8()</code> 从谱上直接算出：两个吸收带的均值、全谱最大值、两端基线、右左斜率、全谱标准差、全谱积分、两带之比。扫描特征数 <span class="math inline">\(k=2,4,6,8\)</span>，结果如下。</p>
 <p><strong>表 16-1 模型规模 × 精度 × 存储（float64 权重 vs int8 权重，偏置 float64）</strong></p>
 <table style="width:100%;">
 
@@ -940,12 +940,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 \mathbf{w}\leftarrow\mathbf{w}+\mathbf{k}_t\left(y_t-\mathbf{w}^{\top}\mathbf{x}_t\right),\quad
 P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 \]</span></p>
-<p><span class="math inline">\(\lambda\)</span> 越小，旧数据被忘得越快，跟得上漂移，也越容易被噪声牵着走。图 16-2 的滚动误差由 16.1.2 节配套 notebook（在线更新）的 <code>rolling_rmse</code> 格算出，窗口取 50 个点。</p>
+<p><span class="math inline">\(\lambda\)</span> 越小，旧数据被忘得越快，跟得上漂移，也越容易被噪声牵着走。图 16-2 的滚动误差由配套实验（在线更新）的 <code>rolling_rmse</code> 格算出，窗口取 50 个点。</p>
 <figure>
 <img src="插图/第16章/图16-2%20四种在线更新策略的滚动%20RMSE.png" alt="图16-2 四种在线更新策略的滚动 RMSE" />
 <figcaption aria-hidden="true">图16-2 四种在线更新策略的滚动 RMSE</figcaption>
 </figure>
-<p><strong>示例 16-2</strong> 用 16.1.2 节配套 notebook（在线更新）比较四种策略：全段口径下静态模型漂移前 0.1276 反而低于漂移后 0.0996；剔除 6 段异常后静态模型 0.0139→0.0894，RLS(<span class="math inline">\(\lambda=0.99\)</span>) 全程 0.0326。实现见该 notebook 的 <code>rolling_rmse</code> 格。</p>
+<p><strong>示例 16-2†</strong> 用配套实验（在线更新）比较四种策略：全段口径下静态模型漂移前 0.1276 反而低于漂移后 0.0996；剔除 6 段异常后静态模型 0.0139→0.0894，RLS(<span class="math inline">\(\lambda=0.99\)</span>) 全程 0.0326。</p>
 <p>模拟器在 <span class="math inline">\(t\ge600\)</span> s 把灵敏度整体乘 0.85（人为设定，不是实测老化曲线）。四种策略并行跑同一条流：静态模型不更新、RLS(<span class="math inline">\(\lambda=0.99\)</span>)、RLS(<span class="math inline">\(\lambda=0.999\)</span>)、每 100 点用最近 200 点全量重训。所有策略都在<strong>预测之后才拿到当前标签</strong>，不存在用未来数据预测过去。</p>
 <p><strong>表 16-3 四种策略 · 全段 RMSE（漂移前 200–599 s / 漂移后 600–1199 s）</strong></p>
 <table>
@@ -1056,7 +1056,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </tr>
 </tbody>
 </table>
-<p>本节配套 notebook 的留档里，1000 个点的全部更新（四种策略合计）共 48.63 ms，平均 48.63 µs/点，属于本机实测值。周期重训不常驻原始谱，但要留 200 条窗口，内存是 RLS 的 40 倍，且漂移发生后最多滞后 100 个点才重训一次。</p>
+<p>配套实验的留档里，1000 个点的全部更新（四种策略合计）共 48.63 ms，平均 48.63 µs/点，属于本机实测值。周期重训不常驻原始谱，但要留 200 条窗口，内存是 RLS 的 40 倍，且漂移发生后最多滞后 100 个点才重训一次。</p>
 <p><strong>图 16-2</strong> 画的是四种策略的滚动窗口 RMSE（窗口 50）：横轴时间点 200～1200（1 s 一点），纵轴 RMSE（上限 0.30），黑色竖虚线标在 600 s 的灵敏度下降处。多条曲线在虚线附近同时出现尖峰，其中蓝线（static）最高、触及纵轴上界；此后蓝线长期高于其余三条，红线（rls_0.99）与绿线（rls_0.999）回落到较低水平，紫线（batch100）呈周期性台阶。400 s 与 800 s 附近的突起对应注入的仪器异常与工艺阶跃。<strong>这张图画的是全段滚动误差（含异常段）</strong>，与表 16-4 剔除异常后的数值不是同一口径，不能直接对读。</p>
 <p><strong>课堂练习 16-2</strong> 基础：把 <code>drift_gain</code> 从 0.85 改成 1.0（不漂移），重跑，判断此时 RLS 是否还有优势，并解释原因。提高：把 <span class="math inline">\(\lambda\)</span> 扫到 0.95 与 0.9999，分别记下平稳段与漂移段 RMSE，画出「跟得快」与「跟得稳」的取舍曲线。思考：如果异常段不是仪器故障、而是工艺上真实存在的样品变化，把它们剔除再评估是否反而失真？这个口径该由谁定？</p>
 <p><strong>本节小结</strong> 在线建模的价值在于「两次标定之间也能用」。但它带来一个新的诚信问题：同一组数据，全段口径与剔除异常段口径会给出方向相反的结论。报告时必须写明在哪个集合上算、异常段如何定义。下一节把这条流接成完整终端，看看时间花在谁身上。</p>
@@ -1072,8 +1072,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>因此本节不问「模型多快」，而问「端到端延迟由谁贡献」。</p>
 <section id="五阶段流水线与两种实现" class="level4">
 <h4>（1）五阶段流水线与两种实现</h4>
-<p>16.1.3 节配套 notebook（流水线计时）定义五个阶段：采集读出（把 ADC 数据变成数组）、预处理（<code>feat8()</code> 算 8 个特征）、推理（8 次乘加）、判决（与阈值 0.75 比较）、上传（序列化并写出结果）。两种实现的差别只有一处：<strong>朴素实现把每个阶段的中间结果落盘再读回</strong>，内存流水线则让中间结果留在内存，只有最终结果写盘。计时见该 notebook 的 <code>run_once</code> 格，<code>memory_mode=False</code> 即朴素实现。</p>
-<p><strong>示例 16-3</strong> 用 16.1.3 节配套 notebook（流水线计时）对照两种实现：内存流水线总延迟 2.6866 ms，推理仅 0.0131 ms（0.5%）、上传 2.2463 ms（83.6%），而逐阶段落盘版要 10.9089 ms。实现见该 notebook 的 <code>run_once</code> 格。</p>
+<p>配套实验（流水线计时）定义五个阶段：采集读出（把 ADC 数据变成数组）、预处理（<code>feat8()</code> 算 8 个特征）、推理（8 次乘加）、判决（与阈值 0.75 比较）、上传（序列化并写出结果）。两种实现的差别只有一处：<strong>朴素实现把每个阶段的中间结果落盘再读回</strong>，内存流水线则让中间结果留在内存，只有最终结果写盘。计时见该配套实验的 <code>run_once</code> 格，<code>memory_mode=False</code> 即朴素实现。</p>
+<p><strong>示例 16-3†</strong> 用配套实验（流水线计时）对照两种实现：内存流水线总延迟 2.6866 ms，推理仅 0.0131 ms（0.5%）、上传 2.2463 ms（83.6%），而逐阶段落盘版要 10.9089 ms。</p>
 <p><strong>表 16-6 每阶段耗时（ms/条，200 条谱 × 3 轮取中位数）</strong></p>
 <table>
 <thead>
@@ -1207,8 +1207,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>这类「每次评估都很贵、只能试几十次」的问题正是<strong>贝叶斯优化（Bayesian optimization）</strong> 的典型场景：用高斯过程给目标函数建代理模型，再用采集函数决定下一组参数[7]。自驱动实验室把这一思路推到极致——机器人按贝叶斯搜索的结果自主执行下一轮实验[8]。本节把尺度缩小到一台仪器的两个旋钮，让学生看清「优化算法有没有用」取决于什么。</p>
 <section id="先把响应面算出来" class="level4">
 <h4>（1）先把响应面算出来</h4>
-<p><strong>示例 16-4</strong> 用 16.2.1 节配套 notebook（采集参数优化）枚举 40 组参数：37 组满足 SNR≥25，最优为 6 ms、累加 1 次、7.500 ms；预算 8/12/16 下 EI 的遗憾 4.4/3.6/2.2 ms 均高于随机的 2.8/2.025/1.875 ms。实现见该 notebook 的 <code>best_feasible</code> 格。</p>
-<p>SNR 由 16.2.1 节配套 notebook（采集参数优化）的 <code>evaluate</code> 格直接估计（残差用 11 点 Savitzky–Golay 平滑后相减得到）。</p>
+<p><strong>示例 16-4†</strong> 用配套实验（采集参数优化）枚举 40 组参数：37 组满足 SNR≥25，最优为 6 ms、累加 1 次、7.500 ms；预算 8/12/16 下 EI 的遗憾 4.4/3.6/2.2 ms 均高于随机的 2.8/2.025/1.875 ms。</p>
+<p>SNR 由配套实验（采集参数优化）的 <code>evaluate</code> 格直接估计（残差用 11 点 Savitzky–Golay 平滑后相减得到）。</p>
 <p>40 组里满足 SNR≥25 的有 37 组。全枚举给出的参考最优是 <span class="math inline">\(t=6\)</span> ms、<span class="math inline">\(n=1\)</span>，耗时 7.500 ms，SNR 25.94。</p>
 <p><strong>表 16-8 可行组合（按耗时升序，前 8 组）</strong></p>
 <table>
@@ -1275,7 +1275,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </section>
 <section id="搜索算法值不值那点建模开销" class="level4">
 <h4>（2）搜索算法值不值那点建模开销</h4>
-<p>16.2.1 节配套 notebook 把「评估代价」模拟成查表次数：40 组响应预先算好，搜索算法每轮只准查看一组。随机搜索与 GP+期望改善（expected improvement, EI）各跑 20 个随机种子，记录预算 8/12/16 下找到的最优耗时相对参考最优的<strong>遗憾值（regret）</strong>。</p>
+<p>配套实验把「评估代价」模拟成查表次数：40 组响应预先算好，搜索算法每轮只准查看一组。随机搜索与 GP+期望改善（expected improvement, EI）各跑 20 个随机种子，记录预算 8/12/16 下找到的最优耗时相对参考最优的<strong>遗憾值（regret）</strong>。</p>
 <p><strong>表 16-9 搜索策略 × 评估预算（20 个随机种子）</strong></p>
 <table>
 <thead>
@@ -1353,9 +1353,9 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>本节不重建整条谱，只问一个更朴素的问题：<strong>若最终目的是预测浓度，最少扫几个波长点够用？</strong> 扫描式单色仪的耗时按「每点积分 8 ms + 0.5 ms 机械切换」估算，因此扫 128 点要 1088 ms，扫 16 点只要 136 ms，与本模拟器 1 s 的采样间隔正好同量级。</p>
 <section id="两种选点方式" class="level4">
 <h4>（1）两种选点方式</h4>
-<p>16.2.2 节配套 notebook（自适应选点）比较等间隔选点与信息量选点。后者在训练集上算每个波长与浓度的相关系数绝对值，取最大的 <span class="math inline">\(m\)</span> 个，见该 notebook 的 <code>select_indices</code> 格。</p>
+<p>配套实验（自适应选点）比较等间隔选点与信息量选点。后者在训练集上算每个波长与浓度的相关系数绝对值，取最大的 <span class="math inline">\(m\)</span> 个，见该配套实验的 <code>select_indices</code> 格。</p>
 <p>注意这段代码的教学含义：相关系数是<strong>在训练集上算的</strong>，测试集与漂移集都不参与选点，否则就是第 4 章讲过的选择泄漏。每种选点各训练一个岭回归，分别在正常测试集与「波长标定漂移 +6 nm」的测试集上评估。</p>
-<p><strong>示例 16-5</strong> 用 16.2.2 节配套 notebook（自适应选点）比较点数与选点：64 点 RMSE 0.0851 与全谱 0.0849 几乎相同而扫描时间减半；信息量选点 <span class="math inline">\(m=8\)</span> 时 0.1035 优于等间隔 0.1496，<span class="math inline">\(m=16\)</span> 时反输且更怕 +6 nm 漂移。实现见该 notebook 的 <code>select_indices</code> 格。</p>
+<p><strong>示例 16-5†</strong> 用配套实验（自适应选点）比较点数与选点：64 点 RMSE 0.0851 与全谱 0.0849 几乎相同而扫描时间减半；信息量选点 <span class="math inline">\(m=8\)</span> 时 0.1035 优于等间隔 0.1496，<span class="math inline">\(m=16\)</span> 时反输且更怕 +6 nm 漂移。</p>
 <p><strong>表 16-10 选点策略 × 点数（正常测试集 / 峰位漂移 +6 nm 测试集 RMSE）</strong></p>
 <table>
 <thead>
@@ -1477,8 +1477,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>作为对照，还要引入两类常被称作「信号增强」的处理：<strong>Savitzky–Golay 平滑（SG 平滑）</strong>，用局部多项式最小二乘拟合实现平滑与求导，是 1964 年的经典方法[15]；以及<strong>匹配滤波（matched filter）</strong>，把整条谱投影到已知峰形上，在高斯白噪声假设下是最优线性估计。三者加上累加平均，凑成本节的五种处理。</p>
 <section id="分子分母一起看" class="level4">
 <h4>（1）分子分母一起看</h4>
-<p><strong>示例 16-6</strong> 用 16.2.3 节配套 notebook（微弱信号）按 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span> 核对五种处理：累加 16 次把 LOD 从 0.0292 压到 0.0052（5.62 倍），SG 平滑 0.0299 与匹配滤波 0.0329 反而更差。实现见该 notebook 的 <code>signal_of</code> 格。</p>
-<p>模拟器生成 16 个浓度 × 64 次重复的校准系列（浓度 0～0.30，单位任意，噪声标准差 0.020）。每种处理各自拟合校准直线、各自用空白样本算 <span class="math inline">\(\sigma_{\text{blank}}\)</span>。五种处理的响应量由 16.2.3 节配套 notebook（微弱信号）的 <code>signal_of</code> 格给出（<code>matched</code> 分支即匹配滤波）。</p>
+<p><strong>示例 16-6†</strong> 用配套实验（微弱信号）按 <span class="math inline">\(\mathrm{LOD}=3\sigma/S\)</span> 核对五种处理：累加 16 次把 LOD 从 0.0292 压到 0.0052（5.62 倍），SG 平滑 0.0299 与匹配滤波 0.0329 反而更差。</p>
+<p>模拟器生成 16 个浓度 × 64 次重复的校准系列（浓度 0～0.30，单位任意，噪声标准差 0.020）。每种处理各自拟合校准直线、各自用空白样本算 <span class="math inline">\(\sigma_{\text{blank}}\)</span>。五种处理的响应量由配套实验（微弱信号）的 <code>signal_of</code> 格给出（<code>matched</code> 分支即匹配滤波）。</p>
 <p><strong>表 16-11 五种信号处理的检出限（LOD = 3σ/S，LOQ = 10σ/S）</strong></p>
 <table style="width:100%;">
 
@@ -1604,8 +1604,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p><strong>事件时间（event time）</strong> 是样本被采集的时刻，<strong>处理时间（processing time）</strong> 是系统看到它的时刻。离线批处理里两者相等；在线系统里它们会分叉。若不区分，迟到的旧样本会被塞进当前窗口，形成一条并不存在的趋势。<strong>水位线（watermark）</strong> 是对「最晚还要等多久」的承诺：等到某一时刻，系统认定此前的数据已经齐了，才输出该窗口的结果。等待时间 <span class="math inline">\(L\)</span> 是延迟，换来的是窗口归属的正确性。</p>
 <p>本节用非重叠批次（tumbling window）把这件事量化。模拟流里有 5% 的样本被设定为迟到 1～5 个采样间隔；策略 A 按到达顺序每 <span class="math inline">\(w\)</span> 个事件切一批，策略 B 按逻辑批次收集、最多等 <span class="math inline">\(L=3\)</span> 个点。</p>
-<p><strong>示例 16-7</strong> 用 16.3.1 节配套 notebook（在线流水线）比较归批策略：<span class="math inline">\(w=16\)</span> 时两种 RMSE 同为 0.0575，但水位线用 3 点等待把 20 个错批样本清零、代价是丢 1 个样本；<span class="math inline">\(w\)</span> 从 8 增到 32 使 RMSE 从 0.0635 降到 0.0539，抖动却从 0.0703 升到 0.1398。实现见该 notebook 的 <code>evaluate</code> 格。</p>
-<p>16.3.1 节配套 notebook（在线流水线）的 <code>evaluate</code> 格把两种策略并排算出来。</p>
+<p><strong>示例 16-7†</strong> 用配套实验（在线流水线）比较归批策略：<span class="math inline">\(w=16\)</span> 时两种 RMSE 同为 0.0575，但水位线用 3 点等待把 20 个错批样本清零、代价是丢 1 个样本；<span class="math inline">\(w\)</span> 从 8 增到 32 使 RMSE 从 0.0635 降到 0.0539，抖动却从 0.0703 升到 0.1398。</p>
+<p>配套实验（在线流水线）的 <code>evaluate</code> 格把两种策略并排算出来。</p>
 <p><strong>表 16-13 w = 16 的两种流水线（RMSE 对批次真值）</strong></p>
 <table>
 <thead>
@@ -1701,8 +1701,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p>FDA 的 PAT 文件按测量与过程的关系区分 in-line（探头直接在物流中）、on-line（旁路自动取样）与 at-line（取样后就近测量）[5]；这一分类至今仍是选架构的第一问。近年关于 AI 在分析化学中应用的综述，也把「从离线建模走向实时流程优化」列为主要趋势[17]。本节把三种架构放在同一条模拟流上比较：<strong>离线批量</strong>（每 100 点集中处理）、<strong>云端流式</strong>（每点上传、云端 EWMA 判定）、<strong>边缘快判 + 云端复核</strong>（本地单点阈值快判，只把可疑点上传，云端用状态保持条件确认）。</p>
 <p>模拟流含两段正常工艺阶跃（<span class="math inline">\(t=400\)</span> 与 <span class="math inline">\(t=800\)</span>），每条上传记录按 96 字节估算，采样间隔 1 s——这两个都是本章设定值，不是实测带宽。</p>
-<p><strong>示例 16-8</strong> 用 16.3.2 节配套 notebook（流程架构）比较四种部署：阶跃延迟离线 99 点、云端 4–5 点、边缘 0 点；上传量 12 / 1200 / 7 条，云端是边缘的约 171 倍；边缘加云端确认仍是 7 次报警，未压掉任何一条。实现见该 notebook 的 <code>step_delays</code> 格。</p>
-<p>峰值带宽由 16.3.2 节配套 notebook（流程架构）的 <code>peak_bandwidth</code> 格计算（把每条上传按 10 点窗口分桶，取最大桶）。</p>
+<p><strong>示例 16-8†</strong> 用配套实验（流程架构）比较四种部署：阶跃延迟离线 99 点、云端 4–5 点、边缘 0 点；上传量 12 / 1200 / 7 条，云端是边缘的约 171 倍；边缘加云端确认仍是 7 次报警，未压掉任何一条。</p>
+<p>峰值带宽由配套实验（流程架构）的 <code>peak_bandwidth</code> 格计算（把每条上传按 10 点窗口分桶，取最大桶）。</p>
 <p><strong>表 16-15 三种架构的检出延迟与报警（−1 表示未检出该阶跃）</strong></p>
 <table style="width:100%;">
 
@@ -1816,8 +1816,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>本章的模拟流注入了 6 段仪器异常（尖峰、基线跳变、断流、灯老化、基线漂移）与 2 段<strong>正常工艺阶跃</strong>，后者标为「不应触发仪器报警」。有了真值，就能同时对报警系统算精确率、召回率、检出延迟和工艺段误报。</p>
 <section id="四种检测器" class="level4">
 <h4>（1）四种检测器</h4>
-<p><strong>示例 16-9</strong> 用 16.3.3 节配套 notebook（异常预警）比较四种检测器：孤立森林 F1 0.6189 最高，融合规则把漏检段清零却把 F1 拉到 0.5753、FP 升到 53，固定阈值在两段工艺阶跃上误报 50 个点。实现见该 notebook 的 <code>detector_iforest</code> 格。</p>
-<p>从每条谱提取 5 个在线特征：浓度读数、基线段均值、平滑残差噪声、与单位峰形的相关系数、尖峰计数。EWMA 控制图的实现见 16.3.3 节配套 notebook（异常预警）的 <code>detector_ewma</code> 格。</p>
+<p><strong>示例 16-9†</strong> 用配套实验（异常预警）比较四种检测器：孤立森林 F1 0.6189 最高，融合规则把漏检段清零却把 F1 拉到 0.5753、FP 升到 53，固定阈值在两段工艺阶跃上误报 50 个点。</p>
+<p>从每条谱提取 5 个在线特征：浓度读数、基线段均值、平滑残差噪声、与单位峰形的相关系数、尖峰计数。</p>
 <p>孤立森林只用前 300 点拟合、之后不更新；融合规则把「EWMA 或孤立森林报警」与「谱形被破坏或噪声超标」做与运算，设想是让正常工艺阶跃（谱形不变）被过滤掉。</p>
 <p><strong>表 16-17 四种检测器（逐点评估）</strong></p>
 <table>
@@ -1940,7 +1940,7 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>这些标准的共同点不是「格式更高级」，而是<strong>把上下文和谱一起存下来</strong>。</p>
 <section id="最小元数据字段" class="level4">
 <h4>（1）最小元数据字段</h4>
-<p>16.4.1 节配套 notebook（数据标准）用一份 8 字段清单定义了「一份可独立复算的记录」，计时见该 notebook 的 <code>timed</code> 格：</p>
+<p>配套实验（数据标准）用一份 8 字段清单定义了「一份可独立复算的记录」，计时见该配套实验的 <code>timed</code> 格：</p>
 <p><strong>表 16-19 仪器数据记录的最小元数据字段</strong></p>
 <table>
 <thead>
@@ -1993,8 +1993,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </tr>
 </tbody>
 </table>
-<p><strong>示例 16-10</strong> 用 16.4.1 节配套 notebook（数据标准）比较五种格式：8 个必需字段只占 240 字节；裸 CSV 1230647 字节、写 68.11 ms、带 5.00×10⁻⁶ 量化误差且缺 8 字段，float32 npy 614766 字节但读仅 0.91 ms。实现见该 notebook 的 <code>timed</code> 格。</p>
-<p>16.4.1 节配套 notebook 把同一批 1200×128 谱写成裸 CSV、CSV + JSON sidecar、float64 npy + sidecar、float32 npy + sidecar、内嵌元数据的压缩 npz，全部写在系统临时目录，体积含 sidecar。</p>
+<p><strong>示例 16-10†</strong> 用配套实验（数据标准）比较五种格式：8 个必需字段只占 240 字节；裸 CSV 1230647 字节、写 68.11 ms、带 5.00×10⁻⁶ 量化误差且缺 8 字段，float32 npy 614766 字节但读仅 0.91 ms。</p>
+<p>配套实验把同一批 1200×128 谱写成裸 CSV、CSV + JSON sidecar、float64 npy + sidecar、float32 npy + sidecar、内嵌元数据的压缩 npz，全部写在系统临时目录，体积含 sidecar。</p>
 <p><strong>表 16-20 五种存储格式（体积含 sidecar；误差为读回值与原始 float64 之差）</strong></p>
 <table>
 <thead>
@@ -2074,8 +2074,8 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <p>师：那如果新谱来自另一台仪器、峰位偏了 12 nm 呢？模型该说「我不认识」吗？</p>
 </blockquote>
 <p><strong>检索—建模一体化</strong> 的思路是：先用相似度从库里找出最接近的若干条谱，再用这些邻居做局部建模。它把 FAIR 的「可发现」[19] 与 mzML 那类受控词表支撑的「可查询」[21] 变成了建模步骤的一部分；对分析化学家更实际的好处是<strong>可解释</strong>——预测之外还能给出「这条谱最像库里的哪几条」。</p>
-<p><strong>示例 16-11</strong> 用 16.4.2 节配套 notebook（检索建模）比较全局与局部模型：库内四个 <span class="math inline">\(k\)</span> 值全部输给全局 0.1129，库外 <span class="math inline">\(k=20\)</span> 的 0.1663 反超；p95 阈值 0.066472 只拒掉 67% 库外样本并误拒 5% 库内样本。实现见该 notebook 的 <code>local_model</code> 格。</p>
-<p>谱库取模拟流的前 400 条，库内查询取后 400 条；库外查询由另一台「峰位平移 12 nm」的模拟仪器给出。检索用 <code>feat8()</code> 向量的余弦相似度，局部建模见 16.4.2 节配套 notebook（检索建模）的 <code>local_model</code> 格。</p>
+<p><strong>示例 16-11†</strong> 用配套实验（检索建模）比较全局与局部模型：库内四个 <span class="math inline">\(k\)</span> 值全部输给全局 0.1129，库外 <span class="math inline">\(k=20\)</span> 的 0.1663 反超；p95 阈值 0.066472 只拒掉 67% 库外样本并误拒 5% 库内样本。</p>
+<p>谱库取模拟流的前 400 条，库内查询取后 400 条；库外查询由另一台「峰位平移 12 nm」的模拟仪器给出。</p>
 <p><strong>表 16-21 全局模型 vs 检索 + 局部建模（RMSE）</strong></p>
 <table>
 <thead>
@@ -2174,9 +2174,9 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 </blockquote>
 <p><strong>联邦学习（federated learning）</strong> 让数据留在本地、只交换模型参数或梯度，由 McMahan 等人在 2017 年提出 FedAvg 并系统定义了这一范式[24]。<strong>差分隐私（differential privacy）</strong> 则给出可证明的隐私定义：通过随机化机制，使单条记录是否参与数据集对输出分布的影响有严格上界[25]。二者常被组合使用，但组合不等于自动满足：隐私—效用权衡、通信成本、非独立同分布数据都是开放问题[26]。</p>
 <p>本节把 4 个模拟实验室各自生成 80 条校准谱，每个站点有自己的基线偏置 <span class="math inline">\(b_i\)</span>（视为不愿公开的专有标定参数）。比较三种共享方式：集中共享原始谱、只共享模型参数（3 轮 FedAvg）、共享加高斯噪声的参数。</p>
-<p><strong>示例 16-12</strong> 用 16.4.3 节配套 notebook（共享安全）比较三种粒度：集中共享测试 RMSE 0.0234 / 偏置反演 0.000594，FedAvg 0.0732 / 0.021567，加噪 0.2 后 0.2872 / 0.131717；加噪不构成差分隐私保证。实现见该 notebook 的 <code>inversion_from_weights</code> 格。</p>
-<p>各站点的本地更新见 16.4.3 节配套 notebook（共享安全）的 <code>local_gd</code> 格（FedAvg 循环里对它反复调用并取平均）。</p>
-<p>16.4.3 节配套 notebook 额外模拟了一个「攻击者」：用一条已知的标定关系，从能看到的内容反推各站点的 <span class="math inline">\(b_i\)</span>，报告反演 RMSE（越小越容易被反推）。</p>
+<p><strong>示例 16-12†</strong> 用配套实验（共享安全）比较三种粒度：集中共享测试 RMSE 0.0234 / 偏置反演 0.000594，FedAvg 0.0732 / 0.021567，加噪 0.2 后 0.2872 / 0.131717；加噪不构成差分隐私保证。</p>
+<p>各站点的本地更新见配套实验（共享安全）的 <code>local_gd</code> 格（FedAvg 循环里对它反复调用并取平均）。</p>
+<p>配套实验额外模拟了一个「攻击者」：用一条已知的标定关系，从能看到的内容反推各站点的 <span class="math inline">\(b_i\)</span>，报告反演 RMSE（越小越容易被反推）。</p>
 <p><strong>表 16-23 共享粒度 → 模型效用 vs 偏置可反推性</strong></p>
 <table>
 <thead>
@@ -2274,13 +2274,13 @@ P\leftarrow\frac{P-\mathbf{k}_t(P\mathbf{x}_t)^{\top}}{\lambda}
 <h3>二、计算与推导</h3>
 <p><strong>16-6</strong> 按 16.1.1 的字节数公式，计算 <span class="math inline">\(k=8\)</span> 时 fp64 与 int8 的参数字节，并求压缩比。（答案：72 与 16，4.5 倍。）</p>
 <p><strong>16-7</strong> 由表 16-8 验证：同样达到 SNR 29.91，三种参数组合的耗时分别是 9.5、11.0、14.0 ms；用 <span class="math inline">\(\sigma=\sigma_0/\sqrt{(t/8)n}\)</span> 与 <span class="math inline">\(\mathrm{cost}=n(t+1.5)\)</span> 解释为什么 <span class="math inline">\(n\)</span> 越大越慢。</p>
-<p><strong>16-8</strong> 用表 16-11 的数据手算匹配滤波的 LOD：<span class="math inline">\(3\times0.01089/0.9930\)</span>。（答案：约 0.0329，与本节配套 notebook 输出一致。）再算 SG 平滑的 LOD（约 0.0299），说明两者为何都高于单次的 0.0292。</p>
+<p><strong>16-8</strong> 用表 16-11 的数据手算匹配滤波的 LOD：<span class="math inline">\(3\times0.01089/0.9930\)</span>。（答案：约 0.0329，与配套实验输出一致。）再算 SG 平滑的 LOD（约 0.0299），说明两者为何都高于单次的 0.0292。</p>
 <p><strong>16-9</strong> 由表 16-14 计算窗口从 8 增到 32 时，RMSE 相对下降多少、抖动相对上升多少。（答案：约 15% 与约 99%。）</p>
 <p><strong>16-10</strong> 由表 16-16 计算云端流式相对边缘快判的上传记录数与字节数之比。（答案：1200/7 ≈ 171 倍，115200/672 ≈ 171 倍。）</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
-<p><strong>16-11</strong> 设计一组对照，检验「int8 量化是否伤害尾部样本」：说明要改配套 notebook 的哪个参数、报告哪些指标（提示：不要只报 RMSE），以及怎样避免用测试集选缩放因子。</p>
+<p><strong>16-11</strong> 设计一组对照，检验「int8 量化是否伤害尾部样本」：说明要改配套配套实验的哪个参数、报告哪些指标（提示：不要只报 RMSE），以及怎样避免用测试集选缩放因子。</p>
 <p><strong>16-12</strong> 设计实验判断贝叶斯优化在何种响应面上会胜过随机搜索：至少改变两个条件，并说明评价要用遗憾值还是成功率。</p>
 <p><strong>16-13</strong> 设计实验区分「仪器故障」与「工艺阶跃」：需要哪些特征、怎样的真值标注、以及为什么必须单独报告工艺段误报。</p>
 <p><strong>16-14</strong> 给一台扫描式仪器设计「点数—误差」曲线实验：写出自变量、因变量、控制变量（同划分、同预处理、同训练预算），以及如何加入波长漂移作为压力测试。</p>
