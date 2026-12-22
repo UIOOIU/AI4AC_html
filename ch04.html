@@ -151,13 +151,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch02.html#rdkitnumpy-化学专用库基础操作">2.1.2 RDKit、NumPy 化学专用库基础操作</a></li>
 <li class="nav-sub"><a href="ch02.html#化学数据读取存储基础脚本编写">2.1.3 化学数据读取、存储基础脚本编写</a></li>
 <li><a href="ch02.html#ai-辅助编程氛围编程-vibe-coding工具介绍">2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</a></li>
-<li class="nav-sub"><a href="ch02.html#trae分子建模代码一键生成功能">2.2.1 Trae：分子建模代码一键生成功能</a></li>
-<li class="nav-sub"><a href="ch02.html#cursor本地化学项目工程搭建">2.2.2 Cursor：本地化学项目工程搭建</a></li>
-<li class="nav-sub"><a href="ch02.html#codex色谱质谱数据处理代码优化">2.2.3 Codex：色谱质谱数据处理代码优化</a></li>
+<li class="nav-sub"><a href="ch02.html#ai-辅助编程工具与工作流traecursorcodex">2.2.1 AI 辅助编程工具与工作流（Trae、Cursor、Codex）</a></li>
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
-<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧">2.3.2 谱图解析、建模专属提问技巧</a></li>
-<li class="nav-sub"><a href="ch02.html#多轮对话优化-ai-输出代码质量">2.3.3 多轮对话优化 AI 输出代码质量</a></li>
+<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
 <li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
@@ -181,14 +178,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch03.html#光谱-色谱-质谱仪器原始数据格式">3.1.1 光谱 / 色谱 / 质谱仪器原始数据格式</a></li>
 <li class="nav-sub"><a href="ch03.html#公开化学数据集获取渠道与筛选">3.1.3 公开化学数据集获取渠道与筛选</a></li>
 <li><a href="ch03.html#数据清洗">3.2 数据清洗</a></li>
-<li class="nav-sub"><a href="ch03.html#处理缺失值空值">3.2.1 处理缺失值（空值）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理重复值冗余">3.2.2 处理重复值（冗余）</a></li>
-<li class="nav-sub"><a href="ch03.html#统一格式与规范一致性">3.2.4 统一格式与规范（一致性）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理无关数据降噪">3.2.6 处理无关数据（降噪）</a></li>
+<li class="nav-sub"><a href="ch03.html#缺失值与重复值处理">3.2.1 缺失值与重复值处理</a></li>
+<li class="nav-sub"><a href="ch03.html#异常值格式一致性与逻辑合理性处理">3.2.2 异常值、格式一致性与逻辑合理性处理</a></li>
+<li class="nav-sub"><a href="ch03.html#无关数据剔除与降噪">3.2.3 无关数据剔除与降噪</a></li>
 <li><a href="ch03.html#特征工程">3.3 特征工程</a></li>
-<li class="nav-sub"><a href="ch03.html#特征构建">3.3.1 特征构建</a></li>
-<li class="nav-sub"><a href="ch03.html#特征编码">3.3.2 特征编码</a></li>
-<li class="nav-sub"><a href="ch03.html#特征选择">3.3.4 特征选择</a></li>
+<li class="nav-sub"><a href="ch03.html#特征构建与编码">3.3.1 特征构建与编码</a></li>
+<li class="nav-sub"><a href="ch03.html#特征变换">3.3.2 特征变换</a></li>
+<li class="nav-sub"><a href="ch03.html#特征选择与特征提取">3.3.3 特征选择与特征提取</a></li>
 <li><a href="ch03.html#本章小结">本章小结</a></li>
 <li><a href="ch03.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch03.html#一概念辨析">一、概念辨析</a></li>
@@ -211,21 +207,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch04.html#集成学习baggingboosting-与-stacking">4.2.5 集成学习：Bagging、Boosting 与 Stacking</a></li>
 <li class="nav-sub"><a href="ch04.html#k-近邻">4.2.6 K 近邻</a></li>
 <li><a href="ch04.html#模型训练超参数调整与优化策略">4.3 模型训练：超参数调整与优化策略</a></li>
-<li class="nav-sub"><a href="ch04.html#网格搜索与随机搜索">4.3.1 网格搜索与随机搜索</a></li>
-<li class="nav-sub"><a href="ch04.html#贝叶斯优化">4.3.2 贝叶斯优化</a></li>
-<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.3 光谱模型的最优参数组合：预处理 × 成分数</a></li>
+<li class="nav-sub"><a href="ch04.html#超参数搜索网格搜索随机搜索与贝叶斯优化">4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</a></li>
+<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.2 光谱模型的最优参数组合：预处理 × 成分数</a></li>
 <li><a href="ch04.html#模型评估">4.4 模型评估</a></li>
 <li class="nav-sub"><a href="ch04.html#回归指标r2rmselod-与-loq">4.4.1 回归指标：\(R^2\)、RMSE、LOD 与 LOQ</a></li>
 <li class="nav-sub"><a href="ch04.html#分类指标混淆矩阵精确率召回率与-f1">4.4.2 分类指标：混淆矩阵、精确率、召回率与 F1</a></li>
 <li><a href="ch04.html#无监督学习">4.5 无监督学习</a></li>
-<li class="nav-sub"><a href="ch04.html#无监督学习概述">4.5.1 无监督学习概述</a></li>
-<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.2 K-均值聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.3 层次聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.4 主成分分析</a></li>
+<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.1 K-均值聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.2 层次聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.3 主成分分析</a></li>
 <li><a href="ch04.html#交叉验证与模型选择">4.6 交叉验证与模型选择</a></li>
-<li class="nav-sub"><a href="ch04.html#k-折交叉验证">4.6.1 K 折交叉验证</a></li>
-<li class="nav-sub"><a href="ch04.html#留一法">4.6.2 留一法</a></li>
-<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.3 多模型择优</a></li>
+<li class="nav-sub"><a href="ch04.html#k-折交叉验证与留一法">4.6.1 K 折交叉验证与留一法</a></li>
+<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.2 多模型择优</a></li>
 <li><a href="ch04.html#实战近红外光谱定量分析完整流程">4.7 实战：近红外光谱定量分析完整流程</a></li>
 <li class="nav-sub"><a href="ch04.html#光谱预处理与选择">4.7.1 光谱预处理与选择</a></li>
 <li class="nav-sub"><a href="ch04.html#建模pls-回归与随机森林对照">4.7.2 建模：PLS 回归与随机森林对照</a></li>
@@ -246,20 +239,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#基础神经网络化学预测搭建">5.1.3 基础神经网络化学预测搭建</a></li>
 <li><a href="ch05.html#激活函数与损失函数">5.2 激活函数与损失函数</a></li>
 <li class="nav-sub"><a href="ch05.html#主流激活函数优缺点对比">5.2.1 主流激活函数优缺点对比</a></li>
-<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型">5.2.2 回归 / 分类任务损失函数选型</a></li>
-<li class="nav-sub"><a href="ch05.html#光谱建模损失函数优化方案">5.2.3 光谱建模损失函数优化方案</a></li>
+<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型与光谱建模优化">5.2.2 回归 / 分类任务损失函数选型与光谱建模优化</a></li>
 <li><a href="ch05.html#梯度下降与反向传播">5.3 梯度下降与反向传播</a></li>
-<li class="nav-sub"><a href="ch05.html#梯度下降参数更新数学逻辑">5.3.1 梯度下降参数更新数学逻辑</a></li>
-<li class="nav-sub"><a href="ch05.html#反向传播误差传递计算流程">5.3.2 反向传播误差传递计算流程</a></li>
-<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.3 学习率调整加速模型收敛</a></li>
+<li class="nav-sub"><a href="ch05.html#梯度下降参数更新与反向传播误差传递">5.3.1 梯度下降参数更新与反向传播误差传递</a></li>
+<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.2 学习率调整加速模型收敛</a></li>
 <li><a href="ch05.html#实战用神经网络预测光谱浓度">5.4 实战：用神经网络预测光谱浓度</a></li>
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
 <li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
-<li class="nav-sub"><a href="ch05.html#一维卷积核提取光谱特征原理">5.5.1 一维卷积核提取光谱特征原理</a></li>
-<li class="nav-sub"><a href="ch05.html#池化层压缩谱图冗余信息">5.5.2 池化层压缩谱图冗余信息</a></li>
-<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习优势">5.5.3 CNN 相比传统机器学习优势</a></li>
+<li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
+<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
 <li class="nav-sub"><a href="ch05.html#循环神经网络时序数据适配逻辑">5.6.1 循环神经网络时序数据适配逻辑</a></li>
 <li class="nav-sub"><a href="ch05.html#lstm-解决长序列梯度消失问题">5.6.2 LSTM 解决长序列梯度消失问题</a></li>
@@ -286,8 +276,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch06.html#学习目标">学习目标</a></li>
 <li><a href="ch06.html#图模型概述">6.1 图模型概述</a></li>
 <li class="nav-sub"><a href="ch06.html#分子图结构与图数据定义">6.1.1 分子图结构与图数据定义</a></li>
-<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务优势">6.1.2 图神经网络适配化学任务优势</a></li>
-<li class="nav-sub"><a href="ch06.html#分子建模图模型整体工作流程">6.1.3 分子建模图模型整体工作流程</a></li>
+<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务的优势与整体工作流程">6.1.2 图神经网络适配化学任务的优势与整体工作流程</a></li>
 <li><a href="ch06.html#图模型分类">6.2 图模型分类</a></li>
 <li class="nav-sub"><a href="ch06.html#图卷积网络">6.2.1 图卷积网络</a></li>
 <li class="nav-sub"><a href="ch06.html#gcn-节点特征聚合传递规则">（1）GCN 节点特征聚合传递规则</a></li>
@@ -302,13 +291,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch06.html#分子能量谱峰正向预测">（2）分子能量、谱峰正向预测</a></li>
 <li class="nav-sub"><a href="ch06.html#mpnn-批量分子数据集训练">（3）MPNN 批量分子数据集训练</a></li>
 <li><a href="ch06.html#预训练的图模型">6.3 预训练的图模型</a></li>
-<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑">6.3.1 大规模分子库预训练逻辑</a></li>
+<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑与小样本任务优势">6.3.1 大规模分子库预训练逻辑与小样本任务优势</a></li>
 <li class="nav-sub"><a href="ch06.html#预训练模型迁移学习微调方案">6.3.2 预训练模型迁移学习微调方案</a></li>
-<li class="nav-sub"><a href="ch06.html#小样本分子任务预训练优势">6.3.3 小样本分子任务预训练优势</a></li>
 <li><a href="ch06.html#图模型应用">6.4 图模型应用</a></li>
 <li class="nav-sub"><a href="ch06.html#分子光谱信号正向预测">6.4.1 分子光谱信号正向预测</a></li>
-<li class="nav-sub"><a href="ch06.html#药物分子构效关系分析">6.4.2 药物分子构效关系分析</a></li>
-<li class="nav-sub"><a href="ch06.html#未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
+<li class="nav-sub"><a href="ch06.html#药物分子构效关系与未知分子理化性质批量预测">6.4.2 药物分子构效关系与未知分子理化性质批量预测</a></li>
 <li><a href="ch06.html#本章小结">本章小结</a></li>
 <li><a href="ch06.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch06.html#一概念辨析">一、概念辨析</a></li>
@@ -322,7 +309,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#生成式模型概述">7.1 生成式模型概述</a></li>
 <li class="nav-sub"><a href="ch07.html#判别式与生成式模型核心区别">7.1.1 判别式与生成式模型核心区别</a></li>
 <li class="nav-sub"><a href="ch07.html#生成模型在化学领域核心用途">7.1.2 生成模型在化学领域核心用途</a></li>
-<li class="nav-sub"><a href="ch07.html#生成模型训练稳定化技巧">7.1.3 生成模型训练稳定化技巧</a></li>
 <li><a href="ch07.html#自编码器">7.2 自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#编码器压缩谱图特征原理">7.2.1 编码器压缩谱图特征原理</a></li>
 <li class="nav-sub"><a href="ch07.html#解码器重构原始光谱信号">7.2.2 解码器重构原始光谱信号</a></li>
@@ -330,19 +316,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#变分自编码器">7.3 变分自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#vae-隐变量分布建模逻辑">7.3.1 VAE 隐变量分布建模逻辑</a></li>
 <li class="nav-sub"><a href="ch07.html#新分子新谱图样本生成">7.3.2 新分子、新谱图样本生成</a></li>
-<li class="nav-sub"><a href="ch07.html#小样本数据集扩充方案">7.3.3 小样本数据集扩充方案</a></li>
 <li><a href="ch07.html#扩散模型">7.4 扩散模型</a></li>
 <li class="nav-sub"><a href="ch07.html#扩散加噪去噪完整流程">7.4.1 扩散加噪、去噪完整流程</a></li>
 <li class="nav-sub"><a href="ch07.html#高保真模拟质谱拉曼谱图">7.4.2 高保真模拟质谱、拉曼谱图</a></li>
-<li class="nav-sub"><a href="ch07.html#稀缺标准样本自动生成">7.4.3 稀缺标准样本自动生成</a></li>
-<li><a href="ch07.html#生成式-ai从分子生成到数据增强">7.5 生成式 AI：从分子生成到数据增强</a></li>
+<li><a href="ch07.html#生成式-ai从分子生成到分析化学应用">7.5 生成式 AI：从分子生成到分析化学应用</a></li>
 <li class="nav-sub"><a href="ch07.html#全新结构分子自动生成框架">7.5.1 全新结构分子自动生成框架</a></li>
-<li class="nav-sub"><a href="ch07.html#光谱数据增强扩充训练集">7.5.2 光谱数据增强扩充训练集</a></li>
-<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.3 生成样本真实性校验方法</a></li>
-<li><a href="ch07.html#生成式-ai-在分析化学中的应用">7.6 生成式 AI 在分析化学中的应用</a></li>
-<li class="nav-sub"><a href="ch07.html#缺失标准谱图模拟补全">7.6.1 缺失标准谱图模拟补全</a></li>
-<li class="nav-sub"><a href="ch07.html#复杂基质干扰样本模拟生成">7.6.2 复杂基质干扰样本模拟生成</a></li>
-<li class="nav-sub"><a href="ch07.html#低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
+<li class="nav-sub"><a href="ch07.html#光谱数据增强与小样本扩充">7.5.2 光谱数据增强与小样本扩充</a></li>
+<li class="nav-sub"><a href="ch07.html#缺失标准谱图与复杂基质干扰样本模拟生成">7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</a></li>
+<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.4 生成样本真实性校验方法</a></li>
 <li><a href="ch07.html#本章小结">本章小结</a></li>
 <li><a href="ch07.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch07.html#一概念辨析">一、概念辨析</a></li>
@@ -365,7 +346,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#化学文献批量结构化信息抽取">8.3.1 化学文献批量结构化信息抽取</a></li>
 <li class="nav-sub"><a href="ch08.html#实验条件谱图参数自动提取">8.3.2 实验条件、谱图参数自动提取</a></li>
 <li class="nav-sub"><a href="ch08.html#文献知识构建化学知识库">8.3.3 文献知识构建化学知识库</a></li>
-<li><a href="ch08.html#llm-与化学">8.4 LLM 与化学</a></li>
+<li><a href="ch08.html#llm-辅助的分析化学任务">8.4 LLM 辅助的分析化学任务</a></li>
 <li class="nav-sub"><a href="ch08.html#概述">8.4.1 概述</a></li>
 <li class="nav-sub"><a href="ch08.html#化学专业知识库微调方法">（1）化学专业知识库微调方法</a></li>
 <li class="nav-sub"><a href="ch08.html#分子谱图自然语言转换">（2）分子、谱图自然语言转换</a></li>
@@ -378,45 +359,38 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#分析实验方案自动规划撰写">（1）分析实验方案自动规划撰写</a></li>
 <li class="nav-sub"><a href="ch08.html#光谱色谱建模代码一键生成">（2）光谱、色谱建模代码一键生成</a></li>
 <li class="nav-sub"><a href="ch08.html#实验参数优化智能建议输出">（3）实验参数优化智能建议输出</a></li>
-<li><a href="ch08.html#llm-辅助的分析化学任务">8.5 LLM 辅助的分析化学任务</a></li>
-<li class="nav-sub"><a href="ch08.html#实验报告自动整理生成">8.5.1 实验报告自动整理生成</a></li>
+<li class="nav-sub"><a href="ch08.html#实验报告生成与标准规范智能检索">8.4.4 实验报告生成与标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#报告字段的三类分工">（1）报告字段的三类分工</a></li>
 <li class="nav-sub"><a href="ch08.html#覆盖率口径78-是怎么算出来的">（2）覆盖率口径：7/8 是怎么算出来的</a></li>
 <li class="nav-sub"><a href="ch08.html#三种生成粒度全文段落字段">（3）三种生成粒度：全文、段落、字段</a></li>
-<li class="nav-sub"><a href="ch08.html#分析方法标准规范智能检索">8.5.2 分析方法标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#同一个问题四种问法">（1）同一个问题，四种问法</a></li>
 <li class="nav-sub"><a href="ch08.html#两类未命中与一次静默降级">（2）两类未命中与一次静默降级</a></li>
 <li class="nav-sub"><a href="ch08.html#召回手段与引用格式">（3）召回手段与引用格式</a></li>
-<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.5.3 仪器故障诊断文字问答系统</a></li>
+<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.4.5 仪器故障诊断文字问答系统</a></li>
 <li class="nav-sub"><a href="ch08.html#三种策略的成绩">（1）三种策略的成绩</a></li>
 <li class="nav-sub"><a href="ch08.html#四种错要分清">（2）四种“错”要分清</a></li>
 <li class="nav-sub"><a href="ch08.html#多步规划与它的边界">（3）多步规划与它的边界</a></li>
-<li><a href="ch08.html#生成式-ai-的局限与伦理">8.6 生成式 AI 的局限与伦理</a></li>
-<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避">8.6.1 LLM 化学预测幻觉问题规避</a></li>
+<li><a href="ch08.html#生成式-ai-的局限与伦理">8.5 生成式 AI 的局限与伦理</a></li>
+<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避与实验结果人工核验">8.5.1 LLM 化学预测幻觉问题规避与实验结果人工核验</a></li>
 <li class="nav-sub"><a href="ch08.html#幻觉不是一种错是五种">（1）幻觉不是一种错，是五种</a></li>
 <li class="nav-sub"><a href="ch08.html#判分器是幻觉的共犯">（2）判分器是幻觉的共犯</a></li>
 <li class="nav-sub"><a href="ch08.html#五层防线">（3）五层防线</a></li>
-<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.6.2 生成分子安全风险评估规范</a></li>
-<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
-<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
-<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
-<li class="nav-sub"><a href="ch08.html#ai-实验结果人工核验准则">8.6.3 AI 实验结果人工核验准则</a></li>
 <li class="nav-sub"><a href="ch08.html#四层核验">（1）四层核验</a></li>
 <li class="nav-sub"><a href="ch08.html#三类不能自动化的判断">（2）三类不能自动化的判断</a></li>
 <li class="nav-sub"><a href="ch08.html#四条核验准则">（3）四条核验准则</a></li>
-<li><a href="ch08.html#工具智能体mcp技能与提示词工程">8.7 工具：智能体、MCP、技能与提示词工程</a></li>
-<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.7.1 化学专用 AI 智能体搭建流程</a></li>
+<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.5.2 生成分子安全风险评估规范</a></li>
+<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
+<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
+<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
+<li><a href="ch08.html#工具智能体mcp-与技能">8.6 工具：智能体、MCP 与技能</a></li>
+<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.6.1 化学专用 AI 智能体搭建流程</a></li>
 <li class="nav-sub"><a href="ch08.html#五个部件">（1）五个部件</a></li>
 <li class="nav-sub"><a href="ch08.html#四种典型失败">（2）四种典型失败</a></li>
 <li class="nav-sub"><a href="ch08.html#一个化学专用到底专用在哪">（3）一个“化学专用”到底专用在哪</a></li>
-<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.7.2 工具调用实现自动化分析流程</a></li>
+<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.6.2 工具调用实现自动化分析流程</a></li>
 <li class="nav-sub"><a href="ch08.html#六条设计规范">（1）六条设计规范</a></li>
 <li class="nav-sub"><a href="ch08.html#工具调用的三条流水线规则">（2）工具调用的三条流水线规则</a></li>
 <li class="nav-sub"><a href="ch08.html#两种封装形式协议与技能">（3）两种封装形式：协议与技能</a></li>
-<li class="nav-sub"><a href="ch08.html#结构化专业提示词优化技巧">8.7.3 结构化专业提示词优化技巧</a></li>
-<li class="nav-sub"><a href="ch08.html#四种输出格式的实测">（1）四种输出格式的实测</a></li>
-<li class="nav-sub"><a href="ch08.html#五要素模板">（2）五要素模板</a></li>
-<li class="nav-sub"><a href="ch08.html#为什么等模型变强不是策略">（3）为什么“等模型变强”不是策略</a></li>
 <li><a href="ch08.html#本章小结">本章小结</a></li>
 <li><a href="ch08.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch08.html#一概念辨析">一、概念辨析</a></li>
@@ -442,12 +416,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch09.html#从注意力到跨模态对齐">（1）从注意力到跨模态对齐</a></li>
 <li class="nav-sub"><a href="ch09.html#一次诚实的失败与三项消融">（2）一次诚实的失败与三项消融</a></li>
 <li><a href="ch09.html#伪样本构建技术">9.3 伪样本构建技术</a></li>
-<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本原理">9.3.1 跨模态混合生成伪样本原理</a></li>
+<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本与模态不均衡扩充">9.3.1 跨模态混合生成伪样本与模态不均衡扩充</a></li>
 <li class="nav-sub"><a href="ch09.html#混合公式与跨模态的特殊性">（1）混合公式与跨模态的特殊性</a></li>
-<li class="nav-sub"><a href="ch09.html#模态数据不均衡扩充方案">9.3.2 模态数据不均衡扩充方案</a></li>
-<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（1）两类不均衡要分开</a></li>
-<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（2）相关系数为什么会骗人</a></li>
-<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.3 伪样本有效性定量验证方法</a></li>
+<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（2）两类不均衡要分开</a></li>
+<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（3）相关系数为什么会骗人</a></li>
+<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.2 伪样本有效性定量验证方法</a></li>
 <li class="nav-sub"><a href="ch09.html#查一真值一致性">（1）查一：真值一致性</a></li>
 <li class="nav-sub"><a href="ch09.html#查二分布保真度">（2）查二：分布保真度</a></li>
 <li class="nav-sub"><a href="ch09.html#查三下游效用">（3）查三：下游效用</a></li>
@@ -468,29 +441,22 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch10.html#学习目标">学习目标</a></li>
 <li><a href="ch10.html#光谱分析技术概述">10.1 光谱分析技术概述</a></li>
 <li class="nav-sub"><a href="ch10.html#光谱分析的基本原理与分类">10.1.1 光谱分析的基本原理与分类</a></li>
-<li class="nav-sub"><a href="ch10.html#紫外-可见吸收光谱">10.1.2 紫外-可见吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#红外吸收光谱">10.1.3 红外吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼光谱与表面增强拉曼光谱">10.1.4 拉曼光谱与表面增强拉曼光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#荧光光谱">10.1.5 荧光光谱</a></li>
+<li class="nav-sub"><a href="ch10.html#常见光谱类型与数据特征紫外-可见红外拉曼与-sers荧光">10.1.2 常见光谱类型与数据特征（紫外-可见、红外、拉曼与 SERS、荧光）</a></li>
 <li><a href="ch10.html#光谱数据预处理与特征提取">10.2 光谱数据预处理与特征提取</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念与质量评估">10.2.1 光谱数据的基本概念与质量评估</a></li>
-<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法">10.2.2 噪声来源与降噪方法</a></li>
+<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念质量评估与解释基础">10.2.1 光谱数据的基本概念、质量评估与解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法传统方法与深度学习">10.2.2 噪声来源与降噪方法（传统方法与深度学习）</a></li>
 <li class="nav-sub"><a href="ch10.html#基线校正与光谱预处理流程">10.2.3 基线校正与光谱预处理流程</a></li>
-<li class="nav-sub"><a href="ch10.html#基于深度学习的降噪">10.2.4 基于深度学习的降噪</a></li>
-<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.5 特征提取方法</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据解释基础">10.2.6 光谱数据解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.4 特征提取方法</a></li>
 <li><a href="ch10.html#ai-在红外光谱分析中的应用">10.3 AI 在红外光谱分析中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#细菌抗生素敏感性检测">10.3.1 细菌抗生素敏感性检测</a></li>
 <li class="nav-sub"><a href="ch10.html#疾病早期诊断血清红外光谱">10.3.2 疾病早期诊断（血清红外光谱）</a></li>
 <li class="nav-sub"><a href="ch10.html#环境微塑料的识别与分类">10.3.3 环境微塑料的识别与分类</a></li>
 <li class="nav-sub"><a href="ch10.html#红外光谱数据库与谱库检索">10.3.4 红外光谱数据库与谱库检索</a></li>
 <li><a href="ch10.html#ai-在拉曼与表面增强拉曼光谱分析中的应用">10.4 AI 在拉曼与表面增强拉曼光谱分析中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计">10.4.1 SERS 基底与报告分子的智能设计</a></li>
-<li class="nav-sub"><a href="ch10.html#ai-指导基底与报告分子的合成">10.4.2 AI 指导基底与报告分子的合成</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.3 拉曼仪器与光谱预处理的智能化</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.4 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#常用的机器学习与深度学习方法">10.4.5 常用的机器学习与深度学习方法</a></li>
-<li class="nav-sub"><a href="ch10.html#数据增强迁移学习与-sers-数据库">10.4.6 数据增强、迁移学习与 SERS 数据库</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计与合成">10.4.1 SERS 基底与报告分子的智能设计与合成</a></li>
+<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.2 拉曼仪器与光谱预处理的智能化</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.3 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
+<li class="nav-sub"><a href="ch10.html#常用方法数据增强迁移学习与-sers-数据库">10.4.4 常用方法、数据增强、迁移学习与 SERS 数据库</a></li>
 <li><a href="ch10.html#ai-在紫外-可见光谱与比色传感中的应用">10.5 AI 在紫外-可见光谱与比色传感中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#紫外-可见光谱的机器学习预测">10.5.1 紫外-可见光谱的机器学习预测</a></li>
 <li class="nav-sub"><a href="ch10.html#比色传感与数字图像分析">10.5.2 比色传感与数字图像分析</a></li>
@@ -500,8 +466,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch10.html#发光材料合成与荧光分析">10.6.1 发光材料合成与荧光分析</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光传感器阵列与深度学习">10.6.2 荧光传感器阵列与深度学习</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光成像与去噪">10.6.3 荧光成像与去噪</a></li>
-<li class="nav-sub"><a href="ch10.html#电化学发光分析">10.6.4 电化学发光分析</a></li>
-<li class="nav-sub"><a href="ch10.html#化学发光分析">10.6.5 化学发光分析</a></li>
+<li class="nav-sub"><a href="ch10.html#化学发光与电化学发光分析">10.6.4 化学发光与电化学发光分析</a></li>
 <li><a href="ch10.html#本章小结">本章小结</a></li>
 <li><a href="ch10.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch10.html#一概念辨析">一、概念辨析</a></li>
@@ -514,21 +479,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch11.html#学习目标">学习目标</a></li>
 <li><a href="ch11.html#色谱分析基础与-ai-应用">11.1 色谱分析基础与 AI 应用</a></li>
 <li class="nav-sub"><a href="ch11.html#色谱分离与检测基础">11.1.1 色谱分离与检测基础</a></li>
-<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模">11.1.2 定量结构-保留关系（QSRR）建模</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱保留时间预测与分离优化">11.1.3 色谱保留时间预测与分离优化</a></li>
-<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.4 全二维色谱的图像分析与重对齐</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.5 色谱-质谱联用在挥发组学中的应用</a></li>
+<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模保留时间预测与分离优化">11.1.2 定量结构-保留关系（QSRR）建模、保留时间预测与分离优化</a></li>
+<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.3 全二维色谱的图像分析与重对齐</a></li>
+<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.4 色谱-质谱联用在挥发组学中的应用</a></li>
 <li><a href="ch11.html#质谱分析基础">11.2 质谱分析基础</a></li>
-<li class="nav-sub"><a href="ch11.html#电离源与质量分析器">11.2.1 电离源与质量分析器</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱分辨率与质量准确度">11.2.2 质谱分辨率与质量准确度</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.3 质谱数据处理与峰检测</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱仪器基础电离源质量分析器与分辨率">11.2.1 质谱仪器基础：电离源、质量分析器与分辨率</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.2 质谱数据处理与峰检测</a></li>
 <li><a href="ch11.html#质谱鉴定与谱库检索">11.3 质谱鉴定与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#谱图匹配与谱库检索">11.3.1 谱图匹配与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#maldi-tof-细菌分型">11.3.2 MALDI-TOF 细菌分型</a></li>
 <li class="nav-sub"><a href="ch11.html#相似度判定与小样本统计评估">11.3.3 相似度判定与小样本统计评估</a></li>
-<li class="nav-sub"><a href="ch11.html#常用机器学习方法与高维数据可视化">11.4.1 常用机器学习方法与高维数据可视化</a></li>
-<li class="nav-sub"><a href="ch11.html#特征选择与分类">11.4.2 特征选择与分类</a></li>
-<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.3 代谢组学数据分析平台</a></li>
+<li class="nav-sub"><a href="ch11.html#常用机器学习方法特征选择与高维数据可视化">11.4.1 常用机器学习方法、特征选择与高维数据可视化</a></li>
+<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.2 代谢组学数据分析平台</a></li>
 <li class="nav-sub"><a href="ch11.html#lc-ms-与蛋白质组数据结构">11.5.1 LC-MS 与蛋白质组数据结构</a></li>
 <li class="nav-sub"><a href="ch11.html#深度学习预测谱图库与翻译后修饰预测">11.5.2 深度学习预测谱图库与翻译后修饰预测</a></li>
 <li class="nav-sub"><a href="ch11.html#代谢物注释与谱图预测">11.5.3 代谢物注释与谱图预测</a></li>
@@ -541,25 +503,21 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li class="nav-chapter"><a href="ch12.html">第 12 章 AI 在核磁共振波谱学中的应用</a><ul>
 <li><a href="ch12.html#学习目标">学习目标</a></li>
-<li><a href="ch12.html#概述">12.1 概述</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁信号基础与传统解析难点">12.1.1 核磁信号基础与传统解析难点</a></li>
-<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.2 AI赋能核磁分析核心优势</a></li>
-<li><a href="ch12.html#核磁共振谱">12.2 核磁共振谱</a></li>
-<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.2.1 化学位移、耦合规律与重叠峰分离</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.2 核磁原始数据预处理流程</a></li>
-<li><a href="ch12.html#分子结构与波谱构效关系">12.3 分子结构与波谱构效关系</a></li>
-<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.3.1 定量结构—波谱关系（QSSR）</a></li>
-<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.3.2 构象平均对位移的影响</a></li>
-<li class="nav-sub"><a href="ch12.html#候选结构排序dp4-式后验">12.3.3 候选结构排序：DP4 式后验</a></li>
-<li><a href="ch12.html#正向预测由结构给出谱图">12.4 正向预测：由结构给出谱图</a></li>
-<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
-<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.2 数据规模与模拟—实验偏移</a></li>
-<li><a href="ch12.html#逆向预测由谱图反推结构">12.5 逆向预测：由谱图反推结构</a></li>
-<li class="nav-sub"><a href="ch12.html#候选池噪声与打分函数">12.5.1 候选池、噪声与打分函数</a></li>
-<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.2 天然产物的候选漏斗与二维约束</a></li>
-<li><a href="ch12.html#ai-在谱学信息解析中的应用">12.6 AI 在谱学信息解析中的应用</a></li>
-<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.6.1 HSQC 峰拾取与三组分混合物拆分</a></li>
-<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.2 一键结构推导：端到端流程</a></li>
+<li><a href="ch12.html#核磁共振基础与数据预处理">12.1 核磁共振基础与数据预处理</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁信号基础传统解析难点与-ai-赋能优势">12.1.1 核磁信号基础、传统解析难点与 AI 赋能优势</a></li>
+<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.1.2 化学位移、耦合规律与重叠峰分离</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.1.3 核磁原始数据预处理流程</a></li>
+<li><a href="ch12.html#分子结构与波谱构效关系">12.2 分子结构与波谱构效关系</a></li>
+<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.2.1 定量结构—波谱关系（QSSR）</a></li>
+<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.2.2 构象平均对位移的影响</a></li>
+<li><a href="ch12.html#正向预测由结构给出谱图">12.3 正向预测：由结构给出谱图</a></li>
+<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.3.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
+<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.3.2 数据规模与模拟—实验偏移</a></li>
+<li><a href="ch12.html#逆向预测由谱图反推结构">12.4 逆向预测：由谱图反推结构</a></li>
+<li class="nav-sub"><a href="ch12.html#候选池噪声打分函数与-dp4-式后验">12.4.1 候选池、噪声、打分函数与 DP4 式后验</a></li>
+<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.4.2 天然产物的候选漏斗与二维约束</a></li>
+<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.4.3 HSQC 峰拾取与三组分混合物拆分</a></li>
+<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.4.4 一键结构推导：端到端流程</a></li>
 <li><a href="ch12.html#本章小结">本章小结</a></li>
 <li><a href="ch12.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch12.html#一概念辨析">一、概念辨析</a></li>
@@ -576,29 +534,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch13.html#成像实验数据采集干扰来源">13.1.3 成像实验数据采集干扰来源</a></li>
 <li><a href="ch13.html#ai-在化学成像元素分子细胞活体中的应用">13.2 AI 在化学成像（元素、分子、细胞、活体）中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#元素分布成像噪声去除与可视化">13.2.1 元素分布成像噪声去除与可视化</a></li>
-<li class="nav-sub"><a href="ch13.html#单细胞分子成像区域智能分割">13.2.2 单细胞分子成像区域智能分割</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞与活体成像信号特征及单细胞分子成像区域智能分割">13.2.2 细胞与活体成像信号特征及单细胞分子成像区域智能分割</a></li>
 <li class="nav-sub"><a href="ch13.html#活体动态成像信号追踪算法">13.2.3 活体动态成像信号追踪算法</a></li>
+<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.2.4 激发编码多光谱成像与 AI 解混</a></li>
+<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.2.5 解混的实测对照、负结果与边界</a></li>
 <li><a href="ch13.html#ai-在单分子单细胞单颗粒测量中的应用">13.3 AI 在单分子、单细胞、单颗粒测量中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#微弱单分子信号增强识别">13.3.1 微弱单分子信号增强识别</a></li>
 <li class="nav-sub"><a href="ch13.html#单细胞图谱自动分类计数">13.3.2 单细胞图谱自动分类计数</a></li>
 <li class="nav-sub"><a href="ch13.html#纳米颗粒成像特征智能提取">13.3.3 纳米颗粒成像特征智能提取</a></li>
-<li><a href="ch13.html#ai-在细胞或动物成像中的应用">13.4 AI 在细胞或动物成像中的应用</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞成像与活体成像的信号特征">13.4.1 细胞成像与活体成像的信号特征</a></li>
-<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.4.2 激发编码多光谱成像与 AI 解混</a></li>
-<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.4.3 解混的实测对照、负结果与边界</a></li>
-<li><a href="ch13.html#ai-在多模态多尺度成像及动态成像与数据解析中的应用">13.5 AI 在多模态多尺度成像及动态成像与数据解析中的应用</a></li>
+<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.4 实战：U-Net 用于细胞图像分割</a></li>
+<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.4.1 化学荧光成像数据集标注制作</a></li>
+<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.4.2 U-Net 网络训练图像分割模型</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.4.3 细胞区域定量参数自动统计</a></li>
+<li><a href="ch13.html#多模态多尺度成像融合与动态解析">13.5 多模态多尺度成像融合与动态解析</a></li>
 <li class="nav-sub"><a href="ch13.html#宏观-微观多尺度成像配准融合">13.5.1 宏观-微观多尺度成像配准融合</a></li>
 <li class="nav-sub"><a href="ch13.html#时序动态成像变化趋势追踪">13.5.2 时序动态成像变化趋势追踪</a></li>
-<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位分析">13.5.3 多成像模态联合物质定位分析</a></li>
-<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.6 实战：U-Net 用于细胞图像分割</a></li>
-<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.6.1 化学荧光成像数据集标注制作</a></li>
-<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.6.2 U-Net 网络训练图像分割模型</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.6.3 细胞区域定量参数自动统计</a></li>
-<li><a href="ch13.html#多模态成像融合">13.7 多模态成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.7.1 SERS 与质谱成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐">13.7.2 质谱成像与荧光成像像素对齐</a></li>
-<li class="nav-sub"><a href="ch13.html#跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
-<li class="nav-sub"><a href="ch13.html#生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
+<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.5.3 SERS 与质谱成像融合</a></li>
+<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐及跨成像特征融合">13.5.4 质谱成像与荧光成像像素对齐及跨成像特征融合</a></li>
+<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位与生物组织多组分空间定位">13.5.5 多成像模态联合物质定位与生物组织多组分空间定位</a></li>
 <li><a href="ch13.html#本章小结">本章小结</a></li>
 <li><a href="ch13.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch13.html#一概念辨析">一、概念辨析</a></li>
@@ -610,33 +563,26 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-chapter"><a href="ch14.html">第 14 章 AI 在生物与化学传感器中的应用</a><ul>
 <li><a href="ch14.html#学习目标">学习目标</a></li>
 <li><a href="ch14.html#传感器概述与分类">14.1 传感器概述与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#传感器与化学传感器基本概念">14.1.1 传感器与化学传感器基本概念</a></li>
-<li class="nav-sub"><a href="ch14.html#化学传感器的分类">14.1.2 化学传感器的分类</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成与优点">14.1.3 生物传感器的原理、组成与优点</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的分类">14.1.4 生物传感器的分类</a></li>
+<li class="nav-sub"><a href="ch14.html#传感器与化学传感器的基本概念及分类">14.1.1 传感器与化学传感器的基本概念及分类</a></li>
+<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成优点与分类">14.1.2 生物传感器的原理、组成、优点与分类</a></li>
 <li><a href="ch14.html#电化学传感器原理与性能指标">14.2 电化学传感器原理与性能指标</a></li>
-<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类">14.2.1 电化学传感器的工作原理与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#电位型电流型与电导型传感器">14.2.2 电位型、电流型与电导型传感器</a></li>
-<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.3 灵敏度、选择性与响应时间</a></li>
+<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类电位型电流型电导型">14.2.1 电化学传感器的工作原理与分类（电位型、电流型、电导型）</a></li>
+<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.2 灵敏度、选择性与响应时间</a></li>
 <li><a href="ch14.html#ai-与生化传感结合的方法基础">14.3 AI 与生化传感结合的方法基础</a></li>
 <li class="nav-sub"><a href="ch14.html#生化传感与人工智能结合的发展历程">14.3.1 生化传感与人工智能结合的发展历程</a></li>
-<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色降噪定性定量">14.3.2 AI 在传感器数据处理中的角色（降噪、定性、定量）</a></li>
-<li class="nav-sub"><a href="ch14.html#常用的-ai-算法">14.3.3 常用的 AI 算法</a></li>
-<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.4 数据治理与 FAIR 原则</a></li>
+<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色与常用算法">14.3.2 AI 在传感器数据处理中的角色与常用算法</a></li>
+<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.3 数据治理与 FAIR 原则</a></li>
 <li><a href="ch14.html#ai-在生物传感器中的应用">14.4 AI 在生物传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#即时检测poct">14.4.1 即时检测（POCT）</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子">14.4.2 可穿戴与柔性生物电子</a></li>
+<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子及医疗检测">14.4.2 可穿戴与柔性生物电子及医疗检测</a></li>
 <li class="nav-sub"><a href="ch14.html#食品检测">14.4.3 食品检测</a></li>
 <li class="nav-sub"><a href="ch14.html#基于智能手机的检测">14.4.4 基于智能手机的检测</a></li>
 <li><a href="ch14.html#ai-在电化学传感器中的应用">14.5 AI 在电化学传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#诊断辅助与电位电流传感">14.5.1 诊断辅助与电位、电流传感</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与医疗检测">14.5.2 可穿戴与医疗检测</a></li>
-<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.3 气体传感与材料制备</a></li>
-<li class="nav-sub"><a href="ch14.html#小数据集算法与智能制备">14.5.4 小数据集算法与智能制备</a></li>
-<li><a href="ch14.html#其它新型的多模型结合与传感">14.6 其它新型的多模型结合与传感</a></li>
-<li class="nav-sub"><a href="ch14.html#集成学习与多模型融合">14.6.1 集成学习与多模型融合</a></li>
-<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.2 可解释 AI 与白盒决策</a></li>
-<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.3 机器学习辅助传感器与材料设计</a></li>
+<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.2 气体传感与材料制备</a></li>
+<li><a href="ch14.html#可解释-ai-与智能传感设计">14.6 可解释 AI 与智能传感设计</a></li>
+<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.1 可解释 AI 与白盒决策</a></li>
+<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.2 机器学习辅助传感器与材料设计</a></li>
 <li><a href="ch14.html#本章小结">本章小结</a></li>
 <li><a href="ch14.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch14.html#一概念辨析">一、概念辨析</a></li>
@@ -662,7 +608,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch15.html#疾病诊断与即时检测">15.4.1 疾病诊断与即时检测</a></li>
 <li class="nav-sub"><a href="ch15.html#药物筛选高通量系统">15.4.2 药物筛选高通量系统</a></li>
 <li class="nav-sub"><a href="ch15.html#深度学习评估红细胞变形能力完整案例">15.4.3 深度学习评估红细胞变形能力（完整案例）</a></li>
-<li><a href="ch15.html#展望">15.5 展望</a></li>
 <li><a href="ch15.html#本章小结">本章小结</a></li>
 <li><a href="ch15.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch15.html#一概念辨析">一、概念辨析</a></li>
@@ -678,22 +623,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#仪器硬件嵌入式-ai-芯片部署">16.1.1 仪器硬件嵌入式 AI 芯片部署</a></li>
 <li class="nav-sub"><a href="ch16.html#量化为什么通常不毁掉线性模型">（1）量化为什么通常不毁掉线性模型</a></li>
 <li class="nav-sub"><a href="ch16.html#延迟到底由什么决定">（2）延迟到底由什么决定</a></li>
-<li class="nav-sub"><a href="ch16.html#仪器实时采集数据在线建模">16.1.2 仪器实时采集数据在线建模</a></li>
-<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.3 软硬件一体化智能分析终端</a></li>
+<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.2 软硬件一体化智能分析终端</a></li>
 <li class="nav-sub"><a href="ch16.html#五阶段流水线与两种实现">（1）五阶段流水线与两种实现</a></li>
 <li class="nav-sub"><a href="ch16.html#一体化到底一体了什么">（2）「一体化」到底一体了什么</a></li>
 <li><a href="ch16.html#ai-赋能化学测量数据获取">16.2 AI 赋能化学测量数据获取</a></li>
-<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数">16.2.1 AI 自动优化仪器采集参数</a></li>
+<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数与自适应扫描">16.2.1 AI 自动优化仪器采集参数与自适应扫描</a></li>
 <li class="nav-sub"><a href="ch16.html#先把响应面算出来">（1）先把响应面算出来</a></li>
 <li class="nav-sub"><a href="ch16.html#搜索算法值不值那点建模开销">（2）搜索算法值不值那点建模开销</a></li>
-<li class="nav-sub"><a href="ch16.html#自适应扫描减少测量耗时">16.2.2 自适应扫描减少测量耗时</a></li>
-<li class="nav-sub"><a href="ch16.html#两种选点方式">（1）两种选点方式</a></li>
-<li class="nav-sub"><a href="ch16.html#工作点怎么选">（2）工作点怎么选</a></li>
-<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.3 微弱信号 AI 增强提升检出限</a></li>
+<li class="nav-sub"><a href="ch16.html#两种选点方式">（3）两种选点方式</a></li>
+<li class="nav-sub"><a href="ch16.html#工作点怎么选">（4）工作点怎么选</a></li>
+<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.2 微弱信号 AI 增强提升检出限</a></li>
 <li class="nav-sub"><a href="ch16.html#分子分母一起看">（1）分子分母一起看</a></li>
 <li class="nav-sub"><a href="ch16.html#峰位漂移又一个被推翻的直觉">（2）峰位漂移：又一个被推翻的直觉</a></li>
 <li><a href="ch16.html#从离线到在线智能分析系统">16.3 从离线到在线：智能分析系统</a></li>
-<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线">16.3.1 在线实时监测数据处理流水线</a></li>
+<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线与在线建模">16.3.1 在线实时监测数据处理流水线与在线建模</a></li>
 <li class="nav-sub"><a href="ch16.html#工业流程连续智能检测架构">16.3.2 工业流程连续智能检测架构</a></li>
 <li class="nav-sub"><a href="ch16.html#一条没有生效的确认规则">（1）一条没有生效的确认规则</a></li>
 <li class="nav-sub"><a href="ch16.html#按工艺要求选架构">（2）按工艺要求选架构</a></li>
@@ -701,11 +644,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#四种检测器">（1）四种检测器</a></li>
 <li class="nav-sub"><a href="ch16.html#报警疲劳与检测责任">（2）报警疲劳与检测责任</a></li>
 <li><a href="ch16.html#化学测量智能数据库与平台">16.4 化学测量智能数据库与平台</a></li>
-<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储架构">16.4.1 标准化仪器数据云端存储架构</a></li>
+<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储与多实验室共享安全">16.4.1 标准化仪器数据云端存储与多实验室共享安全</a></li>
 <li class="nav-sub"><a href="ch16.html#最小元数据字段">（1）最小元数据字段</a></li>
 <li class="nav-sub"><a href="ch16.html#能打开为什么不等于能复算">（2）「能打开」为什么不等于「能复算」</a></li>
+<li class="nav-sub"><a href="ch16.html#多实验室共享的粒度与安全">（3）多实验室共享的粒度与安全</a></li>
 <li class="nav-sub"><a href="ch16.html#数据库-ai-检索建模一体化平台">16.4.2 数据库 AI 检索、建模一体化平台</a></li>
-<li class="nav-sub"><a href="ch16.html#多实验室数据共享安全方案">16.4.3 多实验室数据共享安全方案</a></li>
 <li><a href="ch16.html#本章小结">本章小结</a></li>
 <li><a href="ch16.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch16.html#一概念辨析">一、概念辨析</a></li>
@@ -727,15 +670,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#几条必须写进正文的边界">（1）几条必须写进正文的边界</a></li>
 <li class="nav-sub"><a href="ch17.html#国内工作的落点">（2）国内工作的落点</a></li>
 <li><a href="ch17.html#自驱动实验室的核心架构dmta-l-闭环">17.2 自驱动实验室的核心架构（DMTA-L 闭环）</a></li>
-<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑">17.2.1 DMTA-L 数据—建模—测试闭环逻辑</a></li>
+<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑与实验反馈迭代优化">17.2.1 DMTA-L 数据—建模—测试闭环逻辑与实验反馈迭代优化</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环省下的到底是什么">（1）闭环省下的到底是什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么三类缺陷要分开看">（2）为什么三类缺陷要分开看</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环系统-ai-决策模块功能">17.2.2 闭环系统 AI 决策模块功能</a></li>
 <li class="nav-sub"><a href="ch17.html#决策模块不负责加快实验">（1）决策模块不负责加快实验</a></li>
-<li class="nav-sub"><a href="ch17.html#实验反馈迭代优化完整流程">17.2.3 实验反馈迭代优化完整流程</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么本节值得单独占一节">（1）为什么本节值得单独占一节</a></li>
 <li><a href="ch17.html#低成本自驱动实验室解决方案">17.3 低成本自驱动实验室解决方案</a></li>
 <li class="nav-sub"><a href="ch17.html#小型自动化仪器低成本改造">17.3.1 小型自动化仪器低成本改造</a></li>
-<li class="nav-sub"><a href="ch17.html#负-regret-不是好消息是评价口径坏了">（1）负 regret 不是好消息，是评价口径坏了</a></li>
+<li class="nav-sub"><a href="ch17.html#负-regret-是评价口径出了错">（1）负 regret 是评价口径出了错</a></li>
 <li class="nav-sub"><a href="ch17.html#成本结论的适用边界">（2）成本结论的适用边界</a></li>
 <li class="nav-sub"><a href="ch17.html#开源机器人控制代码框架">17.3.2 开源机器人控制代码框架</a></li>
 <li class="nav-sub"><a href="ch17.html#为什么开源不等于可复算">（1）为什么「开源」不等于「可复算」</a></li>
@@ -745,12 +687,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#从实验操作转向数据建模专家">17.4.1 从实验操作转向数据建模专家</a></li>
 <li class="nav-sub"><a href="ch17.html#转移的是时间不是责任">（1）转移的是时间，不是责任</a></li>
 <li class="nav-sub"><a href="ch17.html#占比之外的绝对值与设定边界">（2）占比之外的绝对值与设定边界</a></li>
-<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发方向">17.4.2 AI 工具、自动化系统研发方向</a></li>
-<li class="nav-sub"><a href="ch17.html#一个必须照实写的负结果">（1）一个必须照实写的负结果</a></li>
+<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发与交叉学科复合型人才能力要求">17.4.2 AI 工具、自动化系统研发与交叉学科复合型人才能力要求</a></li>
+<li class="nav-sub"><a href="ch17.html#一个应当保留的负结果">（1）一个应当保留的负结果</a></li>
 <li class="nav-sub"><a href="ch17.html#瓶颈由实测决定不由叙述顺序决定">（2）瓶颈由实测决定，不由叙述顺序决定</a></li>
-<li class="nav-sub"><a href="ch17.html#交叉学科复合型人才能力要求">17.4.3 交叉学科复合型人才能力要求</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（1）为什么「最少组合」等于全部六项</a></li>
-<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（2）矩阵能算什么，不能算什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（3）为什么「最少组合」等于全部六项</a></li>
+<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（4）矩阵能算什么，不能算什么</a></li>
 <li><a href="ch17.html#全书项目设计一个自驱动分析系统">17.5 全书项目：设计一个自驱动分析系统</a></li>
 <li class="nav-sub"><a href="ch17.html#目标检测任务与硬件选型规划">17.5.1 目标检测任务与硬件选型规划</a></li>
 <li class="nav-sub"><a href="ch17.html#验收线要先写要能判">（1）验收线要先写、要能判</a></li>
@@ -806,8 +747,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：算法不一样？</p>
 <p>师：差别先不在算法，在更基本的地方：有没有一个东西在告诉模型”什么是对的”。甲有（凯氏定氮的值），乙没有（只能自己定义”什么叫一类”），丙既有又没有（有可算的分数，但每次测量很贵，而且分数是”分离度与时间的折中”，折中系数还得人来定）。本节先把这三类范式立住。</p>
 </blockquote>
-<p><strong>讲解</strong> 先把术语立住，后文不再换词。</p>
-<p>一条记录叫一个<strong>样本（sample）</strong>；样本上用来做判断的那些量叫<strong>特征（feature）</strong>，记作向量 <span class="math inline">\(\mathbf{x}\)</span>；要预测的那个量叫<strong>标签（label）</strong>或<strong>目标（target）</strong>，记作 <span class="math inline">\(y\)</span>。模型是一个函数 <span class="math inline">\(f\)</span>，它给出预测 <span class="math inline">\(\hat{y}=f(\mathbf{x})\)</span>。函数里的可调部分叫<strong>参数（parameter）</strong>，由数据定；而“用几棵树”“树最深几层”“正则化多强”这类由人定的设置叫<strong>超参数（hyperparameter）</strong>。衡量预测好坏的那个数叫<strong>损失函数（loss function）</strong> <span class="math inline">\(L(y,\hat{y})\)</span>，例如回归里最常用的是平方损失 <span class="math inline">\(L=(y-\hat{y})^2\)</span>。</p>
+<p>一条记录叫一个<strong>样本（sample）</strong>；样本上用来做判断的那些量叫<strong>特征（feature）</strong>，记作向量 <span class="math inline">\(\mathbf{x}\)</span>；要预测的那个量叫<strong>标签（label）</strong>或<strong>目标（target）</strong>，记作 <span class="math inline">\(y\)</span>。模型是一个函数 <span class="math inline">\(f\)</span>，给出预测 <span class="math inline">\(\hat{y}=f(\mathbf{x})\)</span>。函数里的可调部分叫<strong>参数（parameter）</strong>，由数据定；“用几棵树”“树最深几层”“正则化多强”这类由人定的设置叫<strong>超参数（hyperparameter）</strong>。衡量预测好坏的数叫<strong>损失函数（loss function）</strong> <span class="math inline">\(L(y,\hat{y})\)</span>，回归里最常用平方损失 <span class="math inline">\(L=(y-\hat{y})^2\)</span>。</p>
 <p>有了这套记号，三类学习范式的差别可以一句话说清：</p>
 <ul>
 <li><strong>监督学习（supervised learning）</strong>：数据是成对的 <span class="math inline">\((\mathbf{x}_i,y_i)\)</span>，目标是让 <span class="math inline">\(f(\mathbf{x})\)</span> 尽量接近 <span class="math inline">\(y\)</span>。标签是连续的叫<strong>回归（regression）</strong>，标签是离散类别叫<strong>分类（classification）</strong>。</li>
@@ -861,12 +801,19 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <td>本章对应节</td>
 <td>4.2–4.4、4.6、4.7</td>
 <td>4.5</td>
-<td>不展开，仅借其思想（4.3.2）</td>
+<td>不展开，仅借其思想（4.3.1）</td>
 </tr>
 </tbody>
 </table>
-<p>表 4-1 最后一行的分工要说清楚。本章不系统讲强化学习——分析化学里的强化学习应用目前仍集中在“实验条件自动优化”这一小块，且需要真实仪器接口，不适合作为本科教材的主线。但 4.3.2 讲贝叶斯优化时会借用它的核心思想：<strong>在“试已知的好区域”与“试没试过的区域”之间做权衡</strong>。这个思想是共通的，名字不同而已。</p>
-<p>还有一处容易混淆：<strong>无监督学习的“好”是人定的，这一点常被忽略。</strong> 监督学习里，<span class="math inline">\(R^2\)</span> 高就是好，没有争议；无监督里，“分成 3 类比分成 5 类好”这句话必须补一个判据（簇内紧凑？簇间分离？还是与某个已知分组一致？），而不同判据给出的答案经常不一样。4.5 全节都围绕这个困难展开，这里先埋下伏笔：<strong>乙实验室那 800 条油谱，能分成几类，取决于你用什么标准去数。</strong></p>
+<p>表 4-1 末行给出了分工。本章不系统讲强化学习：分析化学里的强化学习目前集中在“实验条件自动优化”这一小块，且依赖真实仪器接口，不宜作为本科教材的主线；4.3.1 讲贝叶斯优化时会借用它的核心思想——<strong>在“试已知的好区域”与“试没试过的区域”之间做权衡</strong>。</p>
+<p>另有一处容易混淆：<strong>无监督学习的“好”是人定的。</strong> 监督学习里 <span class="math inline">\(R^2\)</span> 高就是好，没有争议；无监督里，“分成 3 类比 5 类好”必须补一个判据（簇内紧凑？簇间分离？与某个已知分组一致？），不同判据的答案经常不同。4.5 全节围绕这一困难展开：<strong>乙实验室那 800 条油谱能分成几类，取决于你用什么标准去数。</strong></p>
+<p>无监督学习的任务可以归成三类：</p>
+<ul>
+<li><strong>聚类（clustering）</strong>：把样本分成若干组，使组内相似、组间不同。</li>
+<li><strong>降维（dimensionality reduction）</strong>：把高维数据压到低维，尽量保住原有结构（主要用于可视化与去冗余）。</li>
+<li><strong>密度估计（density estimation）</strong>：估计数据的分布，用于异常检测或生成。</li>
+</ul>
+<p>本章只讲前两类，它们在分析化学里用得最多：聚类用于样品分型、异常筛查、挑选训练集的代表性子集；降维用于把 701 维的谱画在纸上，或在建模前去掉冗余。</p>
 <p>本章用的两份数据见表 4-2。</p>
 <p><strong>表 4-2 本章使用的两份数据</strong></p>
 <table>
@@ -911,10 +858,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表有两处值得停下来看。</p>
-<p><strong>其一，两个任务的“维度困境”正好相反。</strong> Lipophilicity 是 4200 行 × 12 列，样本远多于特征，属于经典的“小 <span class="math inline">\(p\)</span> 大 <span class="math inline">\(n\)</span>”；NIR 是 300 行 × 701 列，特征远多于样本，属于“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”。这两类问题的默认解法完全不同：前者可以直接上非线性模型，后者必须靠降维或正则化才能求解（4.2.1 会看到，701 个波长直接做线性回归时方程是欠定的）。<strong>教材里“机器学习”四个字背后其实是两种数学处境，混在一起讲必然讲不清。</strong></p>
-<p><strong>其二，标签的可靠性完全不同。</strong> logD 是实验测定值，同一化合物在不同文献里能差 0.3 个对数单位；模拟 NIR 的“蛋白含量”是我们自己设定的数，精确到小数点后两位。这意味着：在 Lipophilicity 上，任何超过 0.02 的 <span class="math inline">\(R^2\)</span> 差异都值得追究；而在模拟 NIR 上，<span class="math inline">\(R^2\)</span> 从 0.997 变到 0.999 可能只反映了几个随机数的位置。<strong>评价指标的“分辨率”受标签噪声限制，这一点在报告结果时几乎总被忽略。</strong></p>
-<p><strong>示例 4-1</strong> 看清“参数”与“超参数”的分界：<code>ch04/common.py</code> 里 <code>rf_reg(n_estimators=300, seed=0, **kw)</code> 的 <code>n_estimators=300</code> 与 <code>min_samples_leaf=2</code> 是<strong>超参数</strong>（<code>fit()</code> 前就定好，数据再多也不自动改），而 300 棵树各自的切分条件（哪个特征、切在哪个值）是<strong>参数</strong>（<code>fit()</code> 后才被数据定下来，可到几十万个）。这个区分直接决定两件事：超参数只能靠搜索或经验定（4.3 整节），参数靠优化算法定；超参数的数量决定“可调自由度”，也就是过拟合风险从哪来。另注意 <code>min_samples_leaf=2</code> 是给树加的一道很轻的平滑（防为拟合单样本而分裂），改成 1 验证分数通常会掉一点——<strong>这类“默认值里藏着经验”的地方，读别人代码时要留意</strong>。</p>
+<p>表 4-2 有两处差别值得注意。</p>
+<p><strong>其一，两个任务的“维度困境”正好相反。</strong> Lipophilicity 是 4200 行 × 12 列，属“小 <span class="math inline">\(p\)</span> 大 <span class="math inline">\(n\)</span>”，可直接上非线性模型；NIR 是 300 行 × 701 列，属“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”，必须靠降维或正则化（4.2.1 会看到，701 个波长直接做线性回归时方程欠定）。<strong>“机器学习”四个字背后是两种数学处境，混在一起讲必然讲不清。</strong></p>
+<p><strong>其二，标签的可靠性完全不同。</strong> logD 是实验测定值，同一化合物在不同文献里能差 0.3 个对数单位；模拟 NIR 的“蛋白含量”由我们自己设定，精确到小数点后两位。于是前者超过 0.02 的 <span class="math inline">\(R^2\)</span> 差异都值得追究，后者 <span class="math inline">\(R^2\)</span> 从 0.997 变到 0.999 可能只是随机数的位置。<strong>评价指标的分辨率受标签噪声限制，这一点在报告结果时几乎总被忽略。</strong></p>
+<p><strong>示例 4-1</strong> 看清“参数”与“超参数”的分界：<code>ch04/common.py</code> 里 <code>rf_reg(n_estimators=300, seed=0, **kw)</code> 的 <code>n_estimators=300</code> 与 <code>min_samples_leaf=2</code> 是<strong>超参数</strong>（<code>fit()</code> 前就定好，数据再多也不自动改），而 300 棵树各自的切分条件（哪个特征、切在哪个值）是<strong>参数</strong>（<code>fit()</code> 后才被数据定下来，可到几十万个）。这个区分直接决定两件事：超参数只能靠搜索或经验定（4.3 整节），参数靠优化算法定；超参数的数量决定“可调自由度”，也就是过拟合风险从哪来。另注意 <code>min_samples_leaf=2</code> 是一道很轻的平滑（防止为拟合单样本而分裂），改成 1 验证分数通常会掉一点，可见默认值里常藏着经验。</p>
 <p><strong>练习 4-1</strong> 判断下列六个任务分别属于哪一类学习范式，并说明判断依据。对每一个任务，额外回答一句：“如果它失败了，你怎么知道它失败了？”</p>
 <p>（1）用近红外谱预测小麦的水分含量。</p>
 <p>（2）把 2000 张显微图像按“有无裂纹”分成两组，事先没有任何标注。</p>
@@ -922,7 +869,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>（4）自动调节反应釜的搅拌速率与滴加速率，使产物纯度最高。</p>
 <p>（5）把 4200 个化合物按结构相似性归成若干族，用于挑选训练集的代表性子集。</p>
 <p>（6）预测一个分子的水溶解度，但训练数据只有 300 条，且标签来自三种不同的测定方法。 提示：第（6）问的难点不在“属于哪一类”，而在“标签来自三种方法”这件事会让监督学习的哪个前提失效——这正是 4.1.2 要处理的问题。</p>
-<p><strong>导入小结</strong> 回到三个实验室：甲做的是监督回归，乙做的是无监督聚类，丙做的是（带昂贵评估的）序贯优化。三者的技术栈看起来都是“调个库”，但<strong>它们的“正确答案”来源完全不同</strong>——甲来自凯氏定氮，乙来自人定的判据，丙来自奖励函数的设计。这一差别会在第 4.4 节变成“指标选择”问题，在第 4.5 节变成“没有真值怎么评价”问题，在 4.3.2 变成“评估一次很贵时怎么办”问题。<strong>先认清你的问题属于哪一类，再谈用什么算法；顺序反了，算法选得再新也没用。</strong></p>
+<p><strong>小结</strong> 回到三个实验室：甲是监督回归，乙是无监督聚类，丙是带昂贵评估的序贯优化。三者都在“调个库”，但<strong>“正确答案”的来源完全不同</strong>——分别来自凯氏定氮、人定的判据与奖励函数的设计，这也决定了 4.4 选指标、4.5 评无监督、4.3.1 处理昂贵评估的做法各异。先认清问题类别，再谈算法。</p>
 </section>
 <section id="数据集划分策略" class="level3">
 <h3>4.1.2 数据集划分策略</h3>
@@ -933,7 +880,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：什么意思？</p>
 <p>师：0.466 承诺”给一个与训练集同分布的化合物”；0.361 承诺”给一个骨架没见过的化合物”；−17.061 承诺”给一个 logD 超出训练范围的化合物”。真实使用场景是哪一个，就该报哪一个——而绝大多数论文只报第一个。本节讲三种划分到底在考什么。</p>
 </blockquote>
-<p><strong>讲解</strong> 划分的目的只有一个：<strong>造出一个模型没见过的数据集，用它估计模型在新数据上的表现。</strong> 这句话里“没见过”三个字是全部难点。</p>
+<p>划分的目的只有一个：<strong>造出一个模型没见过的数据集，用它估计模型在新数据上的表现。</strong> 这句话里“没见过”三个字是全部难点。</p>
 <p>最常用的做法是<strong>留出法（hold-out）</strong>：把数据随机分成训练集与测试集，前者拟合、后者评分。随机划分成立的前提是一个统计假设——样本<strong>独立同分布（independent and identically distributed, i.i.d.）</strong>：每个样本都是从同一个总体里独立抽出来的，抽到谁与抽到谁无关。</p>
 <p>化学数据经常违反这个假设，而且违反的方式很有规律，主要有三种：</p>
 <p><strong>第一种，同族相似。</strong> 药物化学里，同一骨架（scaffold）的系列化合物性质高度相似。Lipophilicity 的 4200 个分子只对应 2408 种 Murcko 骨架，最大的一类有 76 个成员[3]。随机划分会把“同一骨架的 30 个别构体”打散到训练集和测试集两边，模型只要认出骨架就能猜个八九不离十——它学到的不是“结构怎么决定亲脂性”，而是“这个骨架大概多亲脂”。<strong>这叫骨架泄漏（scaffold leakage）。</strong></p>
@@ -984,7 +931,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表要竖着读、再横着读。</p>
-<p><strong>竖着读</strong>是一条下降线：0.466 → 0.361 → −17.061。每往下走一行，“测试集与训练集有多像”就低一档，分数就掉一档；掉了多少，就是泄漏贡献了多少——骨架泄漏一项就贡献 0.466 − 0.361 = 0.105。</p>
+<p><strong>竖着读</strong>是一条下降线：每往下走一行，“测试集与训练集有多像”就低一档，分数就掉一档；掉了多少，就是泄漏贡献了多少——骨架泄漏一项就贡献 0.466 − 0.361 = 0.105。</p>
 <p><strong>横着读</strong>要注意 <span class="math inline">\(R^2\)</span> 与 RMSE 的走势不一致：外推的 <span class="math inline">\(R^2\)</span> 是 <span class="math inline">\(-17.061\)</span>，RMSE 却只有 1.47。原因是 <span class="math inline">\(R^2\)</span> 的分母是<strong>测试集自身的方差</strong>：外推测试集全挤在 logD 3.1–4.5，方差很小，而模型把值一律预测在 2.7 附近（随机森林输出是叶节点均值，无法超出训练标签范围），偏差被小方差一除就成了 −17。<strong>这不是程序错误，是 <span class="math inline">\(R^2\)</span> 的固有性质。</strong> 操作规则只有一条：<strong>外推场景必须同时报告 RMSE 或平均偏差，只看 <span class="math inline">\(R^2\)</span> 会误判为“模型彻底失败”。</strong></p>
 <p>图 4-1 把这件事画了出来（脚本见配套实验）。</p>
 <figure>
@@ -1026,8 +973,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>随机划分给出的 0.871 比按批次划分的 0.731 高了 0.141。这 0.141 不是模型的本事，而是<strong>信息泄漏的价钱</strong>：随机划分下，测试集里第三批的样本，其“同批兄弟”大量出现在训练集里，模型见过这批的仪器状态，等于用同批样品互相校准。真实场景是模型上线后用在新测样品上，而那些样品属于模型没见过的批次。</p>
-<p>这里有一个容易被说反的说法需要纠正：随机划分不是“让模型用未来预测过去”，恰恰相反，<strong>它让模型用“同一时刻的其他样品”预测这批样品</strong>。真正的时序场景（如连续监测一个反应过程）里，按时间划分才是唯一诚实的做法：用前 70% 的时间段训练、后 30% 验证，中间绝不打乱[4]。<code>common.py</code> 的 <code>time_split()</code> 只写了一句话：「<strong>不打乱</strong>」。</p>
+<p>随机划分的 0.871 比按批次划分的 0.731 高 0.141，这 0.141 不是模型的本事，而是<strong>信息泄漏的价钱</strong>：随机划分下，测试集中第三批样本的“同批兄弟”大量出现在训练集，模型等于用同批样品互相校准；而真实场景是预测模型没见过的新批次样品。</p>
+<p>随机划分常被误说成“用未来预测过去”，其实正相反：<strong>它是用“同一时刻的其他样品”预测这批样品</strong>。真正的时序场景（如连续监测一个反应过程）里，按时间划分才诚实：前 70% 训练、后 30% 验证，中间绝不打乱[4]；<code>time_split()</code> 的全部要点就一句「<strong>不打乱</strong>」。</p>
 <p>骨架分组与批次分组在实现上是同一件事：给每个样本一个组号，保证同一组不跨越训练/测试边界。scikit-learn 提供 <code>GroupShuffleSplit</code>，本章把它封成了 <code>group_split()</code>（摘自仓库 <code>ch04/common.py</code>，未作改动）：</p>
 <pre class="python"><code>def group_split(groups, test_ratio: float = 0.25, seed: int = 0):
     &quot;&quot;&quot;按组划分（同一分子/同一批次/同一骨架不出现在两边）。&quot;&quot;&quot;
@@ -1035,14 +982,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 
     gss = GroupShuffleSplit(n_splits=1, test_size=test_ratio, random_state=seed)
     return next(gss.split(np.zeros(len(groups)), groups=groups))</code></pre>
-<p><code>np.zeros(len(groups))</code> 这一行看起来莫名其妙——为什么要造一个全零的假特征矩阵？因为 <code>GroupShuffleSplit.split()</code> 的签名要求第一个参数是 <span class="math inline">\(X\)</span>，而划分逻辑完全由 <code>groups</code> 决定，<span class="math inline">\(X\)</span> 的内容根本不参与。传全零是最省内存的写法；传真的 <span class="math inline">\(X\)</span> 结果完全一样。</p>
+<p><code>np.zeros(len(groups))</code> 看似多余：<code>GroupShuffleSplit.split()</code> 的 <span class="math inline">\(X\)</span> 参数内容不参与划分、逻辑全由 <code>groups</code> 决定，传全零最省内存，传真的 <span class="math inline">\(X\)</span> 结果一样。</p>
 <p><strong>示例 4-2†</strong> 造出 Murcko 骨架并按骨架分组：配套实验用 RDKit 算 Murcko 骨架、结果缓存成 CSV 避免每次重复解析 4200 个 SMILES。注释里那条 <code>keep_default_na=False</code> 是真实踩过的坑——无环分子（如直链烷烃）的骨架是空字符串，pandas 默认读成 <code>NaN</code>，又因 <code>NaN != NaN</code> 分组时被当成”每个都不同”的独立组，两次运行验证分数悄悄变、且无任何报错。<strong>凡缓存中间结果，都要在缓存前后各跑一次比对</strong>。</p>
 <p><strong>练习 4-2</strong> 为你手头的一个数据集设计划分方案，回答四个问题：</p>
 <p>（1）这份数据的最小“独立单元”是什么？（一个分子？一个样品？一次进样？一个受试者？）请给出判断依据——如果两个样本共享了这个单元，它们的误差会不会相关？</p>
 <p>（2）你的模型上线后，遇到的新数据最可能属于哪种情况：同分布新样本、新骨架/新类别、还是新批次/新时间段？据此选择划分方式。</p>
 <p>（3）用两种划分各跑一遍，把两个分数都记下来。差值是正还是负？如果是正，说明随机划分虚高了多少？</p>
 <p>（4）如果两个分数差得很多（比如超过 0.1），你会怎么向导师解释“论文里该报哪一个”？ 提示：第（1）问最容易答错。很多同学会说“独立单元是行”，但如果这 4200 行里有 30 行是同一个化合物的重复测定，行就不是独立单元。</p>
-<p><strong>导入小结</strong> 回到开头那三个数字：0.466、0.361、<span class="math inline">\(-17.061\)</span>。它们都不是“模型有多强”的度量，而是“模型在某种未来面前有多强”的度量。随机划分最乐观，因为它假设新数据与旧数据长得一样；按骨架分组更诚实，因为它假设新分子是新的；外推最接近真实药物发现场景，因为你要找的恰恰是“与已知化合物不一样”的东西。<strong>划分方式的选择，本质上是在回答“你要模型去应付哪种未来”这个问题——这个问题没有技术答案，只有场景答案。</strong> 顺带说一句：本节的骨架分组用的是 Bemis 与 Murcko 在 1996 年提出的骨架定义[3]，它在药物化学里是通用约定；换成按分子指纹聚类分组、按靶点分组，逻辑完全一样，只是“组”的定义变了。</p>
+<p><strong>小结</strong> 回到开头那三个数字：0.466、0.361、<span class="math inline">\(-17.061\)</span>。它们都不是“模型有多强”的度量，而是“模型在某种未来面前有多强”的度量。随机划分最乐观，因为它假设新数据与旧数据长得一样；按骨架分组更诚实，因为它假设新分子是新的；外推最接近真实药物发现场景，因为你要找的恰恰是“与已知化合物不一样”的东西。<strong>划分方式的选择，本质上是在回答“你要模型去应付哪种未来”——这个问题没有技术答案，只有场景答案。</strong> 本节的骨架分组用的是 Bemis 与 Murcko 1996 年的骨架定义[3]，药物化学通用；换成按指纹聚类或按靶点分组，逻辑一样，只是“组”的定义变了。</p>
 </section>
 <section id="拟合过拟合与泛化" class="level3">
 <h3>4.1.3 拟合、过拟合与泛化</h3>
@@ -1053,20 +1000,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：验证反而崩了？加深到底对不对？</p>
 <p>师：在深度 6 之前对，之后错。这两个方向对应两个不同的病：欠拟合与过拟合，它们的处方完全相反。本节就讲怎么在读曲线图时把这两个病分开。</p>
 </blockquote>
-<p><strong>讲解</strong> 先给一句可以被检验的定义：<strong>泛化（generalization）指模型在没见过的数据上的表现</strong>。训练误差低而泛化误差高，叫过拟合；两个都高，叫欠拟合；两个都低，才叫学到了。</p>
+<p>先给一句可以被检验的定义：<strong>泛化（generalization）指模型在没见过的数据上的表现</strong>。训练误差低而泛化误差高，叫过拟合；两个都高，叫欠拟合；两个都低，才叫学到了。</p>
 <p>为什么会有这两种病？用<strong>偏差—方差分解（bias–variance decomposition）</strong>能说清。对平方损失，一个模型在某个样本上的期望误差可以拆成三块：</p>
 <p><span class="math display">\[\mathbb{E}\left[(y-\hat{f}(\mathbf{x}))^2\right]=\underbrace{\sigma^2}_{\text{噪声}}+\underbrace{\left(\mathbb{E}[\hat{f}(\mathbf{x})]-f(\mathbf{x})\right)^2}_{\text{偏差}^2}+\underbrace{\mathbb{V}\left[\hat{f}(\mathbf{x})\right]}_{\text{方差}}\]</span></p>
 <p>三块的含义：噪声是数据本身的下限，任何模型都消不掉；偏差是“模型的假设与真实规律差多远”，模型太简单就偏差大；方差是“换一批训练数据，模型输出会变多少”，模型太复杂就方差大[5]。</p>
-<p>这条公式最有用的地方是它给了一个<strong>取舍</strong>的解释：复杂度上升，偏差下降、方差上升，总误差先降后升，最低点就是“最优复杂度”。决策树的深度正是这样一个旋钮——深度 1 只有一刀，偏差极大；深度 20 时每个叶子平均只剩几个样本，换一批训练数据，切分条件全变，方差极大。</p>
+<p>这条公式最有用的地方是它给了一个<strong>取舍</strong>的解释：复杂度上升，偏差下降、方差上升，总误差先降后升，最低点就是“最优复杂度”。决策树的深度正是这样一个旋钮——深度 1 只有一刀，偏差极大；深度 20 时每个叶子只剩几个样本，换一批数据切分条件全变，方差极大。</p>
 <p>图 4-2 用两个面板把这件事画出来（脚本见配套实验）。</p>
 <figure>
 <img src="插图/第04章/图4-2%20学习曲线与复杂度曲线：数据不够还是模型太复杂.png" alt="图4-2 学习曲线与复杂度曲线：数据不够还是模型太复杂" />
 <figcaption aria-hidden="true">图4-2 学习曲线与复杂度曲线：数据不够还是模型太复杂</figcaption>
 </figure>
 <p><strong>图 4-2 学习曲线与复杂度曲线：数据不够，还是模型太复杂</strong></p>
-<p>图 4-2 分两个面板。<strong>(a)</strong> 是学习曲线：横轴是训练样本数（84 到 2240，3 折交叉验证的均值），纵轴是 <span class="math inline">\(R^2\)</span>，蓝圆点是训练集分数、橙方块是验证集分数，浅色带是 3 折之间的标准差。<strong>(b)</strong> 是复杂度曲线：横轴是决策树最大深度（1 到 20），纵轴是 <span class="math inline">\(R^2\)</span>，两条曲线分别是训练集与验证集，灰色点线标出验证最优的深度 6，并有箭头注出“最优深度 6”。</p>
-<p><strong>先读 (a)</strong> 训练曲线从 0.817 缓升到 0.880，几乎平——训练分数高不稀奇，模型越复杂越容易做到。验证曲线从 0.172 爬到 0.465，最后一点仍在缓升；两条曲线的差距从 0.645 缩到 0.415，一直没合拢，说明数据仍然不够，但斜率已经很小，再加一倍的收益只有零点零几。84 个样本那一点的浅色带特别宽，样本越少分数越依赖抽到谁：<strong>少于 200 个样本时，验证分数的第二位小数没有意义。</strong></p>
-<p><strong>再读 (b)</strong> 验证曲线不是单调的，分三段：深度 1–6 两边一起涨（0.161→0.410、0.136→0.295），是欠拟合区，加复杂度只有好处；深度 7–13 训练继续涨（0.463→0.818）而验证跌（0.280→0.132），是过拟合区；深度 14–20 验证在 0 附近乱跳（0.120、0.039、0.007、−0.012……−0.015），模型已退化成噪声，此时不要再找“哪个深度最好”，那是噪声里挑冠军。</p>
+<p>图 4-2 分两个面板。<strong>(a)</strong> 是学习曲线：横轴是训练样本数（84 到 2240，3 折交叉验证的均值），纵轴是 <span class="math inline">\(R^2\)</span>，蓝圆点是训练集分数、橙方块是验证集分数，浅色带是 3 折之间的标准差。<strong>(b)</strong> 是复杂度曲线：横轴是决策树最大深度（1 到 20），纵轴是 <span class="math inline">\(R^2\)</span>，两条曲线分别为训练与验证分数，灰色点线标出验证最优的深度 6。</p>
+<p><strong>先读 (a)</strong> 训练曲线从 0.817 缓升到 0.880，几乎持平——训练分数高不稀奇，模型越复杂越容易做到。验证曲线从 0.172 爬到 0.465，最后一点仍在缓升；两条曲线的差距从 0.645 缩到 0.415，始终没有合拢，说明数据仍然不够，但斜率已经很小。84 个样本那一点的浅色带特别宽，样本越少分数越依赖抽到谁：<strong>少于 200 个样本时，验证分数的第二位小数没有意义。</strong></p>
+<p><strong>再读 (b)</strong> 验证曲线分三段：深度 1–6 两边一起涨，是欠拟合区，加复杂度只有好处；深度 7–13 训练继续涨而验证下跌，是过拟合区；深度 14–20 验证在 0 附近乱跳，模型已退化成噪声，此时不要再找“哪个深度最好”，那是噪声里挑冠军。</p>
 <p>三段读完，回到导入的问题：深度 6 是“两者都不高”的状态——训练 0.410、验证 0.295，差距只有 0.115（三者中最小）。它是<strong>偏差主导</strong>的欠拟合偏优模型，不是过拟合。<strong>判断依据不是“验证分数低”，而是“训练分数与验证分数都低且贴得很近”。</strong> 判据见表 4-5。</p>
 <p><strong>表 4-5 两种病的鉴别与处方</strong></p>
 <table>
@@ -1261,14 +1208,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p><strong>示例 4-3†</strong> 十二行代码画出复杂度曲线——它只做一件事：换超参数、重训、记录训练与验证两个分数。核心是 <code>fit</code> 后在同一训练集上算”训练分数”（必偏高）、在测试集上算”验证分数”，<strong>两条曲线的差值就是过拟合的量</strong>。三个实现细节：<code>random_state=0</code> 固定树的随机切分（否则曲线带毛刺）；<code>train_test_split</code> 只做一次、20 个深度共用同一划分（否则混进”划分运气”）；<code>np.argmax(va)</code> 取的验证最优深度只能用来画图标注，不能宣布”最优模型”（验证集参与了挑选，真正的选择要交叉验证，见 4.6.3）。</p>
+<p><strong>示例 4-3†</strong> 十二行代码画出复杂度曲线——它只做一件事：换超参数、重训、记录训练与验证两个分数。核心是 <code>fit</code> 后在同一训练集上算”训练分数”（必偏高）、在测试集上算”验证分数”，<strong>两条曲线的差值就是过拟合的量</strong>。三个实现细节：<code>random_state=0</code> 固定树的随机切分（否则曲线带毛刺）；<code>train_test_split</code> 只做一次、20 个深度共用同一划分（否则混进”划分运气”）；<code>np.argmax(va)</code> 取的验证最优深度只能用来画图标注，不能宣布”最优模型”（验证集参与了挑选，真正的选择要交叉验证，见 4.6.2）。</p>
 <p><strong>练习 4-3</strong> 找到你自己模型的那条“分叉点”。</p>
 <p>（1）选一个带复杂度旋钮的模型（决策树深度、随机森林的 <code>max_features</code>、KNN 的 <span class="math inline">\(k\)</span>、多项式回归的阶数），在一个数据集上扫 10–20 档，同时记录训练分数与验证分数。</p>
 <p>（2）画出两条曲线，标出验证最优的位置。它落在“两边都低且贴近”的区域，还是“训练高、验证低、差距拉大”的区域？</p>
 <p>（3）把训练集缩小到原来的 1/4，重画一次。分叉点往哪个方向移动了？解释这个移动。</p>
 <p>（4）写一句不超过 50 字的结论，格式为“在本数据、本模型、本划分下，最优复杂度是 <strong><em>，因为 </em></strong>”。 提示：第（3）问的答案与 4.1.3 的偏差—方差分解直接相关——数据越少，方差项越早占上风，最优复杂度越低。这也是“小样本要用简单模型”这句话的数学来源。</p>
-<p><strong>导入小结</strong> 回到导入里那个判断：深度 6 是欠拟合，深度 20 是过拟合。区分它们的不是“验证分数低不低”（两者都低，一个 0.295、一个 <span class="math inline">\(-0.015\)</span>），而是<strong>训练分数与验证分数的关系</strong>：0.410 对 0.295 是“都没学好但贴得近”，0.986 对 <span class="math inline">\(-0.015\)</span> 是“训练背下来了但没学会”。</p>
-<p>这一节还把 4.1.1 与 4.1.2 的两条线索接到了同一个结论上：<strong>“训练得好”与“泛化得好”是两件不同的事，而“泛化”的具体含义由划分方式定义。</strong> 三者合起来是本章的总纲——4.2 讲各种模型的能力与局限，4.3 讲怎么调它们，4.4 讲怎么量它们，4.6 讲怎么在多个模型之间选，4.7 把这一切串成一条能交付的流水线。而所有这一切，都建立在“我们量的东西是模型没见过的数据”这个前提上。<strong>前提塌了，后面全塌。</strong></p>
+<p><strong>小结</strong> 回到导入里那个判断：深度 6 是欠拟合，深度 20 是过拟合。区分它们的不是“验证分数低不低”（两者都低，一个 0.295、一个 <span class="math inline">\(-0.015\)</span>），而是<strong>训练分数与验证分数的关系</strong>：0.410 对 0.295 是“都没学好但贴得近”，0.986 对 <span class="math inline">\(-0.015\)</span> 是“训练背下来了但没学会”。</p>
+<p>这也把 4.1.1 与 4.1.2 的线索接到同一结论：<strong>“训练得好”与“泛化得好”是两件不同的事，而“泛化”的含义由划分方式定义。</strong> 4.2 讲模型的能力与局限，4.3 讲怎么调，4.4 讲怎么量，4.6 讲怎么选，4.7 把它们串成能交付的流水线；这些都建立在“我们量的是模型没见过的数据”这一前提上。<strong>前提塌了，后面全塌。</strong></p>
 </section>
 </section>
 <section id="机器学习算法" class="level2">
@@ -1285,7 +1232,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：<span class="math inline">\(R^2\)</span> 这么高，怎么会测不出 1% 的差别？</p>
 <p>师：这正是本节要讲清的：<span class="math inline">\(R^2=0.9924\)</span> 与”能分辨 1% 的差别”是两个完全不同的问题。</p>
 </blockquote>
-<p><strong>讲解</strong> 标准曲线背后的物理定律是<strong>比尔—朗伯定律（Beer–Lambert law）</strong>：吸光度 <span class="math inline">\(A=\varepsilon b c\)</span>，与浓度成正比。取一个波长、做一元线性回归，就是求 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(c\)</span> 的直线关系。这里用的是把 <span class="math inline">\(c\)</span> 当因变量的写法（<span class="math inline">\(c=\text{slope}\cdot A+\text{intercept}\)</span>），因为实际使用时要反解浓度。</p>
+<p>标准曲线背后的物理定律是<strong>比尔—朗伯定律（Beer–Lambert law）</strong>：吸光度 <span class="math inline">\(A=\varepsilon b c\)</span>，与浓度成正比。取一个波长、做一元线性回归，就是求 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(c\)</span> 的直线关系。这里用的是把 <span class="math inline">\(c\)</span> 当因变量的写法（<span class="math inline">\(c=\text{slope}\cdot A+\text{intercept}\)</span>），因为实际使用时要反解浓度。</p>
 <p><strong>检出限（limit of detection, LOD）</strong> 的定义是“能以给定置信水平检出的最低浓度”，最常用的算式是</p>
 <p><span class="math display">\[\text{LOD}=\frac{k\sigma}{S},\qquad \text{LOQ}=\frac{10\sigma}{S}\]</span></p>
 <p>其中 <span class="math inline">\(\sigma\)</span> 是响应的标准差，<span class="math inline">\(S\)</span> 是<strong>校准曲线的斜率（灵敏度）</strong>，<span class="math inline">\(k\)</span> 常取 3。这里的 <span class="math inline">\(S\)</span> 必须是 <span class="math inline">\(\mathrm{d}A/\mathrm{d}c\)</span>（每 1% 浓度带来多少吸光度），而不是拟合出来的 <span class="math inline">\(\mathrm{d}c/\mathrm{d}A\)</span>——两者互为倒数，写反了 LOD 会差两个数量级。这条提醒不是多余的：本章脚本的第一版就写反了，算出的 LOD 是 0.0007%，比真值小三个数量级，而<strong>屏幕上没有任何报错</strong>。</p>
@@ -1296,16 +1243,16 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <figcaption aria-hidden="true">图4-3 标准曲线很漂亮，可惜只管一个基质一个波长</figcaption>
 </figure>
 <p><strong>图 4-3 标准曲线很漂亮，可惜只管一个基质、一个波长</strong></p>
-<p>图 4-3 分三个面板。<strong>(a)</strong> 标准曲线：横轴 2180 nm 吸光度，纵轴蛋白含量，灰点是 300 条真实样品、红点是 9 个标准水平均值、红线是一元回归（<span class="math inline">\(R^2=0.99244\)</span>）。<strong>(b)</strong> 逐波长扫描：701 个波长的单波长回归在测试集上的 <span class="math inline">\(R^2\)</span>，三条竖线标出 1450 nm（水带）、2180 nm（蛋白带）与最优单波长 1366 nm，水平虚线是全谱 PLS 的 0.999。<strong>(c)</strong> 把 (a) 的曲线套到真实样品上：灰点是“单波长 + 原曲线”，蓝点是“全谱 PLS”，黑虚线是 <span class="math inline">\(y=x\)</span>。</p>
-<p><strong>先读 (a)</strong> 红线穿过 9 个红点，几乎完美；灰点（真实样品）散得多，而且<strong>整体偏在红线右侧</strong>——同样吸光度下真实样品的蛋白更高。这个偏移就是 (c) 里那 0.55 的来源。</p>
-<p><strong>再读 (b)</strong> 701 个波长的单波长成绩在 <span class="math inline">\(-0.118\)</span> 到 <span class="math inline">\(0.650\)</span> 之间大幅起伏，中位数只有 0.413。三个标出的位置值得逐一交代：</p>
+<p>图 4-3 分三个面板：<strong>(a)</strong> 标准曲线（9 个标准水平均值拟合，<span class="math inline">\(R^2=0.99244\)</span>）；<strong>(b)</strong> 701 个波长的单波长回归成绩，标出 1450 nm（水带）、2180 nm（蛋白带）与最优的 1366 nm，虚线为全谱 PLS 的 0.999；<strong>(c)</strong> 把 (a) 的曲线套到真实样品上，与全谱 PLS 对比。</p>
+<p><strong>(a)</strong> 红线几乎穿过所有标准点，但真实样品（灰点）整体偏右——同样吸光度下蛋白更高，这正是 (c) 里那 0.55 偏差的来源。</p>
+<p><strong>(b)</strong> 701 个单波长成绩在 <span class="math inline">\(-0.118\)</span> 到 <span class="math inline">\(0.650\)</span> 间大幅起伏，中位数仅 0.413。三个标出的位置值得交代：</p>
 <ul>
 <li><strong>2180 nm</strong>（蛋白 N–H 合频带）得 0.573，与蛋白相关系数 +0.803，方向符合预期，成绩一般。</li>
-<li><strong>1366 nm</strong> 得 0.650，是全谱最优的单波长，却离蛋白带很远；它与 1450 nm 水带的相关系数是 <strong>0.994</strong>，<strong>测的其实是水</strong>。样品里水与干物质此消彼长，水少则蛋白占比高，模型学到的是“水少”。</li>
+<li><strong>1366 nm</strong> 得 0.650，是全谱最优的单波长，却离蛋白带很远；它与 1450 nm 水带的相关系数是 <strong>0.994</strong>，<strong>测到的实际是水</strong>。样品里水与干物质此消彼长，水少则蛋白占比高，模型学到的是“水少”。</li>
 <li><strong>1450 nm</strong>（水的一级倍频）与蛋白相关系数 −0.789，与上一条互为印证。</li>
 </ul>
 <p>三条合起来说明：<strong>单波长方法的“最好结果”可能来自一条完全不相干的带</strong>，只看 <span class="math inline">\(R^2\)</span> 发现不了，要看它跟谁相关。</p>
-<p><strong>最后读 (c)</strong> 灰点在低端高估、高端低估，整体呈“S 形”偏离；蓝点几乎贴住 <span class="math inline">\(y=x\)</span>。两者的差距见表 4-8。</p>
+<p><strong>(c)</strong> 灰点低端高估、高端低估，呈“S 形”偏离；蓝点几乎贴住 <span class="math inline">\(y=x\)</span>。两者差距见表 4-8。</p>
 <p><strong>表 4-8 同一批真实样品上，四种做法的成绩</strong></p>
 <table style="width:100%;">
 
@@ -1355,7 +1302,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表竖着读，是一条“用更多点换更好精度”的线；横着读，最后两行藏着一个必须讲的陷阱。</p>
-<p><strong>陷阱是：701 个波长直接做多元线性回归，样本只有 225 条。</strong> 方程个数少于未知数，正规方程欠定，最小二乘有<strong>无穷多个解</strong>，<code>np.linalg.lstsq</code> 给的是范数最小的那个。精度可以很高（测试 0.999），代价是 701 个系数里 <strong>320 个正、381 个负</strong>，最大绝对值 2.2——这样的系数<strong>无法回答“模型用的是哪条带”</strong>，也就无法判断换一批样品还灵不灵。这正是“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”的典型处境：<strong>精度与可解释性分家。</strong> 常规解法有两条：正则化与降维。PLS 先把 701 维压成少数潜变量再回归[6]，10 个成分就到 <span class="math inline">\(R^2\)</span> 0.999、RPD 35.16，LOD 0.270%，比标准曲线的 1.094% 低 4.1 倍。</p>
+<p><strong>陷阱是：701 个波长直接做多元线性回归，样本只有 225 条。</strong> 方程个数少于未知数，正规方程欠定，最小二乘有<strong>无穷多个解</strong>，<code>np.linalg.lstsq</code> 只给范数最小的那个。精度能很高（测试 0.999），代价是 701 个系数里 <strong>320 正、381 负</strong>、最大绝对值 2.2——<strong>无法回答“模型用的是哪条带”</strong>，也判断不了换批样品还灵不灵。这是“大 <span class="math inline">\(p\)</span> 小 <span class="math inline">\(n\)</span>”的典型处境：<strong>精度与可解释性分家。</strong> 解法有两条：正则化与降维。PLS 把 701 维压成少数潜变量再回归[6]，10 个成分就到 <span class="math inline">\(R^2\)</span> 0.999、RPD 35.16、LOD 0.270%，比标准曲线低 4.1 倍。</p>
 <p><strong>RPD（relative percent difference，相对分析误差）</strong> 是近红外领域的通用判据：<span class="math inline">\(\text{RPD}=\text{标准差}/\text{RMSE}\)</span>，大于 3 可用于质量控制，2–3 只能粗筛，小于 2 不可用[7]。标准曲线的 RPD 只有 1.50，按这个惯例是“不可用”——这与它的 <span class="math inline">\(R^2=0.9924\)</span> 形成了刺眼的反差，也把本节的核心结论摆了出来。</p>
 <p><strong>表 4-9 标准曲线的参数（2180 nm，9 水平 × 4 次）</strong></p>
 <table>
@@ -1400,7 +1347,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>表 4-9 里最该盯住的是最后两行与第三行的关系：<span class="math inline">\(\sigma_A=0.0074\)</span>，灵敏度只有 0.0204，<strong>噪声相当于 0.36 个百分点的浓度</strong>，乘 3 就是 1.09 个百分点。这条曲线的 LOD 高，根子在“蛋白在 2180 nm 的吸光太弱”，不在测量精度。想降 LOD，靠的不是多测几次，而是<strong>换一条更强的带、或多用几个波长</strong>——后者正是全谱方法的物理依据。</p>
+<p>表 4-9 的关键在最后两行与第三行的关系：<strong>噪声折算成浓度约 0.36 个百分点，乘 3 就是 1.09 个百分点</strong>。LOD 高，根子在“蛋白在 2180 nm 的吸光太弱”，不在测量精度；要降 LOD，靠的是<strong>换一条更强的带、或多用几个波长</strong>——后者正是全谱方法的物理依据。</p>
 <p><strong>示例 4-4†</strong> 一行代码里藏着本节最容易写错的方向。<code>np.polyfit(xbar, ybar, 1)</code> 里 <span class="math inline">\(x\)</span> 是吸光度、<span class="math inline">\(y\)</span> 是浓度，所以 <code>slope</code> 单位是 %/AU（即 <span class="math inline">\(\mathrm{d}c/\mathrm{d}A\)</span>）；而 <span class="math inline">\(3\sigma/S\)</span> 里的 <span class="math inline">\(S\)</span> 必须是 <span class="math inline">\(\mathrm{d}A/\mathrm{d}c\)</span>（AU/%）。<strong>所以 <code>sens = 1.0 / slope</code> 不是可选写法，是唯一正确写法</strong>——第一版漏了这个倒数，LOD 算成 0.0007%（比真值 1.094% 小三个数量级），程序照常运行、照常出图、无任何报错。<code>sigma_a</code> 取每个水平内部重复测量的合并标准差（只含测量重复性），而非 36 点对回归线的残差（混入水平间拟合误差），选哪个取决于你问的是”同一台仪器能测多准”还是”整条曲线描述多好”。</p>
 <p><strong>练习 4-4</strong> 给自己的一条校准曲线算三个 LOD。</p>
 <p>（1）用 <span class="math inline">\(3\sigma/S\)</span> 算一遍，其中 <span class="math inline">\(\sigma\)</span> 取空白样品的标准差（若没有空白，用最低浓度水平的重复测量标准差）。</p>
@@ -1408,7 +1355,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>（3）把系数换成 ICH 的 3.3，重算 (1)。</p>
 <p>（4）三个数差几倍？如果你的报告里只写一个，你会写哪个，为什么？</p>
 <p>（5）用一句话说明：这条曲线的 LOD 主要受限于“噪声大”还是“灵敏度低”？给出判断依据。 提示：第（5）问要比较 <span class="math inline">\(\sigma\)</span> 与 <span class="math inline">\(S\)</span> 的相对大小。常见错误是把“重复性好”当成“LOD 低”——重复性好只说明 <span class="math inline">\(\sigma\)</span> 小，如果 <span class="math inline">\(S\)</span> 也小，LOD 照样高。</p>
-<p><strong>导入小结</strong> 回到开头那个问题：<span class="math inline">\(R^2=0.9924\)</span> 的曲线，LOD 是 1.094%，测不出 1% 的差别。两句话不矛盾，因为它们量的不是一件事：<strong><span class="math inline">\(R^2\)</span> 量“曲线直不直”，LOD 量“信号有没有强过噪声”。</strong> 标准曲线的设计（只改一个因素、固定基质、同一批测完）让它在这两件事上都显得很好，而一旦换到真实样品——基质变了、粒径变了、水分变了——<span class="math inline">\(R^2\)</span> 立刻掉到 0.551。</p>
+<p><strong>小结</strong> 回到开头那个问题：<span class="math inline">\(R^2=0.9924\)</span> 的曲线，LOD 是 1.094%，测不出 1% 的差别。两句话不矛盾，因为它们量的不是一件事：<strong><span class="math inline">\(R^2\)</span> 量“曲线直不直”，LOD 量“信号有没有强过噪声”。</strong> 标准曲线的设计（只改一个因素、固定基质、同一批测完）让它在这两件事上都显得很好，而一旦换到真实样品——基质变了、粒径变了、水分变了——<span class="math inline">\(R^2\)</span> 立刻掉到 0.551。</p>
 <p>这一节给出的三条判断，后面每一节都会用到：<strong>指标要成对看（<span class="math inline">\(R^2\)</span> 配 RMSE、配 RPD）；单点的成绩不足以说明方法的能力（1366 nm 的高分来自水带）；精度与可解释性可能分家（701 维 MLR 的 320 正 381 负）。</strong> 机器学习进入分析化学，第一件要做的事不是“上模型”，而是<strong>接住标准曲线这套已经有百年检验的框架，并说清自己比它多做了什么</strong>。</p>
 </section>
 <section id="逻辑回归" class="level3">
@@ -1420,7 +1367,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：……有点乱，两个数怎么差这么多？</p>
 <p>师：答案是 0.749。准确率接近基线，是因为阈值卡在 0.5，模型只判了 163 个正类，而测试集实际有 303 个。它不是”不会判”，是”判得太保守”。本节讲这个模型的原理，也讲为什么准确率会骗人。</p>
 </blockquote>
-<p><strong>讲解</strong> 逻辑回归（logistic regression）解决的是“输出必须是概率”的问题。它先算一个线性得分</p>
+<p>逻辑回归（logistic regression）解决的是“输出必须是概率”的问题。它先算一个线性得分</p>
 <p><span class="math display">\[z=\beta_0+\sum_j \beta_j x_j,\]</span></p>
 <p>再用 <strong>sigmoid 函数</strong>把它压到 <span class="math inline">\((0,1)\)</span>：<span class="math inline">\(p=\sigma(z)=1/(1+e^{-z})\)</span>。<span class="math inline">\(\sigma\)</span> 单调、光滑、把 <span class="math inline">\((-\infty,+\infty)\)</span> 映到 <span class="math inline">\((0,1)\)</span>，正好符合“概率”的要求。判定规则是 <span class="math inline">\(p\ge t\)</span> 判为正类，<span class="math inline">\(t\)</span> 默认 0.5。</p>
 <p>参数 <span class="math inline">\(\beta_j\)</span> 的含义可以写成<strong>几率（odds）</strong>：<span class="math inline">\(p/(1-p)=e^{z}\)</span>，取对数得 <span class="math inline">\(\log\frac{p}{1-p}=z\)</span>。所以 <span class="math inline">\(\beta_j\)</span> 是“<span class="math inline">\(x_j\)</span> 每增加 1 个单位，<strong>对数几率</strong>增加多少”。若 <span class="math inline">\(x_j\)</span> 已标准化，则 <span class="math inline">\(e^{\beta_j}\)</span> 就是<strong>几率比（odds ratio）</strong>：该特征每变 1 个标准差，正类几率乘多少倍。</p>
@@ -1487,8 +1434,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表要<strong>竖着读趋势、横着读矛盾</strong>。</p>
-<p>竖着读，主题很清楚：亲脂性（clogP、芳环、重原子）推高 logD，极性（TPSA、可旋转键）拉低 logD。这与“亲脂性由分子疏水部分与极性基团的平衡决定”这条基础认识一致，说明模型抓住了真东西。</p>
-<p>横着读，有两对系数<strong>符号相反</strong>，必须解释，否则读者会以为模型学乱了：<code>HeavyAtoms</code>（+0.868）与 <code>MW</code>（−0.695）方向相反，<code>HBA</code>（+0.723）与 <code>TPSA</code>（−0.737）方向相反。原因是<strong>共线性</strong>：重原子多则分子量大，极性表面积大则氢键受体也多，两组特征各自高度相关。在共线的情况下，单个系数的符号与大小都不稳定——换一个随机种子或换一份数据，它们可能翻号。<strong>正确读法是“这一组特征整体在起作用”，而不是“重原子多则亲脂、分子量大则不亲脂”。</strong> 想得到稳定的解释，要么去掉冗余特征，要么用岭回归把系数往零压。</p>
+<p>竖着读，趋势很清楚：亲脂性（clogP、芳环、重原子）推高 logD，极性（TPSA、可旋转键）拉低 logD。这与“亲脂性由疏水部分与极性基团的平衡决定”这条基础认识一致，说明模型抓住了真东西。</p>
+<p>横着读，有两对系数<strong>符号相反</strong>：<code>HeavyAtoms</code> 与 <code>MW</code>、<code>HBA</code> 与 <code>TPSA</code>。原因是<strong>共线性</strong>——重原子多则分子量大，极性表面积大则氢键受体也多，两组特征各自高度相关。共线时单个系数的符号与大小都不稳定，换一个随机种子或一份数据就可能翻号。<strong>正确读法是“这一组特征整体在起作用”，而不是逐个特征的因果解释。</strong> 想要稳定解释，要么去掉冗余特征，要么用岭回归把系数往零压。</p>
 <figure>
 <img src="插图/第04章/图4-4%20四个算法各自的照妖镜.png" alt="图4-4 四个算法各自的照妖镜" />
 <figcaption aria-hidden="true">图4-4 四个算法各自的照妖镜</figcaption>
@@ -1536,15 +1483,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>三行放在一起，说明两件事。<strong>第一，0.5 不是天经地义的。</strong> 它隐含“两类等概率、错判代价相同”这两个假设，而这里正类只占 28.9%，两个假设都不成立。<strong>第二，阈值必须在训练集上选。</strong> 表里 0.25 这个数是脚本在训练集上扫 0.05–0.95、取 F1 最大得到的，全程没看测试集；如果用测试集挑阈值，那个 0.569 就掺了选择泄漏（第 3 章 3.3.4 详细讲过这个机制）。</p>
-<p>还有一处细节：0.289 那一行的 F1（0.582）比“训练集最优”的 0.25（0.569）还高一点。这不是错，而是<strong>测试集抽样波动</strong>——两者在测试集上的差别小于这个数据集能分辨的精度。<strong>看到这种 0.013 的差距，不要写“正类比例阈值更好”，那是把噪声当结论。</strong></p>
+<p>三行放在一起说明两件事。<strong>第一，0.5 不是天经地义的。</strong> 它隐含“两类等概率、错判代价相同”两个假设，而这里正类只占 28.9%，两个假设都不成立。<strong>第二，阈值必须在训练集上选。</strong> 表里 0.25 是脚本在训练集上扫 0.05–0.95、取 F1 最大得到的，全程没看测试集；用测试集挑阈值，那个 0.569 就掺了选择泄漏（机制见第 3 章 3.3.3）。</p>
+<p>还有一处细节：0.289 那一行的 F1（0.582）比“训练集最优”的 0.25（0.569）还高一点。这是<strong>测试集抽样波动</strong>——两者在测试集上的差别小于数据集能分辨的精度。<strong>看到这种 0.013 的差距，不要写“正类比例阈值更好”，那是把噪声当结论。</strong></p>
 <p><strong>示例 4-5†</strong> 系数要能直接写成化学解释，关键在于标准化：配套实验用 <code>make_pipeline</code> 把标准化与逻辑回归串成一个管道，保证均值与标准差只用训练集拟合（否则混入测试集信息就是泄漏），再取标准化尺度下的系数按绝对值排序。</p>
 <p><strong>练习 4-5</strong> 用你自己的二分类任务，回答四个问题。</p>
 <p>（1）正类占比是多少？多数类基线是多少？你的模型准确率比基线高多少？</p>
 <p>（2）在训练集上扫阈值，画出精确率、召回率、F1 随阈值变化的三条曲线。F1 最大的阈值在哪里？它离 0.5 有多远？</p>
 <p>（3）如果你的应用是“筛查”，宁可误判也不能漏判，你会把阈值往哪个方向调？代价是什么？</p>
-<p>（4）挑出系数绝对值最大的三个特征，检查它们之间是否高度相关。若相关，请说明为什么不能逐个解释系数符号。 提示：第（4）问是本节的重点。表 4-10 里 <code>HeavyAtoms</code> 与 <code>MW</code> 符号相反，就是共线性的症状；用 <code>np.corrcoef</code> 算一下这两个特征的相关系数，你会发现它高得离谱。</p>
-<p><strong>导入小结</strong> 回到 0.730 与 0.749 的对比：准确率之所以“看着平庸”，是因为阈值 0.5 把模型调成了保守派；AUC 之所以“看着不错”，是因为它把<strong>所有阈值</strong>都算了一遍。两者都对，只是回答的问题不同——<strong>准确率回答“按这个阈值判，判对了几成”，AUC 回答“随便挑一个正负样本对，模型把正类排在前面的概率有多大”</strong>。后者与阈值无关，因此在类别不平衡时更可靠。</p>
+<p>（4）挑出系数绝对值最大的三个特征，检查它们之间是否高度相关。若相关，请说明为什么不能逐个解释系数符号。 提示：第（4）问是本节的重点。表 4-10 里 <code>HeavyAtoms</code> 与 <code>MW</code> 符号相反，就是共线性的症状；用 <code>np.corrcoef</code> 算一下这两个特征的相关系数，其数值会高得离谱。</p>
+<p><strong>小结</strong> 回到 0.730 与 0.749：准确率显得平庸，是因为阈值 0.5 把模型调成了保守派；AUC 显得不错，是因为它把<strong>所有阈值</strong>都算了一遍。两者都对，只是回答的问题不同——<strong>准确率问“按这个阈值判对了几成”，AUC 问“随便挑一个正负样本对，模型把正类排在前面的概率有多大”</strong>，后者与阈值无关，在类别不平衡时更可靠。</p>
 <p>逻辑回归的优点是“系数能读”，代价是“边界必须是线性的”。下一节的支持向量机就是为解决后一个限制而来的——但代价是失去前一个优点。</p>
 </section>
 <section id="支持向量机" class="level3">
@@ -1556,7 +1503,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：高维不是更难分吗？这听着像玄学。</p>
 <p>师：恰恰相反：把二维平面上缠绕的两团点抛到三维，原本分不开的可能就被一个平面切开了。这就是核技巧。本节讲清这条路怎么走通。</p>
 </blockquote>
-<p><strong>讲解</strong> SVM 的出发点是“<strong>间隔最大</strong>”。在所有能分开两类的平面里，选那个离两类样本都最远的——间隔越大，新样本落错边的概率越小。真正决定这个平面位置的，只有离它最近的那几个点，它们叫<strong>支持向量（support vector）</strong>，这也是算法名字的来源。</p>
+<p>SVM 的出发点是“<strong>间隔最大</strong>”。在所有能分开两类的平面里，选那个离两类样本都最远的——间隔越大，新样本落错边的概率越小。真正决定这个平面位置的，只有离它最近的那几个点，它们叫<strong>支持向量（support vector）</strong>，这也是算法名字的来源。</p>
 <p>真实数据往往分不开，于是引入<strong>软间隔</strong>：允许少量样本越界，用超参数 <span class="math inline">\(C\)</span> 控制“允许多少”。<span class="math inline">\(C\)</span> 大 = 不容许错分，边界紧贴样本，容易过拟合；<span class="math inline">\(C\)</span> 小 = 容许错分，边界平滑，容易欠拟合。</p>
 <p>“映射到高维”这一步通过<strong>核函数</strong>完成，不必真的算高维坐标。最常用的是<strong>径向基核（radial basis function, RBF）</strong>：</p>
 <p><span class="math display">\[K(\mathbf{x},\mathbf{x}&#39;)=\exp\left(-\gamma\|\mathbf{x}-\mathbf{x}&#39;\|^2\right).\]</span></p>
@@ -1625,9 +1572,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表的读法要分两步。<strong>先找最高点</strong>：0.825 在 <span class="math inline">\(C=1,\gamma=1\)</span>。<strong>再找“过头”的迹象</strong>：<span class="math inline">\(\gamma=10\)</span> 那一整行都在 0.78 附近，比 <span class="math inline">\(\gamma=1\)</span> 掉了 0.04——这是过拟合的信号（每个样本自成一个小圈）。线性核（相当于 <span class="math inline">\(\gamma\to 0\)</span> 的极限）的 AUC 是 0.748，是所有格点里最低的一档。</p>
-<p><strong>为什么把 <span class="math inline">\(\gamma\)</span> 一直扫到 10？</strong> 因为如果只扫到 1，图上就只有“随 <span class="math inline">\(\gamma\)</span> 上升”的半边，容易得出“<span class="math inline">\(\gamma\)</span> 越大越好”的错误结论。<strong>超参数网格必须覆盖到性能下降的一侧，否则调参就变成了单向爬坡。</strong> 这条原则在 4.3.1 还会用到。</p>
-<p><strong>图 4-4(b)</strong> 就是这张表的热图：横轴 <span class="math inline">\(C\)</span>（对数刻度，0.1 到 100），纵轴 <span class="math inline">\(\gamma\)</span>（对数刻度，0.01 到 10），颜色从深紫（0.74）到亮黄（0.825），每格标了数值。最亮的一块在 <span class="math inline">\(\gamma=1\)</span> 那一行，向右下逐渐变暗——<strong>暗下去的两头分别是“太简单”与“太复杂”，中间那块亮区就是可用的组合</strong>。</p>
+<p>这张表分两步读。<strong>先找最高点</strong>：0.825 在 <span class="math inline">\(C=1,\gamma=1\)</span>。<strong>再找“过头”的迹象</strong>：<span class="math inline">\(\gamma=10\)</span> 一整行都在 0.78 附近，比 <span class="math inline">\(\gamma=1\)</span> 掉了 0.04，这是过拟合信号（每个样本自成一个小圈）；线性核（<span class="math inline">\(\gamma\to 0\)</span> 的极限）的 AUC 是 0.748，为所有格点最低。</p>
+<p><strong>为什么把 <span class="math inline">\(\gamma\)</span> 一直扫到 10？</strong> 只扫到 1 就只见“随 <span class="math inline">\(\gamma\)</span> 上升”的半边，容易得出“<span class="math inline">\(\gamma\)</span> 越大越好”的错误结论。<strong>网格必须覆盖到性能下降的一侧，否则调参变成单向爬坡</strong>（4.3.1 会再用到这条）。</p>
+<p><strong>图 4-4(b)</strong> 是这张表的热图：横轴 <span class="math inline">\(C\)</span>、纵轴 <span class="math inline">\(\gamma\)</span>（均为对数刻度），颜色从深紫（0.74）到亮黄（0.825），每格标数值。最亮的一块在 <span class="math inline">\(\gamma=1\)</span> 那一行，向右下变暗——<strong>两头分别“太简单”与“太复杂”，中间亮区就是可用组合</strong>。</p>
 <p>总体上 SVM 的成绩是 0.759 准确率 / 0.689 宏 F1 / 0.795 AUC，判出 250 个正类，比逻辑回归（0.730 / 0.608 / 0.749，判 163 个）全面好一档。原因不是“SVM 更先进”，而是<strong>边界可以弯</strong>：逻辑回归只能在 12 维里画一张平面，SVM 能用 RBF 拼出一个曲面。代价是失去了系数表——SVM 给不出“clogP 每变 1 个标准差，几率乘 2.61”这样的句子。</p>
 <p><strong>示例 4-6†</strong> 网格搜索里两个必须写对的地方：标准化要放进管道内、指标要用 AUC 而不是准确率。前者决定 <span class="math inline">\(\gamma\)</span> 扫的是哪一套坐标（漏了标准化，<span class="math inline">\(C=10,\gamma=0.1\)</span> 的 AUC 会错成 0.661），后者避免选中”从不判正类”的模型。</p>
 <p><strong>练习 4-6</strong> 亲手验证“标准化是必需的”。</p>
@@ -1635,8 +1582,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>（2）用标准化后的特征再跑一遍，比较两个矩阵。</p>
 <p>（3）把两版的最高分与对应的 <span class="math inline">\((C,\gamma)\)</span> 都记下来。最高分的位置移动了吗？</p>
 <p>（4）用同一组 <span class="math inline">\((C,\gamma)\)</span> 分别在有/无标准化下训练，测试 AUC 差多少？用一句话解释原因。 提示：第（4）问会得到一个很大的差距。原因不复杂——<span class="math inline">\(\gamma\)</span> 的默认值是 <span class="math inline">\(1/(p\cdot\mathbb{V}[x])\)</span> 之类由数据尺度推出来的量，尺度一变，等效的 <span class="math inline">\(\gamma\)</span> 就变了。<strong>所以“<span class="math inline">\(\gamma=1\)</span> 最好”这句话，离开标准化就毫无意义。</strong></p>
-<p><strong>导入小结</strong> SVM 在本章的条件（4200 样本、12 维、AUC 0.795）下比逻辑回归好一档，靠的是“边界可以弯”。但要注意三件事：<strong>它的优势依赖标准化</strong>（不标准化，整个网格都失真）；<strong>它的成绩依赖 <span class="math inline">\(\gamma\)</span>，而 <span class="math inline">\(\gamma\)</span> 需要扫到性能下降的一侧才看得清</strong>；<strong>它换不来解释</strong>（没有系数表，只有支持向量）。</p>
-<p>SVM 在化学里更大的舞台是“小样本、高维”场景——比如几十个样本、上千个波长的谱图分类，此时它常比神经网络更稳。本章的 4200×12 属“小 <span class="math inline">\(p\)</span>”，还不是它最擅长的地形，这一点在第 8 章讲小样本建模时会再提。</p>
+<p><strong>小结</strong> SVM 在本章的条件（4200 样本、12 维、AUC 0.795）下比逻辑回归好一档，靠的是“边界可以弯”。但有三点须记住：<strong>优势依赖标准化</strong>（不标准化，整个网格都失真）；<strong>成绩依赖 <span class="math inline">\(\gamma\)</span>，而 <span class="math inline">\(\gamma\)</span> 要扫到性能下降的一侧才看得清</strong>；<strong>它换不来解释</strong>（没有系数表，只有支持向量）。</p>
+<p>SVM 更大的舞台是“小样本、高维”场景，比如几十个样本、上千个波长的谱图分类，此时它常比神经网络更稳。本章的 4200×12 属“小 <span class="math inline">\(p\)</span>”，还不是它最擅长的地形，第 8 章讲小样本建模时会再提。</p>
 </section>
 <section id="决策树" class="level3">
 <h3>4.2.4 决策树</h3>
@@ -1647,7 +1594,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：这么直观？</p>
 <p>师：而且不需要任何化学背景就能读懂。这就是它的最大优点，但它也有个致命缺点——不稳定。本节先讲它怎么递归切分，再讲这个缺点从哪里来。</p>
 </blockquote>
-<p><strong>讲解</strong> 决策树（decision tree）的做法是<strong>递归地切</strong>：在当前数据集上找一个特征与一个阈值，把数据分成两半，使两边的“纯度”提升最大；对每一半重复这个过程，直到满足停止条件（达到最大深度、叶子样本太少、纯度已足够）。</p>
+<p>决策树（decision tree）的做法是<strong>递归地切</strong>：在当前数据集上找一个特征与一个阈值，把数据分成两半，使两边的“纯度”提升最大；对每一半重复这个过程，直到满足停止条件（达到最大深度、叶子样本太少、纯度已足够）。</p>
 <p>回归树的“纯度”用<strong>方差</strong>衡量：切完之后两边的方差之和越小越好。分类树用<strong>基尼不纯度（Gini impurity）</strong>或信息熵。停止条件里最重要的是<strong>最大深度</strong>——它是控制复杂度的那把旋钮，4.1.3 已经量过它的作用。</p>
 <p>树的最大优点是<strong>可解释</strong>，最大缺点是<strong>不稳定</strong>：训练数据稍变，整棵树可能完全不同。这一点在 4.2.5 会变成集成方法的动机。</p>
 <p>图 4-5 是深度 3 的回归树。</p>
@@ -1656,9 +1603,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <figcaption aria-hidden="true">图4-5 深度 3 的回归树与节点切分条件</figcaption>
 </figure>
 <p><strong>图 4-5 一棵深度 3 的回归树，每个节点写着切分条件与样本均值</strong></p>
-<p>图 4-5 画的是回归树的前 3 层（脚本与配套实验同 4.2.2）。每个方框里三行：切分条件、落在该节点的样本数（<code>samples</code>）、以及该节点样本 logD 的平均值（<code>value</code>）。根节点是 <code>clogP &lt;= 2.441</code>，3150 个样本、均值 2.176；最下面一层的八个叶节点 value 从 <span class="math inline">\(-0.392\)</span> 到 3.005。</p>
-<p>先看根节点：<strong>第一个切分用的是 clogP，阈值 2.441</strong>。这不是巧合——表 4-10 里 clogP 也是逻辑回归系数最大的特征，两种完全不同的算法指向同一个变量，这种“交叉印证”是判断模型是否学到真东西的实用手段。</p>
-<p>再看叶节点的 value 分布：最左的 <span class="math inline">\(-0.392\)</span>（19 个样本）与最右的 3.005（336 个样本）相差 3.4 个对数单位。<strong>从根走到叶，就是一条可读的规则链。</strong> 例如最左那条：<code>clogP ≤ 2.441</code> → <code>clogP ≤ 1.354</code> → <code>clogP ≤ −0.049</code> → 预测 logD = −0.392。翻译成人话：<strong>“计算亲脂性低于 −0.05 的分子，logD 平均是 −0.39”</strong>。这就是“可解释”的具体含义。</p>
+<p>图 4-5 是回归树的前 3 层（脚本与配套实验同 4.2.2）。每个方框里三行：切分条件、样本数（<code>samples</code>）、该节点 logD 的平均值（<code>value</code>）。根节点是 <code>clogP &lt;= 2.441</code>，3150 个样本、均值 2.176；最下层八个叶节点的 value 从 <span class="math inline">\(-0.392\)</span> 到 3.005。</p>
+<p>先看根节点：<strong>第一个切分用的是 clogP，阈值 2.441</strong>。这与表 4-10 吻合——clogP 也是逻辑回归系数最大的特征，两种算法指向同一变量，“交叉印证”是判断模型是否学到真东西的实用手段。</p>
+<p>再看叶节点：最左的 <span class="math inline">\(-0.392\)</span>（19 个样本）与最右的 3.005（336 个样本）相差 3.4 个对数单位。<strong>从根走到叶，就是一条可读的规则链</strong>，例如最左那条一路用 clogP 细分到 <code>clogP ≤ −0.049</code>，预测 logD = −0.392，译成一句化学陈述：<strong>“计算亲脂性低于 −0.05 的分子，logD 平均是 −0.39”</strong>。这就是“可解释”的具体含义。</p>
 <p>表 4-13 抽出三条典型路径。</p>
 <p><strong>表 4-13 三条从根到叶的规则（深度 3 的回归树）</strong></p>
 <table>
@@ -1692,16 +1639,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表横着读，能看到一条有意思的分工：<strong>第一层用 clogP（决定“大概多亲脂”），第二层开始分化——低 clogP 的分支继续用 clogP 细分，高 clogP 的分支改用 HBD 与 MolMR。</strong> 这说明在亲脂端，“有没有氢键供体”比“多亲脂”更能区分；在极性端，“多极性”本身就是主要变量。<strong>这种分层的信息分工，是线性模型给不出来的。</strong></p>
+<p>这张表横着读，能看到一条分工：<strong>第一层用 clogP（决定“大概多亲脂”），第二层开始分化——低 clogP 的分支继续用 clogP 细分，高 clogP 的分支改用 HBD 与 MolMR。</strong> 这说明在亲脂端，“有没有氢键供体”比“多亲脂”更能区分；在极性端，“多极性”本身就是主要变量。<strong>这种分层的信息分工，线性模型给不出来。</strong></p>
 <p>还要注意第三个叶节点有 1341 个样本——<strong>一棵深度 3 的树，把四成多的数据放进了一个叶子。</strong> 这也解释了为什么 4.1.3 里深度 3 的 <span class="math inline">\(R^2\)</span> 只有 0.208：它太粗了，大量分子被强行归成一类。</p>
 <p><strong>示例 4-7†</strong> 三行代码把树变成人能读的规则：<code>export_text(m, feature_names=C.FEATS, decimals=2)</code> 输出纯文本 if-then 树，<code>feature_names</code> 让节点显示 <code>clogP</code> 而非 <code>x1</code>，<code>decimals=2</code> 的精度决定边界分子走哪条分支。<code>max_depth=3</code> 是”给人读”的选择（8 个叶子正好一屏），5 层以上就该换特征重要性。</p>
 <p><strong>练习 4-7</strong> 用树解释一个你熟悉的化学问题。</p>
 <p>（1）在一个你熟悉的数据集上训练深度 3 的回归树，导出规则文本。</p>
 <p>（2）挑出样本数最多的 3 个叶节点，把它们的路径翻译成三句化学陈述。</p>
 <p>（3）检查第一层切分用的是哪个特征。它与你预期的一致吗？如果换成别的方法（比如随机森林的重要性排序），第一名还是它吗？</p>
-<p>（4）把深度改成 6，重导一次。规则还能一口气读完吗？你认为“可解释”在几层以内成立？ 提示：第（3）问的“交叉印证”是实用技巧——不同算法选出同一个特征，比任何单一算法的解释都更可信；如果两种算法选出完全不同的特征，说明这份数据的信号本身就不清楚，先别急着解释。</p>
-<p><strong>导入小结</strong> 决策树的“可解释”是真的，但它有两处代价。<strong>一是精度低</strong>：深度 6 只有 0.295，比随机森林的 0.466 差了一截，因为它只能沿坐标轴切矩形，表达不了“clogP 与 TPSA 的比值”这类斜向关系。<strong>二是不稳定</strong>：换一批训练数据，根节点可能在 clogP 与 HeavyAtoms 之间跳动，规则看起来完全变了。</p>
-<p>第二处代价直接催生了下一节——既然一棵树不稳，那就种三百棵，让它们投票。</p>
+<p>（4）把深度改成 6，重导一次。规则还能一口气读完吗？你认为“可解释”在几层以内成立？ 提示：第（3）问的“交叉印证”是实用技巧——不同算法选出同一个特征，比任何单一算法的解释都更可信；如果两种算法选出完全不同的特征，说明这份数据的信号本身就不清楚，不宜急着解释。</p>
+<p><strong>小结</strong> 决策树的“可解释”是真的，代价有二。<strong>一是精度低</strong>：深度 6 只有 0.295，比随机森林的 0.466 差一截，因为它只能沿坐标轴切矩形，表达不了“clogP 与 TPSA 的比值”这类斜向关系。<strong>二是不稳定</strong>：换一批训练数据，根节点可能在 clogP 与 HeavyAtoms 之间跳动，规则看起来完全变了。后者直接催生了下一节——一棵树不稳，就种三百棵投票。</p>
 </section>
 <section id="集成学习baggingboosting-与-stacking" class="level3">
 <h3>4.2.5 集成学习：Bagging、Boosting 与 Stacking</h3>
@@ -1712,7 +1658,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：……换数据？换算法？</p>
 <p>师：方向对。集成学习的三种经典做法，可以按”怎么让成员不一样”来分：Bagging 靠”给每棵树看不同的数据”，Boosting 靠”让后一棵树专补前一棵的错”，Stacking 靠”换用不同的算法再叠加”。本节把这三条都讲清。</p>
 </blockquote>
-<p><strong>讲解</strong> <strong>Bagging（bootstrap aggregating）</strong> 的做法是：从 <span class="math inline">\(n\)</span> 个样本里有放回地抽 <span class="math inline">\(n\)</span> 个，组成一份新训练集；重复 <span class="math inline">\(B\)</span> 次，训 <span class="math inline">\(B\)</span> 个模型；预测时取平均（回归）或投票（分类）。有放回抽样意味着每份新训练集约含 63.2% 的原始样本，剩下的 36.8% 没被抽到——它们天然成了这棵树的”验证集”，可以用来算<strong>袋外评分（out-of-bag score, OOB）</strong>。</p>
+<p><strong>Bagging（bootstrap aggregating）</strong> 的做法是：从 <span class="math inline">\(n\)</span> 个样本里有放回地抽 <span class="math inline">\(n\)</span> 个，组成一份新训练集；重复 <span class="math inline">\(B\)</span> 次，训 <span class="math inline">\(B\)</span> 个模型；预测时取平均（回归）或投票（分类）。有放回抽样意味着每份新训练集约含 63.2% 的原始样本，剩下的 36.8% 没被抽到——它们天然成了这棵树的”验证集”，可以用来算<strong>袋外评分（out-of-bag score, OOB）</strong>。</p>
 <p><strong>随机森林（random forest）</strong> 是 Bagging 最常见的实现：它在 Bagging 上再加一条——每次切分时，<strong>只用随机抽的一部分特征</strong>（分类默认 <span class="math inline">\(\sqrt{p}\)</span> 个，回归默认 <span class="math inline">\(p/3\)</span> 个）。这一条让树之间的差异更大，平均之后方差降得更多[8]。</p>
 <p><strong>Boosting（提升）</strong> 走的是与 Bagging 相反的串行路线：成员不是”并行各训各的、最后平均”，而是<strong>一棵接一棵地训，后一棵专门去拟合前一棵没做好的那部分</strong>。以梯度提升（Gradient Boosting，GBDT）为例：先用一棵树拟合标签 <span class="math inline">\(y\)</span>，得到残差 <span class="math inline">\(y-\hat y\)</span>；再训下一棵树去拟合这份残差；如此反复，最终预测是全部树输出的加权求和。因为每一步都把火力集中在”当前还差多少”，Boosting 的成员天然地越来越不一样，通常能用很浅的树（决策树桩、深度 1～3 的小树）拼出很强的整体；代价是它<strong>顺序依赖、难以并行</strong>，且对噪声与异常值更敏感——前几轮被带偏了，后面会沿着错误的方向越纠越偏。与之相对，Bagging 一族的成员彼此独立，可并行训练，靠”取平均”压方差；二者的差异可以用一句话概括：<strong>Bagging 靠独立性降低方差，Boosting 靠纠错降低偏差</strong>。</p>
 <p><strong>Stacking</strong> 是第三条路：训几个不同的模型（基学习器），再把它们的预测当作新特征，训一个”元学习器”来组合[9]。它与 Bagging、Boosting 的不同在于，前两者通常用同一种基学习器（决策树），Stacking 则刻意<strong>换用不同种类的算法</strong>（线性模型、树模型、K 近邻等）来制造成员之间的差异。</p>
@@ -1774,12 +1720,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表有四处必须停下来看。</p>
-<p><strong>第一处：Bagging 与随机森林几乎一样（0.467 对 0.466）。</strong> 这个结果值得讲，因为它推翻了一个常见说法——“随机森林好在它既抽样本又抽特征”。实测表明：<strong>在这份 12 维的数据上，主要的收益来自“多棵树取平均”，而不是“特征抽样”。</strong> 道理不复杂：只有 12 个特征，每次抽 4 个（回归的 <span class="math inline">\(p/3\)</span>）就已经把最有用的 clogP 漏掉不少，抽特征的收益被“树变差”的代价抵消了。<strong>特征抽样的价值在特征多、冗余大的数据上才显现</strong>——4.7 的 701 维光谱正是那种场合。</p>
-<p><strong>第二处：Stacking 反而更低（0.415）。</strong> 三个基学习器的成绩分别是岭回归 0.246、决策树 0.295、KNN 0.405，它们高度相关（都在用同一批 12 个特征、同一份数据），堆叠榨不出新信息，元学习器只能在三个都不准的预测里做加权平均。<strong>集成不是套得越多越好：基学习器越“不一样”，集成的收益越大；越“一样”，越只是把误差一起端上来。</strong></p>
-<p><strong>第三处：训练分数与测试分数差距悬殊。</strong> 随机森林训练 0.889、测试 0.466，差了 0.423。这不是过拟合到无可救药，而是<strong>树的平均在训练集上几乎完美拟合（每棵树都记住了训练样本），而平均之后方差降下来，测试分数才追上一点</strong>。要判断它有没有救，得看 OOB 分数：<strong>0.492</strong>，比测试的 0.466 高一点，说明测试集这一刀切得略难，模型本身没有崩。<strong>OOB 是随机森林白送的验证分数，不用白不用。</strong></p>
-<p><strong>第四处：Boosting 没有赢，反而只有 0.379。</strong> 按”串行纠错、逐轮降偏差”的说法，Boosting 常被当作更强的集成。在这份数据上它比 Bagging 与随机森林都低，也低于 SVR（0.395）与 KNN（0.404）。原因有两条。<strong>一是它训练分数就只有 0.542</strong>，远低于随机森林的 0.889：300 棵深度 3 的小树、学习率 0.05，本来就只够拟合出粗略的加性结构，串行累加无法像 Bagging 那样靠平均把方差压到很低。<strong>二是它优化的目标是残差</strong>，而这份数据的残差里混着分子描述符本身的测量与计算噪声；把噪声当信号接着拟合，测试集上自然兑现不了。<strong>这正好说明”Bagging 降方差、Boosting 降偏差”是一条分工判断，不是强弱排序</strong>：本数据的偏差本来就不大（线性模型训练 0.273 就是明显反例，但树族已把非线性吃到），可降的空间小，而方差与噪声才是主要矛盾，所以靠平均的一方占优。</p>
-<p><strong>图 4-4(d)</strong> 是特征重要性：横轴是“对 <span class="math inline">\(R^2\)</span> 的平均贡献”（0 到 0.32），纵轴是 12 个描述符，按重要性降序排列。clogP 以 0.323 遥遥领先，TPSA 0.143、FracCsp3 0.088 分列二三，最不重要的是 HeavyAtoms（0.027）、HeteroAtoms（0.032）、RingCount（0.038）。</p>
-<p>这张图与表 4-10 的逻辑回归系数可以对着看：<strong>两种方法都把 clogP 排第一，都把 TPSA 排进前三。</strong> 差异在 HeavyAtoms——逻辑回归里它系数第二大（+0.868），随机森林里它倒数第一（0.027）。原因还是共线性：随机森林的重要性是“这个特征被用来切分时带来了多少纯度提升”，当 MW、MolMR、HeavyAtoms 三个几乎等价时，树会随机挑一个用，另外两个的重要性就被摊薄了。<strong>这是随机森林重要性的一个已知缺陷：共线特征之间会互相“抢功劳”。</strong> 要缓解它，可以看“排列重要性”（permutation importance），或者在建模前先处理共线性。</p>
+<p><strong>第一处：Bagging 与随机森林几乎一样（0.467 对 0.466）。</strong> 这推翻了一个常见说法——“随机森林好在既抽样本又抽特征”。实测表明：<strong>在这份 12 维数据上，收益主要来自“多棵树取平均”，而非“特征抽样”</strong>。只有 12 个特征时，每次抽 4 个（回归的 <span class="math inline">\(p/3\)</span>）会把最有用的 clogP 漏掉不少，抽特征的收益被“树变差”抵消；<strong>它的价值在特征多、冗余大的数据上才显现</strong>——如 4.7 的 701 维光谱。</p>
+<p><strong>第二处：Stacking 反而更低（0.415）。</strong> 三个基学习器（岭回归 0.246、决策树 0.295、KNN 0.405）高度相关，用的都是同一批 12 个特征，堆叠榨不出新信息，元学习器只能在三个都不准的预测里做加权平均。<strong>集成不是套得越多越好：基学习器越“不一样”收益越大，越“一样”越只是把误差一起端上来。</strong></p>
+<p><strong>第三处：训练分数与测试分数差距悬殊。</strong> 随机森林训练 0.889、测试 0.466，差 0.423。这不是无可救药的过拟合，而是<strong>树在训练集上几乎完美拟合、平均后方差降下来，测试分数才追上一点</strong>。判断有没有救看 OOB 分数：<strong>0.492</strong>，略高于测试的 0.466，说明测试集这一刀切得偏难、模型本身没崩。<strong>OOB 是随机森林白送的验证分数。</strong></p>
+<p><strong>第四处：Boosting 没有赢，反而只有 0.379。</strong> 按“串行纠错、逐轮降偏差”的说法，Boosting 常被当作更强的集成；在这份数据上它却低于 Bagging、随机森林，也低于 SVR（0.395）与 KNN（0.404）。原因有二。<strong>一是训练分数就只有 0.542</strong>，远低于随机森林的 0.889：300 棵深度 3 的小树、学习率 0.05 只够拟合出粗略的加性结构，串行累加压不下方差。<strong>二是它优化的是残差</strong>，而这份数据的残差里混着描述符的测量与计算噪声，把噪声当信号拟合，测试集上兑现不了。<strong>这正说明“Bagging 降方差、Boosting 降偏差”是分工判断、不是强弱排序</strong>：本数据偏差本来就不大，方差与噪声才是主要矛盾，所以靠平均的一方占优。</p>
+<p><strong>图 4-4(d)</strong> 是特征重要性：clogP 以 0.323 遥遥领先，TPSA 0.143、FracCsp3 0.088 分列二三，HeavyAtoms（0.027）等垫底。</p>
+<p>这张图与表 4-10 的逻辑回归系数可对着看：<strong>两种方法都把 clogP 排第一、TPSA 进前三</strong>，差异在 HeavyAtoms——逻辑回归里系数第二大（+0.868），随机森林里却倒数第一（0.027）。原因还是共线性：MW、MolMR、HeavyAtoms 几乎等价时，树会随机挑一个切分，另两个的重要性被摊薄。<strong>这是随机森林重要性的已知缺陷：共线特征互相“抢功劳”</strong>，可改用排列重要性，或建模前先处理共线性。</p>
 <p><strong>示例 4-8†</strong> Bagging 与随机森林只差一个参数——<code>max_features</code>。<code>C.rf_reg(300, SEED)</code> 内部默认 <code>max_features=1/3</code>（每次切分只看三分之一特征），而 <code>BaggingRegressor</code> 默认 <code>max_features=1.0</code>（全用）；除树的数量（300 对 50）与此参数外两者结构完全相同，实测 0.466 对 0.467，差在小数点后第三位——<strong>说明在这份 12 维数据上，“抽特征”这一招基本没用</strong>。另注意 <code>rec</code> 的第三个位置参数控制”是否套标准化管道”，树模型只需比较阈值大小、不必标准化。</p>
 <p><strong>练习 4-8</strong> 把“集成为什么有效”量化出来。</p>
 <p>（1）训 1 棵、10 棵、50 棵、100 棵、300 棵树的随机森林，记录每档的测试 <span class="math inline">\(R^2\)</span>。画出“树的数量—测试分数”曲线，它在哪里饱和？</p>
@@ -1787,7 +1733,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>（3）用同一组基学习器做一次 Stacking，比较它与“最好的单个基学习器”的成绩。如果 Stacking 更差，请检查基学习器之间的相关性。</p>
 <p>（4）用一句话回答：在你的数据上，集成的收益主要来自”平均”还是”多样性”？ 提示：第（2）问会给出一个与本节不同的答案——本节 12 维数据上 <code>max_features</code> 影响很小，但换成 701 维光谱，它会有明显作用。<strong>结论要带数据条件。</strong></p>
 <p>（5）在同一个训练/测试集上训一个梯度提升回归（如 <code>GradientBoostingRegressor</code>），与随机森林对照测试 <span class="math inline">\(R^2\)</span>。本节表 4-14 用的是 300 棵深度 3 的小树、学习率 0.05，得 0.379；把深度放到 5、弱学习器数增加到 1000，成绩会变吗？<strong>结论要带参数条件</strong>（提示：深度与学习率共同决定”纠错能不能纠到点子上”，也决定它会不会把噪声学进去）。</p>
-<p><strong>导入小结</strong> 回到”一棵树不稳”这个问题：Bagging 用”多份数据”制造差异，随机森林再叠一层”多份特征”，两者都靠<strong>平均降方差</strong>。本章数据上，第一招贡献了全部收益（0.295→0.467），第二招贡献几乎为零（0.467→0.466）。Boosting 走的是另一条路——不靠平均、靠串行纠错降偏差，实测 0.379，比 Bagging 与随机森林都低：本数据的偏差本就不大，可降的空间小，而它把残差里的噪声也一并拟合了进去。三种做法没有强弱排序，只有与数据形态是否匹配。</p>
+<p><strong>小结</strong> 回到”一棵树不稳”：Bagging 用”多份数据”制造差异，随机森林再叠”多份特征”，两者都靠<strong>平均降方差</strong>——本章数据上第一招贡献了全部收益，第二招几乎为零。Boosting 走另一条路，靠串行纠错降偏差，实测反而更低：本数据偏差本就不大，可降空间小，它还顺带拟合了残差噪声。三种做法没有强弱排序，只有与数据形态是否匹配。</p>
 <p>Stacking 的失败提供了一个更普适的教训：<strong>集成的前提是”成员之间不一样”。</strong> 三个都在同一批 12 个特征上打转的模型，堆起来还是一批同样的错误。这条判断在第 5 章会以另一种形式重现——那时的问题变成”多个神经网络集成有没有用”，答案同样取决于它们是否真的不同（不同的初始化、不同的数据子集、不同的结构）。</p>
 </section>
 <section id="k-近邻" class="level3">
@@ -1799,7 +1745,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：这听起来太朴素了，朴素到不像”机器学习”。</p>
 <p>师：是朴素，但它在某个特定场景里非常好用：样本少、维度不高、决策边界很怪，而且你不在意预测速度。本节讲清这个”不训练”的模型靠什么工作、又栽在哪里。</p>
 </blockquote>
-<p><strong>讲解</strong> KNN 的三要素：<strong>距离度量</strong>、<strong><span class="math inline">\(k\)</span> 的取值</strong>、<strong>加权方式</strong>。常用欧氏距离；<span class="math inline">\(k\)</span> 是超参数；加权可以按距离倒数（近的邻居说话更响）。</p>
+<p>KNN 的三要素：<strong>距离度量</strong>、<strong><span class="math inline">\(k\)</span> 的取值</strong>、<strong>加权方式</strong>。常用欧氏距离；<span class="math inline">\(k\)</span> 是超参数；加权可以按距离倒数（近的邻居说话更响）。</p>
 <p>它的行为完全由 <span class="math inline">\(k\)</span> 决定，而 <span class="math inline">\(k\)</span> 的作用正好是偏差—方差的另一端：</p>
 <ul>
 <li><span class="math inline">\(k=1\)</span>：每个样本自成一体，训练误差为 0，测试误差极大——<strong>极端过拟合</strong>。</li>
@@ -1854,38 +1800,38 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表最刺眼的是<strong>训练分数一列</strong>：从 <span class="math inline">\(k=1\)</span> 到 <span class="math inline">\(k=40\)</span>，训练 <span class="math inline">\(R^2\)</span> 全都停在 0.997，一位小数都没动。</p>
-<p>为什么？因为训练分数是在<strong>同一批训练样本</strong>上算的。<span class="math inline">\(k=1\)</span> 时，每个训练样本的最近邻就是它自己，距离为 0，预测值等于真值，<span class="math inline">\(R^2\)</span> 必然接近 1。<span class="math inline">\(k=40\)</span> 时虽然用了 40 个邻居，但训练集有 3150 个样本、12 维空间相对稀疏，最近的 40 个邻居仍几乎全在同一片区域，平均之后依然贴着真值。</p>
-<p><strong>这就是“训练分数不能用来选超参数”的最干净的例证</strong>——它对 <span class="math inline">\(k\)</span> 完全不敏感，而测试分数从 0.127 一路变到 0.410。<strong>用训练分数选 <span class="math inline">\(k\)</span>，你会永远选 <span class="math inline">\(k=1\)</span>，然后得到一个只能记住训练集的模型。</strong></p>
+<p>这张表最值得注意的是<strong>训练分数一列</strong>：从 <span class="math inline">\(k=1\)</span> 到 <span class="math inline">\(k=40\)</span>，训练 <span class="math inline">\(R^2\)</span> 全都停在 0.997，一位小数都没动。</p>
+<p>因为训练分数是在<strong>同一批训练样本</strong>上算的：<span class="math inline">\(k=1\)</span> 时每个训练样本的最近邻就是它自己，<span class="math inline">\(k=40\)</span> 时训练集有 3150 个样本、12 维空间相对稀疏，最近的 40 个邻居仍几乎在同一片区域，平均后依然贴着真值。<strong>这就是“训练分数不能用来选超参数”最干净的例证</strong>——它对 <span class="math inline">\(k\)</span> 完全不敏感，而测试分数从 0.127 一路变到 0.410。<strong>用训练分数选 <span class="math inline">\(k\)</span>，会永远选 <span class="math inline">\(k=1\)</span>，然后得到一个只能记住训练集的模型。</strong></p>
 <p>测试分数一列在第 9 附近达到最高（0.410），往两边都下降：<span class="math inline">\(k\)</span> 太小被近邻噪声带偏，<span class="math inline">\(k\)</span> 太大把远处的样本也平均进来。<strong>这条倒 U 形曲线是所有“复杂度旋钮”的通用形状</strong>，与图 4-2(b) 的深度曲线是同一件事。</p>
-<p><strong>图 4-4(c)</strong> 画的就是表 4-15：横轴是 <span class="math inline">\(k\)</span>（对数刻度），纵轴是 <span class="math inline">\(R^2\)</span>，灰圆点是训练分数、蓝方块是测试分数，图例旁标注“<span class="math inline">\(k=9\)</span>，测试 0.410”。两条线的形状差别一目了然——<strong>灰线是一条贴在 1.0 的水平直线，蓝线是一条开口向下的弧。</strong></p>
-<p>总体上 KNN 的测试 <span class="math inline">\(R^2\)</span> 是 0.405，比随机森林的 0.466 低，比决策树的 0.295 高。它在 12 维数据上不算差，但也没什么优势——<strong>12 维空间中“距离”的意义已经开始模糊</strong>（这就是所谓的维度灾难：维度越高，任意两点之间的距离越趋同，“最近邻”这个概念本身在退化）。701 维的光谱上，KNN 会更差。</p>
+<p><strong>图 4-4(c)</strong> 画的就是表 4-15：横轴 <span class="math inline">\(k\)</span>（对数刻度）、纵轴 <span class="math inline">\(R^2\)</span>，灰圆点是训练分数、蓝方块是测试分数，图例标注“<span class="math inline">\(k=9\)</span>，测试 0.410”。<strong>灰线是贴在 1.0 的水平直线，蓝线是开口向下的弧。</strong></p>
+<p>总体上 KNN 的测试 <span class="math inline">\(R^2\)</span> 是 0.405，比随机森林的 0.466 低，比决策树的 0.295 高。它在 12 维数据上不算差，也没有优势——<strong>12 维空间中“距离”的意义已经开始模糊</strong>（维度灾难：维度越高，任意两点距离越趋同，“最近邻”本身在退化）。701 维光谱上 KNN 会更差。</p>
 <p><strong>示例 4-9†</strong> <span class="math inline">\(k\)</span> 的扫描——<code>knn_k_curve</code> 返回 <code>k</code>、训练分数、测试分数<strong>三个值</strong>，同时记训练与测试才看得到”训练分数对 <span class="math inline">\(k\)</span> 完全不敏感”这条本节最重要的现象。另有一个坑：脚本用 <code>weights="distance"</code>（按距离倒数加权）而非默认的 <code>uniform</code>（等权），<span class="math inline">\(k\)</span> 小时两者差别很大，换权重方案要重新扫一遍 <span class="math inline">\(k\)</span>。</p>
 <p><strong>练习 4-9</strong> 验证“训练分数不敏感”这条现象。</p>
 <p>（1）在一个标准化后的数据集上，扫 <span class="math inline">\(k=1,3,5,\dots,40\)</span>，同时记录训练与测试 <span class="math inline">\(R^2\)</span>。训练分数变化的幅度有多大？</p>
 <p>（2）把特征数从 12 维加到 50 维（可以用随机噪声列凑数），重跑一遍。测试分数怎么变？这说明了什么？</p>
 <p>（3）把 <code>weights</code> 从 <code>distance</code> 改成 <code>uniform</code>，重跑。最优 <span class="math inline">\(k\)</span> 移动了吗？</p>
 <p>（4）写一句话总结：KNN 的“训练”到底做了什么？ 提示：第（4）问的答案很短——它什么都没做。<strong>所有计算都发生在预测时</strong>，这就是所谓的“懒惰学习”（lazy learning）。它的代价是预测慢：每个新样本都要与全部训练样本算距离。</p>
-<p><strong>导入小结</strong> KNN 用最少的数学，把“过拟合”与“欠拟合”两端摆在了明面上：<span class="math inline">\(k=1\)</span> 训练 0.994、测试 0.127；<span class="math inline">\(k\)</span> 增大到 40，测试降到 0.380。它还提供了一个反面教材——<strong>训练分数可以完全不随超参数变化，而测试分数变化剧烈</strong>，这提醒我们：任何“用训练分数选超参数”的做法都是无效的。</p>
-<p>到此，4.2 的六个算法讲完了。回头看这一节的线索：标准曲线解决“一个波长一个组分”，逻辑回归解决“是/否”，SVM 解决“边界不是直线”，决策树解决“要能念出规则”，集成解决“单棵树不稳”，KNN 解决“样本少、不想训”。<strong>六种算法没有一个是“通用更好”的</strong>——表 4-14 里最好的 0.467 也只解释了 logD 方差的 47%。这个上限不是算法造成的，是 12 个二维描述符对“亲脂性”这件事的信息量上限。<strong>换算法救不回来，得换特征。</strong></p>
+<p><strong>小结</strong> KNN 用最少的数学，把“过拟合”与“欠拟合”两端摆在明面上：<span class="math inline">\(k=1\)</span> 训练 0.994、测试 0.127；<span class="math inline">\(k\)</span> 增大到 40，测试降到 0.380。它还提供了反面教材——<strong>训练分数可以完全不随超参数变化，而测试分数变化剧烈</strong>，因此任何“用训练分数选超参数”的做法都无效。</p>
+<p>4.2 的六个算法讲完了。线索是：标准曲线解决“一个波长一个组分”，逻辑回归解决“是/否”，SVM 解决“边界不是直线”，决策树解决“要能念出规则”，集成解决“单棵树不稳”，KNN 解决“样本少、不想训”。<strong>六种算法没有一个是“通用更好”的</strong>——表 4-14 里最好的 0.467 也只解释了 logD 方差的 47%，这个上限来自 12 个描述符的信息量，<strong>换算法救不回来，得换特征。</strong></p>
 </section>
 </section>
 <section id="模型训练超参数调整与优化策略" class="level2">
 <h2>4.3 模型训练：超参数调整与优化策略</h2>
 <p>4.2 里每一个模型都带着一两个“人定的数”：决策树的深度、随机森林的特征比例、SVM 的 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(\gamma\)</span>、PLS 的成分数。这些数在 <code>fit()</code> 之前就要定好，而且<strong>换一个数，成绩可能差出一大截</strong>——表 4-15 里 KNN 的 <span class="math inline">\(k\)</span> 从 1 改到 9，测试 <span class="math inline">\(R^2\)</span> 从 0.127 变到 0.410，三倍多。</p>
-<p>于是问题变成：怎么找这些数？最直接的办法是一个个试。本节讲三种试法（4.3.1）、贝叶斯优化为什么能用更少的次数试到差不多的结果（4.3.2），以及光谱模型里那个特殊的组合——预处理与成分数必须一起选（4.3.3）。</p>
+<p>于是问题变成：怎么找这些数？最直接的办法是一个个试。本节讲三种试法——网格搜索、随机搜索与贝叶斯优化（4.3.1），以及光谱模型里那个特殊的组合：预处理与成分数必须一起选（4.3.2）。</p>
 <p>先说一句总纲：<strong>超参数搜索的成果不是“最高分”，而是“在给定预算下能拿到多高的分”。</strong> 预算不同，最优策略就不同。这一点在后文会反复出现。</p>
-<section id="网格搜索与随机搜索" class="level3">
-<h3>4.3.1 网格搜索与随机搜索</h3>
+<section id="超参数搜索网格搜索随机搜索与贝叶斯优化" class="level3">
+<h3>4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</h3>
 <blockquote>
-<p>师：随机森林有三个要调的参数：<code>max_depth</code>（3–25）、<code>min_samples_leaf</code>（1–20）、<code>max_features</code>（0.1–1.0）。每个参数取 5 档，组合数是 125；每评估一组要训一次模型、还要做 3 折交叉验证，也就是 375 次训练。</p>
+<p>师：随机森林有三个要调的参数：<code>max_depth</code>（3–25）、<code>min_samples_leaf</code>（1–20）、<code>max_features</code>（0.1–1.0）。每个参数取 5 档，组合 125 种；每组还要做 3 折交叉验证，共 375 次训练。</p>
 <p>生：一节课四十五分钟，这跑不完啊。</p>
 <p>师：那能不能少试一些？</p>
 <p>生：把每档只留 2–3 个值，网格变稀一点？</p>
-<p>师：这是一种。还有另一种截然不同的”少试”：干脆不摆网格，随机扔点。本节要说明的是，后者往往不比前者差——这与直觉相反。</p>
+<p>师：这是一种。还有另一种”少试”：不摆网格，随机扔点。后者往往不比前者差——这与直觉相反。</p>
 </blockquote>
-<p><strong>讲解</strong> <strong>网格搜索（grid search）</strong> 是把候选值摆成一张表，一格一格试。它的承诺很硬：<strong>只要最优点落在网格上，一定能找到。</strong> 代价是组合数相乘，参数一多就爆炸。</p>
-<p><strong>随机搜索（random search）</strong> 是在同一个参数空间里随机采样。它没有“一定找到”的承诺，但 Bergstra 与 Bengio 在 2012 年给出了一个反直觉的结论：<strong>在同样的预算下，随机搜索通常不输网格搜索</strong>[10]。理由很干脆——真正重要的参数往往只有一两个，网格把大量预算浪费在“不重要参数的所有排列组合”上，而每一次随机采样都能给每个参数带来一个新的取值。</p>
+<p><strong>网格搜索与随机搜索</strong></p>
+<p><strong>网格搜索（grid search）</strong> 是把候选值摆成一张表，一格一格试。它的承诺很硬：<strong>只要最优点落在网格上，一定能找到。</strong> 代价是组合数相乘，参数一多就爆炸。</p>
+<p><strong>随机搜索（random search）</strong> 在同一参数空间里随机采样，没有“一定找到”的承诺；但 Bergstra 与 Bengio 2012 年给出反直觉的结论：<strong>同样预算下，随机搜索通常不输网格搜索</strong>[10]。理由很干脆——真正重要的参数往往只有一两个，网格把大量预算浪费在“不重要参数的排列组合”上，而每次随机采样都给每个参数带来新取值。</p>
 <p>本章的实测见表 4-16（脚本见配套实验）。</p>
 <p><strong>表 4-16 三种搜索策略（Lipophilicity，随机森林，3 折交叉验证）</strong></p>
 <table>
@@ -1944,41 +1890,37 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>结论反过来了：<strong>同样的 20 次评估，网格只有 0.405，比随机（0.468）和贝叶斯（0.479）都低。网格赢在“试得多”，不是赢在“试得聪明”。</strong></p>
-<p>为什么会这样？看网格的构造：<code>depths</code> 5 档、<code>leaves</code> 4 档、<code>feats</code> 2 档，最外层循环是深度——<strong>前 20 次评估只覆盖到深度 4、6 两档，再加深度 8 的前 4 格</strong>，而最优解在深度 20 上。网格必须把前面的格子全试完才能走到后面，所以它的“早期成绩”必然很差。随机搜索没有这个限制，第一次就可能抽到深度 20。</p>
-<p>这给出一条实用建议：<strong>如果预算不足以跑完整个网格，就别用网格。</strong> 而“预算足以跑完”这件事在真实项目里很少成立——六参数五档就是 15625 次，每次训练十分钟的话是 108 天。</p>
+<p>原因是网格的构造：<code>depths</code> 5 档、<code>leaves</code> 4 档、<code>feats</code> 2 档，最外层循环是深度——<strong>前 20 次只覆盖深度 4、6 两档与深度 8 的前 4 格</strong>，而最优解在深度 20。网格必须试完前面的格子才走到后面，随机搜索第一次就可能抽到深度 20。</p>
+<p>这给出一条实用建议：<strong>预算不足以跑完整个网格，就别用网格。</strong> 而“预算足以跑完”在真实项目里很少成立——六参数五档就是 15625 次，每次训练十分钟是 108 天。</p>
 <figure>
 <img src="插图/第04章/图4-6%20同样的预算，谁先找到好参数.png" alt="图4-6 同样的预算，谁先找到好参数" />
 <figcaption aria-hidden="true">图4-6 同样的预算，谁先找到好参数</figcaption>
 </figure>
 <p><strong>图 4-6 同样的预算，谁先找到好参数</strong></p>
-<p>图 4-6 分两个面板。<strong>(a)</strong> “目前为止最好的 CV <span class="math inline">\(R^2\)</span>”随评估次数的变化：三条阶梯线分别是网格（40 次）、随机（20 次）与贝叶斯（20 次）。<strong>(b)</strong> “预处理 × PLS 成分数”的二维扫描（4.3.3 用）：四条曲线对应四种预处理，星号标出各自最优点。</p>
+<p>图 4-6 分两个面板。<strong>(a)</strong> “目前为止最好的 CV <span class="math inline">\(R^2\)</span>”随评估次数的变化：三条阶梯线分别是网格（40 次）、随机（20 次）与贝叶斯（20 次）。<strong>(b)</strong> “预处理 × PLS 成分数”的二维扫描（4.3.2 用）：四条曲线对应四种预处理，星号标出各自最优点。</p>
 <p><strong>读 (a)</strong>，三条线的形状比最终数值更有信息量：</p>
 <ul>
 <li><strong>网格（灰线）前期最差</strong>：前 10 次一直在 0.27–0.30，第 20 次才到 0.405，最后靠“试满 40 格”爬到 0.480；每一段平台都对应“同一层的参数没换”，进步是阶跃式的。</li>
-<li><strong>随机（蓝线）一开始就在 0.43 以上</strong>，第 6 次到 0.45 附近基本平了。<strong>它的问题不是找不到好区域，而是找不到最好的那一点</strong>——20 次里一次也没追平 0.480。</li>
+<li><strong>随机（蓝线）一开始就在 0.43 以上</strong>，第 6 次到 0.45 附近基本平了。它的问题在于找不到最好的那一点——20 次里一次也没追平 0.480。</li>
 <li><strong>贝叶斯（红线）与蓝线几乎重合</strong>，中段略高，最终 0.479。</li>
 </ul>
 <p>所以真实结论要分两半：<strong>在“尽早拿到一个能用的参数”上，随机与贝叶斯明显优于网格；在“找到全局最优”上，40 次网格的 0.480 仍然最高。</strong> 两句话都对，取决于预算与需求。</p>
-<p>还有一处必须提醒：0.480 与 0.468 之间只差 0.012。<strong>这个差距落在交叉验证的噪声范围之内</strong>（4.6.1 会量：同一模型换划分种子，5 折 CV 的标准差是 0.005，极差 0.015）。也就是说，<strong>“网格最好”这个结论在统计上是站不住的</strong>——它可能只是抽到了运气好的那一格。报告时应该写“三种策略在 0.47–0.48 之间，差异不显著”，而不是“网格搜索最优”。</p>
-<p><strong>示例 4-10†</strong> 随机搜索只有十行，关键在于它“每个参数单独采样”：<code>draw()</code> 里 <code>max_depth</code>、<code>min_samples_leaf</code>、<code>max_features</code> 三个参数各自独立采样，若绑在一起采样就退化成一条曲线、覆盖不了空间。三个易错点：<code>np.random.default_rng(seed)</code> 固定种子保证可复现（调参本身随机，不固定别人复现不出 0.468）；<code>integers(1, 21)</code> 上界开区间、只取到 20，这类”差一”最易错且边界值常是最优解（网格最优 <code>min_samples_leaf=1</code> 就是下界）；网格三重循环里 <code>depths</code> 在最外层，<strong>循环顺序是作者对”哪个参数更重要”的一次未经声明的断言</strong>，换顺序会改变预算不足时先试哪些格子。</p>
+<p>还有一处提醒：0.480 与 0.468 只差 0.012，<strong>落在交叉验证的噪声范围之内</strong>（4.6.1 会量：同一模型换划分种子，5 折 CV 标准差 0.005、极差 0.015）。<strong>“网格最好”在统计上站不住</strong>，报告应写“三种策略在 0.47–0.48 之间，差异不显著”。</p>
+<p><strong>示例 4-10†</strong> 随机搜索只有十行，关键在于“每个参数单独采样”：<code>draw()</code> 里三个参数各自独立采样，绑在一起就退化成一条曲线、覆盖不了空间。三个易错点：<code>np.random.default_rng(seed)</code> 固定种子（不固定别人复现不出 0.468）；<code>integers(1, 21)</code> 上界开区间只取到 20，“差一”最易错，而网格最优 <code>min_samples_leaf=1</code> 正是下界；网格三重循环里 <code>depths</code> 在最外层——<strong>循环顺序是作者对“哪个参数更重要”的未声明断言</strong>。</p>
 <p><strong>练习 4-10</strong> 在你的数据上重做一次“公平比较”。</p>
 <p>（1）选一个带 2–3 个超参数的模型，设计一个 20 格的网格与一个 20 次的随机搜索。</p>
 <p>（2）两者各跑一遍，记录最高分。再用“前 10 次”的成绩比较一次。</p>
 <p>（3）画出两条“目前为止最好成绩”的阶梯线。</p>
-<p>（4）如果你的网格前 10 次明显落后，请检查循环顺序：把最外层的参数换一个，重跑，成绩变了吗？ 提示：第（4）问会暴露一个事实——<strong>网格的早期成绩由循环顺序决定，与算法好坏无关</strong>。这也解释了为什么很多教材里的网格搜索图看起来“稳步上升”，而本节这张图前 20 次几乎不动。</p>
-<p><strong>导入小结</strong> 回到“能不能少试一些”：能，但要想清“少试”的代价。把网格变稀，你可能直接跳过了最优点；改成随机，你能更快摸到一个好区域，但不保证找到最好的那一点；用贝叶斯，能在 20 次内摸到 0.479，几乎追平 40 次网格的 0.480。</p>
-<p>最重要的是本节那句总纲：<strong>任何“某种搜索更好”的结论，都必须带预算。</strong> 不带预算的比较，等于说“跑了 40 次的那次成绩更好”——这不是发现，是同义反复。</p>
-</section>
-<section id="贝叶斯优化" class="level3">
-<h3>4.3.2 贝叶斯优化</h3>
+<p>（4）如果你的网格前 10 次明显落后，请检查循环顺序：把最外层的参数换一个，重跑，成绩变了吗？ 提示：第（4）问会暴露一个事实——<strong>网格的早期成绩由循环顺序决定，与算法好坏无关</strong>。</p>
+<p><strong>贝叶斯优化</strong></p>
 <blockquote>
-<p>师：上一节留了个没说清的地方：随机搜索与贝叶斯优化都是 20 次评估，成绩是 0.468 与 0.479。差 0.011，不大。那贝叶斯优化值得单独讲一节吗？</p>
+<p>师：前面的比较里留了个没说清的地方：随机与贝叶斯都是 20 次评估，成绩 0.468 与 0.479，差 0.011。那贝叶斯优化值得单独讲吗？</p>
 <p>生：才差这么点，好像不值。</p>
 <p>师：它的价值要在另一种情形下才显现：每次评估很贵的时候。</p>
 <p>生：比如？</p>
-<p>师：设想每训一次模型要六小时，你只有 20 次预算。此时 0.468 与 0.479 的差别，就是”能用”与”不能用”的差别。本节讲它在”评估很贵”这个前提下怎么工作。</p>
+<p>师：设想每训一次模型要六小时，你只有 20 次预算。此时 0.468 与 0.479 的差别就是”能用”与”不能用”。本部分讲它在”评估很贵”前提下怎么工作。</p>
 </blockquote>
-<p><strong>讲解</strong> 贝叶斯优化的思路是：<strong>每试完一次，就用已试过的点建一个“代理模型”，猜出整片参数空间的样子；下一次去哪试，由这个猜测决定。</strong></p>
+<p>贝叶斯优化的思路是：<strong>每试完一次，就用已试过的点建一个“代理模型”，猜出整片参数空间的样子；下一次去哪试，由这个猜测决定。</strong></p>
 <p>具体分三步，循环执行：</p>
 <ol type="1">
 <li><strong>建代理模型</strong>：用已有的 <span class="math inline">\((\text{参数},\text{分数})\)</span> 对拟合一个回归模型，它给出任意参数点的预测分数 <span class="math inline">\(\mu(\mathbf{x})\)</span> 与不确定度 <span class="math inline">\(\sigma(\mathbf{x})\)</span>。</li>
@@ -1988,24 +1930,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <ol start="3" type="1">
 <li><strong>挑下一个点</strong>：在候选池里选 UCB 最大的那个，评估它，把结果加进历史，回到第 1 步。</li>
 </ol>
-<p>UCB 的两项正好对应<strong>利用（exploitation）与探索（exploration）</strong>：<span class="math inline">\(\mu\)</span> 大表示“这里有希望”，<span class="math inline">\(\sigma\)</span> 大表示“这里我没试过、不确定”。<span class="math inline">\(\kappa\)</span> 控制两者的权重——<span class="math inline">\(\kappa\)</span> 大偏探索，<span class="math inline">\(\kappa\)</span> 小偏利用。这套“探索—利用”的权衡，正是 4.1.1 提到的强化学习的核心思想。</p>
-<p>本章的实现刻意做得极简：代理模型用随机森林（能吃离散与连续的混合参数，不需要核函数），不确定度直接用森林里 200 棵树预测的标准差，候选池 1500 个随机点，<span class="math inline">\(\kappa=1.5\)</span>；前 8 次纯随机热身，之后 12 次按 UCB 挑，合计 20 次（脚本与配套实验同 4.3.1）。</p>
+<p>UCB 两项对应<strong>利用（exploitation）与探索（exploration）</strong>：<span class="math inline">\(\mu\)</span> 大表示“有希望”，<span class="math inline">\(\sigma\)</span> 大表示“没试过、不确定”；<span class="math inline">\(\kappa\)</span> 控制权重，大偏探索、小偏利用。这正是 4.1.1 提到的强化学习核心思想。</p>
+<p>本章的实现刻意极简：代理模型用随机森林（能吃离散与连续混合参数），不确定度用 200 棵树预测的标准差，候选池 1500 个随机点，<span class="math inline">\(\kappa=1.5\)</span>；前 8 次随机热身，之后 12 次按 UCB 挑，合计 20 次（脚本与配套实验同 4.3.1）。</p>
 <p>20 次评估拿到 0.479，与 40 次网格的 0.480 几乎相同——<strong>预算减半，成绩一样。</strong> 这就是贝叶斯优化的卖点。</p>
 <p>但它有三个代价，教材里通常不提：</p>
-<p><strong>第一，代理模型本身要时间。</strong> 每次迭代要训一个 200 棵树的随机森林来预测“分数怎么变”，这在小数据上很快（毫秒级），但如果参数空间很大、历史点很多，代理模型的成本会长起来。<strong>它省的是“昂贵评估”的次数，花的是“便宜计算”的时间。</strong> 如果评估本身只要几十毫秒（本章就是这样），贝叶斯反而不划算。</p>
+<p><strong>第一，代理模型本身要时间。</strong> 每次迭代要训一个 200 棵树的随机森林来预测“分数怎么变”；小数据上很快（毫秒级），参数空间大、历史点多了成本会长起来。<strong>它省的是“昂贵评估”的次数，花的是“便宜计算”的时间</strong>，若评估本身只要几十毫秒（本章如此），贝叶斯反而不划算。</p>
 <p><strong>第二，结果是随机的，而且对热身次数敏感。</strong> 8 次热身太少，代理模型在 3 维空间里只见过 8 个点，前几轮的 UCB 基本是噪声。把热身改成 15 次，最终成绩会变；把 <span class="math inline">\(\kappa\)</span> 从 1.5 改成 3.0，也会变。<strong>这些设置没有普适最优值</strong>，只能靠经验。</p>
 <p><strong>第三，它不保证收敛到全局最优。</strong> 网格有“一定找到”的承诺，贝叶斯没有。它只是一个更聪明的启发式。</p>
-<p><strong>示例 4-11†</strong> 采集函数只有一行，但“不确定度从哪来”值得说清。技术核心在 <code>sd</code>：它不是统计意义上的标准差，而是<strong>森林里 200 棵树各自预测值的离散程度</strong>——若各树对一个点预测各不相同，说明训练数据在该区域稀疏、模型”没见过”，不确定度就大。这个估计很粗糙（训练点附近低估、远处高估），但比高斯过程便宜得多（后者要算 <span class="math inline">\(n\times n\)</span> 协方差矩阵求逆）。<code>np.argmax(mu + 1.5*sd)</code> 里的 <strong>1.5 就是 <span class="math inline">\(\kappa\)</span></strong>：改成 0 退化成”只挑最高分”（贪婪、易卡局部最优），改成 10 退化成”专挑没试过的地方”（等于随机搜索），中间值才是贝叶斯优化。</p>
+<p><strong>示例 4-11†</strong> 采集函数只有一行，“不确定度从哪来”值得说清。核心在 <code>sd</code>：它不是统计意义上的标准差，而是<strong>森林里 200 棵树各自预测值的离散程度</strong>——各树预测各不相同，说明该区域数据稀疏、模型“没见过”。这个估计很粗糙（训练点附近低估、远处高估），但比高斯过程便宜得多（后者要算 <span class="math inline">\(n\times n\)</span> 协方差矩阵求逆）。<code>np.argmax(mu + 1.5*sd)</code> 里的 <strong>1.5 就是 <span class="math inline">\(\kappa\)</span></strong>：改成 0 退化成“只挑最高分”（贪婪），改成 10 退化成“专挑没试过的”（等于随机搜索）。</p>
 <p><strong>练习 4-11</strong> 亲手调 <span class="math inline">\(\kappa\)</span>，看探索与利用怎么打架。</p>
 <p>（1）把 <span class="math inline">\(\kappa\)</span> 分别取 0、1.5、5、10，各跑一次 20 次评估的贝叶斯优化，记录最终最好成绩。</p>
 <p>（2）画出四条“目前为止最好成绩”曲线。<span class="math inline">\(\kappa=0\)</span> 与 <span class="math inline">\(\kappa=10\)</span> 分别像哪一种基线？</p>
 <p>（3）把热身次数从 8 改成 15，<span class="math inline">\(\kappa\)</span> 固定 1.5，重跑。成绩变了吗？</p>
-<p>（4）用一句话回答：在评估很便宜的时候，你会不会用贝叶斯优化？为什么？ 提示：第（4）问的答案与“评估成本”直接相关。本章的评估只要几十毫秒，20 次随机搜索不到一秒；贝叶斯要额外训 12 个代理森林，反而更慢。<strong>方法的性价比取决于成本结构，不取决于方法本身先进不先进。</strong></p>
-<p><strong>导入小结</strong> 贝叶斯优化在本章的实测是“20 次拿到 0.479，与 40 次网格的 0.480 基本持平”。它的真正价值不在这个数字，而在<strong>它示范了一种思路：把“试参数”从盲目枚举变成“用已有信息猜下一个该试哪里”</strong>。</p>
-<p>这个思路在化学里到处都是：优化流动相配比、优化衍生化条件、优化萃取温度与时间。它们的共同点是<strong>每次实验都贵</strong>（几十分钟到几天），而“贵”正是贝叶斯优化的前提。反过来说，如果评估便宜，老老实实随机搜就行——4.3.1 的随机搜索用 20 次拿到 0.468，已经够用。</p>
+<p>（4）用一句话回答：在评估很便宜的时候，你会不会用贝叶斯优化？为什么？ 提示：答案与“评估成本”直接相关。本章评估只要几十毫秒，20 次随机搜索不到一秒；贝叶斯要额外训 12 个代理森林，反而更慢。<strong>方法的性价比取决于成本结构。</strong></p>
+<p><strong>小结</strong> 回到“能不能少试一些”：能，但要想清代价。网格变稀可能直接跳过最优点；随机能更快摸到好区域，但不保证找到最好的那一点；贝叶斯优化 20 次拿到 0.479，几乎追平 40 次网格的 0.480，还示范了一种思路：<strong>把“试参数”从盲目枚举变成“用已有信息猜下一个该试哪里”</strong>。</p>
+<p>任何“某种搜索更好”的结论都必须带预算。贝叶斯优化在化学里到处可见其身影——优化流动相配比、衍生化条件、萃取温度与时间，共同点是<strong>每次实验都贵</strong>；评估便宜时，随机搜索 20 次拿到 0.468 已经够用。</p>
 </section>
 <section id="光谱模型的最优参数组合预处理-成分数" class="level3">
-<h3>4.3.3 光谱模型的最优参数组合：预处理 × 成分数</h3>
+<h3>4.3.2 光谱模型的最优参数组合：预处理 × 成分数</h3>
 <blockquote>
 <p>师：建一个近红外定量模型，有两件事要定：用什么预处理（原始谱 / SNV / 一阶导 / 二阶导），用几个 PLS 成分。直觉怎么做？</p>
 <p>生：分两步：先试四种预处理挑最好的，再在这个预处理上扫成分数。</p>
@@ -2013,7 +1955,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：应该行吧，各定各的。</p>
 <p>师：不行。因为预处理会改变谱的”有效自由度”，也就改变了合适的成分数。在原始谱上选好的 8 个成分，搬到二阶导上必然偏大——二阶导把噪声放大了。两件事必须一起选。本节就演示这个”分开选会错”的问题。</p>
 </blockquote>
-<p><strong>讲解</strong> 先把四个预处理的含义说清（具体算法在 4.7.1 展开，这里只讲它们对建模的影响）：</p>
+<p>先把四个预处理的含义说清（具体算法在 4.7.1 展开，这里只讲它们对建模的影响）：</p>
 <ul>
 <li><strong>原始谱</strong>：不做处理。含散射与基线漂移。</li>
 <li><strong>SNV（standard normal variate，标准正态变换）</strong>：每条谱减自己的均值、除以自己的标准差。<strong>它把“绝对吸收强度”这条信息抹掉了</strong>——对定性分类是好事，对定量是灾难。</li>
@@ -2066,20 +2008,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表横着读、竖着读，各有一条结论。</p>
-<p><strong>竖着读（同一列内比较）</strong> 最优成分数从 5 到 15 都有，<strong>同一份数据、同一个模型，只因为预处理不同，最优点就移动了三倍</strong>。这就是“两件事必须一起选”的证据。二阶导要 15 个成分才到 0.992，比原始谱的 8 个多得多——原因在求导这个操作：它放大高频噪声，模型需要更多成分去“接住”这些噪声，否则拟合不足。</p>
-<p><strong>横着读（同一行内比较）</strong> 四种预处理的最好成绩都在 0.986–0.999 之间，差距只有千分位。<strong>SNV 反而最低（0.989）。</strong></p>
-<p>第二行这个结果值得停一下，因为它是“预处理不是越复杂越好”的直接证据。SNV 的设计目的是消除乘性散射——在真实近红外里这是必需的步骤。可它同时把每条谱“归一化到单位方差”，<strong>浓度差异（也就是标签）有一部分就在这个总强度里</strong>。定量任务里用 SNV，等于先把信号的一部分抹掉再建模。<strong>分类可以用 SNV，定量要慎重</strong>，这条判断在第 5 章讲卷积网络时还会以另一种形式出现。</p>
-<p><strong>图 4-6(b)</strong> 画的就是表 4-18：四条曲线在 <span class="math inline">\(k\ge 4\)</span> 之后都挤在 0.98 以上的一小片区域里，肉眼几乎分不开——<strong>这本身就是一条结论：这份模拟谱太干净，预处理之间的差异被数据本身的质量盖住了。</strong> 唯一看得清的差异在 <span class="math inline">\(k=1\)</span> 那一端：SNV 起点最低（约 0.58），原始谱约 0.73，说明 SNV 在信息量最少时损失最大，与“它抹掉了浓度信息”的解释一致。</p>
-<p><strong>关于这份数据的一句必须说的话</strong> 以上所有数字都来自 <code>ch04/make_nir.py</code> 生成的<strong>模拟谱</strong>。它的干扰项只有乘性散射、二次基线与随机噪声三项，而这三项都能由少数几个基函数张成，PLS 用 8 个成分就能全部吸收。真实近红外的干扰复杂得多（粒径分布、温度、含水量与散射的耦合），预处理之间的差异会大到 0.05 量级而不是千分位。<strong>本节的教学价值在方法（怎么设计二维网格、怎么读这张表），不在数值。</strong></p>
+<p><strong>竖着读（同一列内比较）</strong> 最优成分数从 5 到 15 都有，<strong>同一份数据、同一个模型，只因预处理不同，最优点就移动了三倍</strong>，这就是“两件事必须一起选”的证据。二阶导要 15 个成分才到 0.992，比原始谱的 8 个多得多——求导放大高频噪声，模型需要更多成分接住这些噪声，否则拟合不足。</p>
+<p><strong>横着读（同一行内比较）</strong> 四种预处理的最好成绩都在千分位级别相近，<strong>SNV 反而最低。</strong></p>
+<p>SNV 最低这一行值得解释，因为它是“预处理不是越复杂越好”的直接证据。SNV 的设计目的是消除乘性散射，在真实近红外里是必需的步骤；但它同时把每条谱归一化到单位方差，<strong>浓度差异（也就是标签）有一部分就在这个总强度里</strong>。定量任务用 SNV，等于先把一部分信号抹掉再建模。<strong>分类可以用 SNV，定量要慎重</strong>，这条判断在第 5 章讲卷积网络时还会以另一种形式出现。</p>
+<p><strong>图 4-6(b)</strong> 画的就是表 4-18：四条曲线在 <span class="math inline">\(k\ge 4\)</span> 之后都挤在 0.98 以上，肉眼几乎分不开——<strong>这本身就是结论：这份模拟谱太干净，预处理之间的差异被数据质量盖住了。</strong> 唯一看得清的差异在 <span class="math inline">\(k=1\)</span> 一端：SNV 起点最低（约 0.58），原始谱约 0.73，说明 SNV 在信息量最少时损失最大，与“它抹掉了浓度信息”一致。</p>
+<p><strong>关于这份数据必须说一句</strong> 以上数字都来自 <code>ch04/make_nir.py</code> 生成的<strong>模拟谱</strong>，干扰项只有乘性散射、二次基线与随机噪声三项，都能由少数几个基函数张成，PLS 用 8 个成分即可全部吸收。真实近红外的干扰复杂得多（粒径分布、温度、含水量与散射的耦合），预处理之间的差异会大到 0.05 量级，而非千分位。<strong>本节的教学价值在方法（怎么设计二维网格、怎么读这张表），不在数值。</strong></p>
 <p><strong>示例 4-12†</strong> 二维网格的写法——两个循环，一层预处理、一层成分数：外层遍历预处理、内层遍历成分数 1–15，每个组合做一次 5 折交叉验证。两处细节。<strong><code>Z = fn(X)</code> 在交叉验证之外是安全的</strong>，因为 SNV 与求导都是逐样本操作、不存在跨样本泄漏——这与标准化不同，标准化的均值来自全体样本、必须放进管道（4.2.2 的 <code>make_pipeline</code>）；<strong>“预处理能不能放交叉验证外面”取决于它是不是逐样本的</strong>。<strong><code>scale=False</code></strong>：PLS 默认按列标准化，但光谱各波长量纲本就相同，按列标准化反而把噪声段方差放大到与信号段一样大、结果变差，这是初学者最常踩的坑。</p>
 <p><strong>练习 4-12</strong> 验证“两件事必须一起选”。</p>
 <p>（1）在原始谱上扫成分数，找到最优的 <span class="math inline">\(k_1\)</span>。</p>
 <p>（2）把 <span class="math inline">\(k\)</span> 固定为 <span class="math inline">\(k_1\)</span>，换四种预处理各跑一遍，挑最好的预处理。</p>
 <p>（3）用第（2）步挑出的预处理，重新扫成分数，得到 <span class="math inline">\(k_2\)</span>。<span class="math inline">\(k_2\)</span> 与 <span class="math inline">\(k_1\)</span> 相同吗？</p>
 <p>（4）把两步法的结果与二维网格的全局最优比一比，差多少？ 提示：第（4）问的差距可能不大（本章数据太干净），但<strong>方法上的错误在真实数据上会被放大</strong>。请把这条结论写成带条件的句子：“在这份数据上差 0.00x，在干扰更强的一阶导/二阶导上差多少”，自己动手量一遍。</p>
-<p><strong>导入小结</strong> 本节把“调参”从单参数推到多参数，给出两条结论。</p>
-<p><strong>第一条是方法上的</strong> 预处理与成分数必须一起选，因为前者改变后者的最优值。这条原则可以推广——<strong>凡是“上游变换影响下游复杂度”的组合，都不能分两步定。</strong></p>
-<p><strong>第二条是判断上的</strong> 四种预处理的成绩差在千分位，SNV 反而最低。这不是“SNV 不好”，而是“这份模拟谱不需要 SNV”。<strong>预处理的必要性由数据的缺陷决定，不由方法的先进程度决定。</strong> 到 4.7 会用真实的建模流程再验一次：在一份带批次漂移的谱上，训练集内部 CV 选出来的预处理是“原始谱”而不是 SNV。</p>
+<p><strong>小结</strong> 调参从单参数推到多参数，给出两条结论。</p>
+<p><strong>第一条是方法上的</strong> 预处理与成分数必须一起选，因为前者改变后者的最优值。凡是“上游变换影响下游复杂度”的组合，都不能分两步定。</p>
+<p><strong>第二条是判断上的</strong> 四种预处理的成绩差在千分位，SNV 反而最低，原因在于这份模拟谱不需要 SNV——<strong>预处理的必要性由数据的缺陷决定，不由方法的先进程度决定</strong>。4.7 会用真实流程再验一次：在一份带批次漂移的谱上，训练集内部 CV 选出的预处理正是原始谱。</p>
 </section>
 </section>
 <section id="模型评估" class="level2">
@@ -2095,7 +2037,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：<span class="math inline">\(R^2\)</span> 崩了，RMSE 却变好了？这怎么可能？</p>
 <p>师：模型没变差——一个字节都没改，预测值也没改，改的只是”拿哪批样本来算分”。<span class="math inline">\(R^2\)</span> 变了 24 个单位，RMSE 却变好，这一节就讲清这个看似荒谬的现象。</p>
 </blockquote>
-<p><strong>讲解</strong> 先把三个回归指标的定义写清。</p>
+<p>先把三个回归指标的定义写清。</p>
 <p><strong>均方根误差（root mean squared error, RMSE）</strong></p>
 <p><span class="math display">\[\text{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}.\]</span></p>
 <p>它的单位与 <span class="math inline">\(y\)</span> 相同，含义是“平均误差有多大”，越小越好。<strong>它只依赖残差，与样本本身的离散程度无关。</strong></p>
@@ -2160,8 +2102,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表要<strong>竖着读两列</strong>：RMSE 那一列从 0.857 降到 0.628（还降了一点），标准差那一列从 1.172 降到 0.128（降了近十倍），<span class="math inline">\(R^2\)</span> 那一列从 0.466 掉到 <span class="math inline">\(-23.216\)</span>。</p>
-<p><strong>RMSE 下降不是偶然。</strong> 越靠近中位数的样本，logD 越接近训练集的“典型值”，模型对它们本来就好预测——这不是模型变强，而是题目变简单。<strong>而 <span class="math inline">\(R^2\)</span> 的崩塌完全由分母造成</strong>：分母缩小了近百倍，分子没怎么变，比值就成了大负数。</p>
+<p>这张表竖着读是三列的反向走势：RMSE 略降、标准差降了近十倍，<span class="math inline">\(R^2\)</span> 却一路掉到负值。RMSE 下降是因为越靠近中位数的样本越接近训练集的“典型值”，题目变简单了；<span class="math inline">\(R^2\)</span> 的崩塌完全由分母造成——分母缩小近百倍，分子没怎么变，比值成了大负数。</p>
 <p>图 4-7(a) 把这件事画成两条线。</p>
 <figure>
 <img src="插图/第04章/图4-7%20指标不是模型的属性.png" alt="图4-7 指标不是模型的属性" />
@@ -2169,8 +2110,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </figure>
 <p><strong>图 4-7 指标不是模型的属性</strong></p>
 <p>图 4-7 分四个面板（脚本见配套实验）。<strong>(a)</strong> 是表 4-19 的图形版：横轴是测试子集的 logD 标准差（递减），左纵轴 <span class="math inline">\(R^2\)</span>、右纵轴 RMSE。<strong>(b)</strong> 是三种 <span class="math inline">\(\sigma\)</span> 口径下的 LOD 条形图。<strong>(c)</strong> 是阈值 0.50 时的混淆矩阵。<strong>(d)</strong> 是精确率、召回率、F1 随阈值变化的曲线。</p>
-<p><strong>读 (a)</strong> 红线在横轴左端（标准差大）时贴着 0，往右到标准差 0.4 附近已掉到 −5，最右端直插 −23；蓝虚线基本水平，只在末端微微抬起。<strong>两条线的形状差异，就是“分母变”与“分子不变”的图形表达。</strong></p>
-<p>这条现象给出一条操作规则：<strong>报 <span class="math inline">\(R^2\)</span> 必须同时报 RMSE，报 RMSE 必须同时报样本的分布范围。</strong> 单独一个 <span class="math inline">\(R^2=-23\)</span> 会让读者以为模型彻底失败，而实际数据是“这批样本全都挤在均值附近，本来就没有多少可解释的方差”。</p>
+<p><strong>读 (a)</strong> 红线随标准差变小一路下坠，最右端直插 −23；蓝虚线基本水平，只在末端微微抬起。<strong>两条线的形状差异，就是“分母变”与“分子不变”的图形表达。</strong></p>
+<p>这条现象给出一条操作规则：<strong>报 <span class="math inline">\(R^2\)</span> 必须同时报 RMSE，报 RMSE 必须同时报样本的分布范围。</strong> 单独一个 <span class="math inline">\(R^2=-23\)</span> 会让读者以为模型彻底失败，而实际是“这批样本全挤在均值附近，本来就没有多少可解释的方差”。</p>
 <p><strong>再说 LOD</strong> 4.2.1 已经给过公式 <span class="math inline">\(\text{LOD}=3\sigma/S\)</span>，当时留了一个问题没答：<span class="math inline">\(\sigma\)</span> 到底怎么取？表 4-20 是三种取法的对照——同一个组分、同一台仪器、同一批数据。</p>
 <p><strong>表 4-20 同一个组分、三种 <span class="math inline">\(\sigma\)</span>、三个 LOD</strong></p>
 <table>
@@ -2208,17 +2149,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>最大与最小差 <strong>4.8 倍</strong>。三个数都是“LOD”，都符合 <span class="math inline">\(3\sigma/S\)</span> 的形式，都用了同一批数据。差别全在 <span class="math inline">\(\sigma\)</span> 的定义上：第一个是“同一浓度重复测的波动”，第二个是“全范围的平均残差”，第三个是“只看最稀那 30% 的残差”。</p>
-<p>ICH 的 Q2(R2) 指导原则明确写了 <span class="math inline">\(\sigma\)</span> 可以“用多种方式估计”，包括空白响应、回归线的残差标准差、响应截距的标准差等[5]；Currie 在 1968 年那篇奠基性文章里也已经把“判断限”与“检出限”分开讨论[11]。<strong>换句话说，“<span class="math inline">\(\sigma\)</span> 有多种取法”是行业共识，而不是谁偷懒。</strong> 但对写报告的人来说，这意味着一条硬要求：<strong>报 LOD 必须写清 <span class="math inline">\(\sigma\)</span> 怎么算的、<span class="math inline">\(S\)</span> 是什么、<span class="math inline">\(k\)</span> 取多少。</strong> 否则这个数字无法被任何人复算。</p>
-<p>表 4-20 里还有一个容易被忽略的差异：前两行的 <span class="math inline">\(S\)</span> 单位完全不同。第一行是 AU/%，第二行是 1.0（因为 PLS 直接输出浓度，“斜率”没有物理意义）。这是多元校正的一个特殊困难——<strong>它没有一条可读的校准曲线，所以“灵敏度”这个概念本身就要重新定义。</strong> 本章用了一个工程近似：把 <span class="math inline">\(S\)</span> 记作 1、<span class="math inline">\(\sigma\)</span> 取残差，等效于说“LOD = 3 倍的预测标准差”。严格的多元 LOD 要用净分析信号（net analyte signal）理论，本书不展开。</p>
+<p>最大与最小差 <strong>4.8 倍</strong>。三个数都是“LOD”，都符合 <span class="math inline">\(3\sigma/S\)</span>，都用了同一批数据，差别全在 <span class="math inline">\(\sigma\)</span> 的定义：第一个是同一浓度重复测的波动，第二个是全范围的平均残差，第三个是只看最稀那 30% 的残差。</p>
+<p>ICH 的 Q2(R2) 指导原则明确写了 <span class="math inline">\(\sigma\)</span> 可以“用多种方式估计”，包括空白响应、回归线的残差标准差、响应截距的标准差等[5]；Currie 在 1968 年的奠基性文章里也已把“判断限”与“检出限”分开讨论[11]。<strong>“<span class="math inline">\(\sigma\)</span> 有多种取法”是行业共识</strong>，代价是一条硬要求：<strong>报 LOD 必须写清 <span class="math inline">\(\sigma\)</span> 怎么算、<span class="math inline">\(S\)</span> 是什么、<span class="math inline">\(k\)</span> 取多少</strong>，否则这个数字无法被任何人复算。</p>
+<p>表 4-20 还有一处容易被忽略的差异：前两行的 <span class="math inline">\(S\)</span> 单位完全不同——第一行是 AU/%，第二行是 1.0（PLS 直接输出浓度，“斜率”没有物理意义）。这是多元校正的特殊困难：<strong>它没有可读的校准曲线，“灵敏度”这个概念本身就要重新定义。</strong> 本章用工程近似，把 <span class="math inline">\(S\)</span> 记作 1、<span class="math inline">\(\sigma\)</span> 取残差，等效于“LOD = 3 倍的预测标准差”；严格的多元 LOD 要用净分析信号（net analyte signal）理论，本书不展开。</p>
 <p><strong>示例 4-13†</strong> 收窄测试窗口的那段循环——它什么模型都没训。核心是 <code>dist</code> 算每个样本离中位数的距离、<code>order</code> 排序后 <code>idx = order[:k]</code> 取最近那 <span class="math inline">\(k\)</span> 个，<strong><code>y_pred</code> 全程没变</strong>：同一个预测，换个评估子集，<span class="math inline">\(R^2\)</span> 从 0.466 变成 <span class="math inline">\(-23.216\)</span>。两个实用细节：<code>max(8, ...)</code> 下限避免样本少于 8 时方差与 <span class="math inline">\(R^2\)</span> 无意义、硬算得极端值把比例尺带跑；<code>ddof=1</code> 用 <span class="math inline">\(n-1\)</span> 做分母（无偏样本标准差），numpy 默认 <code>ddof=0</code> 是总体标准差，小样本差别明显（表 4-19 最小样本 157，差约 0.3%）。</p>
 <p><strong>练习 4-13</strong> 亲手做一次“指标崩塌”。</p>
 <p>（1）取一个回归任务，训一个模型，在完整测试集上算 <span class="math inline">\(R^2\)</span> 与 RMSE。</p>
 <p>（2）按“离标签中位数的距离”逐步收窄测试集（100%、80%、60%、40%、20%），每档记三个数：样本数、标签标准差、<span class="math inline">\(R^2\)</span>、RMSE。</p>
 <p>（3）画出两条曲线（<span class="math inline">\(R^2\)</span> 与 RMSE 各一条，双纵轴）。</p>
 <p>（4）如果有人说“我的模型 <span class="math inline">\(R^2\)</span> 是 0.95”，你还需要问他什么才能判断这个模型好不好？ 提示：第（4）问的答案至少三项——测试集的分布范围、样本量、以及 <span class="math inline">\(R^2\)</span> 是在哪个子集上算的。<strong>指标不是模型的属性，是“模型 + 数据”的属性。</strong></p>
-<p><strong>导入小结</strong> 回到开头那个 <span class="math inline">\(R^2=-23.216\)</span>：模型没变差，是题目变简单了，而 <span class="math inline">\(R^2\)</span> 的分母恰好只对“题目有多难”敏感。<span class="math inline">\(R^2\)</span> 与 RMSE 是一对必须同框的指标——<strong>一个回答“比猜均值好多少”，一个回答“平均差多少”</strong>，缺一个就会误读。</p>
-<p>LOD 的三口径则给出另一条教训：<strong>同一个名字的指标，换一种算法口径就能差 4.8 倍。</strong> 这不是学术不端，而是定义的自由度；但正因为有自由度，报告里就必须把它锁死——写清 <span class="math inline">\(\sigma\)</span>、<span class="math inline">\(S\)</span>、<span class="math inline">\(k\)</span> 各自的来源。4.7.3 会把这条写进交付清单。</p>
+<p><strong>小结</strong> 回到开头那个 <span class="math inline">\(R^2=-23.216\)</span>：模型没变差，是题目变简单了，而 <span class="math inline">\(R^2\)</span> 的分母恰好只对“题目有多难”敏感。<span class="math inline">\(R^2\)</span> 与 RMSE 必须同框——<strong>一个回答“比猜均值好多少”，一个回答“平均差多少”</strong>，缺一个就会误读。</p>
+<p>LOD 的三口径给出另一条教训：<strong>同一个名字的指标，换一种算法口径就能差 4.8 倍</strong>；定义有自由度，报告里就必须把它锁死，写清 <span class="math inline">\(\sigma\)</span>、<span class="math inline">\(S\)</span>、<span class="math inline">\(k\)</span> 各自的来源（4.7.3 会写进交付清单）。</p>
 </section>
 <section id="分类指标混淆矩阵精确率召回率与-f1" class="level3">
 <h3>4.4.2 分类指标：混淆矩阵、精确率、召回率与 F1</h3>
@@ -2229,7 +2170,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：这么一说，0.73 根本不算好。</p>
 <p>师：还有更麻烦的：它们判出的正类数从 144 到 250，全都不到实际 303 的一半，说明所有模型都在往多数类偏。这个信息准确率完全看不出来，得把混淆矩阵打开。本节就讲这四个数。</p>
 </blockquote>
-<p><strong>讲解</strong> 二分类的<strong>混淆矩阵（confusion matrix）</strong>是四个数：</p>
+<p>二分类的<strong>混淆矩阵（confusion matrix）</strong>是四个数：</p>
 <ul>
 <li><strong>TP（true positive）</strong>：实际为正、判为正；</li>
 <li><strong>FP（false positive）</strong>：实际为负、判为正（误报）；</li>
@@ -2279,10 +2220,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>竖着读（对比两个阈值），就能看清“调阈值”在做什么：阈值从 0.50 降到 0.25，多抓 150 个正类（TP 91→241），代价是多误报 231 个负类（FP 72→303），召回率从 0.300 跳到 0.795、精确率从 0.558 掉到 0.443。<strong>没有一个阈值是“正确”的，只有“适合用途”的</strong>：作为新药筛选的第一道关卡，漏掉一个活性化合物的代价远大于多测几十个无活性的，应选 0.25 甚至更低；作为最终确证实验，误报会浪费大量资源，应选 0.5 甚至更高。</p>
-<p>横着读还要注意一个数：阈值 0.25 时判为正类的总数是 241 + 303 = 544，而实际正类只有 303。<strong>模型“宁滥勿缺”，把大量负类也判成了正类。</strong> 这在筛查场景可以接受，在定量报告里就是灾难。<strong>同一个 F1 背后可能是两种完全不同的模型行为</strong>，所以 F1 也不能单独看。</p>
+<p>竖着读（对比两个阈值），就能看清“调阈值”在做什么：阈值从 0.50 降到 0.25，多抓一批正类，代价是多误报一批负类，召回率上升、精确率下降。<strong>没有一个阈值是“正确”的，只有“适合用途”的</strong>：新药初筛宁可误报，应选 0.25 甚至更低；最终确证误报代价高，应选 0.5 甚至更高。</p>
+<p>横着读还要注意：阈值 0.25 时判为正类的总数远超实际正类数，<strong>模型“宁滥勿缺”，把大量负类也判成了正类。</strong> 这在筛查场景可以接受，在定量报告里就是灾难。<strong>同一个 F1 背后可能是两种完全不同的模型行为</strong>，所以 F1 也不能单独看。</p>
 <p><strong>图 4-7(c)(d)</strong> 是这两个视角的图形版（脚本与配套实验同 4.4.1）。</p>
-<p><strong>(c)</strong> 是阈值 0.50 时的混淆矩阵热图，四格即表 4-21 第一行；<strong>最扎眼的是 212 个漏判</strong>，比判对的 91 个还多一倍多。</p>
+<p><strong>(c)</strong> 是阈值 0.50 时的混淆矩阵热图，四格即表 4-21 第一行；<strong>最醒目的是 212 个漏判</strong>，比判对的 91 个还多一倍多。</p>
 <p><strong>(d)</strong> 是三个指标随阈值变化的曲线：<strong>召回率单调下降、精确率先升后降、F1 在中间取最大</strong>——三条曲线的形状是固定的，变化的只是交叉位置。看懂了形状，就理解了“阈值调的是权衡，不是性能”。</p>
 <p>还有一处细节：<strong>精确率在阈值 0.85 之后突然跳到 1.0</strong>。原因不是模型变强，而是几乎没样本被判为正类，分母（TP+FP）趋零，随便判对一个就是 1.0。<strong>看到极端阈值处的指标突跳，先看分母。</strong></p>
 <p><strong>表 4-22 五个分类模型的成绩（Lipophilicity，logD ≥ 3，测试集 1050）</strong></p>
@@ -2341,28 +2282,26 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表竖着读是一条递增线：逻辑回归→SVM 涨 0.046，SVM→KNN 涨 0.028，KNN→随机森林涨 0.027。<strong>收益递减，说明接近这份特征能提供的上限了。</strong></p>
-<p>横着读最该注意最后一列。<strong>随机森林 AUC 最高（0.850）、准确率最高（0.792），却只判了 237 个正类，仍不到实际的 303。</strong> 这是阈值 0.5 与类别不平衡共同作用的结果——正类只占 28.9%，模型输出概率天然偏低。<strong>用默认阈值 0.5 做不平衡分类，都该把混淆矩阵打开看一眼。</strong></p>
+<p>这张表竖着读是一条递增线：逻辑回归→SVM→KNN→随机森林逐级小涨，<strong>收益递减，说明已接近这份特征能提供的上限</strong>。</p>
+<p>横着读最该注意最后一列。<strong>随机森林 AUC 与准确率都最高，判出的正类数却仍不到实际正类的一半。</strong> 这是默认阈值 0.5 与类别不平衡共同作用的结果。<strong>用默认阈值 0.5 做不平衡分类，都该把混淆矩阵打开看一眼。</strong></p>
 <p><strong>再说 ROC 与 PR</strong> <strong>ROC 曲线（receiver operating characteristic curve）</strong> 以假正率（FPR）为横轴、真正率（TPR，即召回率）为纵轴，扫遍所有阈值；曲线下的面积就是 <strong>AUC</strong>。<strong>PR 曲线（precision–recall curve）</strong> 以召回率为横轴、精确率为纵轴。</p>
 <p>同一个模型：<strong>ROC AUC 0.749，PR AUC 0.503</strong>。而 PR 的随机基线不是 0.5，而是正类比例 0.289——所以 0.503 只比“乱猜”好一点点。</p>
-<p>为什么两个数差这么多？因为 FPR 的分母是<strong>负类总数</strong>（这里是 747），负类多，FPR 涨得慢，ROC 看起来就乐观；而精确率的分母是“判为正类的总数”，正类稀缺时误报立刻把精确率拉下来[12]。<strong>类别不平衡时，PR 曲线比 ROC 更能反映“能不能挑出正类”</strong>，这一点在文献里被反复强调[12]。</p>
+<p>为什么两个数差这么多？因为 FPR 的分母是<strong>负类总数</strong>（这里是 747），负类多，FPR 涨得慢，ROC 看起来就乐观；而精确率的分母是“判为正类的总数”，正类稀缺时误报立刻把精确率拉下来[12]。<strong>类别不平衡时，PR 曲线比 ROC 更能反映“能不能挑出正类”</strong>[12]。</p>
 <p><strong>示例 4-14†</strong> 混淆矩阵的四个数，直接算，不用 <code>classification_report</code>。三个细节。<strong><code>labels=[0, 1]</code></strong> 显式指定类别顺序——不指定时 <code>confusion_matrix</code> 按”出现过的标签”排序，若某类一次都没被预测到，矩阵会变成 <span class="math inline">\(1\times2\)</span> 或 <span class="math inline">\(2\times1\)</span>、四个数位置全乱，这种”矩阵形状随结果变”的坑在批量跑实验时特别难查。<strong><code>zero_division=0</code></strong> 处理”分母为零”（某阈值下 TP+FP=0 时精确率是 <span class="math inline">\(0/0\)</span>），显式写出是让读者知道这是<strong>约定</strong>不是计算结果——极端阈值下”精确率=0”会被读成”模型很差”，实际是”这个阈值下什么都没判”。<strong><code>prob &gt;= thr</code></strong> 用 <code>&gt;=</code> 而非 <code>&gt;</code>，阈值恰等于概率值时算正类。</p>
 <p><strong>练习 4-14</strong> 给你的分类模型做一次“完整体检”。</p>
 <p>（1）把混淆矩阵的四个数手算出来，与 <code>confusion_matrix</code> 的输出核对。</p>
 <p>（2）算三个阈值（0.5、正类比例、F1 最优）下的精确率、召回率、F1，列成表。</p>
 <p>（3）算 ROC AUC 与 PR AUC。两个数差多少？正类占比是多少？用正类占比解释这个差距。</p>
 <p>（4）如果你的任务是“筛出一批候选做后续实验”，你会选哪个阈值？说明理由，并给出这个阈值下的 TP、FP 各是多少（用绝对数，而不是比率）。 提示：第（4）问要求给出绝对数，是因为<strong>绝对数才能算出成本</strong>。TP=241、FP=303 意味着“后续实验要做 544 个样品，其中 303 个是白做的”——这句话比“召回率 0.795”有用得多。</p>
-<p><strong>导入小结</strong> 回到“怎么看出模型在偷懒”：看判为正类的绝对数。五个模型里四个判出的正类数不到实际的一半，准确率却都在 0.73 以上——<strong>准确率在类别不平衡时会系统性地骗人</strong>。</p>
-<p>这一节给出的判断顺序是：先看混淆矩阵的四个数；再看精确率与召回率这一对；再看 ROC 与 PR（不平衡时以 PR 为主）；最后才是准确率。<strong>这个顺序与教科书的讲述顺序相反，但与实际使用的顺序一致</strong>——因为你要回答的问题从来不是“准确率多少”，而是“漏了多少、错了多少、代价能不能接受”。</p>
-<p>分类任务的指标还有一个共同点值得记住：<strong>它们全部依赖阈值</strong>（除 AUC 系列）。所以“F1 是 0.569”这句话省略了“在阈值 0.25 时”。报告里必须补上这半句，否则这个数无法复现。</p>
+<p><strong>小结</strong> 回到“怎么看出模型在偷懒”：看判为正类的绝对数——五个模型里四个判出的正类数不到实际的一半，准确率却都在 0.73 以上，<strong>准确率在类别不平衡时会系统性地骗人</strong>。</p>
+<p>判断顺序是：先看混淆矩阵的四个数，再看精确率与召回率这一对，再看 ROC 与 PR（不平衡时以 PR 为主），最后才是准确率。这个顺序与教科书的讲述顺序相反，却与实际使用的顺序一致——需要回答的始终是“漏了多少、错了多少、代价能不能接受”。</p>
+<p>这些指标还有一个共同点：<strong>它们全部依赖阈值</strong>（AUC 系列除外）。所以“F1 是 0.569”省略了“在阈值 0.25 时”，报告里必须补上这半句，否则无法复现。</p>
 </section>
 </section>
 <section id="无监督学习" class="level2">
 <h2>4.5 无监督学习</h2>
 <p>前面四节都有一个共同前提：<strong>你知道正确答案长什么样</strong>。有标签、有真值、有可算的损失。真实工作里，这个前提经常不成立——一批新样品、一堆来源不明的谱、一次探索性的代谢组学检测，事先没人知道该分成几类。</p>
 <p>无监督学习就是处理这类问题的方法。它也是本章最容易被误用的一块，因为<strong>没有真值，就没有“错”这个判据</strong>，而人又特别善于在随机图案里看出结构。</p>
-<section id="无监督学习概述" class="level3">
-<h3>4.5.1 无监督学习概述</h3>
 <blockquote>
 <p>师：一批 800 条植物油近红外谱，没有任何标签。任务：看看能不能分成几类。这里有三种答案：A 说按产地分，B 说按加工工艺分，C 说按脂肪酸组成分。怎么判断谁对？</p>
 <p>生：三种说法都合理，可数据里只有光谱，没法证明啊。</p>
@@ -2370,13 +2309,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：那怎么办？</p>
 <p>师：无监督能告诉你”这些谱在某个方向上分成了两团”，但分出来的是”产地”还是”工艺”，只能拿每团里几个样品的实测结果去核对。这是本节要立的第一条规矩：无监督给的是结构，不是意义；意义要靠外部信息补。</p>
 </blockquote>
-<p><strong>讲解</strong> 无监督学习（unsupervised learning）的任务可以归成三类：</p>
-<ul>
-<li><strong>聚类（clustering）</strong>：把样本分成若干组，使组内相似、组间不同。</li>
-<li><strong>降维（dimensionality reduction）</strong>：把高维数据压到低维，尽量保住原有结构（主要用于可视化与去冗余）。</li>
-<li><strong>密度估计（density estimation）</strong>：估计数据的分布，用于异常检测或生成。</li>
-</ul>
-<p>本章只讲前两类，因为它们在分析化学里用得最多：聚类的典型用途是样品分型、异常筛查、训练集的代表性子集挑选；降维的典型用途是把 701 维的谱画在纸上，或者在建模前去掉冗余。</p>
 <p>无监督与监督的根本差别在<strong>评价</strong>上，表 4-23 把它摊开。</p>
 <p><strong>表 4-23 监督学习与无监督学习的对照</strong></p>
 <table>
@@ -2420,22 +2352,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>表 4-23 最后两行是本节的重点，后面四小节都在展开它。</p>
-<p><strong>第一，“好”是人定的。</strong> 同一个 800 条谱的数据集，要求“分成 2 类”和“分成 5 类”，算法都会给你一个答案，而且两个答案的轮廓系数可能都不错。<strong>算法不会告诉你“应该分几类”，它只会告诉你“按这个类数分，簇有多紧凑”。</strong></p>
-<p><strong>第二，指标的含义变弱了。</strong> 监督学习里 <span class="math inline">\(R^2=0.9\)</span> 可以单独写成一句结论；无监督里轮廓系数 0.284 只能说明“这个划分比随机划分紧凑一些”，说明不了“这个划分有化学意义”。<strong>任何只靠无监督指标下的结论，都要打一个问号。</strong></p>
-<p><strong>什么是 ARI</strong> 要评价聚类，最理想的是有真值标签，然后算<strong>调整兰德指数（adjusted Rand index, ARI）</strong>[13]：它衡量两个划分的一致性，1 表示完全一致，0 表示相当于随机分组，负数表示比随机还差。“调整”的意思是已经扣掉了“随机也可能碰对”的那部分，所以不同类数之间可以比。</p>
-<p>ARI 只在一种情况下能用：<strong>你手里另有一份真值</strong>（比如实测的蛋白含量、产地记录）。本章的 NIR 数据是模拟的，蛋白含量已知，所以能算 ARI——这也正是 4.1 开头说的“需要知道真值的结论用模拟数据”的原因。</p>
-<p><strong>示例 4-15†</strong> 聚类与真值的对照：ARI 怎么算，簇均值怎么读。三件事：<code>truth = (y &gt; np.median(y))</code> 把连续标签切成高/低两组，<strong>这一步本身就丢信息</strong>（10 个浓度被压成两类，聚类再准也只能对上粗划分）；<code>adjusted_rand_score</code> 算 ARI，且要取”簇号 vs 1−簇号”两种配对里吻合度高的一种（簇号与真值标签编号是随机的）；<code>hi</code> 是两个簇的蛋白均值，回答”哪一簇蛋白高”。<code>n_init=10</code> 不能省——K-均值对初值敏感，换 10 组初值取最好，很多教材省略它导致读者复现不出同样结果。</p>
-<p><strong>练习 4-15</strong> 判断下列任务属于监督还是无监督，并说明“如果你只有无监督结果，还需要什么才能下结论”。</p>
-<p>（1）判断一批中药材是否掺假（有 200 条已知掺假与未掺假的谱）。</p>
-<p>（2）把 4200 个化合物按结构相似性分成若干族，用于挑训练集。</p>
-<p>（3）从代谢组学数据里找出“患病组与对照组差异最大的代谢物”（有分组信息）。</p>
-<p>（4）用一批正常样品的谱建立“异常检测”模型（没有异常样本）。 提示：第（4）问是密度估计的典型场景，也是无监督在工业质检里最实用的形态。它的评价方式很特殊——<strong>没有异常样本就没法算召回率</strong>，只能靠“注入已知异常”来验证，这与第 3 章的缺陷注入是同一套思路。</p>
-<p><strong>导入小结</strong> 回到刚才那三种答案：无监督方法判断不了谁对，因为它的目标里根本没有“产地”或“工艺”这两个变量。它能做的是<strong>给出候选结构</strong>（这里似乎分两团、那里似乎分三团），然后由人去核对。</p>
-<p>这条限制的数学根源值得说清：聚类算法优化的目标是“簇内紧凑、簇间分离”，这个目标与“按产地分组”<strong>没有任何必然联系</strong>。如果数据的方差主要来自含水量而不是产地，算法就会按含水量分——<strong>它按“谁最散”分，不按“你想知道什么”分</strong>。4.5.4 会用 PCA 的实测数据把这句话变成数字。</p>
-</section>
+<p>表 4-23 最后两行是本节的重点，后面三小节都在展开它。</p>
+<p><strong>第一，“好”是人定的。</strong> 同一个 800 条谱的数据集，要求分 2 类或 5 类，算法都会给出答案，两个答案的轮廓系数可能都不错。<strong>算法不会告诉你“应该分几类”，它只会告诉你“按这个类数分，簇有多紧凑”。</strong></p>
+<p><strong>第二，指标的含义变弱了。</strong> 监督学习中 <span class="math inline">\(R^2=0.9\)</span> 可单独写成结论；无监督中轮廓系数 0.284 只说明“这个划分比随机紧凑一些”，说明不了其化学意义。<strong>只靠无监督指标的结论都要打个问号。</strong></p>
+<p><strong>什么是 ARI</strong> 评价聚类最理想的是有真值标签，再算<strong>调整兰德指数（adjusted Rand index, ARI）</strong>[13]：它衡量两个划分的一致性，1 为完全一致，0 相当于随机分组，负数比随机还差。“调整”的意思是已经扣掉了“随机也可能碰对”的那部分，所以不同类数之间可以比。</p>
+<p>ARI 只在一种情况下能用：<strong>你手里另有一份真值</strong>（比如实测的蛋白含量、产地记录）。本章的 NIR 数据是模拟的，蛋白含量已知，所以能算 ARI——这也正是 4.1 开头“用模拟数据得到真值结论”的由来。</p>
+<p>这条限制有数学根源：聚类优化的目标是“簇内紧凑、簇间分离”，与“按产地分组”<strong>没有必然联系</strong>。若方差主要来自含水量而非产地，算法就按含水量分——<strong>它按“谁最散”分。</strong> 4.5.3 会用 PCA 的实测数据把这句话变成数字。</p>
 <section id="k-均值聚类" class="level3">
-<h3>4.5.2 K-均值聚类</h3>
+<h3>4.5.1 K-均值聚类</h3>
 <blockquote>
 <p>师：把 4200 个化合物的 12 个描述符做 K-均值，要求分成 2 类到 8 类，每一档记两个数：惯量（越小越紧凑）与轮廓系数（silhouette coefficient，簇内紧、簇间远的综合度量，越大越好）[14]。结果是惯量从 33993 一路降到 21722，单调下降没有拐点；轮廓系数在 <span class="math inline">\(k=2\)</span> 时最高（0.284），之后降到 0.153，<span class="math inline">\(k=8\)</span> 又回升到 0.160。那应该分几类？</p>
 <p>生：看轮廓系数，<span class="math inline">\(k=2\)</span> 最高，分两类吧。</p>
@@ -2443,7 +2367,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：那到底听谁的？</p>
 <p>师：这正是本节要讲清的核心：K-均值里的 <span class="math inline">\(k\)</span> 不是”算出来”的，两个指标各有所指，而”应该分几类”往往不是一个算法问题。本节先把 K-均值怎么工作讲透，再回答这个 <span class="math inline">\(k\)</span>。</p>
 </blockquote>
-<p><strong>讲解</strong> <strong>K-均值（K-means）</strong> 的算法只有四步，循环到收敛[15]：</p>
+<p><strong>K-均值（K-means）</strong> 的算法只有四步，循环到收敛[15]：</p>
 <ol type="1">
 <li>随机选 <span class="math inline">\(k\)</span> 个点作为初始中心；</li>
 <li>把每个样本分配给最近的中心；</li>
@@ -2452,10 +2376,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ol>
 <p>它优化的目标就是<strong>惯量（inertia）</strong>：<span class="math inline">\(\sum_{i}\|\mathbf{x}_i-\boldsymbol{\mu}_{c(i)}\|^2\)</span>，即每个点到所属中心的距离平方和。</p>
 <p>三个必须注意的地方：</p>
-<p><strong>第一，<span class="math inline">\(k\)</span> 要人给。</strong> 算法不会自己决定分几类。所谓“手肘法”是看惯量随 <span class="math inline">\(k\)</span> 的曲线在哪里“拐弯”——但表 4-24 显示，这条曲线在本数据上<strong>根本没有拐点</strong>，它一路平滑下降。</p>
+<p><strong>第一，<span class="math inline">\(k\)</span> 要人给。</strong> 算法不会自己决定分几类。所谓“手肘法”是看惯量随 <span class="math inline">\(k\)</span> 在何处“拐弯”，但表 4-24 显示这条曲线在本数据上<strong>根本没有拐点</strong>，一路平滑下降。</p>
 <p><strong>第二，结果对初值敏感。</strong> 不同的初始中心会收敛到不同的局部最优。缓解办法是 <code>n_init=10</code>（跑 10 次取最好）或 <code>k-means++</code> 初始化（sklearn 的默认值）。</p>
-<p><strong>第三，必须先标准化。</strong> 12 个描述符里 MW 的量级是几百、FracCsp3 是 0–1，不标准化的话距离完全被 MW 主导，聚类结果等于“按分子量分”。</p>
-<p>表 4-24 是 <span class="math inline">\(k=2\)</span> 到 8 的完整数据（脚本见配套实验，4.5.3、4.5.4 同）。</p>
+<p><strong>第三，必须先标准化。</strong> MW 量级几百、FracCsp3 是 0–1，不标准化则距离完全被 MW 主导，聚类等于“按分子量分”。</p>
+<p>表 4-24 是 <span class="math inline">\(k=2\)</span> 到 8 的完整数据（脚本见配套实验，4.5.2、4.5.3 同）。</p>
 <p><strong>表 4-24 <span class="math inline">\(k\)</span> 从 2 到 8：惯量与轮廓系数（Lipophilicity，标准化后）</strong></p>
 <table>
 <thead>
@@ -2504,28 +2428,34 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表要<strong>两列分开读</strong>。</p>
-<p>惯量那一列：从 33993 降到 21722，<strong>每一步都在降，而且降幅越来越小</strong>（2→3 降 3924，3→4 降 2651，7→8 只降 444）。这是必然的——<span class="math inline">\(k\)</span> 越大，中心越多，每个点到最近中心的距离只会更小。<strong>所以惯量本身不能用来选 <span class="math inline">\(k\)</span>，它永远偏向更大的 <span class="math inline">\(k\)</span>。</strong></p>
-<p>轮廓系数那一列：<span class="math inline">\(k=2\)</span> 时 0.284，<span class="math inline">\(k=3\)</span> 骤降到 0.182，之后在 0.15–0.18 之间徘徊，<span class="math inline">\(k=8\)</span> 微升到 0.160。<strong>峰值明确在 <span class="math inline">\(k=2\)</span>，但 0.284 这个绝对值并不高</strong>——轮廓系数的经验判据是 0.5 以上算“结构清晰”，0.25–0.5 属于“结构弱、可能人为”，低于 0.25 基本可以认为“没有明显结构”。</p>
-<p>所以正确的结论不是“应该分 2 类”，而是：<strong>这份数据最多只有弱结构，分 2 类是相对最紧凑的划分，但这个划分的化学意义需要另行核对。</strong></p>
+<p>惯量那一列从 33993 降到 21722，<strong>每一步都在降，降幅越来越小</strong>。这是必然的——<span class="math inline">\(k\)</span> 越大，中心越多，每个点到最近中心的距离只会更小。<strong>惯量本身不能用来选 <span class="math inline">\(k\)</span>，它永远偏向更大的 <span class="math inline">\(k\)</span>。</strong></p>
+<p>轮廓系数那一列：<span class="math inline">\(k=2\)</span> 时 0.284，<span class="math inline">\(k=3\)</span> 骤降到 0.182，之后在 0.15–0.18 之间徘徊。<strong>峰值明确在 <span class="math inline">\(k=2\)</span>，但 0.284 的绝对值并不高</strong>——经验判据是 0.5 以上算“结构清晰”，0.25–0.5 属于“结构弱、可能人为”，低于 0.25 基本可以认为“没有明显结构”。</p>
+<p>所以结论是：<strong>这份数据最多只有弱结构，分 2 类只是相对最紧凑的划分，其化学意义需要另行核对。</strong></p>
 <figure>
 <img src="插图/第04章/图4-8%20聚类：惯量、轮廓系数与树状图.png" alt="图4-8 聚类：惯量、轮廓系数与树状图" />
 <figcaption aria-hidden="true">图4-8 聚类：惯量、轮廓系数与树状图</figcaption>
 </figure>
-<p><strong>图 4-8(c)</strong> 把两列画在一张图上：横轴是簇数 <span class="math inline">\(k\)</span>（2–8），左纵轴是簇内平方和（21500–34000，蓝实线带圆点），右纵轴是轮廓系数（0.15–0.29，红虚线带方块），一条橙色点线标出“轮廓峰值 <span class="math inline">\(k=2\)</span>”。<strong>两条线一降一峰，形状完全不同——这就是“两个判据给出两个答案”的图形表达。</strong></p>
-<p><strong>再看一个更硬的检验：聚类能不能对上真值。</strong> 用 NIR 数据，蛋白含量已知，要求 K-均值分成 2 簇，然后看两簇的蛋白均值。</p>
+<p><strong>图 4-8(c)</strong> 把两列画在一张图上：横轴是簇数 <span class="math inline">\(k\)</span>（2–8），左纵轴是簇内平方和（21500–34000，蓝实线带圆点），右纵轴是轮廓系数（0.15–0.29，红虚线带方块），一条橙色点线标出“轮廓峰值 <span class="math inline">\(k=2\)</span>”。<strong>两条线一降一峰，形状完全不同。</strong></p>
+<p><strong>再看一个更硬的检验。</strong> 用 NIR 数据，蛋白含量已知，K-均值分成 2 簇，看两簇的蛋白均值。</p>
 <p>结果：一簇 14.94%，另一簇 11.32%（真实分界 12.86%），<strong>方向对了</strong>——确实分出了一高一低。但 ARI 只有 <strong>0.366</strong>，说明分得并不干净：有相当多的低蛋白样品被分进了高蛋白簇，反之亦然。</p>
-<p>为什么？因为 701 个波长里，贡献方差最大的是水（1450、1940 nm）与淀粉（2100 nm），蛋白带（2180 nm）只是其中一小段。<strong>聚类按“谁最散”分，而最散的是水，不是蛋白。</strong></p>
-<p><strong>示例 4-16†</strong> 手肘法与轮廓系数一起算——两者经常吵架。核心循环对 <span class="math inline">\(k=2\)</span> 到 <span class="math inline">\(k_\max\)</span> 逐档跑 KMeans、记惯量 <code>m.inertia_</code> 与轮廓 <code>silhouette_score</code>。三个细节：<code>StandardScaler().fit_transform(X)</code> 在循环外（标准化是逐列全局操作、与 <span class="math inline">\(k\)</span> 无关，只做一次）；<code>silhouette_score</code> 需要标准化坐标 + 簇标签两个输入，计算量 <span class="math inline">\(O(n^2)\)</span>（4200 样本可接受、上万就慢）；<code>random_state=SEED</code> 固定 KMeans 初始化随机性，否则同一数据跑两次 <span class="math inline">\(k=3\)</span> 的轮廓系数可能差 0.01——<strong>这 0.01 足以让”选 3 还是选 4”翻转</strong>。</p>
+<p>701 个波长里，贡献方差最大的是水（1450、1940 nm）与淀粉（2100 nm），蛋白带（2180 nm）只是一小段。<strong>聚类按“谁最散”分，最散的是水，不是蛋白。</strong></p>
+<p><strong>示例 4-15†</strong> 聚类与真值的对照：ARI 怎么算，簇均值怎么读。三件事：<code>truth = (y &gt; np.median(y))</code> 把连续标签切成高/低两组，<strong>这一步本身就丢信息</strong>（10 个浓度被压成两类，聚类再准也只能对上粗划分）；<code>adjusted_rand_score</code> 算 ARI，且要取”簇号 vs 1−簇号”两种配对里吻合度高的一种；<code>hi</code> 是两个簇的蛋白均值，回答”哪一簇蛋白高”。<code>n_init=10</code> 不能省——K-均值对初值敏感，换 10 组初值取最好，省略它会导致复现不出同样结果。</p>
+<p><strong>练习 4-15</strong> 判断下列任务属于监督还是无监督，并说明“如果你只有无监督结果，还需要什么才能下结论”。</p>
+<p>（1）判断一批中药材是否掺假（有 200 条已知掺假与未掺假的谱）。</p>
+<p>（2）把 4200 个化合物按结构相似性分成若干族，用于挑训练集。</p>
+<p>（3）从代谢组学数据里找出“患病组与对照组差异最大的代谢物”（有分组信息）。</p>
+<p>（4）用一批正常样品的谱建立“异常检测”模型（没有异常样本）。 提示：第（4）问是密度估计的典型场景，也是无监督在工业质检里最实用的形态。其评价方式特殊——<strong>没有异常样本就没法算召回率</strong>，只能靠“注入已知异常”验证，与第 3 章的缺陷注入同一思路。</p>
+<p><strong>示例 4-16†</strong> 手肘法与轮廓系数一起算——两者经常吵架。核心循环对 <span class="math inline">\(k=2\)</span> 到 <span class="math inline">\(k_\max\)</span> 逐档跑 KMeans、记惯量 <code>m.inertia_</code> 与轮廓 <code>silhouette_score</code>。三个细节：<code>StandardScaler().fit_transform(X)</code> 在循环外（标准化是逐列全局操作、与 <span class="math inline">\(k\)</span> 无关，只做一次）；<code>silhouette_score</code> 需要标准化坐标 + 簇标签两个输入，计算量 <span class="math inline">\(O(n^2)\)</span>（4200 样本可接受、上万就慢）；<code>random_state=SEED</code> 固定 KMeans 初始化随机性，否则同一数据两次运行 <span class="math inline">\(k=3\)</span> 的轮廓系数可能差 0.01，<strong>足以让”选 3 还是选 4”翻转</strong>。</p>
 <p><strong>练习 4-16</strong> 在你的数据上做一次“<span class="math inline">\(k\)</span> 该取几”的练习。</p>
 <p>（1）扫 <span class="math inline">\(k=2\)</span> 到 10，同时记录惯量与轮廓系数。惯量曲线有拐点吗？</p>
 <p>（2）轮廓系数最高在哪个 <span class="math inline">\(k\)</span>？这个值是多少？按“0.5 以上算清晰”的判据，你的数据算清晰吗？</p>
 <p>（3）如果你有真值标签，算一遍 ARI。它与你按轮廓系数选的 <span class="math inline">\(k\)</span> 一致吗？</p>
-<p>（4）把标准化去掉，重跑一遍。聚类结果的 ARI 变了吗？为什么？ 提示：第（4）问的答案与“距离被谁主导”有关。去掉标准化后，MW 的量级是几百、FracCsp3 是 0–1，欧氏距离几乎只由 MW 决定——<strong>聚类退化成“按分子量分档”</strong>。</p>
-<p><strong>导入小结</strong> 回到“应该分几类”：数据给的答案是“没有明确答案”。惯量没有拐点，轮廓系数峰值低（0.284），ARI 0.366 说明与真值只是部分吻合。</p>
-<p>这个结论听起来让人失望，但它比一个漂亮的“分 3 类”更有价值——<strong>它诚实地告诉你这份数据的结构有多弱。</strong> 而无监督方法最危险的地方，恰恰是它总能给出一个划分，让人误以为那个划分就是“数据里真实存在的结构”。</p>
+<p>（4）把标准化去掉，重跑一遍。聚类结果的 ARI 变了吗？为什么？ 提示：第（4）问与“距离被谁主导”有关。去掉标准化后 MW 量级几百、FracCsp3 是 0–1，欧氏距离几乎只由 MW 决定——<strong>聚类退化成“按分子量分档”</strong>。</p>
+<p><strong>小结</strong> 回到“应该分几类”：答案是“没有明确答案”——惯量没有拐点，轮廓系数峰值低（0.284），ARI 0.366 说明与真值只是部分吻合。</p>
+<p>这个结论比一个漂亮的“分 3 类”更有价值——<strong>它诚实地告诉你这份数据的结构有多弱。</strong> 无监督方法最危险之处，恰恰是它总能给出一个划分，让人误以为那就是“数据里真实存在的结构”。</p>
 </section>
 <section id="层次聚类" class="level3">
-<h3>4.5.3 层次聚类</h3>
+<h3>4.5.2 层次聚类</h3>
 <blockquote>
 <p>师：K-均值要求你先说”分几类”。可如果连大致几个类都不知道呢？</p>
 <p>生：那 K-均值就用不了了吧。</p>
@@ -2533,7 +2463,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：这样就不用先定 <span class="math inline">\(k\)</span> 了？</p>
 <p>师：对。整个过程记下来就是一棵树，叫树状图，要几类就在树上选一个高度切一刀。本节讲这个”自底向上”的路子，以及切在哪里的学问。</p>
 </blockquote>
-<p><strong>讲解</strong> 本章用的是<strong>凝聚式（agglomerative）</strong>层次聚类，步骤是：</p>
+<p>本章用的是<strong>凝聚式（agglomerative）</strong>层次聚类，步骤是：</p>
 <ol type="1">
 <li>每个样本自成一簇；</li>
 <li>算所有簇两两之间的距离，合并最近的一对；</li>
@@ -2541,34 +2471,34 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ol>
 <p>关键在于“簇与簇之间的距离”怎么定义，这就是<strong>连接准则（linkage）</strong>：</p>
 <ul>
-<li><strong>single（最短距离）</strong>：两簇中最近的一对样本的距离。<strong>容易产生“长链”</strong>——只要两个簇各有一个样本靠得近，整簇就被合并，哪怕其余样本离得很远。</li>
+<li><strong>single（最短距离）</strong>：两簇中最近的一对样本的距离。<strong>容易产生“长链”</strong>——只要两簇各有一个样本靠得近，整簇就合并，哪怕其余样本离得很远。</li>
 <li><strong>complete（最长距离）</strong>：两簇中最远的一对。倾向于生成紧凑的球形簇。</li>
 <li><strong>average（平均距离）</strong>：所有跨簇样本对距离的平均。折中方案。</li>
 <li><strong>Ward</strong>：每次合并使“簇内平方和增量”最小[16]。它不直接算距离，而是优化与 K-均值相同的目标，因此结果通常与 K-均值接近。</li>
 </ul>
-<p>Ward 是本章的选择，因为它的目标函数与 K-均值一致，便于与 4.5.2 的结果对照。</p>
-<p><strong>图 4-8(d)</strong> 是树状图：在 60 个抽样分子上做 Ward 连接，纵轴是<strong>合并距离</strong>（0–18.9），三条主枝用不同颜色区分。最高合并距离 <strong>18.86</strong> 出现在最后一次合并；在那之前，最高的大约在 11.3 附近。</p>
-<p><strong>怎么读这棵树</strong> 看纵轴的“高度”：在某个高度横切一刀，刀口穿过几根竖线，就分几类。比如在高度 12 左右切，得到 3 类（图上看到的橙、绿两枝，加上更左边的一小枝）。<strong>切得越低，类越多；切得越高，类越少。</strong> 树本身不给“该切在哪”，它只把“各种切法的后果”一次列出来。</p>
-<p><strong>树状图有一个必须提醒的限制</strong> 这张树是在 <strong>60 个抽样分子</strong>上长的，不是从 4200 个里切出来的。配套实验的 <code>dendro</code> 函数 docstring 写得很直接：「<strong>抽样是为了能看见结构，但抽样会改变簇</strong>」。换一个随机种子抽 60 个，树的形状会变；把 60 个换成一个“包含各类代表”的子集，树会漂亮得多——但那种漂亮是选出来的，不是数据本身的样子。</p>
-<p><strong>层次聚类与 K-均值怎么选</strong>，可以按四件事判断：</p>
+<p>Ward 是本章的选择，因为它的目标函数与 K-均值一致，便于与 4.5.1 的结果对照。</p>
+<p><strong>图 4-8(d)</strong> 是树状图：60 个抽样分子上做 Ward 连接，纵轴是<strong>合并距离</strong>（0–18.9），三条主枝以颜色区分。最高合并距离 <strong>18.86</strong> 出现在最后一次合并，此前最高约在 11.3。</p>
+<p><strong>怎么读这棵树</strong> 看纵轴“高度”：在某高度横切一刀，刀口穿过几根竖线就分几类。比如在高度 12 左右切得 3 类（橙、绿两枝加最左侧一小枝）。<strong>切得越低，类越多；切得越高，类越少。</strong> 树本身不给“该切在哪”，只把各种切法的后果一次列出。</p>
+<p><strong>树状图有一个必须提醒的限制</strong> 这张树长在 <strong>60 个抽样分子</strong>上，并非从 4200 个里切出。<strong>抽样是为了看见结构，但抽样会改变簇</strong>——换一个随机种子抽 60 个，树的形状就会变；换成一个“包含各类代表”的子集，树会漂亮得多，但那种漂亮是选出来的，不是数据本身的样子。</p>
+<p><strong>层次聚类与 K-均值怎么选</strong>，看四件事：</p>
 <ul>
 <li><strong>样本数上万、只要一个划分</strong> → K-均值。层次聚类要算 <span class="math inline">\(O(n^2)\)</span> 的距离矩阵，上万个样本内存就吃紧。</li>
 <li><strong>类别数未知、想看不同层次的结构</strong> → 层次聚类。一棵树同时给出所有类数的答案。</li>
 <li><strong>需要可重复、结果稳定</strong> → 两者都行，但层次聚类更好：给定数据与准则，结果唯一；K-均值依赖初值，不固定种子就可能变。</li>
 <li><strong>簇形状不是球形</strong> → 层次聚类的 single 连接能处理长条状，但它也会把噪声连成链。</li>
 </ul>
-<p>最后一条值得展开：<strong>层次聚类是确定性的</strong>——同样的数据、同样的连接准则，得到的树完全一样，没有随机种子的问题。这是它相对 K-均值的一个实实在在的优点，在需要复现的场景（比如写进标准的分类流程）里很受用。</p>
+<p><strong>层次聚类是确定性的</strong>——同样的数据与连接准则得到完全相同的树，没有随机种子问题，在需要复现的分类流程里很受用。</p>
 <p><strong>示例 4-17†</strong> 一行 <code>linkage</code> 长出一棵树。三个细节：<code>rs.choice(len(X), n_show, replace=False)</code> 无放回抽 60 个，<code>replace=False</code> 不能省——有放回会抽到重复样本，两个完全相同点的距离为 0，<code>linkage</code> 第一步就合并、树上出现零高度竖线；<code>StandardScaler().fit_transform(X)[idx]</code> 先对全量标准化再抽样（反过来先抽 60 个再标准化，均值标准差只由这 60 个决定、尺度与全量不一致）；<code>method="ward"</code> 换 <code>"single"</code> 见长链、换 <code>"complete"</code> 得更紧凑枝——<strong>同一份数据只换这一个词，形状就完全不同</strong>，这也是”层次聚类没有唯一答案”的另一层含义。</p>
 <p><strong>练习 4-17</strong> 四种连接准则的对比。</p>
 <p>（1）在同一份标准化数据上，用 <code>single</code>、<code>complete</code>、<code>average</code>、<code>ward</code> 各长一棵树，画在一起或排成 2×2。</p>
 <p>（2）比较四张图的最高合并距离。哪一张最高？为什么？</p>
 <p>（3）在每张图上同一个高度切一刀，数一数分出的类数。四张图分出的类数一样吗？</p>
-<p>（4）如果数据里有一小撮明显的离群样本，哪种准则会把它们单独隔出来，哪种会把它们混进大簇？ 提示：第（4）问的答案是 single 与 complete 的经典差别。single 只要有一条“桥”就连过去，所以离群点容易被单独分出（也可能把两个大簇连成一串）；complete 要求所有跨簇距离都大，离群点反而容易孤立成一小簇。</p>
-<p><strong>导入小结</strong> 层次聚类的价值在于“一次给出所有类数的答案”——你不必事先定 <span class="math inline">\(k\)</span>，树状图把 <span class="math inline">\(k=2,3,4,\dots\)</span> 的后果都摆出来了。代价是它<strong>不给“该切在哪”的判据</strong>，切刀的位置仍要人来定，而定法又回到 4.5.1 那个问题：<strong>结构是数据给的，意义是人给的。</strong></p>
-<p>它相对 K-均值还有一个优点：确定性。给定数据与准则，结果唯一复现。在需要写进标准流程、别人要照着做的场合，这一点比“分得更准”更重要。</p>
+<p>（4）如果数据里有一小撮明显的离群样本，哪种准则会把它们单独隔出来，哪种会把它们混进大簇？ 提示：第（4）问的答案是 single 与 complete 的经典差别。single 有一条“桥”就连过去，离群点易被单独分出（也可能把两个大簇连成一串）；complete 要求所有跨簇距离都大，离群点反而易孤立成一小簇。</p>
+<p><strong>小结</strong> 层次聚类的价值在于“一次给出所有类数的答案”——不必事先定 <span class="math inline">\(k\)</span>，树状图把 <span class="math inline">\(k=2,3,4,\dots\)</span> 的后果都摆出来。代价是<strong>不给“该切在哪”的判据</strong>，切刀位置仍要人定，而定法又回到 4.5 引言那个问题：<strong>结构是数据给的，意义是人给的。</strong></p>
+<p>它相对 K-均值还有确定性这一优点，在需要写进标准流程、别人照做的场合，比“分得更准”更重要。</p>
 </section>
 <section id="主成分分析" class="level3">
-<h3>4.5.4 主成分分析</h3>
+<h3>4.5.3 主成分分析</h3>
 <blockquote>
 <p>师：12 个描述符，画不成图。想看”这些分子在结构空间里怎么分布”，最常用 PCA 把 12 维压到 2 维，画一张散点图。压完之后，横轴最分散，散点颜色（真实 logD）似乎也跟着变。那第一主成分是不是就是亲脂性？</p>
 <p>生：图上横轴最分散、颜色还跟着变，应该就是吧。</p>
@@ -2576,9 +2506,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：那谁跟 logD 相关？</p>
 <p>师：第二主成分，相关系数 +0.427，而它只解释了 17.5% 的方差。这里藏着一个重要误会：方差最大的方向，未必是决定标签的方向。本节讲清 PCA 到底在做什么、为什么会有这个错位。</p>
 </blockquote>
-<p><strong>讲解</strong> PCA 的做法是找一组新的坐标轴[17]，使数据投影到第一根轴上时<strong>方差最大</strong>，第二根轴在与第一根正交的前提下方差最大，依此类推。这些新轴叫<strong>主成分（principal component）</strong>，每根轴对应的“方差占比”叫<strong>解释方差比（explained variance ratio）</strong>。每个原始变量在各主成分上的系数叫<strong>载荷（loading）</strong>。</p>
-<p>标准化是必需的：MW 的量级几百、FracCsp3 是 0–1，不标准化的话第一主成分就是“分子量”，与化学结构无关。</p>
-<p>表 4-25 是前三个主成分的载荷（脚本与配套实验同 4.5.2）。</p>
+<p>PCA 找一组新坐标轴[17]：数据投影到第一根轴时<strong>方差最大</strong>，第二根在与第一根正交的前提下方差最大，依此类推。新轴叫<strong>主成分（principal component）</strong>，其“方差占比”叫<strong>解释方差比（explained variance ratio）</strong>；原始变量在各主成分上的系数叫<strong>载荷（loading）</strong>。</p>
+<p>标准化是必需的：MW 量级几百、FracCsp3 是 0–1，不标准化则第一主成分就是“分子量”，与结构无关。</p>
+<p>表 4-25 是前三个主成分的载荷（脚本与配套实验同 4.5.1）。</p>
 <p><strong>表 4-25 前三个主成分的载荷与它们跟 logD 的相关</strong></p>
 <table>
 <thead>
@@ -2611,43 +2541,44 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>前两个主成分合计解释 68.3%，前五个合计 93.1%。</p>
-<p>这张表要<strong>一行一行读，读出每个主成分“是什么”</strong>。</p>
-<p><strong>PC1（50.8%）</strong> 三个载荷几乎相等且同号（HeavyAtoms、MW、MolMR 都是“分子大小”类的量）。它是一个<strong>“大小”轴</strong>——分子越大，PC1 越大。它与 logD 的相关只有 +0.132，说明“分子大”与“亲脂”关系很弱。</p>
-<p><strong>PC2（17.5%）</strong> clogP 正、TPSA 与 HBD 负，这是一个<strong>“亲脂 vs 极性”轴</strong>——一端是亲脂的（高 clogP、低极性表面积），另一端是极性的。它与 logD 的相关是 +0.427，是三者中唯一有明显关系的。</p>
+<p>这张表要<strong>逐行读出每个主成分是什么</strong>。</p>
+<p><strong>PC1（50.8%）</strong> 三个载荷几乎相等且同号（HeavyAtoms、MW、MolMR 都是“分子大小”类的量），是一个<strong>“大小”轴</strong>——分子越大，PC1 越大。它与 logD 相关仅 +0.132，“分子大”与“亲脂”关系很弱。</p>
+<p><strong>PC2（17.5%）</strong> clogP 正、TPSA 与 HBD 负，是一个<strong>“亲脂 vs 极性”轴</strong>——一端亲脂（高 clogP、低极性表面积），一端极性。它与 logD 相关 +0.427，是三者中唯一明显的。</p>
 <p><strong>PC3（12.6%）</strong> FracCsp3 正、AromRings 负，是<strong>“脂肪 vs 芳香”轴</strong>，与 logD 几乎无关（−0.041）。</p>
-<p>这就是本节的核心结论：<strong>方差最大的方向不一定是你要找的那个变量。</strong> PCA 只按“谁最散”排序，并不知道你要预测什么。这份数据里“分子大小”的离散程度远大于“亲脂/极性”，所以它抢占了第一主成分，尽管它与 logD 关系很弱。</p>
+<p>核心结论是：<strong>方差最大的方向不一定是你要找的变量。</strong> PCA 只按“谁最散”排序，并不知道你要预测什么；这份数据里“分子大小”的离散远大于“亲脂/极性”，于是抢占第一主成分，尽管它与 logD 关系很弱。</p>
 <p><strong>图 4-8(a)(b)</strong> 是两个视角。</p>
-<p><strong>(a)</strong> 是 PC1–PC2 得分图，每个点是一个分子，<strong>颜色是真实 logD</strong>（−1 蓝到 4 红）。图上能看到一条隐约的斜向渐变——左下偏蓝、右上偏红，说明 PC2 方向上确实有 logD 的梯度，但红蓝交错，没有清晰分界。坐标轴按 0.5%–99.5% 分位裁剪，否则少数极端点会把整张图压扁。</p>
-<p><strong>(b)</strong> 是解释方差：柱状是单个成分的解释比例，红线是累计比例，一条水平虚线标在 80% 处。<strong>第一根柱子 0.508，第二根 0.175，之后迅速衰减</strong>；累计曲线在第 5 个成分附近越过 0.93。</p>
-<p><strong>(b)</strong> 的形状是所有 PCA 图的通用形状：一根高柱、几根矮柱、一条快速饱和的累计线。0.508 说明这份数据的方差有近一半集中在“分子大小”这一个方向上——<strong>这本身就是一条化学结论：12 个描述符里有大量信息是“尺寸”的重复表达。</strong> 这也解释了第 3 章“12 个描述符删到 5 个、<span class="math inline">\(R^2\)</span> 几乎不变”：前 5 个主成分已覆盖 93.1% 的方差。</p>
-<p><strong>PCA 与建模的关系</strong>要说清，因为这里最容易误用。</p>
-<p><strong>PCA 不是为预测服务的。</strong> 它保的是“方差”，不是“与 <span class="math inline">\(y\)</span> 的关系”。用 PCA 降维后再建模（所谓 PCR，主成分回归），有可能把与 <span class="math inline">\(y\)</span> 相关但方差很小的方向丢掉——比如 PC3 之后某个只解释 2% 方差、却与 label 高度相关的方向。<strong>这是 PCR 通常打不过 PLS 的原因</strong>：PLS 在构造潜变量时同时考虑 <span class="math inline">\(X\)</span> 的方差与 <span class="math inline">\(X\)</span>–<span class="math inline">\(y\)</span> 的协方差，而 PCA 只看前者。</p>
-<p><strong>PCA 的正确用途</strong>是：看数据结构、去冗余、可视化、压缩存储。把这四件事做好，它已经很有价值了。</p>
-<p><strong>示例 4-18†</strong> 载荷怎么看——它是“主成分由什么构成”的说明书。四个输出各司其职：<code>scores</code>（样本新坐标，画散点）、<code>load</code>（载荷，解释主成分是什么）、<code>evr</code>（解释方差比，画碎石图）、<code>y</code>（散点上色）。两个细节：<code>p.components_</code> 形状是 <code>(n_components, n_features)</code>、<strong>每一行是一个主成分</strong>，初学者常取错方向把图画反，判断办法是 <code>components_.shape</code> 应为 <code>(8, 12)</code> 而非 <code>(12, 8)</code>；<code>n_components=8</code> 是人为设的（只为画图与报载荷），正规做法是看累计解释方差到 95% 或交叉验证。</p>
+<p><strong>(a)</strong> 是 PC1–PC2 得分图，每点一个分子，<strong>颜色是真实 logD</strong>（−1 蓝到 4 红）。图上有一条隐约的斜向渐变——左下偏蓝、右上偏红，说明 PC2 方向确有 logD 梯度，但红蓝交错，没有清晰分界。坐标轴按 0.5%–99.5% 分位裁剪，否则少数极端点会把图压扁。</p>
+<p><strong>(b)</strong> 是解释方差：柱状是单个成分的解释比例，红线是累计比例，一条水平虚线标在 80% 处。<strong>第一根柱子最高，其后迅速衰减</strong>；累计曲线在第 5 个成分附近越过 0.93。</p>
+<p><strong>(b)</strong> 的形状是所有 PCA 图的通用形状：一根高柱、几根矮柱、一条快速饱和的累计线。0.508 说明近一半方差集中在“分子大小”这一方向——<strong>这本身就是一条化学结论：12 个描述符里有大量信息是“尺寸”的重复表达。</strong> 这也解释了第 3 章“12 个描述符删到 5 个、<span class="math inline">\(R^2\)</span> 几乎不变”：前 5 个主成分已覆盖 93.1% 的方差。</p>
+<p><strong>PCA 与建模的关系</strong>最容易误用。</p>
+<p><strong>PCA 不是为预测服务的。</strong> 它保的是“方差”，不是“与 <span class="math inline">\(y\)</span> 的关系”。PCA 降维后再建模（PCR，主成分回归）可能丢掉与 <span class="math inline">\(y\)</span> 相关但方差很小的方向——比如 PC3 之后某个只解释 2% 方差、却与 label 高度相关的方向。<strong>这是 PCR 通常打不过 PLS 的原因</strong>：PLS 在构造潜变量时同时考虑 <span class="math inline">\(X\)</span> 的方差与 <span class="math inline">\(X\)</span>–<span class="math inline">\(y\)</span> 的协方差，而 PCA 只看前者。</p>
+<p><strong>PCA 的正确用途</strong>是看数据结构、去冗余、可视化、压缩存储；把这四件事做好已很有价值。</p>
+<p><strong>示例 4-18†</strong> 载荷怎么看——它是“主成分由什么构成”的说明书。四个输出各司其职：<code>scores</code>（样本新坐标，画散点）、<code>load</code>（载荷，解释主成分是什么）、<code>evr</code>（解释方差比，画碎石图）、<code>y</code>（散点上色）。两个细节：<code>p.components_</code> 形状是 <code>(n_components, n_features)</code>、<strong>每一行是一个主成分</strong>，初学者常取错方向把图画反，可用 <code>components_.shape</code> 是否为 <code>(8, 12)</code> 判断；<code>n_components=8</code> 是人为设定（只为画图与报载荷），正规做法看累计解释方差到 95% 或交叉验证。</p>
 <p><strong>练习 4-18</strong> 检验“方差最大 ≠ 与标签最相关”。</p>
 <p>（1）对 12 个描述符做 PCA，记录前三个主成分的解释方差与载荷。</p>
 <p>（2）算每个主成分得分与 logD 的相关系数。哪一个最高？它解释多少方差？</p>
 <p>（3）把 logD 加到 12 个描述符里做第 13 列，重做 PCA。logD 会落在第几主成分上？载荷是多少？</p>
-<p>（4）用前 2 个主成分做回归（PCR），与直接用 12 个描述符做岭回归比较测试 <span class="math inline">\(R^2\)</span>。哪个好？为什么？ 提示：第（3）问的结果会让你意外——<strong>把标签放进去，它也不会成为第一主成分</strong>，因为它的方差比“分子大小”小得多。这正好从反面证明 PCA 的选择标准是方差，不是相关性。第（4）问的答案与 PLS 的存在理由直接相关。</p>
-<p><strong>导入小结</strong> 回到“第一主成分是不是亲脂性”：不是。PC1 是“分子大小”（50.8% 方差，与 logD 相关 +0.132），PC2 才是“亲脂 vs 极性”（17.5% 方差，相关 +0.427）。</p>
-<p>这个结果把 4.5 全节的主线收束了：<strong>无监督方法按它自己的目标找结构，而它的目标未必是你的目标。</strong> 聚类按“谁最散”分，PCA 按“谁方差大”排序——两者都不认识“蛋白含量”或“logD”。无监督结果必须配上外部信息才能变成结论；没有外部信息时，它只能用来“看”，不能用来“断言”。</p>
+<p>（4）用前 2 个主成分做回归（PCR），与直接用 12 个描述符做岭回归比较测试 <span class="math inline">\(R^2\)</span>。哪个好？为什么？ 提示：第（3）问会让人意外——<strong>把标签放进去，它也不会成为第一主成分</strong>，因为其方差比“分子大小”小得多。这从反面证明 PCA 的选择标准是方差而非相关性。第（4）问与 PLS 的存在理由直接相关。</p>
+<p><strong>小结</strong> 回到“第一主成分是不是亲脂性”：不是。PC1 是“分子大小”（50.8% 方差，与 logD 相关 +0.132），PC2 才是“亲脂 vs 极性”（17.5% 方差，相关 +0.427）。</p>
+<p>这个结果收束了 4.5 全节的主线：<strong>无监督方法按自己的目标找结构，而它的目标未必是你的目标。</strong> 聚类按“谁最散”分，PCA 按“谁方差大”排序——两者都不认识“蛋白含量”或“logD”。无监督结果必须配上外部信息才能变成结论；没有外部信息时只能用来“看”，不能用来“断言”。</p>
 </section>
 </section>
 <section id="交叉验证与模型选择" class="level2">
 <h2>4.6 交叉验证与模型选择</h2>
 <p>4.1.2 讲过“留出一份测试集”的做法，4.4 讲过各种指标怎么算。两者合起来还有一个问题没解决：<strong>如果只有一份数据，留出的测试集太小，分数会剧烈波动；留出的太大，训练数据又不够。</strong></p>
 <p>交叉验证（cross validation, CV）就是解这个矛盾的。它把数据轮流当训练集与验证集，让每个样本都参与评估，最后取平均。</p>
-<p>这一节讲三件事：K 折交叉验证怎么做、为什么（4.6.1）；留一法为什么不等于“更准的 K 折”（4.6.2）；以及最容易被忽略的一件事——<strong>用 CV 挑模型，挑出来的分数本身就偏高</strong>（4.6.3）。</p>
-<section id="k-折交叉验证" class="level3">
-<h3>4.6.1 K 折交叉验证</h3>
+<p>这一节讲两件事：K 折交叉验证与留一法（4.6.1），以及最容易被忽略的一件事——<strong>用 CV 挑模型，挑出来的分数本身就偏高</strong>（4.6.2）。</p>
+<section id="k-折交叉验证与留一法" class="level3">
+<h3>4.6.1 K 折交叉验证与留一法</h3>
 <blockquote>
 <p>师：同一个模型（随机森林 100 棵）、同一份数据，只换划分的随机种子，重复 12 次。单次划分的 <span class="math inline">\(R^2\)</span> 均值 0.480、标准差 0.018、极差 0.060；5 折交叉验证的均值 0.487、标准差 0.005、极差 0.015。论文里该报哪一个？</p>
 <p>生：都行吧，反正均值差不多。</p>
-<p>师：均值是差不多，但看极差：单次划分能差出 0.060，5 折只有 0.015。</p>
+<p>师：均值差不多，但看极差：单次划分差 0.060，5 折只有 0.015。</p>
 <p>生：那 5 折更稳，报 5 折？</p>
-<p>师：方向对。这里的关键不是均值，是”你报的这个数，换一次划分会变多少”。本节讲 K 折交叉验证为什么更稳，以及它的代价是什么。</p>
+<p>师：方向对。关键不在均值，而在”报的这个数换一次划分会变多少”。本部分讲 K 折为什么更稳、代价是什么。</p>
 </blockquote>
-<p><strong>讲解</strong> <strong>K 折交叉验证（K-fold cross validation）</strong> 的步骤[18]：</p>
+<p><strong>K 折交叉验证</strong></p>
+<p>K 折交叉验证（K-fold cross validation）的步骤[18]：</p>
 <ol type="1">
 <li>把数据随机分成 <span class="math inline">\(K\)</span> 份（折），每份大小相近；</li>
 <li>取第 1 份当验证集，其余 <span class="math inline">\(K-1\)</span> 份训练，算一个分数；</li>
@@ -2655,8 +2586,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>取 <span class="math inline">\(K\)</span> 个分数的平均作为模型成绩。</li>
 </ol>
 <p>常用 <span class="math inline">\(K=5\)</span> 或 <span class="math inline">\(10\)</span>。<span class="math inline">\(K=5\)</span> 时每次用 80% 训练、20% 验证；<span class="math inline">\(K=10\)</span> 时用 90% / 10%。</p>
-<p>它比单次划分好在两点：<strong>每个样本都被评估了一次</strong>（数据不浪费），<strong><span class="math inline">\(K\)</span> 个分数平均之后偶然性被摊平</strong>（方差小）。导入里那组数就是证据：单次的极差 0.060，5 折 CV 的极差只有 0.015，<strong>小了四倍</strong>。</p>
-<p>表 4-26 是三种估计方式的对照（脚本见配套实验，4.6.2、4.6.3 同）。</p>
+<p>它比单次划分好在两点：<strong>每个样本都被评估了一次</strong>（数据不浪费），<strong><span class="math inline">\(K\)</span> 个分数平均之后偶然性被摊平</strong>（方差小）。导入里那组数即是证据：极差从 0.060 降到 0.015，<strong>小了四倍</strong>。</p>
+<p>表 4-26 是三种估计方式的对照（脚本见配套实验，4.6.2 同）。</p>
 <p><strong>表 4-26 三种估计方式（400 样本子集，岭回归，指标 RMSE）</strong></p>
 <table>
 <thead>
@@ -2688,9 +2619,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>指标之所以用 RMSE 而不是 <span class="math inline">\(R^2\)</span>，是因为这张表里还有留一法（见 4.6.2），而留一法算不了 <span class="math inline">\(R^2\)</span>。为了让三行可比，统一用 RMSE。</p>
-<p>这张表要小心读，因为它藏着一个反直觉的点：<strong>单次划分的 RMSE（0.9247）比 5 折（0.9738）还低</strong>。看着像“单次划分更好”，其实是<strong>运气</strong>——它恰好抽到了一个容易的测试集。这正是单次划分的问题：<strong>你不知道自己抽到的是好签还是坏签</strong>，而 CV 的均值把这份运气摊掉了。</p>
-<p>5 折与 10 折的均值几乎一样（0.9738 对 0.9703），折间标准差也接近（0.109 对 0.129）。<strong>这意味着在这份数据上，<span class="math inline">\(K\)</span> 取 5 还是 10 没有实质差别。</strong> 教材里常说“10 折更准”，那是因为大样本上 10 折的训练集更接近全量；在 400 个样本、模型又简单的情况下，两者拉不开。</p>
+<p>指标用 RMSE 而不用 <span class="math inline">\(R^2\)</span>，是因为表里还有留一法（见 4.6.1），它算不了 <span class="math inline">\(R^2\)</span>；为三行可比，统一用 RMSE。</p>
+<p>这张表藏着一个反直觉的点：<strong>单次划分的 RMSE（0.9247）比 5 折（0.9738）还低</strong>。看着像“单次划分更好”，实为<strong>运气</strong>——恰好抽到容易的测试集；而 CV 的均值把这份运气摊掉了。</p>
+<p>5 折与 10 折的均值、折间标准差都接近，<strong>在这份数据上 <span class="math inline">\(K\)</span> 取 5 还是 10 没有实质差别</strong>。教材常说“10 折更准”，那是大样本上训练集更接近全量的缘故。</p>
 <p><strong>表 4-27 同一模型、只换种子：单次划分与 5 折 CV 各重复 12 次</strong></p>
 <table>
 <thead>
@@ -2716,40 +2647,37 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表的两个标准差（0.018 与 0.005）差了三倍多，极差差四倍。<strong>这就是“报 CV 而不是报单次划分”的全部理由。</strong></p>
+<p>两个标准差差了三倍多，极差差四倍。<strong>这就是“报 CV 不报单次划分”的全部理由。</strong></p>
 <p>图 4-9(a) 把它画成箱线图。</p>
 <figure>
 <img src="插图/第04章/图4-9%20换种子重跑十二次，看分数怎么飘.png" alt="图4-9 换种子重跑十二次，看分数怎么飘" />
 <figcaption aria-hidden="true">图4-9 换种子重跑十二次，看分数怎么飘</figcaption>
 </figure>
 <p><strong>图 4-9 换种子重跑十二次，看分数怎么飘</strong></p>
-<p>图 4-9 分两个面板。<strong>(a)</strong> 是两种估计方式的箱线图：两组（单次划分、5 折 CV），纵轴 <span class="math inline">\(R^2\)</span>（0.435–0.505），散点是 12 次实测值。<strong>(b)</strong> 是四个候选模型的 CV 分与测试分对照。</p>
-<p><strong>读 (a)</strong> 左边那组（单次划分）的箱体明显更高，上须顶到 0.498、下须伸到 0.438，还有一个离群点；右边那组（5 折）几乎压成一条线。<strong>箱体的高度就是“结论的可靠性”</strong>——同样一份数据、同一个模型，单次划分报出的 0.48 可能是 0.44 也可能是 0.50，5 折报出的 0.487 基本在 0.48–0.49 之间。</p>
-<p><strong>读 (b)</strong> 留到 4.6.3 讲。</p>
-<p><strong>K 折的两个变体</strong>要提一句，因为化学数据经常遇到：</p>
+<p>图 4-9 分两个面板。<strong>(a)</strong> 两种估计方式的箱线图：纵轴 <span class="math inline">\(R^2\)</span>（0.435–0.505），散点是 12 次实测值。<strong>(b)</strong> 四个候选模型的 CV 分与测试分对照。</p>
+<p><strong>读 (a)</strong> 左边（单次划分）箱体明显更高，上须顶到 0.498、下须伸到 0.438，还有一个离群点；右边（5 折）几乎压成一条线。<strong>箱体的高度就是“结论的可靠性”</strong>——单次划分报出的 0.48 可能是 0.44 也可能是 0.50，5 折则稳定在 0.48–0.49。</p>
+<p><strong>读 (b)</strong> 留到 4.6.2 讲。</p>
+<p><strong>K 折的两个变体</strong>在化学数据里经常遇到：</p>
 <p><strong>分层 K 折（stratified K-fold）</strong> 分类任务里，保证每一折的正类比例与全体一致。类别不平衡时必须用，否则某一折可能只有几个正类，分数剧烈跳动。<code>common.py</code> 的 <code>stratified_split</code> 就是干这个的（用于单次划分）。</p>
-<p><strong>分组 K 折（grouped K-fold）</strong> 4.1.2 讲过——同一骨架、同一批次、同一个病人的样本不能跨折。此时要做的是“按组划分的 K 折”，sklearn 里是 <code>GroupKFold</code>。<strong>分类任务又碰到分组结构时，用 <code>StratifiedGroupKFold</code>。</strong> 这两个类名值得记住，它们是把 4.1.2 的判断落到交叉验证上的工具。</p>
-<p><strong>示例 4-19†</strong> 一行 <code>cross_val_score</code> 背后做了什么，四个要点。<code>KFold(5, shuffle=True, random_state=SEED)</code> 的 <code>shuffle=True</code> 打乱样本（数据常按标签排序，不打乱会得到”训练集全是低值、验证集全是高值”的灾难划分），<code>random_state</code> 固定打乱保证复现。<code>scoring="neg_root_mean_squared_error"</code>：sklearn 约定”分数越大越好”，误差类指标必须取负，<strong>这一条坑了无数人</strong>——不取负会看到一堆负数误以为模型崩了，代码里 <code>s = -cross_val_score(...)</code> 把负号拿回来才是正的 RMSE。<code>s.std()</code> 是折间标准差、不是均值标准误（后者要除以 <span class="math inline">\(\sqrt{K}\)</span>）。<code>time.perf_counter()</code> 计时：成本随 <span class="math inline">\(K\)</span> 线性增长（5 折训 5 次、留一法训 <span class="math inline">\(n\)</span> 次）。</p>
+<p><strong>分组 K 折（grouped K-fold）</strong> 4.1.2 讲过——同一骨架、同一批次、同一个病人的样本不能跨折，此时用“按组划分的 K 折”：sklearn 里是 <code>GroupKFold</code>，分类任务又碰到分组结构时用 <code>StratifiedGroupKFold</code>。</p>
+<p><strong>示例 4-19†</strong> 一行 <code>cross_val_score</code> 背后做了什么，四个要点。<code>KFold(5, shuffle=True, random_state=SEED)</code> 的 <code>shuffle=True</code> 打乱样本（数据常按标签排序，不打乱会得到”训练集全低值、验证集全高值”的灾难划分），<code>random_state</code> 保证复现。<code>scoring="neg_root_mean_squared_error"</code>：sklearn 约定”分数越大越好”，误差类指标必须取负，代码里 <code>s = -cross_val_score(...)</code> 把负号拿回来才是正的 RMSE。<code>s.std()</code> 是折间标准差、不是均值标准误。<code>time.perf_counter()</code> 计时：成本随 <span class="math inline">\(K\)</span> 线性增长（5 折训 5 次、留一法训 <span class="math inline">\(n\)</span> 次）。</p>
 <p><strong>练习 4-19</strong> 量一量你的模型的“分数波动”。</p>
 <p>（1）用 12 个不同的随机种子做 12 次单次划分，记录 12 个分数。算均值、标准差、极差。</p>
 <p>（2）用 12 个不同的种子做 12 次 5 折 CV，同样记录。</p>
 <p>（3）画两个箱线图并排。哪一组的箱体更高？</p>
-<p>（4）如果有人在论文里只报了一个 0.87，而他的极差是 0.06，你会怎么评价这个 0.87？ 提示：第（4）问的答案不是“他在造假”，而是“他报的数缺少不确定度”。<strong>规范做法是报“均值 ± 标准差”或“均值（95% 置信区间）”</strong>，而不是一个孤零零的数。</p>
-<p><strong>导入小结</strong> 回到“论文里报哪一个”：报 5 折 CV 的 0.487，并且写明“12 次重复，标准差 0.005”。单次划分的 0.480 不是错，但它背后有 0.060 的极差，读者无法判断这个数是运气好还是运气差。</p>
-<p>K 折的代价是计算量——<span class="math inline">\(K\)</span> 倍。这个代价在 4.6.2 会变成主要矛盾：如果把 <span class="math inline">\(K\)</span> 推到极致（<span class="math inline">\(K=n\)</span>，留一法），会得到什么、失去什么。</p>
-</section>
-<section id="留一法" class="level3">
-<h3>4.6.2 留一法</h3>
+<p>（4）如果有人在论文里只报了一个 0.87，而他的极差是 0.06，你会怎么评价这个 0.87？ 提示：第（4）问的答案不是“他在造假”，而是“他报的数缺少不确定度”。<strong>规范做法是报“均值 ± 标准差”或“均值（95% 置信区间）”。</strong></p>
+<p>K 折的代价是计算量——<span class="math inline">\(K\)</span> 倍。把这个代价推到极致（<span class="math inline">\(K=n\)</span>，留一法），会得到什么、失去什么？</p>
+<p><strong>留一法</strong></p>
 <blockquote>
-<p>师：顺着”<span class="math inline">\(K\)</span> 越大越好”的思路推下去，<span class="math inline">\(K\)</span> 取到最大就是 <span class="math inline">\(K=n\)</span>：每次只留 1 个样本做验证，其余全训练。这叫留一法。它看起来最理想：训练集最大，几乎无偏，每个样本都被评估一次。实测（400 个样本，岭回归）留一法 RMSE 是 0.7945，5 折是 0.9738。留一法的数字好得多，对吗？</p>
+<p>师：顺着”<span class="math inline">\(K\)</span> 越大越好”的思路推下去，<span class="math inline">\(K\)</span> 取到最大就是 <span class="math inline">\(K=n\)</span>：每次只留 1 个样本做验证，其余全训练。这叫留一法。它看起来最理想：训练集最大、几乎无偏，每个样本都被评估一次。实测（400 个样本，岭回归）留一法 RMSE 是 0.7945，5 折是 0.9738。留一法的数字好得多，对吗？</p>
 <p>生：数字确实好，那是不是该用它？</p>
 <p>师：先别急。它花的代价是 400 次拟合，5 折只要 5 次。而且这 0.7945 是真好还是另有原因，值得一问。</p>
 <p>生：还能有假？</p>
-<p>师：本节就拆开留一法的两个性质，看它到底好在哪、又栽在哪。</p>
+<p>师：本部分就拆开留一法的两个性质，看它到底好在哪、又栽在哪。</p>
 </blockquote>
-<p><strong>讲解</strong> 留一法的两个性质要说清。</p>
-<p><strong>性质一：偏差小。</strong> 每次训练用 <span class="math inline">\(n-1\)</span> 个样本，几乎等于用全部数据训练。所以它估计的是“用 <span class="math inline">\(n-1\)</span> 个样本训练的模型在 1 个新样本上的误差”，与“用全部数据训练的模型在新样本上的误差”非常接近。这一点上它确实比 5 折好——5 折只用 80% 训练，模型偏弱，误差估计偏悲观。</p>
-<p><strong>性质二：方差未必小。</strong> 这一点最反直觉。留一法的 <span class="math inline">\(n\)</span> 个训练集之间<strong>高度相关</strong>——第 1 次与第 2 次的训练集只差 2 个样本。高度相关的估计值取平均，并不能把方差降下来（有效样本量远小于 <span class="math inline">\(n\)</span>）。所以“用了 <span class="math inline">\(n\)</span> 次评估，一定更稳”是错的。</p>
+<p>留一法有两个性质。</p>
+<p><strong>性质一：偏差小。</strong> 每次训练用 <span class="math inline">\(n-1\)</span> 个样本，几乎等于全部数据，估计的误差与“用全部数据训练的模型在新样本上的误差”很接近——比 5 折好，后者只用 80% 训练，误差估计偏悲观。</p>
+<p><strong>性质二：方差未必小。</strong> 留一法的 <span class="math inline">\(n\)</span> 个训练集之间<strong>高度相关</strong>（第 1 次与第 2 次只差 2 个样本），高度相关的估计值取平均不能把方差降下来（有效样本量远小于 <span class="math inline">\(n\)</span>）。所以“用了 <span class="math inline">\(n\)</span> 次评估，一定更稳”是错的。</p>
 <p>表 4-28 是完整对照（脚本与配套实验同 4.6.1）。</p>
 <p><strong>表 4-28 留一法与 K 折：偏差、方差、成本（400 样本，岭回归，RMSE）</strong></p>
 <table>
@@ -2787,24 +2715,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>三列要一起读。</p>
-<p><strong>训练集大小那一列</strong>解释了“为什么留一法的数字更低”：它的训练集几乎是 5 折的 1.25 倍，模型更强，误差自然更小。<strong>所以留一法与 5 折的数字不能直接比</strong>——它们估计的不是同一个东西。要比，得用同一份训练集大小；这一点在很多论文里被忽略。</p>
-<p><strong>折间标准差那一列</strong>是本节的核心：<strong>留一法的标准差 0.5730，是 5 折（0.1090）的五倍多。</strong> 为什么？因为留一法的“折”是单个样本——不同样本的预测误差本来差别就大（有的样本好预测、有的难），把这些单个误差当“折间波动”，标准差自然大。5 折的每一折有 80 个样本，内部已经平均过一轮，折与折之间自然更接近。</p>
-<p><strong>这两列的对比说明一件事：留一法的“均值”更好看，但“稳定性”更差。</strong> 它没有把方差降下来，只是把每个估计值的粒度变小了。</p>
-<p><strong>成本那一列</strong>是决定性的：400 次拟合对 5 次。在 400 个样本上这是 3 秒与 0.1 秒的差别，可以忽略；但在 4200 个样本上就是 4200 次拟合，在神经网络上就是 4200 次训练——<strong>没有实验室会这么做</strong>。</p>
+<p><strong>训练集大小那一列</strong>解释了“为什么留一法的数字更低”：训练集几乎是 5 折的 1.25 倍，模型更强，误差自然更小。<strong>所以两者不能直接比</strong>——它们估计的不是同一个东西，这一点常被论文忽略。</p>
+<p><strong>折间标准差那一列</strong>是核心：<strong>留一法的标准差 0.5730，是 5 折（0.1090）的五倍多。</strong> 因为留一法的“折”是单个样本——不同样本的预测误差本就差别大，把它们当“折间波动”，标准差自然大；5 折每折 80 个样本，内部已平均过一轮。</p>
+<p><strong>留一法的“均值”更好看，“稳定性”更差。</strong> 它没有把方差降下来，只是把每个估计值的粒度变小了。</p>
+<p><strong>成本那一列</strong>是决定性的：400 次拟合对 5 次。400 个样本上这是 3 秒与 0.1 秒的差别，可以忽略；但在 4200 个样本或神经网络上就是 4200 次训练——<strong>没有实验室会这么做</strong>。</p>
 <p><strong>留一法还有一个硬限制：它算不出 <span class="math inline">\(R^2\)</span>。</strong> 每次验证折只有 1 个样本，<span class="math inline">\(R^2\)</span> 的分母是“这批样本的方差”，1 个样本的方差是 0，除法无定义。sklearn 会给 400 条警告，然后返回 <code>nan</code> 或 <code>inf</code>。这不是 bug，是 4.4.1 那条“<span class="math inline">\(R^2\)</span> 依赖测试集方差”的极端情形。</p>
-<p>所以用留一法时，指标只能选 RMSE、MAE 这类“逐样本可算”的量。<strong>这条限制在教材里很少写，但第一次用留一法的人几乎都会撞上它。</strong></p>
+<p>所以用留一法时，指标只能选 RMSE、MAE 这类“逐样本可算”的量——<strong>第一次用留一法几乎都会撞上这条限制</strong>。</p>
 <p><strong>结论：样本上百之后，用 5 折或 10 折就够了。</strong> 留一法适合的场景很窄：样本很少（比如 20 个）、且模型训练极快。此时 5 折每折只有 4 个训练样本，估计太悲观，留一法的 19 个训练样本才够用。</p>
-<p><strong>示例 4-20†</strong> 留一法怎么用——以及那个必须避开的坑。核心限制：<strong>指标只能用 RMSE、不能用 <span class="math inline">\(R^2\)</span></strong>——留一法每次测试折只有 1 个样本，而 <span class="math inline">\(R^2\)</span> 的分母是这批样本自身的方差，1 个样本方差为 0、<span class="math inline">\(R^2\)</span> 无定义，sklearn 会给 400 条警告、算出 <code>inf</code> 或 <code>nan</code>（正是 4.4.1”<span class="math inline">\(R^2\)</span> 依赖测试集方差”的极端情形）。这是本章最有价值的一段注释，因为它是踩过之后写的：第一版用 <code>scoring="r2"</code> 跑留一法，刷 400 条 <code>UndefinedMetricWarning</code>、跑 5 分 12 秒、均值 <code>nan</code>；改成 <code>neg_root_mean_squared_error</code> 后 3 秒跑完——<strong>连速度都变了</strong>。<code>LeaveOneOut()</code> 对象很轻、不占内存，只是慢。</p>
+<p><strong>示例 4-20†</strong> 留一法怎么用——以及那个必须避开的坑。核心限制：<strong>指标只能用 RMSE、不能用 <span class="math inline">\(R^2\)</span></strong>——1 个测试样本使 <span class="math inline">\(R^2\)</span> 无定义，sklearn 会刷 400 条警告。这段注释是踩过之后写的：第一版用 <code>scoring="r2"</code> 跑留一法，刷 400 条 <code>UndefinedMetricWarning</code>、跑 5 分 12 秒、均值 <code>nan</code>；改成 <code>neg_root_mean_squared_error</code> 后 3 秒跑完——<strong>连速度都变了</strong>。</p>
 <p><strong>练习 4-20</strong> 亲手撞一次那个坑。</p>
 <p>（1）用 <code>LeaveOneOut</code> 与 <code>scoring=“r2”</code> 跑一次 400 样本的交叉验证。看屏幕上出现什么。</p>
 <p>（2）改成 <code>scoring=“neg_root_mean_squared_error”</code>，再跑一次。对比耗时。</p>
 <p>（3）在同一份数据上，比较 5 折、10 折、留一法的均值与折间标准差。留一法的标准差是几倍？</p>
-<p>（4）用一句话回答：什么时候值得用留一法？ 提示：第（4）问的关键词是“样本很少”。样本 20 个、5 折每折只有 4 个训练样本，模型基本学不到东西，此时留一法的 19 个训练样本才勉强够用——<strong>这是留一法唯一站得住的场合</strong>。</p>
-<p><strong>导入小结</strong> 回到“留一法是不是更好”：它的 RMSE 更低（0.7945 对 0.9738），但那主要是因为训练集更大，不是因为方法更聪明；它的折间标准差是 5 折的五倍，成本是 5 折的八十倍。<strong>“更准的 K 折”这个说法不成立</strong>——它换来的是更小的偏差，付出的是更大的方差与更高的成本。</p>
-<p>更重要的是那个硬限制：<strong>留一法不能用 <span class="math inline">\(R^2\)</span>。</strong> 这条限制不是“约定”，而是数学上的无定义；它把 4.4.1 那条“<span class="math inline">\(R^2\)</span> 的分母是测试集方差”从一句提醒变成了必须遵守的规则。</p>
+<p>（4）用一句话回答：什么时候值得用留一法？ 提示：关键词是“样本很少”。样本 20 个时 5 折每折只有 4 个训练样本，此时留一法的 19 个训练样本才勉强够用——<strong>这是留一法唯一站得住的场合</strong>。</p>
+<p><strong>小结</strong> 回到“论文里报哪一个”：报 5 折 CV 的 0.487，并写明“12 次重复，标准差 0.005”；单次划分的 0.480 背后有 0.060 的极差。</p>
+<p>留一法的 RMSE 更低（0.7945 对 0.9738），但那主要是因为训练集更大，不是因为方法更聪明；它的折间标准差是 5 折的五倍，成本是八十倍。<strong>“更准的 K 折”不成立</strong>——它换来更小的偏差，付出更大的方差与更高的成本。硬限制是：<strong>留一法不能用 <span class="math inline">\(R^2\)</span></strong>，它把 4.4.1“<span class="math inline">\(R^2\)</span> 的分母是测试集方差”那句提醒变成了必须遵守的规则。</p>
 </section>
 <section id="多模型择优" class="level3">
-<h3>4.6.3 多模型择优</h3>
+<h3>4.6.2 多模型择优</h3>
 <blockquote>
 <p>师：手里有四个候选模型，想挑一个最好的。做法很自然：对每个做 5 折 CV，选 CV 分数最高的，然后在测试集上报告它的成绩。这个成绩可信吗？</p>
 <p>生：CV 选出来的，应该可信吧。</p>
@@ -2812,7 +2740,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：哪两种？</p>
 <p>师：一是 CV 分数本身有向上的偏置——你挑的是”一批候选里最高的那个”，最高值天然偏高；二是选择过程用掉了信息，测试集又用来”确认”，两边独立性打了折扣。本节用 10 次重复实验把这两个偏差量出来。</p>
 </blockquote>
-<p><strong>讲解</strong> 实验设计如下：重复 10 次，每次换一个划分种子；每次在<strong>训练集</strong>上做 5 折 CV，从 4 个模型里挑一个；同时在<strong>测试集</strong>上评估全部 4 个，看“测试集上真正最好的是谁”。</p>
+<p>实验设计如下：重复 10 次，每次换一个划分种子；每次在<strong>训练集</strong>上做 5 折 CV，从 4 个模型里挑一个；同时在<strong>测试集</strong>上评估全部 4 个，看“测试集上真正最好的是谁”。</p>
 <p>四个候选刻意选得水平接近：RF 深度 6、RF 不设深度、SVR、KNN。</p>
 <p>表 4-29 是结果（脚本与配套实验同 4.6.1）。</p>
 <p><strong>表 4-29 四个候选的 CV 分与测试分（Lipophilicity，平均 10 次划分）</strong></p>
@@ -2852,16 +2780,16 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>两件事要看。</p>
-<p><strong>第一，CV 与测试的排名一致。</strong> 四个候选的 CV 排序（0.466 &gt; 0.433 &gt; 0.382 &gt; 0.361）与测试排序（0.481 &gt; 0.462 &gt; 0.400 &gt; 0.364）完全相同。10 次划分里，CV <strong>10 次都选中了同一个模型</strong>（RF 不设深度），与“测试集上真正最好”的一致率是 90%——那 10% 的例外是某一次划分里 SVR 碰巧在测试集上略高。</p>
-<p><strong>第二，CV 分与测试分之差是 −0.014，方向出人意料。</strong> 四行的差值（CV 减测试）全是负的：−0.003、−0.015、−0.029、−0.018，被选中模型的平均差值是 <strong>−0.014</strong>。也就是说 <strong>CV 分比测试分低了 0.014</strong>——CV 反而保守了，而不是常见的“偏高”。</p>
-<p>这与教科书里“CV 分数带乐观偏差”的说法相反，原因在本数据的结构：<strong>测试集这一刀恰好切得偏难</strong>（4.2.5 里 OOB 分数 0.492 也高于测试的 0.466，是同一个现象）。CV 在训练集内部做 5 折，每折的验证集都是随机抽的 20%，难度均匀；测试集是另外抽的 25%，赶上了一批难预测的分子。<strong>两个“难度”不同，分数自然不可比。</strong></p>
-<p>这段话的要害在于：<strong>−0.014 这个小差值不能证明“CV 没有乐观偏差”</strong>，它只说明“在这份数据、这个划分下，选择偏差小于划分难度带来的差异”。要看真正的选择偏差，得让候选之间的差距小到与 CV 噪声同量级。</p>
+<p>两点。</p>
+<p><strong>第一，CV 与测试的排名一致。</strong> 四个候选的 CV 排序与测试排序完全相同。10 次划分里，CV <strong>10 次都选中同一个模型</strong>（RF 不设深度），与“测试集上真正最好”的一致率是 90%——例外是某一次划分里 SVR 在测试集上略高。</p>
+<p><strong>第二，CV 分与测试分之差是 −0.014，方向出人意料。</strong> 表中四行差值（CV 减测试）全为负，被选中模型的平均差值是 <strong>−0.014</strong>，即 <strong>CV 分比测试分低</strong>——CV 反而保守，而非常见的“偏高”。</p>
+<p>这与教科书“CV 分数带乐观偏差”的说法相反，原因在数据结构：<strong>测试集这一刀恰好切得偏难</strong>（4.2.5 里 OOB 分数 0.492 也高于测试的 0.466，同一现象）。CV 在训练集内部做 5 折，每折验证集随机抽 20%，难度均匀；测试集另抽 25%，赶上一批难预测的分子。<strong>两个“难度”不同，分数不可比。</strong></p>
+<p>要害在于：<strong>−0.014 这个小差值不能证明“CV 没有乐观偏差”</strong>，它只说明“在这份数据、这个划分下，选择偏差小于划分难度带来的差异”。要看真正的选择偏差，得让候选之间的差距小到与 CV 噪声同量级。</p>
 <p>而本节的候选差距是 0.03–0.10（0.361 到 0.466），<strong>远大于 CV 的波动（标准差 0.005、极差 0.015）</strong>，所以选择没有悬念，偏差被“候选差距大”这件事盖住了。<strong>如果四个候选的 CV 分数只差 0.005，那么“选最高的那个”就等于在噪声里挑冠军，此时乐观偏差会显现出来。</strong></p>
 <p><strong>图 4-9(b)</strong> 是四组对照：横轴四个模型，蓝柱是 CV 分、红柱是测试分。<strong>四组里红柱都比蓝柱高一点</strong>（除了 RF 深度 6 几乎相等），这与表 4-29 的负 gap 一致。柱子的高度顺序在两组里完全相同——<strong>这就是“CV 排序可信”的图形证据。</strong></p>
 <p><strong>怎么防这两种偏差</strong> 三条做法，按代价从低到高：</p>
-<p><strong>第一，报告时留一份完全没动过的测试集。</strong> 它只在最后用一次，不参与任何选择（不参与调参、不参与选模型、不参与定阈值）。这是最便宜也最有效的办法。本章所有“测试集”都是这么用的。</p>
-<p><strong>第二，用嵌套交叉验证（nested cross validation）。</strong> 外层 CV 估计性能，内层 CV 做选择，两层不共享数据。它给出的是“包含选择过程在内的整个流程”的无偏估计，代价是计算量乘以 <span class="math inline">\(K\)</span>（外）× <span class="math inline">\(K\)</span>（内）= 25 次以上。本书不展开推导，但要知道它的存在——<strong>当你必须报一个“可信的”分数而又没有独立测试集时，它是标准答案</strong>[19]。</p>
+<p><strong>第一，留一份完全没动过的测试集。</strong> 它只在最后用一次，不参与调参、选模型与定阈值。这是最便宜也最有效的办法，本章所有“测试集”都这么用。</p>
+<p><strong>第二，用嵌套交叉验证（nested cross validation）。</strong> 外层 CV 估计性能，内层 CV 做选择，两层不共享数据。它给出的是“包含选择过程在内的整个流程”的无偏估计，代价是计算量乘以 <span class="math inline">\(K\)</span>（外）× <span class="math inline">\(K\)</span>（内）= 25 次以上。本书不展开推导——<strong>当你必须报一个“可信的”分数而又没有独立测试集时，它是标准答案</strong>[19]。</p>
 <p><strong>第三，把候选差距与 CV 波动一起报。</strong> 表 4-29 那样把“CV ± 标准差”与“测试分”并列，读者自己就能判断差距是否显著。<strong>这比只报一个最高分诚实得多。</strong></p>
 <p><strong>示例 4-21†</strong> 选择实验的骨架：每次换划分，训练集上选，测试集上验。四个要点。<code>random_state=2000 + i</code> 让第 <span class="math inline">\(i\)</span> 次重复用第 <span class="math inline">\(i\)</span> 个种子、10 次各不相同又能复现。第一个循环只在 <code>Xtr, ytr</code> 上做 CV、测试集 <code>Xte</code> 全程没出现——这是本节实验设计的核心，CV 混进测试集后面所有比较都失去意义。第二个循环 <code>m.fit(Xtr, ytr)</code> 重新拟合（<code>cross_val_score</code> 内部会克隆模型不污染对象，但防御性重训能避免”某次结果莫名其妙不对”这类极难排查的问题）。<code>models()</code> 在循环里被调两次、每次返回全新对象——若只调一次复用，第二次 <code>fit</code> 会覆盖第一次状态，<strong>这是 sklearn 最常见的隐性 bug 之一</strong>（<code>fit</code> 原地修改、不返回新对象）。</p>
 <p><strong>练习 4-21</strong> 设计一次“选择偏差”的测量。</p>
@@ -2869,7 +2797,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>（2）统计“CV 选中的”与“测试集上最好的”一致率。</p>
 <p>（3）算被选中模型的 CV 分与测试分之差。它是正还是负？多大？</p>
 <p>（4）把 4 个候选换成差距很大的（CV 分差 0.1 以上），重做一遍。一致率与差值怎么变？ 提示：第（4）问的对比是本节的核心——<strong>候选差距大时选择偏差被掩盖，差距小时它才显形</strong>。这也解释了为什么很多论文里“CV 分数略高于测试分数”的现象看不到：它们的候选差距太大，选择没有悬念。</p>
-<p><strong>导入小结</strong> 回到“这个成绩可信吗”：可信，但要加两个限定。<strong>一是 CV 排序在这份数据上可靠</strong>（10/10 选中同一个，一致率 90%）；<strong>二是 CV 分与测试分之差是 −0.014</strong>，方向与“乐观偏差”相反，原因是测试集这一刀切得偏难。</p>
+<p><strong>小结</strong> 回到“这个成绩可信吗”：可信，但要加两个限定。<strong>一是 CV 排序在这份数据上可靠</strong>（10/10 选中同一个，一致率 90%）；<strong>二是 CV 分与测试分之差是 −0.014</strong>，方向与“乐观偏差”相反，原因是测试集这一刀切得偏难。</p>
 <p>这一节给出一条贯穿全章的操作纪律：<strong>选择用训练集，报告用测试集，两者不混。</strong> 本章所有“测试集”数字都是这么来的；一旦某个数字参与了选择（比如用它挑阈值、挑模型、挑预处理），它就不再是测试分数，而变成了另一个 CV 分数。</p>
 </section>
 </section>
@@ -2888,16 +2816,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：怎么会跟教科书印象相反？</p>
 <p>师：这正是本节要解释的。预处理不是”做了总比不做好”，它是在”去掉干扰”与”抹掉有用信息”之间做权衡。本节讲清每种预处理到底在去掉什么，又可能误伤什么。</p>
 </blockquote>
-<p><strong>讲解</strong> 先讲三种预处理各自在做什么。</p>
-<p><strong>SNV（standard normal variate，标准正态变换）</strong> 每条谱减自己的均值、除以自己的标准差[20]。它消掉的是<strong>乘性散射</strong>（谱整体倾斜）与<strong>加性基线</strong>（谱整体平移）——两个样品颗粒大小不同、装填松紧不同，谱会整体变形，但形状不变；SNV 之后形状可比。</p>
+<p><strong>SNV（standard normal variate，标准正态变换）</strong> 每条谱减自己的均值、除以自己的标准差[20]。它消掉的是<strong>乘性散射</strong>（谱整体倾斜）与<strong>加性基线</strong>（谱整体平移）——两个样品颗粒大小、装填松紧不同，谱整体变形但形状不变；SNV 之后形状可比。</p>
 <p><strong>MSC（multiplicative scatter correction，多元散射校正）</strong> 目的与 SNV 相同，做法不同——先取一条参考谱，把每条谱对参考谱做一元回归 <span class="math inline">\(x=a+b\cdot\text{ref}\)</span>，再算 <span class="math inline">\((x-a)/b\)</span>。</p>
 <p><strong>Savitzky–Golay 求导</strong> 用一个滑动窗口内的多项式拟合，取它的导数[21]。一阶导消掉常数基线，二阶导消掉线性基线，代价是<strong>放大噪声</strong>（求导是差分，相邻点的噪声被放大并反号）。</p>
-<p>为什么这份数据上 SNV 反而最差？<code>common.py</code> 的 <code>snv</code> 函数 docstring 写得很直接：</p>
+<p>为什么这份数据上 SNV 反而最差？<code>common.py</code> 的 <code>snv</code> docstring 写得很直接：</p>
 <blockquote>
 <p>代价是把“浓度信息”也部分归一掉了，浓度差异极大的样品集要谨慎用。</p>
 </blockquote>
-<p>定量任务的标签就是浓度。每条谱除以自己的标准差，等于把“这条谱整体有多强”这个信息抹平了——而蛋白含量恰恰部分地体现在总吸收强度里。<strong>分类任务里这个信息是干扰（不同浓度的同种样品应该被判为一类），定量任务里它是信号。</strong> 同一步操作，两个任务里方向相反。</p>
-<p>一阶导（0.086）也不如原始谱（0.074），但差距只有 0.012，属于“没有明显改善”。原因同样是这份模拟谱太干净：它只有乘性散射、二次基线、随机噪声三项干扰，而这三项都能被 PLS 的少数几个成分吸收（4.3.3 已经看到，原始谱 8 个成分就到 0.999）。<strong>求导能消掉的基线，PLS 本来就能容纳，于是求导只剩下“放大噪声”这一个副作用。</strong></p>
+<p>定量任务的标签就是浓度。每条谱除以自身标准差，等于抹平“这条谱整体有多强”的信息——而蛋白含量恰恰部分体现在总吸收强度里。<strong>这个信息在分类任务里是干扰（不同浓度同种样品应判为一类），在定量任务里是信号。</strong> 同一步操作，两个任务方向相反。</p>
+<p>一阶导（0.086）也不如原始谱（0.074），但差距只有 0.012，属于无明显改善。原因同样是这份模拟谱太干净：它只有乘性散射、二次基线、随机噪声三项干扰，而这三项都能被 PLS 的少数几个成分吸收（4.3.2 已见，原始谱 8 个成分即到 0.999）。<strong>求导能消掉的基线，PLS 本来就能容纳，于是求导只剩下“放大噪声”这一个副作用。</strong></p>
 <p><strong>表 4-30 三种预处理在训练集内部的 5 折交叉验证（PLS 8 个成分）†</strong></p>
 <table>
 <thead>
@@ -2925,20 +2852,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表的读法要特别注意一件事：<strong>它只用了训练集的前两批，测试批一次都没参与。</strong> 这是本节最重要的一条纪律（脚本见配套实验；4.7.2、4.7.3 同），也是 4.3.3 与本节的分工差别——4.3.3 讲“怎么设计二维网格”，本节讲“网格在哪个数据上跑”。</p>
-<p>如果拿测试批的表现去挑预处理，测试批就不再是“没见过的数据”，4.7.3 报出的所有指标都会偏乐观。第 3 章 3.3.4 讲过同一件事（特征选择泄漏），机制完全一样：<strong>任何“看了测试集再决定”的操作，都会让测试集失效。</strong></p>
+<p>这张表只用了训练集的前两批，测试批一次都没参与。这是本节最重要的一条纪律（脚本见配套实验；4.7.2、4.7.3 同）——4.3.2 讲“怎么设计二维网格”，本节讲“网格在哪个数据上跑”。</p>
+<p>如果拿测试批的表现去挑预处理，测试批就不再是“没见过的数据”，4.7.3 报出的所有指标都会偏乐观。第 3 章 3.3.3 的特征选择泄漏机制相同：<strong>任何“看了测试集再决定”的操作，都会让测试集失效。</strong></p>
 <figure>
 <img src="插图/第04章/图4-10%20三种预处理的交叉验证误差与预测残差.png" alt="图4-10 三种预处理的交叉验证误差与预测残差" />
 <figcaption aria-hidden="true">图4-10 三种预处理的交叉验证误差与预测残差</figcaption>
 </figure>
-<p><strong>图 4-10(a)</strong> 是这三个数的条形图：横轴是训练集 5 折 CV 的 RMSE（越小越好），纵轴三种预处理，原始谱那根绿色条最短（0.074），SNV 那根灰条最长（0.303），一阶导在中间（0.086）。</p>
+<p><strong>图 4-10(a)</strong> 是这三个数的条形图：横轴是训练集 5 折 CV 的 RMSE（越小越好），纵轴三种预处理，原始谱那根绿色条最短，SNV 那根灰条最长，一阶导居中。</p>
 <p><strong>示例 4-22</strong> SNV 与 SG 求导的实现（<code>ch04/common.py</code> 的 <code>snv</code>、<code>savgol</code>），各两个易错点。SNV：<code>axis=1</code> 与 <code>keepdims=True</code> 必须写对——数据形状是 <code>(样本, 波长)</code>，要沿 <code>axis=1</code> 对每条谱各自归一化，<code>keepdims=True</code> 保留长度 1 的维度，否则 <code>(300, 701)</code> 减 <code>(300,)</code> 广播失败或按错轴；写错程序不报错、结果全错（会变成”每个波长减所有样本均值”的按列中心化）。<code>np.where(sd == 0, 1.0, sd)</code> 防整条谱全零时除零得 <code>inf</code>/<code>nan</code>。savgol：<code>window</code> 必须奇数且大于 <code>poly</code>（偶数窗口 <code>scipy</code> 直接报错，代码里 <code>if window % 2 == 0: window += 1</code> 自动修正，但修正后窗口与你写的不是同一个）；<code>deriv=1</code> 与 <code>deriv=2</code> 不只是”求几次导”——二阶导需更宽窗口压噪声（同一窗口、不同噪声放大倍数）。</p>
 <p><strong>练习 4-22</strong> 验证“预处理与任务类型有关”。</p>
 <p>（1）在一份定量数据上，比较原始谱、SNV、一阶导、二阶导的 CV RMSE。哪个最好？</p>
 <p>（2）在一份分类数据（同一批谱，标签改成“高/低”）上，重复 (1)。SNV 的排名变了吗？</p>
 <p>（3）用 PCA 得分图解释 (2) 的结果：SNV 之后，样本是按“类别”分开，还是按“浓度”分开？</p>
-<p>（4）把 <code>savgol</code> 的 <code>window</code> 从 15 改到 31，重跑 (1)。一阶导的成绩变好还是变差？为什么？ 提示：第 (4) 问的答案与“窗口宽度 ↔︎ 平滑强度”有关。窗口越宽，噪声压得越狠，但峰也被抹平——<strong>这是一个新的偏差—方差权衡</strong>，与 4.1.3 的树深度是同一类问题。</p>
-<p><strong>导入小结</strong> 回到“选哪个预处理”：选原始谱（0.074），依据是训练集内部的 5 折 CV。SNV 差了四倍，原因是它抹掉了浓度信息；一阶导略差，原因是这份谱的基线干扰本来就能被 PLS 吸收。</p>
+<p>（4）把 <code>savgol</code> 的 <code>window</code> 从 15 改到 31，重跑 (1)。一阶导的成绩变好还是变差？为什么？ 提示：第 (4) 问与“窗口宽度 ↔︎ 平滑强度”有关：窗口越宽，噪声压得越狠，峰也被抹平——<strong>这是一个新的偏差—方差权衡</strong>，与 4.1.3 的树深度同类。</p>
+<p><strong>小结</strong> 回到“选哪个预处理”：选原始谱（0.074），依据是训练集内部的 5 折 CV。SNV 差了四倍，原因是它抹掉了浓度信息；一阶导略差，原因是这份谱的基线干扰本来就能被 PLS 吸收。</p>
 <p>这一节真正要带走的是那条<strong>纪律</strong>，而不是“原始谱最好”这个结论：<strong>预处理的选择必须在训练集内部完成，测试批一次都不能看。</strong> 结论会随数据变（换一份真实谱，SNV 很可能就是必需的），纪律不会。</p>
 </section>
 <section id="建模pls-回归与随机森林对照" class="level3">
@@ -2950,10 +2877,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：具体差在哪？</p>
 <p>师：PLS 的潜变量是全部 701 个波长的线性组合，天生会”把相邻波长加起来、远端波长减掉”；而随机森林每次切分只问一个波长”大于多少”，面对 701 个高度共线的波长，每一刀收益都极小。本节把这两种算法与光谱形态的匹配关系讲透。</p>
 </blockquote>
-<p><strong>讲解</strong> 答案在“算法的切分方式”与“数据的形态”是否匹配。</p>
-<p><strong>PLS 的做法</strong>是先造潜变量：找一组方向，使 <span class="math inline">\(X\)</span> 的方差与 <span class="math inline">\(X\)</span>–<span class="math inline">\(y\)</span> 的协方差同时最大，把 701 维投到这少数几个方向上，再回归[6]。关键在于——<strong>潜变量是全部 701 个波长的线性组合</strong>。它天生会“把相邻波长加起来、把远端波长减掉”，这正是光谱信息的形态：蛋白带的位置、宽度、与基线的关系，都体现在“哪些波长一起涨、哪些一起落”上。</p>
-<p><strong>随机森林的做法</strong>是每次切分挑一个特征、问“这个波长大于多少”。它的切分是<strong>单变量</strong>的。而 701 个相邻波长高度共线——2190 nm 与 2192 nm 的相关系数接近 1，单独切任何一个得到的结果几乎一样。<strong>于是每一次切分的收益都极小，树长不出有效的结构。</strong></p>
-<p>更具体一点：光谱里“蛋白含量高”这件事，表现为“2180 nm 附近有一个相对高的鼓包，而这个鼓包相对于 2100 nm（淀粉）与 1450 nm（水）的高度关系才是关键”。这个“相对关系”是一个<strong>差值或比值</strong>，单变量切分永远问不出来。随机森林要自己“发明”这个差值，得靠很多层切分拼出来，而每层切分又被 701 个共线特征稀释了。</p>
+<p><strong>PLS 的做法</strong>是先造潜变量：找一组方向，使 <span class="math inline">\(X\)</span> 的方差与 <span class="math inline">\(X\)</span>–<span class="math inline">\(y\)</span> 的协方差同时最大，把 701 维投到这少数几个方向上，再回归[6]。关键在于——<strong>潜变量是全部 701 个波长的线性组合</strong>，天生会“把相邻波长加起来、把远端波长减掉”，这正是光谱信息的形态：蛋白带的位置、宽度、与基线的关系，都体现在“哪些波长一起涨、哪些一起落”上。</p>
+<p><strong>随机森林的做法</strong>是每次切分挑一个特征、问“这个波长大于多少”，切分是<strong>单变量</strong>的。而 701 个相邻波长高度共线——2190 nm 与 2192 nm 的相关系数接近 1，单独切任何一个结果几乎一样。<strong>于是每一次切分的收益都极小，树长不出有效的结构。</strong></p>
+<p>光谱里“蛋白含量高”表现为“2180 nm 附近有一个相对高的鼓包，而它与 2100 nm（淀粉）、1450 nm（水）的高度关系才是关键”。这个<strong>差值或比值</strong>，单变量切分永远问不出来；随机森林要自己“发明”它，得靠很多层切分拼出来，而每层又被 701 个共线特征稀释。</p>
 <p><strong>表 4-31 两种模型在第三批（100 条，跨批次）上的成绩</strong></p>
 <table style="width:100%;">
 
@@ -2987,20 +2913,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tbody>
 </table>
 <p>这张表竖着读，是“20 倍差距”；横着读，要问一句“这个差距可信吗”。</p>
-<p>可信，理由有三。<strong>第一，两边用的是同一个划分</strong>（前两批训练、第三批测试），同预处理（原始谱），同训练预算（一次拟合，没调参）。<strong>第二，随机森林这边不是没调好</strong>：300 棵树、<code>max_features=0.3</code>（每次切分看 210 个特征），已经是这份数据上合理的配置；4.2.5 讲过，<code>max_features</code> 在 12 维数据上影响很小，在 701 维上它会起作用，但实测调到 0.1 或 1.0 也救不回来。<strong>第三，<span class="math inline">\(R^2\)</span> 0.762 与 RPD 2.06 这两个数彼此吻合</strong>（RPD 是标准差除以 RMSE，两个数说的是同一件事），不是某个指标算错。</p>
-<p><strong>图 4-10(b)</strong> 把两串预测画在一起：横轴是实测蛋白含量（8%–18%），纵轴是预测值，蓝点是 PLS、红三角是随机森林，黑虚线是 <span class="math inline">\(y=x\)</span>。<strong>蓝点几乎压着虚线排成一条线；红三角则明显散开，且在两端偏离更大</strong>——两端（8% 与 18%）的红三角偏离虚线最远，说明随机森林在极端浓度上系统性偏中间，这与 4.2.4 讲过的“树的输出被夹在训练标签范围内”是同一个机制。</p>
-<p>这张图还暴露一个细节：<strong>红三角在低浓度端整体偏高、高浓度端整体偏低</strong>，是典型的“向均值收缩”——叶节点输出是样本均值，极端值被平均拉回中间。这与 4.1.2 外推那个 <span class="math inline">\(-17.061\)</span> 是同一个病根。</p>
+<p>可信，理由有三。<strong>第一，两边用的是同一个划分</strong>（前两批训练、第三批测试），同预处理（原始谱），同训练预算（一次拟合，没调参）。<strong>第二，随机森林不是没调好</strong>：300 棵树、<code>max_features=0.3</code>（每次切分看 210 个特征），已是这份数据上合理的配置；4.2.5 讲过 <code>max_features</code> 在 12 维上影响很小，在 701 维上会起作用，但实测调到 0.1 或 1.0 也救不回来。<strong>第三，<span class="math inline">\(R^2\)</span> 0.762 与 RPD 2.06 彼此吻合</strong>（RPD 是标准差除以 RMSE，说的是同一件事），不是某个指标算错。</p>
+<p><strong>图 4-10(b)</strong> 把两串预测画在一起：横轴是实测蛋白含量（8%–18%），纵轴是预测值，蓝点是 PLS、红三角是随机森林，黑虚线是 <span class="math inline">\(y=x\)</span>。<strong>蓝点几乎压着虚线排成一条线；红三角则明显散开，且在两端偏离更大</strong>——两端（8% 与 18%）的红三角偏离虚线最远，说明随机森林在极端浓度上系统性偏中间，与 4.2.4“树的输出被夹在训练标签范围内”同一机制。</p>
+<p><strong>红三角在低浓度端偏高、高浓度端偏低</strong>，是典型的“向均值收缩”——叶节点输出是样本均值，极端值被平均拉回中间，与 4.1.2 外推的 <span class="math inline">\(-17.061\)</span> 同一病根。</p>
 <p><strong>为什么最终交付用 PLS</strong> 三个理由：</p>
 <p><strong>第一，成绩明显更好</strong>（RPD 41.14 对 2.06），这不是细微差别，是“能用”与“不能用”的差别。 <strong>第二，与数据形态匹配</strong> 潜变量是全谱的线性组合，符合光谱信息的结构。</p>
 <p><strong>第三，可解释</strong> PLS 的回归系数可以对波长作图，能看出模型用了哪些带（4.7.3 会用它核对蛋白带）。</p>
-<p>随机森林并非一无是处——它的特征重要性在 4.7.3 里被用来做一次独立核对，结论与化学先验一致。<strong>但“用来交付”与“用来核对”是两件事，不能混。</strong></p>
-<p><strong>示例 4-23†</strong> PLS 的建立与预测，三行。<code>n_components=8</code> 是 4.3.3 二维网格选出来的、不是拍脑袋。<code>scale=False</code> 必须写：PLS 默认 <code>scale=True</code> 会按列标准化，光谱各波长量纲相同、按列标准化会把噪声段方差放大到与信号段一样大、结果变差（配套实验 docstring 列为”初学者最常踩的坑”）。<code>m.predict(Xte).ravel()</code> 的 <code>.ravel()</code> 不能省：<code>PLSRegression.predict</code> 返回 <code>(n, 1)</code> 二维数组而 <code>reg_metrics</code> 期望一维，不 ravel 则 <code>y_true - y_pred</code> 广播成 <code>(n, n)</code> 矩阵、算出的 RMSE 是莫名其妙的数且<strong>不报错</strong>。<code>m.coef_.ravel()</code> 返回回归系数（长度 701）、不是潜变量（潜变量用 <code>m.x_weights_</code>）。</p>
+<p>随机森林并非一无是处——它的特征重要性在 4.7.3 里做了一次独立核对，结论与化学先验一致。<strong>但“用来交付”与“用来核对”是两件事。</strong></p>
+<p><strong>示例 4-23†</strong> PLS 的建立与预测，三行。<code>n_components=8</code> 是 4.3.2 二维网格选出来的、不是拍脑袋。<code>scale=False</code> 必须写：PLS 默认 <code>scale=True</code> 会按列标准化，光谱各波长量纲相同、按列标准化会把噪声段方差放大到与信号段一样大、结果变差（配套实验 docstring 列为”初学者最常踩的坑”）。<code>m.predict(Xte).ravel()</code> 的 <code>.ravel()</code> 不能省：<code>PLSRegression.predict</code> 返回 <code>(n, 1)</code> 二维数组而 <code>reg_metrics</code> 期望一维，不 ravel 则 <code>y_true - y_pred</code> 广播成 <code>(n, n)</code> 矩阵、算出的 RMSE 是莫名其妙的数且<strong>不报错</strong>。<code>m.coef_.ravel()</code> 返回回归系数（长度 701）、不是潜变量（潜变量用 <code>m.x_weights_</code>）。</p>
 <p><strong>练习 4-23</strong> 验证“算法要配数据形态”。</p>
 <p>（1）用同一份数据，比较 PLS、随机森林、SVR、KNN 的跨批次 RMSE。谁最好，谁最差？</p>
 <p>（2）把 701 维先做 PCA 压到 10 维，再接随机森林。成绩变好了吗？</p>
 <p>（3）把相邻的 10 个波长取平均（降采样到约 70 维），再接随机森林。成绩变好了吗？</p>
 <p>（4）用一句话解释 (2) 与 (3) 的结果差异。 提示：(3) 的降采样实际上是在“人为制造差值/比值信息”，把相邻波长的平均当作一个新特征——这正是树模型需要的形态。如果 (3) 明显好于 (2)，就说明“树需要的是经过聚合的特征，不是压缩后的主成分”。</p>
-<p><strong>导入小结</strong> 回到“是随机森林不行吗”：不是。它在本章另一份数据（12 个描述符）上是所有模型里最强的。它在这份数据上失败，原因是<strong>它的切分方式与光谱的信息形态不匹配</strong>——树问“哪个波长大于多少”，而光谱的信息在“相邻波长的差值与比值”里。</p>
+<p><strong>小结</strong> 回到“是随机森林不行吗”：不是。它在本章另一份数据（12 个描述符）上是所有模型里最强的，失败的原因是<strong>切分方式与光谱的信息形态不匹配</strong>——树问“哪个波长大于多少”，而光谱的信息在“相邻波长的差值与比值”里。</p>
 <p>这条结论的正确写法是带条件的：<strong>在 701 维高共线光谱上、以单变量切分为基础的树模型未表现出优势；这不构成对随机森林的一般性否定。</strong> 换到几十维的分子描述符上，它立刻变成最好的那个。<strong>算法没有优劣，只有匹配。</strong></p>
 </section>
 <section id="验证lod-与结果输出" class="level3">
@@ -3012,30 +2938,30 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：为什么要这么全？</p>
 <p>师：少一项，别人就无法复现、无法判断能不能用。建模不是”训完报个数”就结束，交付才是一份工作的收尾。本节把这五项逐一落实，给出本章的交付清单。</p>
 </blockquote>
-<p><strong>讲解</strong> <strong>第一项，跨批次验证。</strong> 本节用的是“前两批训练、第三批测试”，这是 4.1.2 讲的时序划分——模型上线后遇到的是新批次，只有按时序划分才能模拟这个场景。<strong>如果改成随机划分，<span class="math inline">\(R^2\)</span> 会虚高</strong>（4.1.2 量过，0.871 对 0.731）。</p>
-<p><strong>第二项，残差诊断。</strong> 光看 RMSE 不够，要看残差有没有结构。三个数：</p>
+<p><strong>第一项，跨批次验证。</strong> 本节用“前两批训练、第三批测试”，即 4.1.2 的时序划分——模型上线遇到的是新批次，只有按时序划分才能模拟。<strong>若改成随机划分，<span class="math inline">\(R^2\)</span> 会虚高</strong>（4.1.2 量过，0.871 对 0.731）。</p>
+<p><strong>第二项，残差诊断。</strong> 光看 RMSE 不够，要看残差有没有结构：</p>
 <ul>
 <li>残差均值 <strong>+0.008%</strong>：接近 0，说明没有整体高估或低估。</li>
 <li>残差标准差 <strong>0.066%</strong>：与 RMSE（0.066）几乎相同，符合预期（残差均值近 0 时 RMSE ≈ 标准差）。</li>
 <li>最大绝对残差 <strong>0.185%</strong>：是标准差的 2.8 倍，属于正常的尾部。</li>
 <li>残差与预测值的相关 <strong>+0.131</strong>：接近 0，说明没有明显的系统偏差。</li>
 </ul>
-<p>最后这个数最容易被忽略，但最有诊断价值。<code>residual_check</code> 的 docstring 写明：「若明显不为 0，说明模型在某个浓度段系统性偏高或偏低，往往是“模型形式不对”或“该段没有标样”，不是随机误差。」+0.131 偏小，可以接受；若到 0.4 以上，就该回去看是不是整个高浓度段都缺标样。</p>
-<p><strong>图 4-10(c)</strong> 是残差图：横轴是预测值（8%–18%），纵轴是残差（实测减预测，−0.15 到 0.20），每个点是一条谱，一条水平虚线在 0 处。<strong>点大致均匀地分布在零线两侧，没有明显的喇叭形（异方差）或弧形（非线性）。</strong> 这正是“残差合格”的样子。</p>
+<p>残差与预测值的相关最有诊断价值。<code>residual_check</code> 的 docstring 写明：「若明显不为 0，说明模型在某个浓度段系统性偏高或偏低，往往是“模型形式不对”或“该段没有标样”，不是随机误差。」+0.131 偏小，可接受；若到 0.4 以上，就该查高浓度段是否缺标样。</p>
+<p><strong>图 4-10(c)</strong> 是残差图：横轴是预测值（8%–18%），纵轴是残差（实测减预测，−0.15 到 0.20），每个点是一条谱，一条水平虚线在 0 处。<strong>点大致均匀分布在零线两侧，没有明显的喇叭形（异方差）或弧形（非线性）</strong>，这正是“残差合格”的样子。</p>
 <p><strong>第三项，LOD 与 LOQ。</strong> 与 4.4.1 一样，用低浓度端的残差作 <span class="math inline">\(\sigma\)</span>：</p>
 <ul>
 <li>低浓度端（最低 30%）的 <span class="math inline">\(\sigma\)</span> = <strong>0.077%</strong></li>
 <li>LOD ≈ <span class="math inline">\(3\sigma\)</span> = <strong>0.230%</strong></li>
 <li>LOQ ≈ <span class="math inline">\(10\sigma\)</span> = <strong>0.767%</strong></li>
 </ul>
-<p>这三个数要配一句话才完整：<strong>“低于 0.23% 的含量，本模型的结论不可信。”</strong> 而且必须写清 <span class="math inline">\(\sigma\)</span> 是怎么取的（最低 30% 的残差 RMSE）、<span class="math inline">\(S\)</span> 怎么定的（多元校准取 1.0）、<span class="math inline">\(k\)</span> 取多少（3）。否则这三个数无法被任何人复算——4.4.1 已经用三组数据证明，换个 <span class="math inline">\(\sigma\)</span> 口径能差 4.8 倍。</p>
-<p><strong>第四项，模型用了哪些波长。</strong> 这一项不是所有报告都要求，但它是最好的“合理性检查”。用随机森林的特征重要性（不是交付模型，只用来核对）：</p>
+<p>这三个数要配一句话：<strong>“低于 0.23% 的含量，本模型的结论不可信。”</strong> 同时写清 <span class="math inline">\(\sigma\)</span> 的取法（最低 30% 的残差 RMSE）、<span class="math inline">\(S\)</span> 的定法（多元校准取 1.0）与 <span class="math inline">\(k\)</span>（3），否则无人能复算——4.4.1 已证明换个 <span class="math inline">\(\sigma\)</span> 口径能差 4.8 倍。</p>
+<p><strong>第四项，模型用了哪些波长。</strong> 这一项不是所有报告都要求，却是最好的“合理性检查”。这里用随机森林的特征重要性（只用来核对，不是交付模型）：</p>
 <ul>
 <li>最重要的五个波长：<strong>2190 nm（0.132）、2202 nm（0.124）、2196 nm（0.111）、2192 nm（0.068）、2200 nm（0.047）</strong></li>
 <li>蛋白带 2150–2210 nm 的权重占全部重要性的 <strong>68.1%</strong></li>
 </ul>
 <p><strong>图 4-10(d)</strong> 是重要性对波长的曲线，红色竖虚线标在 2180 nm 处。<strong>整条曲线在 2190–2202 nm 处有一根尖锐的高峰，其余波长几乎贴着零</strong>，1400–1500 nm（水带）与 2050 nm 附近有很小的鼓包。</p>
-<p>这张图的意义是：<strong>模型学到的位置与化学先验一致。</strong> 蛋白的 N–H 合频带在 2180 nm 附近[22]，重要性峰落在 2190–2202 nm，相差 10–22 nm——在 2 nm 采样间隔、宽约 55 nm 的谱带下完全正常。<strong>如果重要性峰落在 1450 nm（水带）而标签是蛋白，就该怀疑数据或标签。</strong> 这类核对不花时间，却能挡住很多“指标很好、结论是错的”的情况。</p>
+<p>这张图的意义是：<strong>模型学到的位置与化学先验一致。</strong> 蛋白的 N–H 合频带在 2180 nm 附近[22]，重要性峰落在 2190–2202 nm，相差 10–22 nm，在 2 nm 采样间隔、宽约 55 nm 的谱带下完全正常。<strong>若峰落在 1450 nm（水带）而标签是蛋白，就该怀疑数据或标签。</strong> 这类核对不花时间，却能挡住“指标很好、结论是错的”的情况。</p>
 <p><strong>第五项，交付文件。</strong> <code>results/nir_predictions.csv</code> 有 100 行，字段是：<code>sample_id</code>、<code>batch</code>、<code>protein_true</code>、<code>protein_pred_rf</code>、<code>protein_pred_pls</code>、<code>residual</code>。</p>
 <p><strong>表 4-32 一份定量报告的交付清单</strong></p>
 <table>
@@ -3090,14 +3016,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>这张表竖着读，能看到一条从“模型”到“证据”再到“边界”的顺序；横着读，会发现<strong>八项里有五项与“诚实”有关</strong>（划分、预处理依据、指标成对、适用区间、口径）。这不是巧合——定量报告的价值不在于数字好看，而在于<strong>别人能判断这个数字在什么条件下成立</strong>。</p>
-<p><strong>示例 4-24†</strong> 写出交付文件——注意字段名要能自解释。四处值得说：字段名全部自解释（<code>protein_true</code>、<code>protein_pred_pls</code> 一眼看懂，<code>y</code>/<code>p1</code>/<code>p2</code> 三个月后就是灾难，<strong>交付文件的字段名是给陌生人看的</strong>）；两个模型的预测都留着（保留 <code>protein_pred_rf</code> 让读者自己验证 4.7.2 的”20 倍差距”）；<code>float_format="%.4f"</code> 固定小数位（RMSE 0.066 时第四位已接近噪声，再多无意义）；<code>os.makedirs(..., exist_ok=True)</code> 保证目录存在、<code>exist_ok=True</code> 不能省。最该警惕的是 <code>residual</code> 这一列：第一版写的是 <code>yte - pred_rf</code>（随机森林残差）而交付模型是 PLS，混在一张表里读者会以为那是”交付模型的残差”——<strong>不报错、无异常值，只能靠打开文件看一眼发现</strong>，是”计算结果全对、交付物与报告对不上”的典型。现已改成 <code>yte - pred_pls</code> 并登记在 <code>ch04/README.md</code>。</p>
+<p>这张表竖着读，是一条从“模型”到“证据”再到“边界”的顺序；横着读，<strong>八项里有五项与“诚实”有关</strong>（划分、预处理依据、指标成对、适用区间、口径），其价值在于<strong>别人能判断这个数字在什么条件下成立</strong>。</p>
+<p><strong>示例 4-24†</strong> 写出交付文件，字段名要能自解释。要点四处：字段名全部自解释（<code>protein_true</code>、<code>protein_pred_pls</code> 一眼看懂；<code>y</code>/<code>p1</code>/<code>p2</code> 三个月后就是灾难，<strong>字段名是给陌生人看的</strong>）；两个模型的预测都留着（保留 <code>protein_pred_rf</code> 让读者自己验证 4.7.2 的”20 倍差距”）；<code>float_format="%.4f"</code> 固定小数位（RMSE 0.066 时第四位已接近噪声，再多无意义）；<code>os.makedirs(..., exist_ok=True)</code> 保证目录存在、<code>exist_ok=True</code> 不能省。最该警惕的是 <code>residual</code> 这一列：第一版写的是 <code>yte - pred_rf</code>（随机森林残差）而交付模型是 PLS，读者会以为那是交付模型的残差——<strong>不报错、无异常值，只能打开文件才发现</strong>，是”计算结果全对、交付物与报告对不上”的典型。现已改成 <code>yte - pred_pls</code> 并登记在 <code>ch04/README.md</code>。</p>
 <p><strong>练习 4-24</strong> 为你的模型写一份交付清单。</p>
 <p>（1）按表 4-32 的八项，逐项填上你自己的值。缺哪项？</p>
 <p>（2）把你的预测结果写成一个 CSV，字段名要求“陌生人能看懂”。请一个同学看，问他能不能不问你任何问题就复算出你的 RMSE。</p>
 <p>（3）检查你的 CSV：有没有哪一列的计算依据与报告里写的模型不一致？（这是本节那条坑的通用形式。）</p>
 <p>（4）写一段不超过 200 字的“适用条件”说明：这个模型能用于什么、不能用于什么、超出范围会怎样。 提示：第（4）问是最容易被跳过的一项，也是审稿人最先看的一项。<strong>没有适用条件的模型报告，等于没有报告。</strong></p>
-<p><strong>导入小结</strong> 这一节把五项落地：跨批次验证（RPD 41.14）、残差诊断（均值 +0.008、与预测相关 +0.131）、LOD/LOQ（0.230% / 0.767%）、波长核对（2190–2202 nm，蛋白带占 68.1%）、交付文件（100 行 CSV，六字段）。</p>
+<p><strong>小结</strong> 这一节把五项落地：跨批次验证、残差诊断、LOD/LOQ、波长核对与交付文件，全部收进表 4-32 的交付清单。</p>
 <p>章末的课程思政落点放在这里。<strong>一份定量报告的价值，不在于 <span class="math inline">\(R^2\)</span> 有多高，而在于“别人拿着它能不能判断这个结论在什么条件下成立”。</strong> 表 4-32 那八项里，有五项是“老实交代”——怎么划分的、预处理依据是什么、指标配没配对、适用到哪里、<span class="math inline">\(\sigma\)</span> 怎么取的。这五项的缺失，往往不是技术能力问题，而是习惯问题；而数据造假最常见的形态，也不是编数字，正是<strong>省略这几项，让读者误以为结论比实际更可靠</strong>。</p>
 <hr />
 </section>
@@ -3118,18 +3044,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <h2>习题与思考</h2>
 <section id="一概念辨析" class="level3">
 <h3>一、概念辨析</h3>
-<p><strong>4-1</strong> 有人说“无监督学习不需要标签，所以它比监督学习更客观”。请从 4.5.4 的 PC1/PC2 数据出发反驳这句话：如果无监督真的客观，为什么方差最大的方向（PC1，与 logD 相关 +0.132）反而不是最相关的那个？</p>
+<p><strong>4-1</strong> 有人说“无监督学习不需要标签，所以它比监督学习更客观”。请从 4.5.3 的 PC1/PC2 数据出发反驳这句话：如果无监督真的客观，为什么方差最大的方向（PC1，与 logD 相关 +0.132）反而不是最相关的那个？</p>
 <p><strong>4-2</strong> 区分“过拟合”与“模型太复杂”这两个说法。请用表 4-6（深度 1–20）说明：深度 20 是过拟合，深度 1 是不是“模型太简单”？两者的处方有何不同？</p>
 <p><strong>4-3</strong> 4.2.5 里 Bagging（0.467）与随机森林（0.466）几乎相同。请解释：随机森林多做的“特征抽样”这一步，为什么在 12 维数据上没用，而在 701 维光谱上会有用？</p>
 <p><strong>4-4</strong> “LOD 是仪器的属性”这句话对不对？请用表 4-20 的三行（1.094%、0.227%、0.270%）说明：同一个组分、同一台仪器，为什么会有三个 LOD？</p>
-<p><strong>4-5</strong> 4.6.2 说留一法“无偏但方差未必小”。请解释：为什么 <span class="math inline">\(n\)</span> 个高度相关的估计值取平均，不能像 <span class="math inline">\(K\)</span> 个独立估计那样把方差降下来？这与“用 1000 个样本算均值比用 10 个更准”矛盾吗？</p>
+<p><strong>4-5</strong> 4.6.1 说留一法“无偏但方差未必小”。请解释：为什么 <span class="math inline">\(n\)</span> 个高度相关的估计值取平均，不能像 <span class="math inline">\(K\)</span> 个独立估计那样把方差降下来？这与“用 1000 个样本算均值比用 10 个更准”矛盾吗？</p>
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
 <p><strong>4-6</strong> 已知某标准曲线：<span class="math inline">\(A=0.0021+0.0342c\)</span>（<span class="math inline">\(c\)</span> 单位 mg/L），重复测量的 <span class="math inline">\(\sigma_A=0.0015\)</span>。请算：(a) 灵敏度 <span class="math inline">\(S\)</span>（注意方向）；(b) LOD 与 LOQ（<span class="math inline">\(k=3\)</span> 与 <span class="math inline">\(k=10\)</span>）；(c) 若改用 ICH 的 3.3 系数，LOD 变成多少；(d) 若把 <span class="math inline">\(\sigma\)</span> 换成回归线的残差标准差 0.0028，LOD 又变成多少。</p>
 <p><strong>4-7</strong> 某测试集 <span class="math inline">\(n=300\)</span>，标签标准差 1.50，模型 RMSE 0.90。请算 <span class="math inline">\(R^2\)</span>。现在只保留最接近中位数的 60 个样本（标签标准差 0.30），RMSE 不变，<span class="math inline">\(R^2\)</span> 会变成多少？请用这个结果解释表 4-19。</p>
 <p><strong>4-8</strong> 某分类模型在 1000 个样本（正类 200）上的混淆矩阵为：TP 120、FP 80、FN 80、TN 720。请算准确率、精确率、召回率、F1，以及多数类基线。若把阈值下调使 TP 变成 180、FP 变成 320，重算四个指标。哪一个指标变化最小？为什么？</p>
-<p><strong>4-9</strong> 4.5.4 的 PCA 结果：PC1 解释 50.8%、PC2 17.5%、PC3 12.6%。请算前三个主成分的累计解释方差；若要保住 90% 的方差，至少需要几个主成分（提示：前五个合计 93.1%，请据此估计第五个的单体贡献）。</p>
+<p><strong>4-9</strong> 4.5.3 的 PCA 结果：PC1 解释 50.8%、PC2 17.5%、PC3 12.6%。请算前三个主成分的累计解释方差；若要保住 90% 的方差，至少需要几个主成分（提示：前五个合计 93.1%，请据此估计第五个的单体贡献）。</p>
 <p><strong>4-10</strong> 4.7.3 的 RPD 41.14 对应 RMSE 0.066%。请用 RPD 的定义反推测试集蛋白含量的标准差。再验证：RPD 2.06 与 RMSE 1.312 是否自洽？</p>
 </section>
 <section id="三实验设计" class="level3">
@@ -3137,7 +3063,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>4-11</strong> 设计一个实验，量化“骨架泄漏”的代价。要求：给出两组对照（随机划分 / 按骨架分组）、同一模型、同一超参数，并说明为什么不能用“两次分数的差”直接作为泄漏量（提示：两次划分的测试集不同，难度也不同）。</p>
 <p><strong>4-12</strong> 设计一个实验，判断某份光谱数据是否“需要 SNV”。要求：不能直接看测试集分数，只能看训练集内部的信息；给出至少两种判据。</p>
 <p><strong>4-13</strong> 你要向导师证明“我们的模型没有利用批次信息作弊”。请设计一个检验方案：用什么划分、看什么指标、如果模型真的作弊了会看到什么现象。</p>
-<p><strong>4-14</strong> 4.3.1 的实验显示“同预算下网格最差”。请设计一个能反转这个结论的实验（提示：改变循环顺序，让网格的重要参数在内层）。反转之后，能说“网格其实更好”吗？为什么？</p>
+<p><strong>4-14</strong> 4.3.1 的实验显示“同预算下网格最差”。请设计一个能反转这个结论的实验（提示：改变循环顺序，让网格的重要参数在内层）。反转之后，能说“网格真的更好”吗？为什么？</p>
 <p><strong>4-15</strong> 某同学报告“随机森林比 PLS 好”，依据是同一份数据的 5 折 CV：RF 0.52、PLS 0.49。请设计三步复核，判断这个结论是否站得住（提示：同划分、同预处理、同预算）。</p>
 </section>
 <section id="四综合与思辨" class="level3">
@@ -3145,7 +3071,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>4-16</strong> 本章所有“方法之间差异很小”的结论都基于模拟 NIR 数据。请讨论：如果把这份数据换成真实仪器的谱（干扰更复杂、噪声更大），哪些结论会变、哪些不会变？请至少举三例并说明理由。</p>
 <p><strong>4-17</strong> 4.2.4 的决策树给出了一条规则：“clogP ≤ −0.05 的分子，logD 平均 −0.392（19 个样本）”。请讨论：<strong>19 个样本的叶节点</strong>能不能支撑一条写进报告的规则？如果你要给出这条规则，还需要报告什么？</p>
 <p><strong>4-18</strong> 4.7.2 里随机森林输给 PLS 二十倍。假设你把这段结果写进论文，审稿人问“你是不是没调好随机森林”，请写出你的回应：需要补什么实验、报什么数，才能证明这个差距不是调参不足造成的。</p>
-<p><strong>4-19</strong> 4.6.3 的“选择偏差”在本数据上表现为 <span class="math inline">\(-0.014\)</span>（CV 反而低于测试）。请讨论：如果一个研究者只报 CV 分数、不报测试分数，读者会高估还是低估这个模型？在什么条件下会高估？</p>
+<p><strong>4-19</strong> 4.6.2 的“选择偏差”在本数据上表现为 <span class="math inline">\(-0.014\)</span>（CV 反而低于测试）。请讨论：如果一个研究者只报 CV 分数、不报测试分数，读者会高估还是低估这个模型？在什么条件下会高估？</p>
 <p><strong>4-20</strong> 课程思政落点：本章反复强调“报告 LOD 要写清 <span class="math inline">\(\sigma\)</span> 怎么取的”。请写一段不超过 300 字的分析：为什么“口径不写清”比“算错一个数”更难被发现、危害更大？请结合 4.4.1 的三组 LOD 与 4.7.3 的交付清单，说明规范的报告格式如何降低这类风险。</p>
 <hr />
 </section>

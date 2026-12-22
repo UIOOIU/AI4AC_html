@@ -151,13 +151,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch02.html#rdkitnumpy-化学专用库基础操作">2.1.2 RDKit、NumPy 化学专用库基础操作</a></li>
 <li class="nav-sub"><a href="ch02.html#化学数据读取存储基础脚本编写">2.1.3 化学数据读取、存储基础脚本编写</a></li>
 <li><a href="ch02.html#ai-辅助编程氛围编程-vibe-coding工具介绍">2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</a></li>
-<li class="nav-sub"><a href="ch02.html#trae分子建模代码一键生成功能">2.2.1 Trae：分子建模代码一键生成功能</a></li>
-<li class="nav-sub"><a href="ch02.html#cursor本地化学项目工程搭建">2.2.2 Cursor：本地化学项目工程搭建</a></li>
-<li class="nav-sub"><a href="ch02.html#codex色谱质谱数据处理代码优化">2.2.3 Codex：色谱质谱数据处理代码优化</a></li>
+<li class="nav-sub"><a href="ch02.html#ai-辅助编程工具与工作流traecursorcodex">2.2.1 AI 辅助编程工具与工作流（Trae、Cursor、Codex）</a></li>
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
-<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧">2.3.2 谱图解析、建模专属提问技巧</a></li>
-<li class="nav-sub"><a href="ch02.html#多轮对话优化-ai-输出代码质量">2.3.3 多轮对话优化 AI 输出代码质量</a></li>
+<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
 <li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
@@ -181,14 +178,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch03.html#光谱-色谱-质谱仪器原始数据格式">3.1.1 光谱 / 色谱 / 质谱仪器原始数据格式</a></li>
 <li class="nav-sub"><a href="ch03.html#公开化学数据集获取渠道与筛选">3.1.3 公开化学数据集获取渠道与筛选</a></li>
 <li><a href="ch03.html#数据清洗">3.2 数据清洗</a></li>
-<li class="nav-sub"><a href="ch03.html#处理缺失值空值">3.2.1 处理缺失值（空值）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理重复值冗余">3.2.2 处理重复值（冗余）</a></li>
-<li class="nav-sub"><a href="ch03.html#统一格式与规范一致性">3.2.4 统一格式与规范（一致性）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理无关数据降噪">3.2.6 处理无关数据（降噪）</a></li>
+<li class="nav-sub"><a href="ch03.html#缺失值与重复值处理">3.2.1 缺失值与重复值处理</a></li>
+<li class="nav-sub"><a href="ch03.html#异常值格式一致性与逻辑合理性处理">3.2.2 异常值、格式一致性与逻辑合理性处理</a></li>
+<li class="nav-sub"><a href="ch03.html#无关数据剔除与降噪">3.2.3 无关数据剔除与降噪</a></li>
 <li><a href="ch03.html#特征工程">3.3 特征工程</a></li>
-<li class="nav-sub"><a href="ch03.html#特征构建">3.3.1 特征构建</a></li>
-<li class="nav-sub"><a href="ch03.html#特征编码">3.3.2 特征编码</a></li>
-<li class="nav-sub"><a href="ch03.html#特征选择">3.3.4 特征选择</a></li>
+<li class="nav-sub"><a href="ch03.html#特征构建与编码">3.3.1 特征构建与编码</a></li>
+<li class="nav-sub"><a href="ch03.html#特征变换">3.3.2 特征变换</a></li>
+<li class="nav-sub"><a href="ch03.html#特征选择与特征提取">3.3.3 特征选择与特征提取</a></li>
 <li><a href="ch03.html#本章小结">本章小结</a></li>
 <li><a href="ch03.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch03.html#一概念辨析">一、概念辨析</a></li>
@@ -211,21 +207,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch04.html#集成学习baggingboosting-与-stacking">4.2.5 集成学习：Bagging、Boosting 与 Stacking</a></li>
 <li class="nav-sub"><a href="ch04.html#k-近邻">4.2.6 K 近邻</a></li>
 <li><a href="ch04.html#模型训练超参数调整与优化策略">4.3 模型训练：超参数调整与优化策略</a></li>
-<li class="nav-sub"><a href="ch04.html#网格搜索与随机搜索">4.3.1 网格搜索与随机搜索</a></li>
-<li class="nav-sub"><a href="ch04.html#贝叶斯优化">4.3.2 贝叶斯优化</a></li>
-<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.3 光谱模型的最优参数组合：预处理 × 成分数</a></li>
+<li class="nav-sub"><a href="ch04.html#超参数搜索网格搜索随机搜索与贝叶斯优化">4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</a></li>
+<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.2 光谱模型的最优参数组合：预处理 × 成分数</a></li>
 <li><a href="ch04.html#模型评估">4.4 模型评估</a></li>
 <li class="nav-sub"><a href="ch04.html#回归指标r2rmselod-与-loq">4.4.1 回归指标：\(R^2\)、RMSE、LOD 与 LOQ</a></li>
 <li class="nav-sub"><a href="ch04.html#分类指标混淆矩阵精确率召回率与-f1">4.4.2 分类指标：混淆矩阵、精确率、召回率与 F1</a></li>
 <li><a href="ch04.html#无监督学习">4.5 无监督学习</a></li>
-<li class="nav-sub"><a href="ch04.html#无监督学习概述">4.5.1 无监督学习概述</a></li>
-<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.2 K-均值聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.3 层次聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.4 主成分分析</a></li>
+<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.1 K-均值聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.2 层次聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.3 主成分分析</a></li>
 <li><a href="ch04.html#交叉验证与模型选择">4.6 交叉验证与模型选择</a></li>
-<li class="nav-sub"><a href="ch04.html#k-折交叉验证">4.6.1 K 折交叉验证</a></li>
-<li class="nav-sub"><a href="ch04.html#留一法">4.6.2 留一法</a></li>
-<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.3 多模型择优</a></li>
+<li class="nav-sub"><a href="ch04.html#k-折交叉验证与留一法">4.6.1 K 折交叉验证与留一法</a></li>
+<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.2 多模型择优</a></li>
 <li><a href="ch04.html#实战近红外光谱定量分析完整流程">4.7 实战：近红外光谱定量分析完整流程</a></li>
 <li class="nav-sub"><a href="ch04.html#光谱预处理与选择">4.7.1 光谱预处理与选择</a></li>
 <li class="nav-sub"><a href="ch04.html#建模pls-回归与随机森林对照">4.7.2 建模：PLS 回归与随机森林对照</a></li>
@@ -246,20 +239,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#基础神经网络化学预测搭建">5.1.3 基础神经网络化学预测搭建</a></li>
 <li><a href="ch05.html#激活函数与损失函数">5.2 激活函数与损失函数</a></li>
 <li class="nav-sub"><a href="ch05.html#主流激活函数优缺点对比">5.2.1 主流激活函数优缺点对比</a></li>
-<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型">5.2.2 回归 / 分类任务损失函数选型</a></li>
-<li class="nav-sub"><a href="ch05.html#光谱建模损失函数优化方案">5.2.3 光谱建模损失函数优化方案</a></li>
+<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型与光谱建模优化">5.2.2 回归 / 分类任务损失函数选型与光谱建模优化</a></li>
 <li><a href="ch05.html#梯度下降与反向传播">5.3 梯度下降与反向传播</a></li>
-<li class="nav-sub"><a href="ch05.html#梯度下降参数更新数学逻辑">5.3.1 梯度下降参数更新数学逻辑</a></li>
-<li class="nav-sub"><a href="ch05.html#反向传播误差传递计算流程">5.3.2 反向传播误差传递计算流程</a></li>
-<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.3 学习率调整加速模型收敛</a></li>
+<li class="nav-sub"><a href="ch05.html#梯度下降参数更新与反向传播误差传递">5.3.1 梯度下降参数更新与反向传播误差传递</a></li>
+<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.2 学习率调整加速模型收敛</a></li>
 <li><a href="ch05.html#实战用神经网络预测光谱浓度">5.4 实战：用神经网络预测光谱浓度</a></li>
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
 <li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
-<li class="nav-sub"><a href="ch05.html#一维卷积核提取光谱特征原理">5.5.1 一维卷积核提取光谱特征原理</a></li>
-<li class="nav-sub"><a href="ch05.html#池化层压缩谱图冗余信息">5.5.2 池化层压缩谱图冗余信息</a></li>
-<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习优势">5.5.3 CNN 相比传统机器学习优势</a></li>
+<li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
+<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
 <li class="nav-sub"><a href="ch05.html#循环神经网络时序数据适配逻辑">5.6.1 循环神经网络时序数据适配逻辑</a></li>
 <li class="nav-sub"><a href="ch05.html#lstm-解决长序列梯度消失问题">5.6.2 LSTM 解决长序列梯度消失问题</a></li>
@@ -286,8 +276,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch06.html#学习目标">学习目标</a></li>
 <li><a href="ch06.html#图模型概述">6.1 图模型概述</a></li>
 <li class="nav-sub"><a href="ch06.html#分子图结构与图数据定义">6.1.1 分子图结构与图数据定义</a></li>
-<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务优势">6.1.2 图神经网络适配化学任务优势</a></li>
-<li class="nav-sub"><a href="ch06.html#分子建模图模型整体工作流程">6.1.3 分子建模图模型整体工作流程</a></li>
+<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务的优势与整体工作流程">6.1.2 图神经网络适配化学任务的优势与整体工作流程</a></li>
 <li><a href="ch06.html#图模型分类">6.2 图模型分类</a></li>
 <li class="nav-sub"><a href="ch06.html#图卷积网络">6.2.1 图卷积网络</a></li>
 <li class="nav-sub"><a href="ch06.html#gcn-节点特征聚合传递规则">（1）GCN 节点特征聚合传递规则</a></li>
@@ -302,13 +291,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch06.html#分子能量谱峰正向预测">（2）分子能量、谱峰正向预测</a></li>
 <li class="nav-sub"><a href="ch06.html#mpnn-批量分子数据集训练">（3）MPNN 批量分子数据集训练</a></li>
 <li><a href="ch06.html#预训练的图模型">6.3 预训练的图模型</a></li>
-<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑">6.3.1 大规模分子库预训练逻辑</a></li>
+<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑与小样本任务优势">6.3.1 大规模分子库预训练逻辑与小样本任务优势</a></li>
 <li class="nav-sub"><a href="ch06.html#预训练模型迁移学习微调方案">6.3.2 预训练模型迁移学习微调方案</a></li>
-<li class="nav-sub"><a href="ch06.html#小样本分子任务预训练优势">6.3.3 小样本分子任务预训练优势</a></li>
 <li><a href="ch06.html#图模型应用">6.4 图模型应用</a></li>
 <li class="nav-sub"><a href="ch06.html#分子光谱信号正向预测">6.4.1 分子光谱信号正向预测</a></li>
-<li class="nav-sub"><a href="ch06.html#药物分子构效关系分析">6.4.2 药物分子构效关系分析</a></li>
-<li class="nav-sub"><a href="ch06.html#未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
+<li class="nav-sub"><a href="ch06.html#药物分子构效关系与未知分子理化性质批量预测">6.4.2 药物分子构效关系与未知分子理化性质批量预测</a></li>
 <li><a href="ch06.html#本章小结">本章小结</a></li>
 <li><a href="ch06.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch06.html#一概念辨析">一、概念辨析</a></li>
@@ -322,7 +309,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#生成式模型概述">7.1 生成式模型概述</a></li>
 <li class="nav-sub"><a href="ch07.html#判别式与生成式模型核心区别">7.1.1 判别式与生成式模型核心区别</a></li>
 <li class="nav-sub"><a href="ch07.html#生成模型在化学领域核心用途">7.1.2 生成模型在化学领域核心用途</a></li>
-<li class="nav-sub"><a href="ch07.html#生成模型训练稳定化技巧">7.1.3 生成模型训练稳定化技巧</a></li>
 <li><a href="ch07.html#自编码器">7.2 自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#编码器压缩谱图特征原理">7.2.1 编码器压缩谱图特征原理</a></li>
 <li class="nav-sub"><a href="ch07.html#解码器重构原始光谱信号">7.2.2 解码器重构原始光谱信号</a></li>
@@ -330,19 +316,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#变分自编码器">7.3 变分自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#vae-隐变量分布建模逻辑">7.3.1 VAE 隐变量分布建模逻辑</a></li>
 <li class="nav-sub"><a href="ch07.html#新分子新谱图样本生成">7.3.2 新分子、新谱图样本生成</a></li>
-<li class="nav-sub"><a href="ch07.html#小样本数据集扩充方案">7.3.3 小样本数据集扩充方案</a></li>
 <li><a href="ch07.html#扩散模型">7.4 扩散模型</a></li>
 <li class="nav-sub"><a href="ch07.html#扩散加噪去噪完整流程">7.4.1 扩散加噪、去噪完整流程</a></li>
 <li class="nav-sub"><a href="ch07.html#高保真模拟质谱拉曼谱图">7.4.2 高保真模拟质谱、拉曼谱图</a></li>
-<li class="nav-sub"><a href="ch07.html#稀缺标准样本自动生成">7.4.3 稀缺标准样本自动生成</a></li>
-<li><a href="ch07.html#生成式-ai从分子生成到数据增强">7.5 生成式 AI：从分子生成到数据增强</a></li>
+<li><a href="ch07.html#生成式-ai从分子生成到分析化学应用">7.5 生成式 AI：从分子生成到分析化学应用</a></li>
 <li class="nav-sub"><a href="ch07.html#全新结构分子自动生成框架">7.5.1 全新结构分子自动生成框架</a></li>
-<li class="nav-sub"><a href="ch07.html#光谱数据增强扩充训练集">7.5.2 光谱数据增强扩充训练集</a></li>
-<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.3 生成样本真实性校验方法</a></li>
-<li><a href="ch07.html#生成式-ai-在分析化学中的应用">7.6 生成式 AI 在分析化学中的应用</a></li>
-<li class="nav-sub"><a href="ch07.html#缺失标准谱图模拟补全">7.6.1 缺失标准谱图模拟补全</a></li>
-<li class="nav-sub"><a href="ch07.html#复杂基质干扰样本模拟生成">7.6.2 复杂基质干扰样本模拟生成</a></li>
-<li class="nav-sub"><a href="ch07.html#低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
+<li class="nav-sub"><a href="ch07.html#光谱数据增强与小样本扩充">7.5.2 光谱数据增强与小样本扩充</a></li>
+<li class="nav-sub"><a href="ch07.html#缺失标准谱图与复杂基质干扰样本模拟生成">7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</a></li>
+<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.4 生成样本真实性校验方法</a></li>
 <li><a href="ch07.html#本章小结">本章小结</a></li>
 <li><a href="ch07.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch07.html#一概念辨析">一、概念辨析</a></li>
@@ -365,7 +346,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#化学文献批量结构化信息抽取">8.3.1 化学文献批量结构化信息抽取</a></li>
 <li class="nav-sub"><a href="ch08.html#实验条件谱图参数自动提取">8.3.2 实验条件、谱图参数自动提取</a></li>
 <li class="nav-sub"><a href="ch08.html#文献知识构建化学知识库">8.3.3 文献知识构建化学知识库</a></li>
-<li><a href="ch08.html#llm-与化学">8.4 LLM 与化学</a></li>
+<li><a href="ch08.html#llm-辅助的分析化学任务">8.4 LLM 辅助的分析化学任务</a></li>
 <li class="nav-sub"><a href="ch08.html#概述">8.4.1 概述</a></li>
 <li class="nav-sub"><a href="ch08.html#化学专业知识库微调方法">（1）化学专业知识库微调方法</a></li>
 <li class="nav-sub"><a href="ch08.html#分子谱图自然语言转换">（2）分子、谱图自然语言转换</a></li>
@@ -378,45 +359,38 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#分析实验方案自动规划撰写">（1）分析实验方案自动规划撰写</a></li>
 <li class="nav-sub"><a href="ch08.html#光谱色谱建模代码一键生成">（2）光谱、色谱建模代码一键生成</a></li>
 <li class="nav-sub"><a href="ch08.html#实验参数优化智能建议输出">（3）实验参数优化智能建议输出</a></li>
-<li><a href="ch08.html#llm-辅助的分析化学任务">8.5 LLM 辅助的分析化学任务</a></li>
-<li class="nav-sub"><a href="ch08.html#实验报告自动整理生成">8.5.1 实验报告自动整理生成</a></li>
+<li class="nav-sub"><a href="ch08.html#实验报告生成与标准规范智能检索">8.4.4 实验报告生成与标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#报告字段的三类分工">（1）报告字段的三类分工</a></li>
 <li class="nav-sub"><a href="ch08.html#覆盖率口径78-是怎么算出来的">（2）覆盖率口径：7/8 是怎么算出来的</a></li>
 <li class="nav-sub"><a href="ch08.html#三种生成粒度全文段落字段">（3）三种生成粒度：全文、段落、字段</a></li>
-<li class="nav-sub"><a href="ch08.html#分析方法标准规范智能检索">8.5.2 分析方法标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#同一个问题四种问法">（1）同一个问题，四种问法</a></li>
 <li class="nav-sub"><a href="ch08.html#两类未命中与一次静默降级">（2）两类未命中与一次静默降级</a></li>
 <li class="nav-sub"><a href="ch08.html#召回手段与引用格式">（3）召回手段与引用格式</a></li>
-<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.5.3 仪器故障诊断文字问答系统</a></li>
+<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.4.5 仪器故障诊断文字问答系统</a></li>
 <li class="nav-sub"><a href="ch08.html#三种策略的成绩">（1）三种策略的成绩</a></li>
 <li class="nav-sub"><a href="ch08.html#四种错要分清">（2）四种“错”要分清</a></li>
 <li class="nav-sub"><a href="ch08.html#多步规划与它的边界">（3）多步规划与它的边界</a></li>
-<li><a href="ch08.html#生成式-ai-的局限与伦理">8.6 生成式 AI 的局限与伦理</a></li>
-<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避">8.6.1 LLM 化学预测幻觉问题规避</a></li>
+<li><a href="ch08.html#生成式-ai-的局限与伦理">8.5 生成式 AI 的局限与伦理</a></li>
+<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避与实验结果人工核验">8.5.1 LLM 化学预测幻觉问题规避与实验结果人工核验</a></li>
 <li class="nav-sub"><a href="ch08.html#幻觉不是一种错是五种">（1）幻觉不是一种错，是五种</a></li>
 <li class="nav-sub"><a href="ch08.html#判分器是幻觉的共犯">（2）判分器是幻觉的共犯</a></li>
 <li class="nav-sub"><a href="ch08.html#五层防线">（3）五层防线</a></li>
-<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.6.2 生成分子安全风险评估规范</a></li>
-<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
-<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
-<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
-<li class="nav-sub"><a href="ch08.html#ai-实验结果人工核验准则">8.6.3 AI 实验结果人工核验准则</a></li>
 <li class="nav-sub"><a href="ch08.html#四层核验">（1）四层核验</a></li>
 <li class="nav-sub"><a href="ch08.html#三类不能自动化的判断">（2）三类不能自动化的判断</a></li>
 <li class="nav-sub"><a href="ch08.html#四条核验准则">（3）四条核验准则</a></li>
-<li><a href="ch08.html#工具智能体mcp技能与提示词工程">8.7 工具：智能体、MCP、技能与提示词工程</a></li>
-<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.7.1 化学专用 AI 智能体搭建流程</a></li>
+<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.5.2 生成分子安全风险评估规范</a></li>
+<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
+<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
+<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
+<li><a href="ch08.html#工具智能体mcp-与技能">8.6 工具：智能体、MCP 与技能</a></li>
+<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.6.1 化学专用 AI 智能体搭建流程</a></li>
 <li class="nav-sub"><a href="ch08.html#五个部件">（1）五个部件</a></li>
 <li class="nav-sub"><a href="ch08.html#四种典型失败">（2）四种典型失败</a></li>
 <li class="nav-sub"><a href="ch08.html#一个化学专用到底专用在哪">（3）一个“化学专用”到底专用在哪</a></li>
-<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.7.2 工具调用实现自动化分析流程</a></li>
+<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.6.2 工具调用实现自动化分析流程</a></li>
 <li class="nav-sub"><a href="ch08.html#六条设计规范">（1）六条设计规范</a></li>
 <li class="nav-sub"><a href="ch08.html#工具调用的三条流水线规则">（2）工具调用的三条流水线规则</a></li>
 <li class="nav-sub"><a href="ch08.html#两种封装形式协议与技能">（3）两种封装形式：协议与技能</a></li>
-<li class="nav-sub"><a href="ch08.html#结构化专业提示词优化技巧">8.7.3 结构化专业提示词优化技巧</a></li>
-<li class="nav-sub"><a href="ch08.html#四种输出格式的实测">（1）四种输出格式的实测</a></li>
-<li class="nav-sub"><a href="ch08.html#五要素模板">（2）五要素模板</a></li>
-<li class="nav-sub"><a href="ch08.html#为什么等模型变强不是策略">（3）为什么“等模型变强”不是策略</a></li>
 <li><a href="ch08.html#本章小结">本章小结</a></li>
 <li><a href="ch08.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch08.html#一概念辨析">一、概念辨析</a></li>
@@ -442,12 +416,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch09.html#从注意力到跨模态对齐">（1）从注意力到跨模态对齐</a></li>
 <li class="nav-sub"><a href="ch09.html#一次诚实的失败与三项消融">（2）一次诚实的失败与三项消融</a></li>
 <li><a href="ch09.html#伪样本构建技术">9.3 伪样本构建技术</a></li>
-<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本原理">9.3.1 跨模态混合生成伪样本原理</a></li>
+<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本与模态不均衡扩充">9.3.1 跨模态混合生成伪样本与模态不均衡扩充</a></li>
 <li class="nav-sub"><a href="ch09.html#混合公式与跨模态的特殊性">（1）混合公式与跨模态的特殊性</a></li>
-<li class="nav-sub"><a href="ch09.html#模态数据不均衡扩充方案">9.3.2 模态数据不均衡扩充方案</a></li>
-<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（1）两类不均衡要分开</a></li>
-<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（2）相关系数为什么会骗人</a></li>
-<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.3 伪样本有效性定量验证方法</a></li>
+<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（2）两类不均衡要分开</a></li>
+<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（3）相关系数为什么会骗人</a></li>
+<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.2 伪样本有效性定量验证方法</a></li>
 <li class="nav-sub"><a href="ch09.html#查一真值一致性">（1）查一：真值一致性</a></li>
 <li class="nav-sub"><a href="ch09.html#查二分布保真度">（2）查二：分布保真度</a></li>
 <li class="nav-sub"><a href="ch09.html#查三下游效用">（3）查三：下游效用</a></li>
@@ -468,29 +441,22 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch10.html#学习目标">学习目标</a></li>
 <li><a href="ch10.html#光谱分析技术概述">10.1 光谱分析技术概述</a></li>
 <li class="nav-sub"><a href="ch10.html#光谱分析的基本原理与分类">10.1.1 光谱分析的基本原理与分类</a></li>
-<li class="nav-sub"><a href="ch10.html#紫外-可见吸收光谱">10.1.2 紫外-可见吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#红外吸收光谱">10.1.3 红外吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼光谱与表面增强拉曼光谱">10.1.4 拉曼光谱与表面增强拉曼光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#荧光光谱">10.1.5 荧光光谱</a></li>
+<li class="nav-sub"><a href="ch10.html#常见光谱类型与数据特征紫外-可见红外拉曼与-sers荧光">10.1.2 常见光谱类型与数据特征（紫外-可见、红外、拉曼与 SERS、荧光）</a></li>
 <li><a href="ch10.html#光谱数据预处理与特征提取">10.2 光谱数据预处理与特征提取</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念与质量评估">10.2.1 光谱数据的基本概念与质量评估</a></li>
-<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法">10.2.2 噪声来源与降噪方法</a></li>
+<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念质量评估与解释基础">10.2.1 光谱数据的基本概念、质量评估与解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法传统方法与深度学习">10.2.2 噪声来源与降噪方法（传统方法与深度学习）</a></li>
 <li class="nav-sub"><a href="ch10.html#基线校正与光谱预处理流程">10.2.3 基线校正与光谱预处理流程</a></li>
-<li class="nav-sub"><a href="ch10.html#基于深度学习的降噪">10.2.4 基于深度学习的降噪</a></li>
-<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.5 特征提取方法</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据解释基础">10.2.6 光谱数据解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.4 特征提取方法</a></li>
 <li><a href="ch10.html#ai-在红外光谱分析中的应用">10.3 AI 在红外光谱分析中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#细菌抗生素敏感性检测">10.3.1 细菌抗生素敏感性检测</a></li>
 <li class="nav-sub"><a href="ch10.html#疾病早期诊断血清红外光谱">10.3.2 疾病早期诊断（血清红外光谱）</a></li>
 <li class="nav-sub"><a href="ch10.html#环境微塑料的识别与分类">10.3.3 环境微塑料的识别与分类</a></li>
 <li class="nav-sub"><a href="ch10.html#红外光谱数据库与谱库检索">10.3.4 红外光谱数据库与谱库检索</a></li>
 <li><a href="ch10.html#ai-在拉曼与表面增强拉曼光谱分析中的应用">10.4 AI 在拉曼与表面增强拉曼光谱分析中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计">10.4.1 SERS 基底与报告分子的智能设计</a></li>
-<li class="nav-sub"><a href="ch10.html#ai-指导基底与报告分子的合成">10.4.2 AI 指导基底与报告分子的合成</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.3 拉曼仪器与光谱预处理的智能化</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.4 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#常用的机器学习与深度学习方法">10.4.5 常用的机器学习与深度学习方法</a></li>
-<li class="nav-sub"><a href="ch10.html#数据增强迁移学习与-sers-数据库">10.4.6 数据增强、迁移学习与 SERS 数据库</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计与合成">10.4.1 SERS 基底与报告分子的智能设计与合成</a></li>
+<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.2 拉曼仪器与光谱预处理的智能化</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.3 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
+<li class="nav-sub"><a href="ch10.html#常用方法数据增强迁移学习与-sers-数据库">10.4.4 常用方法、数据增强、迁移学习与 SERS 数据库</a></li>
 <li><a href="ch10.html#ai-在紫外-可见光谱与比色传感中的应用">10.5 AI 在紫外-可见光谱与比色传感中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#紫外-可见光谱的机器学习预测">10.5.1 紫外-可见光谱的机器学习预测</a></li>
 <li class="nav-sub"><a href="ch10.html#比色传感与数字图像分析">10.5.2 比色传感与数字图像分析</a></li>
@@ -500,8 +466,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch10.html#发光材料合成与荧光分析">10.6.1 发光材料合成与荧光分析</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光传感器阵列与深度学习">10.6.2 荧光传感器阵列与深度学习</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光成像与去噪">10.6.3 荧光成像与去噪</a></li>
-<li class="nav-sub"><a href="ch10.html#电化学发光分析">10.6.4 电化学发光分析</a></li>
-<li class="nav-sub"><a href="ch10.html#化学发光分析">10.6.5 化学发光分析</a></li>
+<li class="nav-sub"><a href="ch10.html#化学发光与电化学发光分析">10.6.4 化学发光与电化学发光分析</a></li>
 <li><a href="ch10.html#本章小结">本章小结</a></li>
 <li><a href="ch10.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch10.html#一概念辨析">一、概念辨析</a></li>
@@ -514,21 +479,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch11.html#学习目标">学习目标</a></li>
 <li><a href="ch11.html#色谱分析基础与-ai-应用">11.1 色谱分析基础与 AI 应用</a></li>
 <li class="nav-sub"><a href="ch11.html#色谱分离与检测基础">11.1.1 色谱分离与检测基础</a></li>
-<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模">11.1.2 定量结构-保留关系（QSRR）建模</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱保留时间预测与分离优化">11.1.3 色谱保留时间预测与分离优化</a></li>
-<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.4 全二维色谱的图像分析与重对齐</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.5 色谱-质谱联用在挥发组学中的应用</a></li>
+<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模保留时间预测与分离优化">11.1.2 定量结构-保留关系（QSRR）建模、保留时间预测与分离优化</a></li>
+<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.3 全二维色谱的图像分析与重对齐</a></li>
+<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.4 色谱-质谱联用在挥发组学中的应用</a></li>
 <li><a href="ch11.html#质谱分析基础">11.2 质谱分析基础</a></li>
-<li class="nav-sub"><a href="ch11.html#电离源与质量分析器">11.2.1 电离源与质量分析器</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱分辨率与质量准确度">11.2.2 质谱分辨率与质量准确度</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.3 质谱数据处理与峰检测</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱仪器基础电离源质量分析器与分辨率">11.2.1 质谱仪器基础：电离源、质量分析器与分辨率</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.2 质谱数据处理与峰检测</a></li>
 <li><a href="ch11.html#质谱鉴定与谱库检索">11.3 质谱鉴定与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#谱图匹配与谱库检索">11.3.1 谱图匹配与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#maldi-tof-细菌分型">11.3.2 MALDI-TOF 细菌分型</a></li>
 <li class="nav-sub"><a href="ch11.html#相似度判定与小样本统计评估">11.3.3 相似度判定与小样本统计评估</a></li>
-<li class="nav-sub"><a href="ch11.html#常用机器学习方法与高维数据可视化">11.4.1 常用机器学习方法与高维数据可视化</a></li>
-<li class="nav-sub"><a href="ch11.html#特征选择与分类">11.4.2 特征选择与分类</a></li>
-<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.3 代谢组学数据分析平台</a></li>
+<li class="nav-sub"><a href="ch11.html#常用机器学习方法特征选择与高维数据可视化">11.4.1 常用机器学习方法、特征选择与高维数据可视化</a></li>
+<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.2 代谢组学数据分析平台</a></li>
 <li class="nav-sub"><a href="ch11.html#lc-ms-与蛋白质组数据结构">11.5.1 LC-MS 与蛋白质组数据结构</a></li>
 <li class="nav-sub"><a href="ch11.html#深度学习预测谱图库与翻译后修饰预测">11.5.2 深度学习预测谱图库与翻译后修饰预测</a></li>
 <li class="nav-sub"><a href="ch11.html#代谢物注释与谱图预测">11.5.3 代谢物注释与谱图预测</a></li>
@@ -541,25 +503,21 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li class="nav-chapter"><a href="ch12.html">第 12 章 AI 在核磁共振波谱学中的应用</a><ul>
 <li><a href="ch12.html#学习目标">学习目标</a></li>
-<li><a href="ch12.html#概述">12.1 概述</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁信号基础与传统解析难点">12.1.1 核磁信号基础与传统解析难点</a></li>
-<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.2 AI赋能核磁分析核心优势</a></li>
-<li><a href="ch12.html#核磁共振谱">12.2 核磁共振谱</a></li>
-<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.2.1 化学位移、耦合规律与重叠峰分离</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.2 核磁原始数据预处理流程</a></li>
-<li><a href="ch12.html#分子结构与波谱构效关系">12.3 分子结构与波谱构效关系</a></li>
-<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.3.1 定量结构—波谱关系（QSSR）</a></li>
-<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.3.2 构象平均对位移的影响</a></li>
-<li class="nav-sub"><a href="ch12.html#候选结构排序dp4-式后验">12.3.3 候选结构排序：DP4 式后验</a></li>
-<li><a href="ch12.html#正向预测由结构给出谱图">12.4 正向预测：由结构给出谱图</a></li>
-<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
-<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.2 数据规模与模拟—实验偏移</a></li>
-<li><a href="ch12.html#逆向预测由谱图反推结构">12.5 逆向预测：由谱图反推结构</a></li>
-<li class="nav-sub"><a href="ch12.html#候选池噪声与打分函数">12.5.1 候选池、噪声与打分函数</a></li>
-<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.2 天然产物的候选漏斗与二维约束</a></li>
-<li><a href="ch12.html#ai-在谱学信息解析中的应用">12.6 AI 在谱学信息解析中的应用</a></li>
-<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.6.1 HSQC 峰拾取与三组分混合物拆分</a></li>
-<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.2 一键结构推导：端到端流程</a></li>
+<li><a href="ch12.html#核磁共振基础与数据预处理">12.1 核磁共振基础与数据预处理</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁信号基础传统解析难点与-ai-赋能优势">12.1.1 核磁信号基础、传统解析难点与 AI 赋能优势</a></li>
+<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.1.2 化学位移、耦合规律与重叠峰分离</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.1.3 核磁原始数据预处理流程</a></li>
+<li><a href="ch12.html#分子结构与波谱构效关系">12.2 分子结构与波谱构效关系</a></li>
+<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.2.1 定量结构—波谱关系（QSSR）</a></li>
+<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.2.2 构象平均对位移的影响</a></li>
+<li><a href="ch12.html#正向预测由结构给出谱图">12.3 正向预测：由结构给出谱图</a></li>
+<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.3.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
+<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.3.2 数据规模与模拟—实验偏移</a></li>
+<li><a href="ch12.html#逆向预测由谱图反推结构">12.4 逆向预测：由谱图反推结构</a></li>
+<li class="nav-sub"><a href="ch12.html#候选池噪声打分函数与-dp4-式后验">12.4.1 候选池、噪声、打分函数与 DP4 式后验</a></li>
+<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.4.2 天然产物的候选漏斗与二维约束</a></li>
+<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.4.3 HSQC 峰拾取与三组分混合物拆分</a></li>
+<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.4.4 一键结构推导：端到端流程</a></li>
 <li><a href="ch12.html#本章小结">本章小结</a></li>
 <li><a href="ch12.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch12.html#一概念辨析">一、概念辨析</a></li>
@@ -576,29 +534,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch13.html#成像实验数据采集干扰来源">13.1.3 成像实验数据采集干扰来源</a></li>
 <li><a href="ch13.html#ai-在化学成像元素分子细胞活体中的应用">13.2 AI 在化学成像（元素、分子、细胞、活体）中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#元素分布成像噪声去除与可视化">13.2.1 元素分布成像噪声去除与可视化</a></li>
-<li class="nav-sub"><a href="ch13.html#单细胞分子成像区域智能分割">13.2.2 单细胞分子成像区域智能分割</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞与活体成像信号特征及单细胞分子成像区域智能分割">13.2.2 细胞与活体成像信号特征及单细胞分子成像区域智能分割</a></li>
 <li class="nav-sub"><a href="ch13.html#活体动态成像信号追踪算法">13.2.3 活体动态成像信号追踪算法</a></li>
+<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.2.4 激发编码多光谱成像与 AI 解混</a></li>
+<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.2.5 解混的实测对照、负结果与边界</a></li>
 <li><a href="ch13.html#ai-在单分子单细胞单颗粒测量中的应用">13.3 AI 在单分子、单细胞、单颗粒测量中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#微弱单分子信号增强识别">13.3.1 微弱单分子信号增强识别</a></li>
 <li class="nav-sub"><a href="ch13.html#单细胞图谱自动分类计数">13.3.2 单细胞图谱自动分类计数</a></li>
 <li class="nav-sub"><a href="ch13.html#纳米颗粒成像特征智能提取">13.3.3 纳米颗粒成像特征智能提取</a></li>
-<li><a href="ch13.html#ai-在细胞或动物成像中的应用">13.4 AI 在细胞或动物成像中的应用</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞成像与活体成像的信号特征">13.4.1 细胞成像与活体成像的信号特征</a></li>
-<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.4.2 激发编码多光谱成像与 AI 解混</a></li>
-<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.4.3 解混的实测对照、负结果与边界</a></li>
-<li><a href="ch13.html#ai-在多模态多尺度成像及动态成像与数据解析中的应用">13.5 AI 在多模态多尺度成像及动态成像与数据解析中的应用</a></li>
+<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.4 实战：U-Net 用于细胞图像分割</a></li>
+<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.4.1 化学荧光成像数据集标注制作</a></li>
+<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.4.2 U-Net 网络训练图像分割模型</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.4.3 细胞区域定量参数自动统计</a></li>
+<li><a href="ch13.html#多模态多尺度成像融合与动态解析">13.5 多模态多尺度成像融合与动态解析</a></li>
 <li class="nav-sub"><a href="ch13.html#宏观-微观多尺度成像配准融合">13.5.1 宏观-微观多尺度成像配准融合</a></li>
 <li class="nav-sub"><a href="ch13.html#时序动态成像变化趋势追踪">13.5.2 时序动态成像变化趋势追踪</a></li>
-<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位分析">13.5.3 多成像模态联合物质定位分析</a></li>
-<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.6 实战：U-Net 用于细胞图像分割</a></li>
-<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.6.1 化学荧光成像数据集标注制作</a></li>
-<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.6.2 U-Net 网络训练图像分割模型</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.6.3 细胞区域定量参数自动统计</a></li>
-<li><a href="ch13.html#多模态成像融合">13.7 多模态成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.7.1 SERS 与质谱成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐">13.7.2 质谱成像与荧光成像像素对齐</a></li>
-<li class="nav-sub"><a href="ch13.html#跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
-<li class="nav-sub"><a href="ch13.html#生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
+<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.5.3 SERS 与质谱成像融合</a></li>
+<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐及跨成像特征融合">13.5.4 质谱成像与荧光成像像素对齐及跨成像特征融合</a></li>
+<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位与生物组织多组分空间定位">13.5.5 多成像模态联合物质定位与生物组织多组分空间定位</a></li>
 <li><a href="ch13.html#本章小结">本章小结</a></li>
 <li><a href="ch13.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch13.html#一概念辨析">一、概念辨析</a></li>
@@ -610,33 +563,26 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-chapter"><a href="ch14.html">第 14 章 AI 在生物与化学传感器中的应用</a><ul>
 <li><a href="ch14.html#学习目标">学习目标</a></li>
 <li><a href="ch14.html#传感器概述与分类">14.1 传感器概述与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#传感器与化学传感器基本概念">14.1.1 传感器与化学传感器基本概念</a></li>
-<li class="nav-sub"><a href="ch14.html#化学传感器的分类">14.1.2 化学传感器的分类</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成与优点">14.1.3 生物传感器的原理、组成与优点</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的分类">14.1.4 生物传感器的分类</a></li>
+<li class="nav-sub"><a href="ch14.html#传感器与化学传感器的基本概念及分类">14.1.1 传感器与化学传感器的基本概念及分类</a></li>
+<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成优点与分类">14.1.2 生物传感器的原理、组成、优点与分类</a></li>
 <li><a href="ch14.html#电化学传感器原理与性能指标">14.2 电化学传感器原理与性能指标</a></li>
-<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类">14.2.1 电化学传感器的工作原理与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#电位型电流型与电导型传感器">14.2.2 电位型、电流型与电导型传感器</a></li>
-<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.3 灵敏度、选择性与响应时间</a></li>
+<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类电位型电流型电导型">14.2.1 电化学传感器的工作原理与分类（电位型、电流型、电导型）</a></li>
+<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.2 灵敏度、选择性与响应时间</a></li>
 <li><a href="ch14.html#ai-与生化传感结合的方法基础">14.3 AI 与生化传感结合的方法基础</a></li>
 <li class="nav-sub"><a href="ch14.html#生化传感与人工智能结合的发展历程">14.3.1 生化传感与人工智能结合的发展历程</a></li>
-<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色降噪定性定量">14.3.2 AI 在传感器数据处理中的角色（降噪、定性、定量）</a></li>
-<li class="nav-sub"><a href="ch14.html#常用的-ai-算法">14.3.3 常用的 AI 算法</a></li>
-<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.4 数据治理与 FAIR 原则</a></li>
+<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色与常用算法">14.3.2 AI 在传感器数据处理中的角色与常用算法</a></li>
+<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.3 数据治理与 FAIR 原则</a></li>
 <li><a href="ch14.html#ai-在生物传感器中的应用">14.4 AI 在生物传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#即时检测poct">14.4.1 即时检测（POCT）</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子">14.4.2 可穿戴与柔性生物电子</a></li>
+<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子及医疗检测">14.4.2 可穿戴与柔性生物电子及医疗检测</a></li>
 <li class="nav-sub"><a href="ch14.html#食品检测">14.4.3 食品检测</a></li>
 <li class="nav-sub"><a href="ch14.html#基于智能手机的检测">14.4.4 基于智能手机的检测</a></li>
 <li><a href="ch14.html#ai-在电化学传感器中的应用">14.5 AI 在电化学传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#诊断辅助与电位电流传感">14.5.1 诊断辅助与电位、电流传感</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与医疗检测">14.5.2 可穿戴与医疗检测</a></li>
-<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.3 气体传感与材料制备</a></li>
-<li class="nav-sub"><a href="ch14.html#小数据集算法与智能制备">14.5.4 小数据集算法与智能制备</a></li>
-<li><a href="ch14.html#其它新型的多模型结合与传感">14.6 其它新型的多模型结合与传感</a></li>
-<li class="nav-sub"><a href="ch14.html#集成学习与多模型融合">14.6.1 集成学习与多模型融合</a></li>
-<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.2 可解释 AI 与白盒决策</a></li>
-<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.3 机器学习辅助传感器与材料设计</a></li>
+<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.2 气体传感与材料制备</a></li>
+<li><a href="ch14.html#可解释-ai-与智能传感设计">14.6 可解释 AI 与智能传感设计</a></li>
+<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.1 可解释 AI 与白盒决策</a></li>
+<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.2 机器学习辅助传感器与材料设计</a></li>
 <li><a href="ch14.html#本章小结">本章小结</a></li>
 <li><a href="ch14.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch14.html#一概念辨析">一、概念辨析</a></li>
@@ -662,7 +608,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch15.html#疾病诊断与即时检测">15.4.1 疾病诊断与即时检测</a></li>
 <li class="nav-sub"><a href="ch15.html#药物筛选高通量系统">15.4.2 药物筛选高通量系统</a></li>
 <li class="nav-sub"><a href="ch15.html#深度学习评估红细胞变形能力完整案例">15.4.3 深度学习评估红细胞变形能力（完整案例）</a></li>
-<li><a href="ch15.html#展望">15.5 展望</a></li>
 <li><a href="ch15.html#本章小结">本章小结</a></li>
 <li><a href="ch15.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch15.html#一概念辨析">一、概念辨析</a></li>
@@ -678,22 +623,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#仪器硬件嵌入式-ai-芯片部署">16.1.1 仪器硬件嵌入式 AI 芯片部署</a></li>
 <li class="nav-sub"><a href="ch16.html#量化为什么通常不毁掉线性模型">（1）量化为什么通常不毁掉线性模型</a></li>
 <li class="nav-sub"><a href="ch16.html#延迟到底由什么决定">（2）延迟到底由什么决定</a></li>
-<li class="nav-sub"><a href="ch16.html#仪器实时采集数据在线建模">16.1.2 仪器实时采集数据在线建模</a></li>
-<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.3 软硬件一体化智能分析终端</a></li>
+<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.2 软硬件一体化智能分析终端</a></li>
 <li class="nav-sub"><a href="ch16.html#五阶段流水线与两种实现">（1）五阶段流水线与两种实现</a></li>
 <li class="nav-sub"><a href="ch16.html#一体化到底一体了什么">（2）「一体化」到底一体了什么</a></li>
 <li><a href="ch16.html#ai-赋能化学测量数据获取">16.2 AI 赋能化学测量数据获取</a></li>
-<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数">16.2.1 AI 自动优化仪器采集参数</a></li>
+<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数与自适应扫描">16.2.1 AI 自动优化仪器采集参数与自适应扫描</a></li>
 <li class="nav-sub"><a href="ch16.html#先把响应面算出来">（1）先把响应面算出来</a></li>
 <li class="nav-sub"><a href="ch16.html#搜索算法值不值那点建模开销">（2）搜索算法值不值那点建模开销</a></li>
-<li class="nav-sub"><a href="ch16.html#自适应扫描减少测量耗时">16.2.2 自适应扫描减少测量耗时</a></li>
-<li class="nav-sub"><a href="ch16.html#两种选点方式">（1）两种选点方式</a></li>
-<li class="nav-sub"><a href="ch16.html#工作点怎么选">（2）工作点怎么选</a></li>
-<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.3 微弱信号 AI 增强提升检出限</a></li>
+<li class="nav-sub"><a href="ch16.html#两种选点方式">（3）两种选点方式</a></li>
+<li class="nav-sub"><a href="ch16.html#工作点怎么选">（4）工作点怎么选</a></li>
+<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.2 微弱信号 AI 增强提升检出限</a></li>
 <li class="nav-sub"><a href="ch16.html#分子分母一起看">（1）分子分母一起看</a></li>
 <li class="nav-sub"><a href="ch16.html#峰位漂移又一个被推翻的直觉">（2）峰位漂移：又一个被推翻的直觉</a></li>
 <li><a href="ch16.html#从离线到在线智能分析系统">16.3 从离线到在线：智能分析系统</a></li>
-<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线">16.3.1 在线实时监测数据处理流水线</a></li>
+<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线与在线建模">16.3.1 在线实时监测数据处理流水线与在线建模</a></li>
 <li class="nav-sub"><a href="ch16.html#工业流程连续智能检测架构">16.3.2 工业流程连续智能检测架构</a></li>
 <li class="nav-sub"><a href="ch16.html#一条没有生效的确认规则">（1）一条没有生效的确认规则</a></li>
 <li class="nav-sub"><a href="ch16.html#按工艺要求选架构">（2）按工艺要求选架构</a></li>
@@ -701,11 +644,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#四种检测器">（1）四种检测器</a></li>
 <li class="nav-sub"><a href="ch16.html#报警疲劳与检测责任">（2）报警疲劳与检测责任</a></li>
 <li><a href="ch16.html#化学测量智能数据库与平台">16.4 化学测量智能数据库与平台</a></li>
-<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储架构">16.4.1 标准化仪器数据云端存储架构</a></li>
+<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储与多实验室共享安全">16.4.1 标准化仪器数据云端存储与多实验室共享安全</a></li>
 <li class="nav-sub"><a href="ch16.html#最小元数据字段">（1）最小元数据字段</a></li>
 <li class="nav-sub"><a href="ch16.html#能打开为什么不等于能复算">（2）「能打开」为什么不等于「能复算」</a></li>
+<li class="nav-sub"><a href="ch16.html#多实验室共享的粒度与安全">（3）多实验室共享的粒度与安全</a></li>
 <li class="nav-sub"><a href="ch16.html#数据库-ai-检索建模一体化平台">16.4.2 数据库 AI 检索、建模一体化平台</a></li>
-<li class="nav-sub"><a href="ch16.html#多实验室数据共享安全方案">16.4.3 多实验室数据共享安全方案</a></li>
 <li><a href="ch16.html#本章小结">本章小结</a></li>
 <li><a href="ch16.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch16.html#一概念辨析">一、概念辨析</a></li>
@@ -727,15 +670,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#几条必须写进正文的边界">（1）几条必须写进正文的边界</a></li>
 <li class="nav-sub"><a href="ch17.html#国内工作的落点">（2）国内工作的落点</a></li>
 <li><a href="ch17.html#自驱动实验室的核心架构dmta-l-闭环">17.2 自驱动实验室的核心架构（DMTA-L 闭环）</a></li>
-<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑">17.2.1 DMTA-L 数据—建模—测试闭环逻辑</a></li>
+<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑与实验反馈迭代优化">17.2.1 DMTA-L 数据—建模—测试闭环逻辑与实验反馈迭代优化</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环省下的到底是什么">（1）闭环省下的到底是什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么三类缺陷要分开看">（2）为什么三类缺陷要分开看</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环系统-ai-决策模块功能">17.2.2 闭环系统 AI 决策模块功能</a></li>
 <li class="nav-sub"><a href="ch17.html#决策模块不负责加快实验">（1）决策模块不负责加快实验</a></li>
-<li class="nav-sub"><a href="ch17.html#实验反馈迭代优化完整流程">17.2.3 实验反馈迭代优化完整流程</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么本节值得单独占一节">（1）为什么本节值得单独占一节</a></li>
 <li><a href="ch17.html#低成本自驱动实验室解决方案">17.3 低成本自驱动实验室解决方案</a></li>
 <li class="nav-sub"><a href="ch17.html#小型自动化仪器低成本改造">17.3.1 小型自动化仪器低成本改造</a></li>
-<li class="nav-sub"><a href="ch17.html#负-regret-不是好消息是评价口径坏了">（1）负 regret 不是好消息，是评价口径坏了</a></li>
+<li class="nav-sub"><a href="ch17.html#负-regret-是评价口径出了错">（1）负 regret 是评价口径出了错</a></li>
 <li class="nav-sub"><a href="ch17.html#成本结论的适用边界">（2）成本结论的适用边界</a></li>
 <li class="nav-sub"><a href="ch17.html#开源机器人控制代码框架">17.3.2 开源机器人控制代码框架</a></li>
 <li class="nav-sub"><a href="ch17.html#为什么开源不等于可复算">（1）为什么「开源」不等于「可复算」</a></li>
@@ -745,12 +687,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#从实验操作转向数据建模专家">17.4.1 从实验操作转向数据建模专家</a></li>
 <li class="nav-sub"><a href="ch17.html#转移的是时间不是责任">（1）转移的是时间，不是责任</a></li>
 <li class="nav-sub"><a href="ch17.html#占比之外的绝对值与设定边界">（2）占比之外的绝对值与设定边界</a></li>
-<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发方向">17.4.2 AI 工具、自动化系统研发方向</a></li>
-<li class="nav-sub"><a href="ch17.html#一个必须照实写的负结果">（1）一个必须照实写的负结果</a></li>
+<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发与交叉学科复合型人才能力要求">17.4.2 AI 工具、自动化系统研发与交叉学科复合型人才能力要求</a></li>
+<li class="nav-sub"><a href="ch17.html#一个应当保留的负结果">（1）一个应当保留的负结果</a></li>
 <li class="nav-sub"><a href="ch17.html#瓶颈由实测决定不由叙述顺序决定">（2）瓶颈由实测决定，不由叙述顺序决定</a></li>
-<li class="nav-sub"><a href="ch17.html#交叉学科复合型人才能力要求">17.4.3 交叉学科复合型人才能力要求</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（1）为什么「最少组合」等于全部六项</a></li>
-<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（2）矩阵能算什么，不能算什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（3）为什么「最少组合」等于全部六项</a></li>
+<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（4）矩阵能算什么，不能算什么</a></li>
 <li><a href="ch17.html#全书项目设计一个自驱动分析系统">17.5 全书项目：设计一个自驱动分析系统</a></li>
 <li class="nav-sub"><a href="ch17.html#目标检测任务与硬件选型规划">17.5.1 目标检测任务与硬件选型规划</a></li>
 <li class="nav-sub"><a href="ch17.html#验收线要先写要能判">（1）验收线要先写、要能判</a></li>
@@ -807,9 +748,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>师：它要回答”数据本身如何分布”，即 <span class="math inline">\(p(x)\)</span>，学的是联合分布 <span class="math inline">\(p(x,y)\)</span>。学会分布之后才能抽样，造出训练集里从未出现、却”看起来属于同一族”的新谱。这就是<strong>生成式模型（generative model）</strong>。本节先把两者的核心区别讲透。</p>
 </blockquote>
 <p>两者的差别可以概括为三点。</p>
-<p><strong>第一，目标不同。</strong> 判别式模型优化的是”分对”，生成式模型优化的是”像真”。前者可以把注意力全放在类别边界附近那些难分的样本上，对边界之外的区域可以一无所知；后者必须覆盖整个数据分布，包括那些与分类任务无关的细节。这解释了为什么一个在分类上表现优异的模型，往往画不出一条”像样的谱”。</p>
-<p><strong>第二，能力不同。</strong> 生成式模型具备三项判别式模型不具备的能力：一是<strong>采样</strong>，能从分布中生成新样本；二是<strong>似然估计</strong>，能给出某个样本出现的概率，因而可以做无监督的异常检测；三是<strong>缺失补全</strong>，能对不完整的数据推断其合理取值。判别式模型只有一项能力——对给定输入作出判断。</p>
-<p><strong>第三，评价不同。</strong> 判别式模型看准确率、召回率、均方根误差；生成式模型的评价要复杂得多，既要看生成样本像不像（保真度），又要看它们彼此像不像（多样性），还要看它们对下游任务有没有帮助（实用性）。7.5.3 将专门讨论这套评价体系。</p>
+<p><strong>第一，目标不同。</strong> 判别式模型优化的是”分对”，生成式模型优化的是”像真”。前者可以把注意力集中在类别边界附近，对边界之外的区域可以一无所知；后者必须覆盖整个数据分布，包括与分类任务无关的细节。这解释了为什么分类表现优异的模型，往往画不出一条”像样的谱”。</p>
+<p><strong>第二，能力不同。</strong> 生成式模型具备三项判别式模型不具备的能力：一是<strong>采样</strong>，能从分布中生成新样本；二是<strong>似然估计</strong>，能给出某个样本出现的概率，因而可以做无监督的异常检测；三是<strong>缺失补全</strong>，能对不完整的数据推断其合理取值。</p>
+<p><strong>第三，评价不同。</strong> 判别式模型只看准确率、召回率、均方根误差；生成式模型则复杂得多，既看生成样本像不像（保真度），又看它们彼此像不像（多样性），还看对下游任务有没有帮助（实用性）。7.5.4 将专门讨论这套评价体系。</p>
 <p>表 7-1 从五个维度对两类模型作了对照。</p>
 <p><strong>表 7-1 判别式模型与生成式模型的对照</strong></p>
 <table>
@@ -849,14 +790,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>需要强调的是，两类模型并非替代关系。实际工作中最常见的组合是”生成模型造数据、判别式模型做判断”——本章后面所有的应用案例，最终都要落回到一个判别式模型上，用它的性能变化来证明合成数据确实有用。这也意味着，<strong>生成模型的价值不能由它自己证明，必须由下游任务证明</strong>。</p>
+<p>两类模型并非替代关系。实际工作中最常见的组合是”生成模型造数据、判别式模型做判断”——本章的应用案例最终都要落回到一个判别式模型上，用它的性能变化证明合成数据确实有用。这也意味着，<strong>生成模型的价值不能由它自己证明，必须由下游任务证明</strong>。</p>
 <p><strong>示例 7-1†</strong> 同一批 40 条拉曼谱上，PLS-DA 的主成分数从 2 加到 8，测试集准确率始终停在 0.75（测试集仅 12 条）；自编码器一个分类也不给，它输出的重构谱与误差揭示的是数据流形，服务于降噪（7.2.3）与异常检测——两者回答的不是同一个问题。</p>
 <p><strong>练习 7-1</strong> 判断下列任务属于哪一类，并说明理由：</p>
 <p>（1）根据近红外光谱预测汽油辛烷值；</p>
 <p>（2）为某缺失标准品的农药生成一条候选质谱图；</p>
 <p>（3）判断一批原料药是否存在批次异常；</p>
 <p>（4）设计一个尚未合成的荧光探针分子。 提示：其中有一个任务看似判别，实则需要生成能力——如果只学过判别模型，你会怎么绕过去？绕过去之后又会失去什么？</p>
-<p><strong>导入小结</strong> 判别式回答”是不是”，生成式回答”该长什么样”。检验自己是否理解，只需回答一个问题：<span class="math inline">\(p(x)\)</span> 的含义是什么？如果只能说成”x 的概率”，说明还没抓住要点；正确答案是”在这批数据所代表的分布中，出现这样一个样本的可能性有多大”。</p>
+<p><strong>小结</strong> 判别式回答”是不是”，生成式回答”该长什么样”。检验理解只需说清 <span class="math inline">\(p(x)\)</span>：它指”在这批数据所代表的分布中，出现这样一个样本的可能性有多大”，仅说成”x 的概率”仍未抓住要点。</p>
 </section>
 <section id="生成模型在化学领域核心用途" class="level3">
 <h3>7.1.2 生成模型在化学领域核心用途</h3>
@@ -867,12 +808,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：那生成模型在这里的角色是什么？</p>
 <p>师：它不替代化学家，而是把”在近乎无限化学空间里的搜索”变成”在一个学到的、有化学意义的低维空间里搜索”。由此展开，生成模型在化学里共有五类用途，本节逐一讲。</p>
 </blockquote>
-<p><strong>一是分子与材料的结构生成</strong> 给定目标性质（如特定的发射波长、结合亲和力、logP 区间），生成满足条件的候选结构。这类任务的关键不在于”生成得出来”，而在于”生成得有用”——绝大部分生成出来的分子要么无法合成，要么不稳定，要么毒性不可接受，因此必须配合强大的筛选环节（7.5.1 详述）。</p>
-<p><strong>二是谱图的正向预测与结构反推</strong> 正向预测指由结构算谱图，属于”模拟”；结构反推指由谱图猜结构，属于”反问题”。前者在质谱领域已有较成熟的深度学习方法，例如 MassFormer 用图 Transformer 建模分子中原子间的长程关系来预测串联质谱[2]，SCARF 则把质谱视为一组子式的集合、用前缀树解码来保证碎片的物理可行性[3]。这些工作说明一个道理：<strong>谱图生成的质量上限，往往由是否嵌入了化学约束决定</strong>，而不是由网络有多深决定。</p>
-<p><strong>三是数据增强</strong> 这是本章的主线。当真实样本不足以训练一个稳健模型时，用生成模型补充样本。它与前两类用途的区别在于：增强的目标不是”发现新东西”，而是”让下游模型见过更多变异”。</p>
-<p><strong>四是去噪与信号修复</strong> 低信噪比谱图的修复，本质上是”用学到的分布约束重建信号”。自编码器与扩散模型都可以承担这个任务，前者快、后者准，取舍见 7.2.3 与 7.4.2。</p>
-<p><strong>五是缺失数据填补</strong> 谱库中某些条目缺失、某些峰段被溶剂峰遮挡、某些样本只测了部分模态，都属于缺失。生成模型可以依据同族样本的条件分布给出合理推断，但推断结果必须标注来源与可信度（7.6.1 详述）。</p>
-<p>按建模思路，生成模型可分为三大流派：<strong>显式密度模型</strong>（变分自编码器、自回归模型、标准化流），直接写出 <span class="math inline">\(p(x)\)</span> 的表达式；<strong>隐式密度模型</strong>（生成对抗网络，generative adversarial network, GAN），不写表达式，只学”如何造得像”；<strong>基于分数与扩散的模型</strong>，学的是数据分布的梯度场或去噪过程。三者的对比如表 7-2。</p>
+<p><strong>一是分子与材料的结构生成</strong> 给定目标性质（如发射波长、结合亲和力、logP 区间），生成满足条件的候选结构。这类任务的关键不在于”生成得出来”，而在于”生成得有用”——多数生成分子要么无法合成，要么不稳定，要么毒性不可接受，因此必须配合筛选环节（7.5.1 详述）。</p>
+<p><strong>二是谱图的正向预测与结构反推</strong> 正向预测指由结构算谱图，属于”模拟”；结构反推指由谱图猜结构，属于”反问题”。前者在质谱领域已有较成熟的深度学习方法：MassFormer 用图 Transformer 建模原子间长程关系来预测串联质谱[2]，SCARF 则把质谱视为一组子式的集合、用前缀树解码来保证碎片的物理可行性[3]。这些工作说明：<strong>谱图生成的质量上限，往往由是否嵌入了化学约束决定</strong>，而不是由网络有多深决定。</p>
+<p><strong>三是数据增强</strong> 本章的主线。真实样本不足以训练稳健模型时，用生成模型补充样本。它与前两类用途的区别在于：增强只要求”让下游模型见过更多变异”，不承担发现新东西的任务。</p>
+<p><strong>四是去噪与信号修复</strong> 低信噪比谱图的修复，本质上是”用学到的分布约束重建信号”。自编码器与扩散模型都可承担此项任务，前者快、后者准，取舍见 7.2.3 与 7.4.2。</p>
+<p><strong>五是缺失数据填补</strong> 谱库条目缺失、峰段被溶剂峰遮挡、样本只测了部分模态，都属于缺失。生成模型可依据同族样本的条件分布给出推断，但推断结果必须标注来源与可信度（7.5.3 详述）。</p>
+<p>按建模思路，生成模型可分为三大流派：<strong>显式密度模型</strong>（变分自编码器、自回归模型、标准化流），直接写出 <span class="math inline">\(p(x)\)</span> 的表达式；<strong>隐式密度模型</strong>（生成对抗网络，generative adversarial network, GAN），不写表达式，只学”如何造得像”；<strong>基于分数与扩散的模型</strong>，学的是数据分布的梯度场或去噪过程。三者对比如表 7-2。</p>
 <p><strong>表 7-2 三类生成模型的对照</strong></p>
 <table style="width:100%;">
 
@@ -913,38 +854,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </tr>
 </tbody>
 </table>
-<p>GAN 未在本章单独设节，原因是它在小样本条件下训练困难、模式坍塌风险高，与本章”小样本”的核心场景并不契合。但读者需要知道它的存在与基本思想：用一个生成器造样本、一个判别器辨真伪，二者对抗博弈，最终生成器学会骗过判别器[4]。这一思想在 7.1.3 讨论模式坍塌时还会出现。</p>
-<p><strong>示例 7-2</strong> 选型可归纳为六条路线：低信噪比谱降噪用去噪自编码器（不宜无条件 GAN）；某类仅 40 条要扩到 400 条用 VAE 或条件扩散（不宜只加高斯噪声）；缺标准谱用条件扩散（不宜直接插值）；探针设计用 VAE/自回归加筛选；基质干扰用机理模型加生成模型；检出限附近则优先增加重复测量——最后一条推荐路线不是生成模型（7.6.3 展开）。</p>
+<p>GAN 未在本章单独设节，因为它在小样本条件下训练困难、模式坍塌风险高，与本章场景并不契合。其基本思想仍需了解：一个生成器造样本、一个判别器辨真伪，二者对抗博弈，最终生成器学会骗过判别器[4]。这一思想在 7.5.1 讨论模式坍塌时还会出现。</p>
+<p><strong>示例 7-2</strong> 选型可归纳为六条路线：低信噪比谱降噪用去噪自编码器（不宜无条件 GAN）；某类仅 40 条要扩到 400 条用 VAE 或条件扩散（不宜只加高斯噪声）；缺标准谱用条件扩散（不宜直接插值）；探针设计用 VAE/自回归加筛选；基质干扰用机理模型加生成模型；检出限附近则优先增加重复测量——最后一条推荐路线不是生成模型（7.5.2 展开）。</p>
 <p><strong>练习 7-2</strong> 某课题组需要为三种罕见代谢物建立质谱筛查方法，每种仅有 15 张二级质谱图。请为他们设计一条技术路线，并说明你在哪一步会劝他们”不要用生成模型”。</p>
-<p><strong>导入小结</strong> 五类用途、三大流派、一张选型表。真正需要记住的不是名词，而是选型的三步判断：有没有标签？要不要采样？保真度要求有多高？</p>
-</section>
-<section id="生成模型训练稳定化技巧" class="level3">
-<h3>7.1.3 生成模型训练稳定化技巧</h3>
-<blockquote>
-<p>师：同一份代码，两次运行得到完全不同的结果——一次训出能用的模型，一次训出来全是噪声。差别出在哪？</p>
-<p>生：是不是代码抄错了，或者模型结构不一样？</p>
-<p>师：结构一样，差别往往不在模型，而在训练过程。这一节不讲结构，只讲”训练会怎么坏、坏了怎么看出来、看出来怎么修”。</p>
-<p>生：可我们还没接触具体生成模型，现在讲训练技巧会不会太早？</p>
-<p>师：所以本节只建立症状与直觉，具体手段在 7.3、7.4 节末各回扣一次；第一遍不必强记，学完再回来重读即可。</p>
-</blockquote>
-<p>生成模型的训练失败，可以归为四类典型症状。</p>
-<p><strong>症状一：损失不降，或下降极慢。</strong> 常见病因有三：学习率过大导致震荡、过小导致停滞；参数初始化不当；数据未归一化——谱图强度动辄上万个计数，直接输入网络会让梯度尺度失控。处置办法是按”先查数据、再查学习率、最后查模型”的顺序排查，其中数据归一化一项能解决约半数问题。</p>
-<p><strong>症状二：损失降了，但生成样本毫无意义。</strong> 这通常意味着模型过拟合了训练集，或模型容量与数据量严重不匹配。在只有 40 条谱图的场景下，一个上千万参数的模型必然记住训练集而非学到分布。处置办法是缩小模型、增加正则、或引入更强的先验约束。</p>
-<p><strong>症状三：训练震荡或发散。</strong> 生成模型的损失由多项构成（如 VAE 的重构项与 KL 项），各项量级差异极大，容易出现某一项主导训练的情况。表现为损失曲线剧烈抖动，或 KL 项突然塌到零。处置办法包括梯度裁剪、学习率预热（warmup）、以及为各项损失设置动态权重。</p>
-<p><strong>症状四：生成样本高度雷同。</strong> 采样 100 次，得到的样本几乎一模一样。这类现象在 GAN 中称为<strong>模式坍塌（mode collapse）</strong>，指生成器只学会少数几个模式，放弃了分布的其余部分[5]；在 VAE 中则称为<strong>后验坍塌（posterior collapse）</strong>，指解码器干脆忽略隐变量、直接从数据边缘分布生成，KL 项趋近于零[6]。两者的表现相似，病因不同：前者是对抗训练的博弈失衡，后者是 KL 项权重过大或解码器过强。</p>
-<p>针对上述症状，五个通用手段值得记住，它们在本章后续代码中都会出现。</p>
-<p><strong>学习率预热与余弦退火</strong> 训练初期用小学习率逐步升高，避免一开始就把参数带到坏区域；后期余弦下降，帮助收敛到更平坦的极小值。</p>
-<p><strong>梯度裁剪</strong> 当梯度的范数超过阈值时按比例缩放，防止个别 batch 把参数带飞。生成模型的损失面通常比判别模型更崎岖，这一手段几乎是标配。</p>
-<p><strong>指数滑动平均（exponential moving average, EMA）。</strong> 维护一份参数的滑动平均副本用于采样，能显著平滑生成结果。扩散模型中尤其常用。</p>
-<p><strong>KL 项权重退火</strong> 训练初期让 KL 项权重接近零，先让模型学会重构；随后逐步升高权重，逐步把隐空间”推”向先验分布。这一手段直接对应 7.3.1 的 <span class="math inline">\(\beta\)</span> 参数。</p>
-<p><strong>监控指标的设计</strong> 只看总损失是不够的，必须把损失拆开看——重构误差与 KL 项分别怎么变，往往比总和更有信息量。</p>
-<p>此外，谱图数据还有三个特有陷阱，需要单独提醒。</p>
-<p><strong>强度标度</strong> 拉曼与红外的强度跨越数个数量级，弱峰在均方误差中被强峰完全淹没。实践中常先做范数归一化或对数变换，再输入模型。</p>
-<p><strong>峰位对齐</strong> 不同次测量之间峰位可能漂移几个波数，若不对齐，模型会把漂移学成”样本间的差异”，生成出峰位模糊的谱。对齐方法见第 3 章。</p>
-<p><strong>变量数远大于样本数</strong> 一条谱常有上千个数据点，而样本只有几十条。此时直接训练生成模型几乎必然过拟合，通常先用主成分分析降到十几到几十维，再在低维空间中建模。</p>
-<p><strong>示例 7-3†</strong> 读四条损失曲线判病因：正常曲线训练与验证同步下降、间距稳定；A 在验证损失第 30 轮后回升、迅速拉开是过拟合；B 总损失第 5 轮后垂直贴地且 KL 归零是后验坍塌；C 高低振荡、无下降趋势是学习率过大或梯度爆炸。</p>
-<p><strong>练习 7-3</strong> 某同学训练 VAE 时发现，重构谱非常清晰，但从先验采样得到的谱全部是平均谱（所有峰都被抹平）。请判断这属于哪一类症状，给出两种可能的原因与对应的验证方法。</p>
-<p><strong>导入小结</strong> 症状表比公式表更有用。遇到训练问题时，按”数据—学习率—模型—损失权重”的顺序排查，绝大多数问题在前两步就能解决。</p>
+<p>此外，生成模型比判别模型更容易训坏，症状可归为四类：损失不降或过拟合、训练震荡发散，以及生成样本高度雷同（GAN 称模式坍塌[5]、VAE 称后验坍塌[6]）。对应的处置手段包括学习率预热与余弦退火、梯度裁剪、指数滑动平均、KL 权重退火与分项监控，这些将在 7.3.1 与 7.4.1 随具体模型展开；谱图数据另需注意强度标度、峰位对齐与“变量数远大于样本数”三点。</p>
+<p><strong>小结</strong> 五类用途、三大流派、一张选型表；真正要记住的是选型三步：有没有标签、要不要采样、保真度要求多高。</p>
 <hr />
 </section>
 </section>
@@ -965,17 +879,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><span class="math display">\[
 z = f_\theta(x), \qquad \hat{x} = g_\phi(z)
 \]</span></p>
-<p>网络被要求”让 <span class="math inline">\(\hat{x}\)</span> 尽量接近 <span class="math inline">\(x\)</span>“。这个要求看似平凡，却隐含一个强约束：既然 <span class="math inline">\(z\)</span> 的维度远小于 <span class="math inline">\(x\)</span>，那么能通过瓶颈的信息必然是经过筛选的。网络必须自己决定”什么该保留、什么可以丢”。它保留的，就是重构所必需的信息；它丢掉的，通常包含噪声与冗余。</p>
+<p>网络被要求”让 <span class="math inline">\(\hat{x}\)</span> 尽量接近 <span class="math inline">\(x\)</span>“。这个要求看似平凡，却隐含一个强约束：<span class="math inline">\(z\)</span> 的维度远小于 <span class="math inline">\(x\)</span>，能通过瓶颈的信息必然经过筛选。它保留的是重构所必需的信息，丢掉的通常是噪声与冗余。</p>
 <p>这一机制与主成分分析（principal component analysis, PCA）有相似的动机，但能力不同。PCA 寻找的是线性投影，即一组正交方向，使投影后的方差最大；自编码器的编码器是非线性映射，能捕捉弯曲的流形结构。对于峰位随浓度非线性移动、峰形随基质变化的光谱数据，线性方法往往不够用。二者的关系可以理解为：PCA 是自编码器在”编码器为线性、损失为均方误差”时的特例。</p>
-<p><strong>但”能力更强”是有前提的</strong> 非线性要学得出来，样本得够、隐空间得够宽。样本只有几十条时，这个优势很可能翻不过来——下一节的示例 7-4 就是一个反例。</p>
-<p>隐空间维数的选择是一个实践中的关键问题，通常用”重构误差—维数”曲线来确定：横轴是隐空间维数，纵轴是验证集上的重构误差；曲线往往先快速下降，随后进入平台区，平台区的起点即为合理维数。低于这个点，模型欠拟合、丢掉真实信息；高于这个点，模型有余力去记忆噪声。</p>
-<p><strong>示例 7-4†</strong> 把 40 条谱分别用 PCA 与 AE 压到二维，PCA 两类各居一角、界限清楚，自编码器反而更混杂（图 7-1，<code>figs/pca_vs_ae.png</code>）——因为隐空间优化的是“能否重构”，不是“能否分开”；要看分类结构就用 PCA 或 LDA、t-SNE，做重构压缩才用自编码器。逐格讲解见本章本章主线实验 M1 的 <code>compare_pca_ae()</code> 格。</p>
+<p><strong>但”能力更强”是有前提的</strong> 非线性要学得出来，样本得够、隐空间得够宽。样本只有几十条时，这个优势很可能翻不过来——下一节的示例 7-3 就是一个反例。</p>
+<p>隐空间维数的选择是实践中的关键问题，通常用”重构误差—维数”曲线确定：横轴是隐空间维数，纵轴是验证集上的重构误差；曲线往往先快速下降，随后进入平台区，平台区的起点即为合理维数。低于这个点，模型欠拟合、丢掉真实信息；高于这个点，模型有余力去记忆噪声。</p>
+<p><strong>示例 7-3†</strong> 把 40 条谱分别用 PCA 与 AE 压到二维，PCA 两类各居一角、界限清楚，自编码器反而更混杂（图 7-1，<code>figs/pca_vs_ae.png</code>）——因为隐空间优化的是“能否重构”，不是“能否分开”；要看分类结构就用 PCA 或 LDA、t-SNE，做重构压缩才用自编码器。</p>
 <figure>
 <img src="插图/第07章/图7-1%20PCA%20与自编码器二维投影的对照.png" alt="图7-1 PCA 与自编码器二维投影的对照" />
 <figcaption aria-hidden="true">图7-1 PCA 与自编码器二维投影的对照</figcaption>
 </figure>
-<p><strong>练习 7-4</strong> 逐步把隐空间维数从 2 增到 64，记录验证集重构误差，画出曲线并标出你判断的”拐点”。思考：如果训练样本从 40 条增加到 400 条，拐点会往哪个方向移动？为什么？</p>
-<p><strong>导入小结</strong> 编码是有损压缩，损失掉的是”对重构无用”的信息。检验理解的问题：为什么隐空间维数不能等于输入维数？答案不是”那就没压缩了”，而是”等于输入维数时，网络可以学成恒等映射，隐空间失去约束，任何结构都不会涌现”。</p>
+<p><strong>练习 7-3</strong> 逐步把隐空间维数从 2 增到 64，记录验证集重构误差，画出曲线并标出你判断的”拐点”。思考：如果训练样本从 40 条增加到 400 条，拐点会往哪个方向移动？为什么？</p>
+<p><strong>小结</strong> 编码是有损压缩，损失掉的是对重构无用的信息。检验理解可问：隐空间维数为何不能等于输入维数？因为此时网络可学成恒等映射，隐空间失去约束，任何结构都不会涌现。</p>
 </section>
 <section id="解码器重构原始光谱信号" class="level3">
 <h3>7.2.2 解码器重构原始光谱信号</h3>
@@ -990,21 +904,21 @@ z = f_\theta(x), \qquad \hat{x} = g_\phi(z)
 <p><span class="math display">\[
 \mathcal{L}_{\text{rec}} = \frac{1}{N}\sum_{i=1}^{N}\left\| x_i - g_\phi(f_\theta(x_i)) \right\|^2
 \]</span></p>
-<p>均方误差有一个已知的脾气：它对大幅值样本更敏感。谱图中强峰占据的数值远大于弱峰，因此用均方误差训练时，模型会优先保证强峰准确，弱峰则被系统性地低估或抹平。这在光谱分析中是致命的——痕量组分的定性依据往往正是弱峰。</p>
-<p>替代方案有二。一是改用平均绝对误差，它对离群点更宽容、对弱峰更公平；二是改用与化学意义更贴近的相似度度量，如余弦相似度或相关系数，它们关注峰形的整体走向而非绝对强度。</p>
+<p>均方误差对大幅值样本更敏感。谱图中强峰的数值远大于弱峰，因此用均方误差训练时，模型会优先保证强峰准确，弱峰则被系统性低估或抹平。这在光谱分析中后果严重——痕量组分的定性依据往往正是弱峰。</p>
+<p>替代方案有二：一是改用平均绝对误差，对离群点更宽容、对弱峰更公平；二是改用更贴近化学意义的相似度度量，如余弦相似度或相关系数，关注峰形的整体走向而非绝对强度。</p>
 <p>评价”重构得好不好”，需要区分三种含义，而它们经常互相冲突。</p>
 <p><strong>逐点接近</strong> <span class="math inline">\(\hat{x}\)</span> 与 <span class="math inline">\(x\)</span> 在每个数据点上的差异都小。这是均方误差直接优化的目标。</p>
-<p><strong>峰位准确</strong> 重构谱的特征峰出现在正确的位置。逐点接近通常能保证峰位准确，但反过来不成立——峰位对、强度错的情况很常见，尤其在弱峰上。</p>
-<p><strong>峰形保真</strong> 峰的宽度、对称性、肩峰结构被保留。这是最难的一项，因为峰形信息往往藏在细节里，而细节正是瓶颈层最容易丢掉的东西。</p>
-<p>三者的冲突在实践中表现为一种典型现象：重构误差很小的模型，其重构谱在视觉上”太平滑”，肩峰消失、弱峰不见。这在定量分析中也许可以接受，在定性筛查中则不可接受。</p>
-<p>另一个值得注意的性质是：训练完成后，模型对”训练分布内”的样本重构误差小，对”分布外”的样本重构误差大。这一性质本身就是一个异常检测器——把重构误差当作异常分数，阈值以上的样本判为异常。7.6 节讨论的基质干扰识别，思路就来源于此。</p>
-<p><strong>示例 7-5†</strong> MSE 与 MAE 各训一个自编码器，重构几乎重合、三峰位一个不差（图 7-2，<code>figs/ae_recon.png</code>）；MAE 在 1800 cm⁻¹ 右端的向下尖刺是卷积补零的边界效应，与损失无关。“损失函数是化学判断”只在有离群点或强峰旁需保弱峰时才成立，本章三峰干净未触发。逐格讲解见本章本章主线实验 M1 的 <code>compare_losses()</code> 格。</p>
+<p><strong>峰位准确</strong> 特征峰出现在正确位置。逐点接近通常能保证峰位准确，反之不成立——峰位对、强度错的情况很常见，尤其在弱峰上。</p>
+<p><strong>峰形保真</strong> 峰的宽度、对称性、肩峰结构被保留。这是最难的一项，因为峰形信息藏在细节里，而细节正是瓶颈层最容易丢掉的。</p>
+<p>三者冲突的典型表现是：重构误差很小的模型，其重构谱在视觉上”太平滑”，肩峰消失、弱峰不见。这在定量分析中尚可接受，在定性筛查中不可接受。</p>
+<p>另一个性质是：训练完成后，模型对”分布内”样本的重构误差小，对”分布外”样本的重构误差大。这本身就是异常检测器——把重构误差当作异常分数，超过阈值即判为异常。7.5.3 讨论的基质干扰识别即源于此。</p>
+<p><strong>示例 7-4†</strong> MSE 与 MAE 各训一个自编码器，重构几乎重合、三峰位一个不差（图 7-2，<code>figs/ae_recon.png</code>）；MAE 在 1800 cm⁻¹ 右端的向下尖刺是卷积补零的边界效应，与损失无关。“损失函数是化学判断”只在有离群点或强峰旁需保弱峰时才成立，本章三峰干净未触发。</p>
 <figure>
 <img src="插图/第07章/图7-2%20MSE%20与%20MAE%20训练的自编码器重构对照.png" alt="图7-2 MSE 与 MAE 训练的自编码器重构对照" />
 <figcaption aria-hidden="true">图7-2 MSE 与 MAE 训练的自编码器重构对照</figcaption>
 </figure>
-<p><strong>练习 7-5</strong> 取一条训练集中没有的谱（例如另一类物质的谱）输入训练好的自编码器，观察重构误差与重构谱。回答两个问题：（1）重构误差比训练样本高多少？（2）重构出来的谱”像”原谱还是”像”训练集的平均谱？第二问的答案揭示了自编码器的一个根本性质。</p>
-<p><strong>导入小结</strong> 重构不是复制，而是”投影到学到的流形上，再投回来”。这句话记住了，7.2.3 的降噪原理就不需要再解释了——噪声之所以被去掉，正是因为它不在流形上。</p>
+<p><strong>练习 7-4</strong> 取一条训练集中没有的谱（例如另一类物质的谱）输入训练好的自编码器，观察重构误差与重构谱。回答两个问题：（1）重构误差比训练样本高多少？（2）重构出来的谱”像”原谱还是”像”训练集的平均谱？第二问的答案揭示了自编码器的一个根本性质。</p>
+<p><strong>小结</strong> 重构不是复制，而是”投影到学到的流形上，再投回来”，这正是”像而不一样”的来源。记住这一点，7.2.3 的降噪原理便不必再解释——噪声被去掉，正因为它不在流形上。</p>
 </section>
 <section id="自编码器光谱降噪压缩应用" class="level3">
 <h3>7.2.3 自编码器光谱降噪压缩应用</h3>
@@ -1015,21 +929,21 @@ z = f_\theta(x), \qquad \hat{x} = g_\phi(z)
 <p>生：那有没有既去噪又不削峰的？</p>
 <p>师：去噪自编码器走的是另一条路——它学的是”这类谱应该长什么样”的全局知识，而不是一个固定平滑算子。本节就讲这条思路，以及它的代价。</p>
 </blockquote>
-<p><strong>去噪自编码器（denoising autoencoder, DAE）</strong> 提供了另一条思路。它的训练方式有一个关键设计：<strong>输入加噪，目标干净</strong>。也就是说，喂给编码器的是含噪谱，但计算损失时比较的是干净谱[7]。</p>
+<p><strong>去噪自编码器（denoising autoencoder, DAE）</strong> 的训练方式有一个关键设计：<strong>输入加噪，目标干净</strong>——喂给编码器的是含噪谱，计算损失时比较的却是干净谱[7]。</p>
 <p><span class="math display">\[
 \mathcal{L}_{\text{DAE}} = \left\| x_{\text{clean}} - g_\phi\left(f_\theta(\tilde{x})\right) \right\|^2, \qquad \tilde{x} = x_{\text{clean}} + \varepsilon
 \]</span></p>
-<p>这一设计把任务从”压缩—还原”变成了”去噪—还原”。网络要完成它，就必须学会区分”哪些结构在含噪谱中稳定出现”（信号）与”哪些结构每次都不一样”（噪声）。它学到的不是某个固定的平滑算子，而是”这类谱应该长什么样”的全局知识。</p>
-<p>与平滑滤波的差异可以这样理解：平滑滤波是<strong>局部算子</strong>，它只看邻域内的几个点，依据的是”信号连续、噪声跳变”这一先验；去噪自编码器是<strong>全局模型</strong>，它看整条谱，依据的是”这类谱的峰应该出现在哪里、峰形应该是什么样”。前者不需要训练数据，后者需要；前者对未见过的峰形一视同仁地削平，后者能保住符合规律的峰、去掉不符合规律的峰。</p>
-<p>代价也随之而来。去噪自编码器的性能高度依赖训练数据的代表性：如果训练集中从未出现过某种峰形，模型在遇到它时可能把它当作噪声抹掉。这在筛查未知物时是危险的——<strong>去噪模型有可能把”异常”当作”噪声”处理掉</strong>。因此，降噪结果必须与原始谱对照查看，不能只看降噪后的谱。</p>
-<p>自编码器的另一个用途是压缩存储。谱库动辄数十万条，若能把每条谱从上千个点压到几十维，存储与检索成本都会显著下降。但要注意：压缩后的表示是为”重构”优化的，不一定适合”检索”。实践中常见的做法是压缩与检索分开训练——压缩用自编码器，检索用专门的度量学习模型。</p>
-<p><strong>示例 7-6†</strong> 去噪：三层一维卷积编码器加镜像解码器、MSE 损失、Adam 10⁻³；评价须同时报 SNR 与峰高保留率：默认下 SNR 由 5.48 升到 73.84、保留率 1.04。训练噪声扫描见图 7-3：与测试一致的 0.05 反是谷底（57.1），0.20 为 95.2，勿外推。图 7-3 把这条 V 形曲线画了出来，见本章本章主线实验 M1 的 <code>snr_retention_tradeoff()</code> 格。</p>
+<p>这一设计把任务从”压缩—还原”变成”去噪—还原”：网络必须学会区分”在含噪谱中稳定出现”的结构（信号）与”每次都不一样”的结构（噪声），由此掌握的是整类谱的全局形态。</p>
+<p>与平滑滤波的差异在于：平滑滤波是<strong>局部算子</strong>，只看邻域内几个点，依据”信号连续、噪声跳变”这一先验；去噪自编码器是<strong>全局模型</strong>，看整条谱，依据”峰该出现在哪里、峰形该是什么样”。前者无需训练数据，后者需要；前者对未见过的峰形一律削平，后者能保住符合规律的峰、去掉不符合规律的峰。</p>
+<p>代价是性能高度依赖训练数据的代表性：若训练集中从未出现某种峰形，模型遇到它时可能把它当作噪声抹掉。这在筛查未知物时是危险的——<strong>去噪模型有可能把”异常”当作”噪声”处理掉</strong>。因此，降噪结果必须与原始谱对照查看，不能只看降噪后的谱。</p>
+<p>自编码器的另一个用途是压缩存储。谱库动辄数十万条，若能把每条谱从上千个点压到几十维，存储与检索成本都会显著下降。压缩后的表示是为”重构”优化的，不一定适合”检索”，因此实践中常把两者分开训练——压缩用自编码器，检索用专门的度量学习模型。</p>
+<p><strong>示例 7-5†</strong> 去噪：三层一维卷积编码器加镜像解码器、MSE 损失、Adam 10⁻³；评价须同时报 SNR 与峰高保留率：默认下 SNR 由 5.48 升到 73.84、保留率 1.04。训练噪声扫描见图 7-3：与测试一致的 0.05 反是谷底（57.1），0.20 为 95.2，勿外推。图 7-3 把这条 V 形曲线画了出来。</p>
 <figure>
 <img src="插图/第07章/图7-3%20训练噪声对信噪比与峰高保留率的影响.png" alt="图7-3 训练噪声对信噪比与峰高保留率的影响" />
 <figcaption aria-hidden="true">图7-3 训练噪声对信噪比与峰高保留率的影响</figcaption>
 </figure>
-<p><strong>练习 7-6</strong> 把测试时的噪声强度提高到训练时的两倍，观察性能变化。回答：性能下降是缓慢的还是突然的？这个拐点与训练时的噪声设置有什么关系？如果把训练噪声设得更宽，拐点会移动吗？代价是什么？</p>
-<p><strong>本节小结</strong> 自编码器能降噪，是因为它学到了”谱该长什么样”；但它不能凭空生成新样本——隐空间没有任何约束，随便取一个 <span class="math inline">\(z\)</span> 解码出来可能是垃圾。这正是下一节的起点。</p>
+<p><strong>练习 7-5</strong> 把测试时的噪声强度提高到训练时的两倍，观察性能变化。回答：性能下降是缓慢的还是突然的？这个拐点与训练时的噪声设置有什么关系？如果把训练噪声设得更宽，拐点会移动吗？代价是什么？</p>
+<p><strong>本节小结</strong> 自编码器能降噪，是因为它学到了”谱该长什么样”；但它不能凭空生成新样本——隐空间没有任何约束，任取一个 <span class="math inline">\(z\)</span> 解码可能得到无意义的结果。这正是下一节的起点。</p>
 <p>自检三问：（1）去噪自编码器为什么要”输入加噪、目标干净”，而不是”输入干净、目标干净”？（2）降噪效果为什么必须同时看 SNR 与峰高保留率？（3）什么情况下自编码器会把真实信号误判为噪声？</p>
 <hr />
 </section>
@@ -1048,41 +962,41 @@ z = f_\theta(x), \qquad \hat{x} = g_\phi(z)
 <p>生：那 VAE 怎么解决？</p>
 <p>师：它把地图改造成一个规整的圆形广场，城市密集在中心、向外逐渐稀疏、整体服从正态分布。这样”随机取一点”和”找到一个真实城市”就高度重合。本节讲它怎么实现这个约束。</p>
 </blockquote>
-<p>实现这一目标的手段，是让编码器不再输出一个确定的点，而是输出一个<strong>分布</strong>。具体地说，编码器对每个输入 <span class="math inline">\(x\)</span> 输出两个向量：均值 <span class="math inline">\(\mu\)</span> 与对数方差 <span class="math inline">\(\log\sigma^2\)</span>。隐变量从这个分布中采样：</p>
+<p>实现这一目标的手段，是让编码器输出一个<strong>分布</strong>。具体地说，编码器对每个输入 <span class="math inline">\(x\)</span> 输出两个向量：均值 <span class="math inline">\(\mu\)</span> 与对数方差 <span class="math inline">\(\log\sigma^2\)</span>，隐变量由此采样：</p>
 <p><span class="math display">\[
 z \sim \mathcal{N}\left(\mu(x), \sigma^2(x)\right)
 \]</span></p>
-<p>这里立刻出现一个技术障碍：<strong>采样这个操作不可导</strong>。反向传播需要一条从损失到参数的连续路径，而”随机采样”这一步是断的。VAE 的解决办法是<strong>重参数化技巧（reparameterization trick）</strong>：把采样改写成”确定性变换 + 独立噪声”。</p>
+<p>这里立刻出现一个技术障碍：<strong>采样不可导</strong>。反向传播需要一条从损失到参数的连续路径，而”随机采样”这一步是断的。解决办法是<strong>重参数化技巧（reparameterization trick）</strong>：把采样改写成”确定性变换 + 独立噪声”。</p>
 <p><span class="math display">\[
 z = \mu(x) + \sigma(x) \odot \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)
 \]</span></p>
-<p>这样一来，随机性被完全转移到 <span class="math inline">\(\varepsilon\)</span> 上，而 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(\sigma\)</span> 都是网络输出的确定性量，梯度可以顺畅地流过它们[8]。这个技巧看似只是一个数学变形，实则是 VAE 能够训练的前提——不理解它，就无法理解 VAE 的代码为什么那样写。</p>
+<p>这样一来，随机性被完全转移到 <span class="math inline">\(\varepsilon\)</span> 上，而 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(\sigma\)</span> 都是网络输出的确定性量，梯度可以顺畅地流过它们[8]。这个看似只是数学变形的技巧，实则是 VAE 能够训练的前提。</p>
 <p>损失函数由两项构成：</p>
 <p><span class="math display">\[
 \mathcal{L}_{\text{VAE}} = \underbrace{\left\| x - \hat{x} \right\|^2}_{\text{重构项}} + \beta \cdot \underbrace{D_{\mathrm{KL}}\left(\mathcal{N}(\mu,\sigma^2) \,\|\, \mathcal{N}(0,I)\right)}_{\text{KL 项}}
 \]</span></p>
-<p><strong>重构项</strong>要求生成结果像原样本，管”像不像”；<strong>KL 项</strong>是<strong>KL 散度（Kullback–Leibler divergence）</strong>，衡量编码器输出的分布与标准正态分布之间的差异，管”规不规整”。两项在互相拉扯：只优化重构项，模型会退化成普通自编码器，隐空间重新变成散沙；只优化 KL 项，编码器会把所有输入都映射到同一个点，重构项失效。</p>
-<p><span class="math inline">\(\beta\)</span> 是平衡系数。<span class="math inline">\(\beta\)</span> 太小时隐空间不够规整，采样质量差；<span class="math inline">\(\beta\)</span> 太大时重构变模糊，出现后验坍塌。实践中常用的做法是<strong>KL 退火</strong>：训练初期 <span class="math inline">\(\beta \approx 0\)</span>，先让模型学会重构；随后线性升高到目标值，逐步收紧约束。这与 7.1.3 提到的”KL 权重退火”是同一件事。</p>
-<p><span class="math inline">\(\beta\)</span> 还有一个副产品。Higgins 等人发现，当 <span class="math inline">\(\beta\)</span> 大于 1 时，隐空间的各个维度会趋向于对应数据中相互独立的因素，这一现象称为<strong>解耦（disentanglement）</strong>，相应模型称为 <span class="math inline">\(\beta\)</span>-VAE[10]。对光谱数据而言，解耦意味着某个隐变量可能专门编码”峰位漂移”、另一个专门编码”基线强度”——这在化学上极有价值，因为它让隐空间变得可解释。</p>
-<p><strong>关于变分下界</strong> 上面这个损失并不是从天上掉下来的。严格的推导要从对数似然 <span class="math inline">\(\log p(x)\)</span> 出发，引入一个近似后验 <span class="math inline">\(q(z\mid x)\)</span>，通过 Jensen 不等式得到一个下界，称为<strong>证据下界（evidence lower bound, ELBO）</strong>，最大化 ELBO 等价于最小化上面的损失。完整推导见【进阶推导 7-1】，属选学内容，不影响后续阅读。</p>
-<p>图 7-4（<code>figs/vae_beta.png</code>）把这条路扫了一遍，<span class="math inline">\(\beta\)</span> 取 0.1、1、5 三档（对数横轴）：蓝线是验证集重构 MSE（越低越好），红线是”从先验采 64 个点、解码后与最相似真实谱的相关系数均值”（越高越好）。</p>
+<p><strong>重构项</strong>要求生成结果像原样本，管”像不像”；<strong>KL 项</strong>是<strong>KL 散度（Kullback–Leibler divergence）</strong>，衡量编码器所出分布与标准正态分布之间的差异，管”规不规整”。两项在互相拉扯：只优化重构项，模型会退化成普通自编码器，隐空间重新变成散沙；只优化 KL 项，编码器会把所有输入都映射到同一个点，重构项失效。</p>
+<p><span class="math inline">\(\beta\)</span> 是平衡系数。<span class="math inline">\(\beta\)</span> 太小时隐空间不够规整，采样质量差；<span class="math inline">\(\beta\)</span> 太大时重构变模糊，出现后验坍塌。实践中的做法是<strong>KL 退火</strong>：训练初期 <span class="math inline">\(\beta \approx 0\)</span>，先学会重构；随后线性升高到目标值，逐步收紧约束。这一做法也称 KL 权重退火。</p>
+<p><span class="math inline">\(\beta\)</span> 还有一个副产品。Higgins 等人发现，<span class="math inline">\(\beta\)</span> 大于 1 时隐空间各维度趋向于对应数据中相互独立的因素，这一现象称为<strong>解耦（disentanglement）</strong>，相应模型称为 <span class="math inline">\(\beta\)</span>-VAE[10]。对光谱数据而言，解耦意味着某个隐变量可能专门编码”峰位漂移”、另一个专门编码”基线强度”——这在化学上极有价值，隐空间因此变得可解释。</p>
+<p><strong>关于变分下界</strong> 这个损失并非凭空设定。严格推导从对数似然 <span class="math inline">\(\log p(x)\)</span> 出发，引入近似后验 <span class="math inline">\(q(z\mid x)\)</span>，经 Jensen 不等式得到下界，称为<strong>证据下界（evidence lower bound, ELBO）</strong>，最大化 ELBO 等价于最小化上述损失。完整推导见【进阶推导 7-1】，属选学内容，不影响后续阅读。</p>
+<p>图 7-4（<code>figs/vae_beta.png</code>）扫描 <span class="math inline">\(\beta\)</span> 取 0.1、1、5 三档（对数横轴）：蓝线为验证集重构 MSE（越低越好），红线为”先验采 64 个点、解码后与最相似真实谱的相关系数均值”（越高越好）。</p>
 <figure>
 <img src="插图/第07章/图7-4%20β%20对重构误差与生成质量的影响.png" alt="图7-4 β 对重构误差与生成质量的影响" />
 <figcaption aria-hidden="true">图7-4 β 对重构误差与生成质量的影响</figcaption>
 </figure>
-<p><strong>红线单调上升</strong>（0.57 → 0.75 → 0.81），与理论一致：约束越紧，隐空间越接近标准正态，随手一采就越”像谱”。</p>
-<p><strong>蓝线却不单调</strong> <span class="math inline">\(\beta=1\)</span> 时重构误差最高（<span class="math inline">\(1.35\times10^{-3}\)</span>），<span class="math inline">\(\beta=5\)</span> 反而最低（<span class="math inline">\(1.05\times10^{-3}\)</span>）。也就是说，教科书上那条”<span class="math inline">\(\beta\)</span> 越大、重构越糊”的交换曲线，在这批 40 条样本上没有干净地显现出来。原因不难猜：三档之间的差异只有 <span class="math inline">\(3\times10^{-4}\)</span> 量级，而单次训练的随机波动就可能有这个量级。<strong>要下”<span class="math inline">\(\beta\)</span> 越大重构越差”的结论，得跑多种子取均值；只看一条线，看到的是噪声。</strong> 该扫的是自己数据上的曲线，不是别人的图。</p>
+<p><strong>红线单调上升</strong>（0.57 → 0.75 → 0.81），与理论一致：约束越紧，隐空间越接近标准正态，随机采样越”像谱”。</p>
+<p><strong>蓝线却不单调</strong> <span class="math inline">\(\beta=1\)</span> 时重构误差最高（<span class="math inline">\(1.35\times10^{-3}\)</span>），<span class="math inline">\(\beta=5\)</span> 反而最低（<span class="math inline">\(1.05\times10^{-3}\)</span>）。教科书上”<span class="math inline">\(\beta\)</span> 越大、重构越糊”的交换曲线，在这批 40 条样本上未干净显现。原因不难猜：三档差异只有 <span class="math inline">\(3\times10^{-4}\)</span> 量级，与单次训练的随机波动相当。<strong>要下”<span class="math inline">\(\beta\)</span> 越大重构越差”的结论，需跑多种子取均值；只看一条线，看到的是噪声。</strong> 该扫的是自己数据上的曲线，不是别人的图。</p>
 <blockquote>
 <p><strong>【进阶推导 7-1】ELBO 的来源</strong></p>
 <p>对任意分布 <span class="math inline">\(q(z\mid x)\)</span>，有 <span class="math display">\[\log p(x) = \log \int p(x\mid z)p(z)\,dz = \log \mathbb{E}_{q}\left[\frac{p(x,z)}{q(z\mid x)}\right] \geq \mathbb{E}_{q}\left[\log \frac{p(x,z)}{q(z\mid x)}\right]\]</span> 右侧即 ELBO，可拆为两项： <span class="math display">\[\text{ELBO} = \underbrace{\mathbb{E}_{q}\left[\log p(x\mid z)\right]}_{\text{重构}}\; - \;\underbrace{D_{\mathrm{KL}}\left(q(z\mid x)\,\|\,p(z)\right)}_{\text{正则}}\]</span> 第一项鼓励重构准确，第二项鼓励近似后验靠近先验。取 <span class="math inline">\(q\)</span> 为对角高斯、<span class="math inline">\(p(z)\)</span> 为标准正态，KL 项有解析解，即上式中的 KL 项。VAE 训练时最大化 ELBO，等价于最小化 7.3.1 中的损失。</p>
 </blockquote>
-<p><strong>示例 7-7†</strong> VAE 把 40 条谱编码到二维隐空间并网格解码（图 7-5）：两类样本混在一起；坐标仅 0.01 量级，比先验小两个数量级，说明 KL 拉得紧、β 偏大或训练不足；亮带（约 780、1040 cm⁻¹）随隐变量平滑移动，解码器是好的——“挤”与“好”须分开看。见本章本章主线实验 M2 的 <code>plot_latent()</code> 与 <code>beta_sweep()</code> 格。</p>
+<p><strong>示例 7-6†</strong> VAE 把 40 条谱编码到二维隐空间并网格解码（图 7-5）：两类样本混在一起；坐标仅 0.01 量级，比先验小两个数量级，说明 KL 拉得紧、β 偏大或训练不足；亮带（约 780、1040 cm⁻¹）随隐变量平滑移动，解码器是好的——“挤”与“好”须分开看。</p>
 <figure>
 <img src="插图/第07章/图7-5%20VAE%20隐空间分布与网格解码.png" alt="图7-5 VAE 隐空间分布与网格解码" />
 <figcaption aria-hidden="true">图7-5 VAE 隐空间分布与网格解码</figcaption>
 </figure>
-<p><strong>练习 7-7</strong> 把 <span class="math inline">\(\beta\)</span> 从 0.1 逐步调到 10，记录三个量：验证集重构误差、隐空间分布与标准正态的 KL 距离、从先验采样的样本与真实样本的相似度。画出三条曲线，找出你认为最合适的 <span class="math inline">\(\beta\)</span>，并说明判断依据。</p>
-<p><strong>导入小结</strong> VAE = AE + 隐空间约束。一句话记住：<strong>重构项管”像”，KL 项管”能采”</strong>。检验理解的问题：为什么编码器输出的是方差而不是一个确定的点？答案不是为了”更灵活”，而是为了在隐空间上定义一个可以采样的分布。</p>
+<p><strong>练习 7-6</strong> 把 <span class="math inline">\(\beta\)</span> 从 0.1 逐步调到 10，记录三个量：验证集重构误差、隐空间分布与标准正态的 KL 距离、从先验采样的样本与真实样本的相似度。画出三条曲线，找出你认为最合适的 <span class="math inline">\(\beta\)</span>，并说明判断依据。</p>
+<p><strong>小结</strong> VAE = AE + 隐空间约束：<strong>重构项管”像”，KL 项管”能采”</strong>。检验理解可问：编码器为何输出方差而非一个确定的点？答案在于要在隐空间上定义一个可以采样的分布。</p>
 </section>
 <section id="新分子新谱图样本生成" class="level3">
 <h3>7.3.2 新分子、新谱图样本生成</h3>
@@ -1093,52 +1007,26 @@ z = \mu(x) + \sigma(x) \odot \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0,
 <p>生：这么简单？那和自编码器差在哪？</p>
 <p>师：这正是 VAE 与自编码器最本质的区别——自编码器必须喂一条真实谱，VAE 却能凭空采样。本节就讲怎么采样，以及采样出来的样本哪些对、哪些会错。</p>
 </blockquote>
-<p>图 7-6（<code>figs/vae_samples.png</code>）是三条采样结果与一条真实谱的对比。先说对的部分：<strong>三条的峰位都对</strong>——500 cm⁻¹ 的主峰、780 cm⁻¹ 的次峰、1040 cm⁻¹ 的第三个峰，一个没挪。错的部分则不是同一种错，恰好演示了两种典型失败方式：</p>
+<p>图 7-6（<code>figs/vae_samples.png</code>）对比三条采样结果与一条真实谱。先说对的部分：<strong>三条的峰位都对</strong>——500 cm⁻¹ 的主峰、780 cm⁻¹ 的次峰、1040 cm⁻¹ 的第三个峰，一个没挪。错的部分各属不同典型失败方式：</p>
 <figure>
 <img src="插图/第07章/图7-6%20VAE%20生成谱与真实谱的对照.png" alt="图7-6 VAE 生成谱与真实谱的对照" />
 <figcaption aria-hidden="true">图7-6 VAE 生成谱与真实谱的对照</figcaption>
 </figure>
 <ul>
-<li><strong>样本 2（橙）</strong>：峰强最接近真实谱，但<strong>基线被整体抬到 0.03～0.04</strong>，峰间还长出一层密密的起伏，像是把噪声也一起生成了出来。</li>
-<li><strong>样本 1、3（蓝、绿）</strong>：基线老老实实压在零附近，可<strong>峰强集体缩水</strong>——780 cm⁻¹ 处只有真实谱的三分之一到二分之一，越弱的峰缩得越狠。</li>
+<li><strong>样本 2（橙）</strong>：峰强最接近真实谱，但<strong>基线被整体抬到 0.03～0.04</strong>，峰间还长出一层密集起伏，像是连噪声也一起生成。</li>
+<li><strong>样本 1、3（蓝、绿）</strong>：基线压在零附近，但<strong>峰强集体缩水</strong>——780 cm⁻¹ 处只有真实谱的三分之一到二分之一，越弱的峰缩得越狠。</li>
 </ul>
-<p>两条路都走不到”既有对的高度、又有干净的基线”。共性可以概括成一句话：<strong>大结构对、细节松</strong>。一种解释是：在重构损失与 KL 项的双重压力下，输出”处处有一点强度”的平均形态，比”要么有峰、要么是零”的风险更低；而平均化的代价，正好落在峰高与基线上。</p>
-<p>但”能生成”与”生成得有用”是两件事。这里有三个必须掌握的实践要点。</p>
-<p><strong>第一，采样位置决定样本性质。</strong> 从先验分布中心附近采样，得到的往往是”最典型”的样本——在谱图上表现为峰形规整、强度居中；从分布边缘采样，得到的是”极端但合理”的样本——某个峰特别强或特别弱。实践中的一个技巧是<strong>沿隐空间的某一维插值</strong>：固定其余维度，只让某一维从 <span class="math inline">\(-2\sigma\)</span> 变到 <span class="math inline">\(+2\sigma\)</span>，观察生成谱如何连续变化。如果某一维对应”某峰强度”，你就能看到该峰的连续消长；如果变化毫无规律，说明隐空间还没有解耦好。</p>
-<p><strong>第二，采样温度需要调节。</strong> 严格按先验采样时，偶尔会落到低概率区域，生成出不太合理的样本。解决办法是把采样的标准差乘以一个小于 1 的系数（称为温度），收缩到分布中心附近。温度过低，样本千篇一律；温度过高，样本奇异。这个参数没有普适最优值，需要在”多样性”与”合理性”之间手工权衡。</p>
+<p>两条路都达不到”既有对的高度、又有干净的基线”，共性可概括为：<strong>大结构对、细节松</strong>。一种解释是：在重构损失与 KL 项的双重压力下，输出”处处有一点强度”的平均形态，比”要么有峰、要么是零”的风险更低；而平均化的代价，正好落在峰高与基线上。</p>
+<p>“能生成”与”生成得有用”是两件事，以下三个实践要点必须掌握。</p>
+<p><strong>第一，采样位置决定样本性质。</strong> 从先验分布中心附近采样，往往是”最典型”的样本——在谱图上表现为峰形规整、强度居中；从分布边缘采样，则是”极端但合理”的样本——某个峰特别强或特别弱。实践技巧是<strong>沿隐空间的某一维插值</strong>：固定其余维度，只让某一维从 <span class="math inline">\(-2\sigma\)</span> 变到 <span class="math inline">\(+2\sigma\)</span>，观察生成谱如何连续变化。若某一维对应”某峰强度”，即可看到该峰的连续消长；如果变化毫无规律，说明隐空间还没有解耦好。</p>
+<p><strong>第二，采样温度需要调节。</strong> 严格按先验采样时，偶尔落到低概率区域，生成不合理样本。解决办法是把采样标准差乘以一个小于 1 的系数（温度），收缩到分布中心附近。温度过低，样本千篇一律；温度过高，样本奇异。这个参数没有普适最优值，需要在”多样性”与”合理性”之间手工权衡。</p>
 <p><strong>第三，分子生成需要合适的表示。</strong> 谱图是数值向量，天然适合作为网络的输入输出；分子则不是。要让 VAE 生成分子，首先要决定”用什么表示分子”。</p>
-<p>主流路线有两条。一条是<strong>序列式</strong>：把分子写成 <strong>SMILES（Simplified Molecular Input Line Entry System）</strong> 字符串，用字符级或词元级的循环网络或 Transformer 做编码与解码。Gómez-Bombarelli 等人在 2018 年的工作中系统展示了这条路线的可行性：他们把数十万个分子的 SMILES 编码到连续的隐空间，并在该空间中做性质优化，从而实现了”指定性质、搜索结构”[11]。另一条是<strong>图式</strong>：把分子直接表示为图，用图神经网络编码、用图生成模型解码，与第 6 章的内容直接衔接。</p>
-<p>序列式路线有一个明显的缺陷：SMILES 字符串并不”语法封闭”，解码时很容易产生不合法的字符串——括号不匹配、价键超限、环闭合错误。<strong>SELFIES</strong> 表示法正是为解决这一问题而提出：它的设计保证任意字符串都能对应一个合法的分子[12]。这一改进看似只是编码技巧，实则大幅降低了生成后的筛选成本。</p>
-<p>谱图生成则没有这个问题，因为解码器的输出天然是同维向量，不存在”语法不合法”。取而代之的是<strong>物理合理性</strong>问题：生成的谱可能出现负强度、峰位与化学规律不符、同位素分布异常。这些问题无法靠表示法解决，只能靠生成后的校验（7.5.3）。</p>
-<p><strong>示例 7-8†</strong> SMILES-VAE：字符表、GRU 编码出 μ 与 logσ²、重参数化采样后解码、RDKit 校验并算分子量/logP/可合成性。25 条语料采样 200 条，合法率 100.0%、去重率仅 1.0%——解码器学会常见字符组合却没利用隐变量，与后验坍塌同源；改进可扩大语料、带温度采样、每步注入 z（脚本已采用）。</p>
-<p><strong>练习 7-8</strong> 连续采样 200 个分子，统计合法率与去重率。然后做一件事：把采样温度从 1.0 降到 0.5，重新统计。你会发现合法率上升、去重率下降（即多样性变差）。请解释这个权衡的成因。</p>
-<p><strong>导入小结</strong> 采样三步：取 <span class="math inline">\(z\)</span>、解码、校验。合法性不等于可用性——一个分子合法，只说明它符合价键规则，不说明它能合成、稳定、有用。</p>
-</section>
-<section id="小样本数据集扩充方案" class="level3">
-<h3>7.3.3 小样本数据集扩充方案</h3>
-<blockquote>
-<p>师：这是全章最贴近实际需求的一节——手上有 40 条真实谱，VAE 生成了 400 条，接下来怎么用？</p>
-<p>生：直接混进训练集，样本多了模型不就更稳吗？</p>
-<p>师：别急。合成样本能不能用，不由生成模型自己说了算，只能由下游任务说了算。</p>
-<p>生：那具体怎么混、怎么验？</p>
-<p>师：三个问题——扩什么、扩多少、怎么验，其中”怎么验”最关键也最容易被跳过。本节先立这条前提，再讲配比与防泄漏的红线。</p>
-</blockquote>
-<p><strong>配比策略</strong> 真实样本与合成样本的比例，是第一个要定的参数。常见做法有四种。</p>
-<p><em>固定比例</em>：按 1:1、1:3、1:10 等固定比例混合，简单直接，适合作为基线。</p>
-<p><em>课程式</em>：训练初期多用合成样本，让模型先见过足够的变异；后期逐步提高真实样本的比重，让模型收敛到真实分布。这一策略的直觉是”先广后精”。</p>
-<p><em>按类分层</em>：对样本量特别少的类别多补，对样本量已经足够的类别少补或不补。多数情况下这是最合理的做法，因为稀缺往往是”类间不均衡”而非”整体不足”。</p>
-<p><em>按难度加权</em>：用一个小型验证集评估每条合成样本对损失的贡献，保留”有信息量”的，丢弃”冗余”的。实现较复杂，但对高噪声场景效果明显。</p>
-<p><strong>防泄漏红线</strong> 这是必须反复强调的一条：<strong>合成样本绝不能进入测试集。</strong> 测试集必须全部由真实样本构成，且与训练集在样本层面严格分离。如果违反这一条，得到的性能提升是虚假的——模型实际上是在”用自己造的数据考自己”。</p>
-<p>更进一步，如果真实样本本身来自同一个批次、同一次实验，甚至连训练集与测试集的划分都会产生乐观偏差。此时应当按<strong>批次</strong>或<strong>样本来源</strong>划分，而不是随机划分。这一点在第 4 章已讨论过，在合成数据场景下更加重要。</p>
-<p><strong>分布偏移的量化</strong> 合成样本与真实样本的分布差异，可以用最大均值差异（maximum mean discrepancy, MMD）或 Wasserstein 距离来度量[13]。这些指标不能直接告诉你”能不能用”，但能告诉你”偏得有多远”。实践中建议在扩充前后各算一次：如果合成样本的加入让混合分布的 MMD 显著上升，说明合成样本把分布拉偏了，需要调整生成模型或降低配比。</p>
-<p><strong>何时无效</strong> 有三种情况，生成再多样本也没用。</p>
-<p>其一，真实样本覆盖不足。如果 40 条谱只覆盖了 2 个品种，而实际有 5 个品种，那么生成模型只会在那 2 个品种的分布内打转。它无法创造训练集中从未出现过的模式——这是 VAE 与扩散模型的共同局限。</p>
-<p>其二，稀缺的是”标签”而不是”样本”。如果有大量无标签谱图但缺少标注，正确的做法是半监督学习或主动学习，而不是生成新样本。</p>
-<p>其三，稀缺的是”物理条件”而不是”数据量”。例如某种极端 pH 下的谱图，实验室根本无法测量，生成模型也无法凭空推断出该条件下的谱——它没有见过任何该条件下的数据。</p>
-<p><strong>示例 7-9†</strong> 四组配比（仅真实、1:1、1:3、1:9）统一下游分类器、五折交叉验证，测试集始终是真实留出集。5 个种子实测：0.683±0.111、0.717±0.067、0.683±0.082、0.817±0.170；1:9 均值最高但标准差已超组间差距，按 7.5.3 口径只能叫“测不出提升”。脚本与逐种子输出见本章本章主线实验 M3 的 <code>--mode ratio</code>。</p>
-<p><strong>练习 7-9</strong> 设计一个能<strong>证伪</strong>”合成数据有用”的实验。要求：如果合成数据实际无用，你的实验能显示出来。提示：关键在于测试集的构成，以及你是否设置了”仅用合成数据训练”的对照组——如果仅用合成数据训练也能得到好成绩，说明测试集被污染了。</p>
-<p><strong>本节小结</strong> 扩增三问：扩什么、扩多少、怎么验。三问之中，“怎么验”最重要，也最容易被跳过。</p>
-<p>与 7.5.2 的分工需要说明：本节讲的是<strong>配比与流程</strong>，即”合成样本怎么和真实样本混合”；7.5.2 讲的是<strong>策略选型</strong>，即”该用物理增强还是生成增强、增强什么”。两节不重复。</p>
+<p>主流路线有两条。一条是<strong>序列式</strong>：把分子写成 <strong>SMILES（Simplified Molecular Input Line Entry System）</strong> 字符串，用字符级或词元级的循环网络或 Transformer 做编码与解码。Gómez-Bombarelli 等人在 2018 年的工作中系统展示了这条路线可行：把数十万个分子的 SMILES 编码到连续隐空间，再做性质优化，从而实现”指定性质、搜索结构”[11]。另一条是<strong>图式</strong>：把分子直接表示为图，用图神经网络编码、用图生成模型解码，与第 6 章的内容直接衔接。</p>
+<p>序列式路线有一个明显的缺陷：SMILES 字符串并不”语法封闭”，解码时很容易产生不合法的字符串——括号不匹配、价键超限、环闭合错误。<strong>SELFIES</strong> 表示法正是为解决这一问题而提出：它的设计保证任意字符串都能对应一个合法的分子[12]。这一改进大幅降低了生成后的筛选成本。</p>
+<p>谱图生成则没有这个问题，解码器输出天然是同维向量，不存在”语法不合法”。取而代之的是<strong>物理合理性</strong>问题：生成的谱可能出现负强度、峰位与化学规律不符、同位素分布异常。这些问题无法靠表示法解决，只能靠生成后的校验（7.5.4）。</p>
+<p><strong>示例 7-7†</strong> SMILES-VAE：字符表、GRU 编码出 μ 与 logσ²、重参数化采样后解码、RDKit 校验并算分子量/logP/可合成性。25 条语料采样 200 条，合法率 100.0%、去重率仅 1.0%——解码器学会常见字符组合却没利用隐变量，与后验坍塌同源；改进可扩大语料、带温度采样、每步注入 z（脚本已采用）。</p>
+<p><strong>练习 7-7</strong> 连续采样 200 个分子，统计合法率与去重率。然后做一件事：把采样温度从 1.0 降到 0.5，重新统计，合法率上升、去重率下降（即多样性变差）。请解释这个权衡的成因。</p>
+<p><strong>小结</strong> 采样三步：取 <span class="math inline">\(z\)</span>、解码、校验。合法性不等于可用性——分子合法只说明符合价键规则，不说明能合成、稳定、有用。</p>
 <hr />
 </section>
 </section>
@@ -1160,28 +1048,28 @@ z = \mu(x) + \sigma(x) \odot \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0,
 <p><span class="math display">\[
 q(x_t \mid x_{t-1}) = \mathcal{N}\left(x_t;\ \sqrt{1-\beta_t}\,x_{t-1},\ \beta_t I\right)
 \]</span></p>
-<p>其中 <span class="math inline">\(\beta_t\)</span> 是第 <span class="math inline">\(t\)</span> 步的噪声强度，由<strong>噪声调度（noise schedule）</strong> 预先给定，从一个小值（如 <span class="math inline">\(10^{-4}\)</span>）逐渐增大到一个接近 1 的值。这一过程没有任何可学习的参数，是人为设定的。</p>
+<p>其中 <span class="math inline">\(\beta_t\)</span> 是第 <span class="math inline">\(t\)</span> 步的噪声强度，由<strong>噪声调度（noise schedule）</strong> 预先给定，从 <span class="math inline">\(10^{-4}\)</span> 量级逐渐增大到接近 1；整个过程没有可学习参数，完全由人设定。</p>
 <p>前向过程有一个极好的性质：可以<strong>一步到位</strong>。定义 <span class="math inline">\(\alpha_t = 1-\beta_t\)</span>，<span class="math inline">\(\bar{\alpha}_t = \prod_{s=1}^{t}\alpha_s\)</span>，则</p>
 <p><span class="math display">\[
 x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)
 \]</span></p>
-<p>也就是说，想得到第 <span class="math inline">\(t\)</span> 步的加噪结果，不需要真的迭代 <span class="math inline">\(t\)</span> 次，一次采样就够了。这个性质让训练变得高效——每次训练只需随机取一个 <span class="math inline">\(t\)</span>，直接算出 <span class="math inline">\(x_t\)</span>。</p>
-<p><strong>反向过程（reverse process）</strong> 是可学习的部分。给定 <span class="math inline">\(x_t\)</span>，网络要预测”这一步加进去的噪声 <span class="math inline">\(\varepsilon\)</span> 是什么”，然后减掉它，得到 <span class="math inline">\(x_{t-1}\)</span>。训练目标因此异常简洁：</p>
+<p>也就是说，得到第 <span class="math inline">\(t\)</span> 步的加噪结果无需迭代 <span class="math inline">\(t\)</span> 次，一次采样即可。训练因此高效：每次只需随机取一个 <span class="math inline">\(t\)</span>，直接算出 <span class="math inline">\(x_t\)</span>。</p>
+<p><strong>反向过程（reverse process）</strong> 可学习：给定 <span class="math inline">\(x_t\)</span>，网络预测”这一步加进去的噪声 <span class="math inline">\(\varepsilon\)</span>“，再减掉它得到 <span class="math inline">\(x_{t-1}\)</span>。训练目标因此异常简洁：</p>
 <p><span class="math display">\[
 \mathcal{L}_{\text{diff}} = \mathbb{E}_{t,\,x_0,\,\varepsilon}\left\| \varepsilon - \varepsilon_\theta\left(x_t, t\right) \right\|^2
 \]</span></p>
-<p><strong>这就是扩散模型最核心的洞察：网络学的不是谱，是噪声。</strong> 它不直接输出”一条谱应该长什么样”，只回答”这一步的噪声是什么”。谱的结构信息，是通过”反复减去噪声”这一过程间接涌现出来的。这一设计的好处是训练极其稳定——目标就是一个回归问题，没有对抗、没有变分下界，这也正是扩散模型取代 GAN 成为主流的直接原因[14]。</p>
-<p><span class="math inline">\(t\)</span> 需要作为条件输入网络，否则网络无法判断”当前加噪到什么程度”。常用的做法是<strong>正弦位置编码</strong>：把整数 <span class="math inline">\(t\)</span> 映射为一个高维向量，使相近的 <span class="math inline">\(t\)</span> 得到相近的编码，便于网络平滑地处理不同噪声水平。</p>
-<p>采样时，从 <span class="math inline">\(x_T \sim \mathcal{N}(0,I)\)</span> 出发，逐步执行 <span class="math inline">\(T\)</span> 次去噪，最终得到 <span class="math inline">\(x_0\)</span>。这就是采样慢的原因：<strong>一次生成需要上千次网络前向</strong>。加速的思路有三类：减少步数（如 DDIM 等确定性采样方法）、蒸馏（用少步模型模仿多步模型）、以及在低维隐空间中做扩散（先压缩、再扩散，即潜在扩散）。</p>
-<p><strong>条件生成</strong>是扩散模型真正有用的关键。无条件扩散只能生成”像这类数据的样本”，条件扩散才能生成”我想要的那一类样本”。条件注入的方式有三种：类别标签（把标签编码后与 <span class="math inline">\(t\)</span> 一起输入）、数值条件（如浓度、pH，直接拼接）、以及交叉注意力（把分子指纹或结构图作为键值，与谱图特征做注意力）。7.4.2 将看到具体应用。</p>
-<p>扩散模型的思想源头可以追溯到 2015 年 Sohl-Dickstein 等人把非平衡热力学引入生成建模的工作[15]，2020 年 Ho 等人的 DDPM 让它真正可用[14]，此后基于分数的解释框架[16]又把它与随机微分方程统一起来。这三篇文献构成了理解扩散模型的主干。</p>
-<p><strong>示例 7-10†</strong> 加噪按 t=0、50、100、149、199（T=200，图 7-7）：t=50 峰位难辨，t=100 后与噪声无法分。衰减快是因 β 从 10⁻⁴ 升到约 0.06、ᾱ 掉得快；真实图像 T=1000 更缓。关键在 ᾱ 的形状。</p>
+<p><strong>这就是扩散模型最核心的洞察：网络学的不是谱，是噪声。</strong> 它不直接输出”一条谱应该长什么样”，只回答”这一步的噪声是什么”，谱的结构信息通过”反复减去噪声”间接涌现。这一设计训练极稳定：目标就是一个回归问题，没有对抗、没有变分下界，这也正是扩散模型取代 GAN 成为主流的直接原因[13]。</p>
+<p><span class="math inline">\(t\)</span> 需作为条件输入网络，否则无法判断”当前加噪到什么程度”。常用做法是<strong>正弦位置编码</strong>：把整数 <span class="math inline">\(t\)</span> 映射为高维向量，使相近的 <span class="math inline">\(t\)</span> 编码相近，便于网络平滑处理不同噪声水平。</p>
+<p>采样时从 <span class="math inline">\(x_T \sim \mathcal{N}(0,I)\)</span> 出发，逐步执行 <span class="math inline">\(T\)</span> 次去噪，最终得到 <span class="math inline">\(x_0\)</span>。这正是采样慢的原因：<strong>一次生成需要上千次网络前向</strong>。加速思路有三类：减少步数（如 DDIM 等确定性采样方法）、蒸馏（用少步模型模仿多步模型）、以及在低维隐空间中做扩散（先压缩、再扩散，即潜在扩散）。</p>
+<p><strong>条件生成</strong>是扩散模型真正有用的关键：无条件扩散只能生成”像这类数据的样本”，条件扩散才能生成”我想要的那一类样本”。注入方式有三种：类别标签（把标签编码后与 <span class="math inline">\(t\)</span> 一起输入）、数值条件（如浓度、pH，直接拼接）、以及交叉注意力（把分子指纹或结构图作为键值，与谱图特征做注意力）。7.4.2 将看到具体应用。</p>
+<p>扩散模型的思想源头可追溯到 2015 年 Sohl-Dickstein 等人把非平衡热力学引入生成建模[14]，2020 年 Ho 等人的 DDPM 让它真正可用[13]，此后基于分数的解释框架[15]又把它与随机微分方程统一。这三篇文献构成理解扩散模型的主干。</p>
+<p><strong>示例 7-8†</strong> 加噪按 t=0、50、100、149、199（T=200，图 7-7）：t=50 峰位难辨，t=100 后与噪声无法分。衰减快是因 β 从 10⁻⁴ 升到约 0.06、ᾱ 掉得快；真实图像 T=1000 更缓。关键在 ᾱ 的形状。</p>
 <figure>
 <img src="插图/第07章/图7-7%20扩散前向过程五个时刻的谱.png" alt="图7-7 扩散前向过程五个时刻的谱" />
 <figcaption aria-hidden="true">图7-7 扩散前向过程五个时刻的谱</figcaption>
 </figure>
-<p><strong>练习 7-10</strong> 用上面的一步公式，手工推导 <span class="math inline">\(x_2\)</span> 关于 <span class="math inline">\(x_0\)</span> 的表达式（提示：先把 <span class="math inline">\(x_1\)</span> 代入 <span class="math inline">\(x_2\)</span> 的式子，利用两个独立高斯噪声之和仍是高斯的性质）。做完之后你会明白，为什么训练时可以跳过前面所有步。</p>
-<p><strong>导入小结</strong> 加噪是固定的，去噪是学出来的。检验理解的问题：为什么不能一步去噪到位？答案是：从纯噪声到数据是一个高度非线性的映射，一步到位等于要求网络直接学会整个分布的逆映射，这在数值上极不稳定；分成上千小步，每步只学”减掉一点点噪声”，问题就变成了一个容易的回归任务。</p>
+<p><strong>练习 7-8</strong> 用上面的一步公式，手工推导 <span class="math inline">\(x_2\)</span> 关于 <span class="math inline">\(x_0\)</span> 的表达式（提示：先把 <span class="math inline">\(x_1\)</span> 代入 <span class="math inline">\(x_2\)</span> 的式子，利用两个独立高斯噪声之和仍是高斯的性质）。做完之后你会明白，为什么训练时可以跳过前面所有步。</p>
+<p><strong>小结</strong> 加噪是固定的，去噪是学出来的。回到本节开头的问题：不能一步去噪到位，因为从纯噪声到数据是高度非线性的映射，一步到位要求网络直接学会整个分布的逆映射，数值上极不稳定；拆成上千小步、每步只学”减掉一点点噪声”，就退化为一个容易的回归任务。</p>
 </section>
 <section id="高保真模拟质谱拉曼谱图" class="level3">
 <h3>7.4.2 高保真模拟质谱、拉曼谱图</h3>
@@ -1192,46 +1080,28 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p>生：那评价一条生成谱像不像，看什么？</p>
 <p>师：不能只看一个数，要分四层：峰位、峰形、峰强比、整体分布。本节把这些专门的处理和四层评价逐一讲清。</p>
 </blockquote>
-<p><strong>数据组织</strong> 一条谱本质上是一维序列，但不同样本的波数范围与采样点可能不一致。常见做法是先重采样到统一的波数网格（如 400–1800 cm⁻¹，间隔 1 cm⁻¹），再做强度归一化。归一化的方式需要谨慎选择：除以最大值会放大噪声，除以总面积会压低强峰，实践中常用向量范数归一化或分位数归一化。</p>
-<p><strong>稀疏峰与稠密峰的差异</strong> 质谱的峰尖锐稀疏，大量 m/z 位置上强度为零；拉曼与红外的峰宽而稠密，几乎没有真正的零点。这两类数据的建模难度不同：稀疏数据的信息集中在少数位置，模型容易学到”哪几个位置有峰”，但容易漏掉低丰度碎片；稠密数据的每一个点都携带信息，模型需要考虑整体形状。实践中，质谱常先转为”峰表”再建模，拉曼则直接处理连续曲线。</p>
-<p><strong>条件注入</strong> 要让模型”给定分子生成谱”，需要把结构信息作为条件输入。分子指纹（如 Morgan 指纹）适合作为全局条件；分子图则适合通过图神经网络编码后作为交叉注意力的键值。MassFormer 用图 Transformer 建模原子间的长程关系来预测串联质谱[2]，SCARF 则把质谱表示为一组分子子式的集合、用前缀树解码来保证每个碎片都由母体分子式约束[3]，两者都说明：<strong>把化学约束嵌入生成过程，比单纯加深网络更有效</strong>。</p>
-<p><strong>保真度的四个评价角度</strong> 评价一条生成谱像不像，需要分四个层次看：</p>
-<p><em>峰位</em>：特征峰是否在正确位置。这是最基础的要求，峰位错了，后面的都没意义。</p>
+<p><strong>数据组织</strong> 一条谱本质上是一维序列，但不同样本的波数范围与采样点可能不一致。常见做法是先重采样到统一波数网格（如 400–1800 cm⁻¹，间隔 1 cm⁻¹），再做强度归一化。归一化方式需谨慎：除以最大值放大噪声，除以总面积压低强峰，实践中常用向量范数或分位数归一化。</p>
+<p><strong>稀疏峰与稠密峰的差异</strong> 质谱的峰尖锐稀疏，大量 m/z 位置上强度为零；拉曼与红外的峰宽而稠密，几乎没有真正的零点。两类数据的建模难度不同：稀疏数据的信息集中在少数位置，模型容易学到”哪几个位置有峰”，却容易漏掉低丰度碎片；稠密数据每个点都携带信息，模型须考虑整体形状。实践中质谱常先转为”峰表”再建模，拉曼则直接处理连续曲线。</p>
+<p><strong>条件注入</strong> 要让模型”给定分子生成谱”，需要把结构信息作为条件输入。分子指纹（如 Morgan 指纹）适合作全局条件；分子图适合经图神经网络编码后作为交叉注意力的键值。MassFormer 用图 Transformer 建模原子间的长程关系来预测串联质谱[2]，SCARF 则把质谱表示为一组分子子式的集合、用前缀树解码来保证每个碎片都由母体分子式约束[3]，两者都说明：<strong>把化学约束嵌入生成过程，比单纯加深网络更有效</strong>。</p>
+<p><strong>保真度的四个评价角度</strong> 评价一条生成谱像不像，需分四个层次：</p>
+<p><em>峰位</em>：特征峰是否在正确位置。这是最基础的要求，峰位一错，后面都无意义。</p>
 <p><em>峰形</em>：峰宽、对称性、肩峰是否合理。这一步决定生成谱能否用于峰分解等精细分析。</p>
 <p><em>峰强比</em>：同一谱内各峰的相对强度是否合理。这是最容易出问题的一项——很多模型能摆对峰位，但强度比失真。</p>
 <p><em>整体分布</em>：把大量生成谱与真实谱放在一起，用降维或分布距离检验是否可分。如果t-SNE上一眼就能分开，说明生成谱的系统性偏差尚未消除。</p>
-<p>已有研究提供了可参照的实践。拉曼谱究竟能不能承载菌种信息，这一步早有明确证据：Ho 等人用卷积网络直接从病原菌拉曼谱鉴定菌种，把”能不能分”这道关走通了[17]；于是难点就转到”每个菌种只有几十条谱，怎么扩”。Chen 等人在 2026 年的工作中，用引入时间编码与类别条件的扩散模型生成红外与拉曼谱，用于疾病诊断数据的增强；报告显示生成谱与真实谱在红外数据集上的 Pearson 相关系数达到 0.977 与 0.991，在拉曼数据集上的相似度达到 0.953 与 0.975，并且在使用增强数据后，下游分类模型在若干任务上的准确率有明显提升[18]。Yao 等人提出的 DiffRaman 则把扩散过程放在 VQ-VAE 的离散隐空间中执行，以降低显存开销，专门面向小样本条件下的细菌拉曼谱生成[19]。这两项工作共同指向一个结论：<strong>在谱图这类结构化强、样本量小的数据上，“先用自编码器压缩、再在隐空间扩散”是一条实用的工程路线</strong>。</p>
-<p>需要提醒的是，上述数值来自特定数据集与特定任务，不能直接外推到其他场景。教材引用这些数字，是为了让读者建立”什么样的指标算好”的量感，而不是提供一个可以照抄的目标。</p>
-<p><strong>示例 7-11†</strong> 扩散流程：40 条谱重采样归一化、8:1:1 划分，四层残差 MLP（隐藏维 512）、线性调度、批大小 8、学习率 10⁻³、3000 轮加 EMA，采样 1000 步或 50 步 DDIM；β_end=12/T 须保证末步 ᾱ 接近 0，否则发散。实测生成谱与最近邻真实谱相关系数约 0.90，峰位、高度、基线合理，优于 VAE。</p>
+<p>已有研究提供了可参照的实践。拉曼谱能否承载菌种信息早有明确证据：Ho 等人用卷积网络直接从病原菌拉曼谱鉴定菌种，走通了”能不能分”这道关[16]；难点于是转到”每个菌种只有几十条谱，怎么扩”。Chen 等人 2026 年用引入时间编码与类别条件的扩散模型生成红外与拉曼谱，增强疾病诊断数据；报告显示红外数据集上生成谱与真实谱的 Pearson 相关系数为 0.977 与 0.991，拉曼数据集上相似度为 0.953 与 0.975，使用增强数据后下游分类模型在若干任务上准确率明显提升[17]。Yao 等人提出的 DiffRaman 则把扩散过程放在 VQ-VAE 的离散隐空间中执行，以降低显存开销，专门面向小样本条件下的细菌拉曼谱生成[18]。这两项工作共同指向一个结论：<strong>在谱图这类结构化强、样本量小的数据上，“先用自编码器压缩、再在隐空间扩散”是一条实用的工程路线</strong>。</p>
+<p>上述数值来自特定数据集与特定任务，不能外推到其他场景；教材引用它们，只为建立”什么样的指标算好”的量感，并非可以照抄的目标。</p>
+<p><strong>示例 7-9†</strong> 扩散流程：40 条谱重采样归一化、8:1:1 划分，四层残差 MLP（隐藏维 512）、线性调度、批大小 8、学习率 10⁻³、3000 轮加 EMA，采样 1000 步或 50 步 DDIM；β_end=12/T 须保证末步 ᾱ 接近 0，否则发散。实测生成谱与最近邻真实谱相关系数约 0.90，峰位、高度、基线合理，优于 VAE。</p>
 <figure>
 <img src="插图/第07章/图7-8%20扩散模型生成谱与真实谱的对照.png" alt="图7-8 扩散模型生成谱与真实谱的对照" />
 <figcaption aria-hidden="true">图7-8 扩散模型生成谱与真实谱的对照</figcaption>
 </figure>
-<p><strong>练习 7-11</strong> 把训练样本从 40 条减到 15 条，重新训练。观察生成谱在哪一层次最先失效——是峰位、峰形，还是峰强比？这个顺序说明了什么？</p>
-<p><strong>导入小结</strong> 保真度的瓶颈往往不在模型，而在数据表示。同一批数据，归一化方式换一下，生成质量可能天差地别。</p>
-</section>
-<section id="稀缺标准样本自动生成" class="level3">
-<h3>7.4.3 稀缺标准样本自动生成</h3>
-<blockquote>
-<p>师：有些标准品买不到——管控物质、定制合成中间体、稳定性极差配好就得用完的化合物。没有标准谱，定性筛查怎么办？</p>
-<p>生：只能靠谱库里”最像的那个”凑合了。</p>
-<p>师：而”最像”往往错得很自信。这时生成模型能不能补上这个缺口？</p>
-<p>生：能直接生成一条标准谱替代吗？</p>
-<p>师：能补一部分，但必须严格限定用途——什么条件下能生成、什么场合绝对不能用、生成后怎么标注入库。本节把这些边界一次讲清。</p>
-</blockquote>
-<p><strong>适用条件</strong> 同时满足三条时，可以考虑生成：其一，同族化合物已有足够样本，目标物在结构上属于该族；其二，目标物的谱图特征可由同族样本合理外推，例如主要骨架相同、只是取代基不同；其三，使用目的是<strong>定性筛查的方法开发</strong>，而非定量校准或法定检测。</p>
-<p><strong>不适用条件</strong> 以下情形不应使用生成谱替代标准品：全新骨架，同族样本不足；基质特殊，目标物的谱在真实基质中可能显著变形；需要计量溯源，例如出具检测报告、参与能力验证；以及任何涉及定量校准曲线的场合。</p>
-<p><strong>为什么定量绝对不能用</strong> 定量依赖的是”浓度—响应”的确定关系，这条关系由仪器、进样方式、基质效应共同决定，必须由实测标准品建立。生成谱只学到”这类谱的统计特征”，它对绝对强度没有任何可靠的约束。用生成谱做定量校准，等于用猜测替代测量。</p>
-<p><strong>入库标注规范</strong> 生成谱一旦入库，必须可以被追溯和区分。建议每条记录至少包含八个字段：物质名称与标识符、谱图来源（实测/生成/文献）、生成模型与版本号、训练数据范围、生成日期、校验结论、可信度等级、允许用途。这一规范并非形式主义——当几年后有人调用这条谱时，他必须能判断”这条数据能不能支撑我的结论”。</p>
-<p><strong>可信度分级</strong> 建议分三档。高：同族样本充足、三查全部通过、下游检索验证有效；中：同族样本较少，或三查中有一项偏弱，仅可作提示；低：仅结构外推得到，未经任何验证，不得用于自动判定。</p>
-<p><strong>示例 7-12</strong> 一张“合成谱入库卡片”要写清：物质名、分子式、分子量、来源“生成（非实测）”、模型版本条件一维扩散 v1.2、训练数据同族 6 种化合物共 132 条实测谱、生成日期、校验结论、可信度与允许用途。实例中峰位偏差 &lt; 6 cm⁻¹ 却峰强比有系统偏差、t-SNE 与真实谱可分（不通过），故可信度“中”、仅供谱库初筛，不得定量或出报告。卡片字段设计见 7.4.3 节正文。</p>
-<p><strong>练习 7-12</strong> 给出三个场景，判断”能否用生成谱替代标准品”并说明理由：（1）某抗生素的降解产物，同族已有 8 个化合物的实测谱，需要建立筛查方法；（2）某新型精神活性物质，无同族数据，需要做定量检测；（3）某标准品已过期，急需完成一批样品的定性确认。</p>
-<p><strong>本节小结</strong> 能定性筛查 ≠ 能定量校准。这是本章最重要的一条红线，也是 7.6 节全部应用的前提。</p>
+<p><strong>练习 7-9</strong> 把训练样本从 40 条减到 15 条，重新训练。观察生成谱在哪一层次最先失效——是峰位、峰形，还是峰强比？这个顺序说明了什么？</p>
+<p><strong>小结</strong> 保真度的瓶颈往往不在模型，而在数据表示。同一批数据，归一化方式换一下，生成质量可能天差地别。</p>
 <hr />
 </section>
 </section>
-<section id="生成式-ai从分子生成到数据增强" class="level2">
-<h2>7.5 生成式 AI：从分子生成到数据增强</h2>
+<section id="生成式-ai从分子生成到分析化学应用" class="level2">
+<h2>7.5 生成式 AI：从分子生成到分析化学应用</h2>
 <p>前三节讲的是”模型怎么造”。这一节讲”流程怎么设计、结果怎么验收”。</p>
 <p>这个转向很重要。在真实科研中，失败很少发生在”模型不够先进”，而更多发生在”流程设计有漏洞”——筛选环节用了不可信的打分模型、增强强度拍了脑袋、验收时用了被污染的测试集。本节把这些问题摊开来讲。</p>
 <section id="全新结构分子自动生成框架" class="level3">
@@ -1243,36 +1113,36 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p>生：生成那段最关键吧？</p>
 <p>师：恰恰是”筛选”最容易被低估——生成出来的分子成千上万，每一级过滤都在淘汰，也都在误杀。本节把一个完整流程拆成四段，并逐段列出失败模式。</p>
 </blockquote>
-<p><strong>第一段：表示。</strong> 分子必须先变成机器能处理的形式。可选方案有四类：SMILES 字符串（紧凑、通用，但不保证语法封闭）、SELFIES（任意字符串都对应合法分子[12]）、分子图（与第 6 章直接衔接，保留拓扑结构）、三维构象（包含几何信息，但生成成本高）。表示的选择决定了后续所有环节的上限：用 SMILES，就要承担解析失败的成本；用图，就要承担生成复杂度的成本。</p>
-<p><strong>第二段：生成。</strong> 这是模型发挥作用的地方。可选路线包括：VAE（连续隐空间，适合做性质优化[11]）、自回归模型（逐字符或逐原子生成，适合长序列）、扩散模型（在图或三维结构上做去噪）、以及强化学习导向的生成（把”满足目标性质”直接写进奖励函数）。不同路线的差别不在”能不能生成”，而在”能不能朝指定方向生成”。</p>
-<p><strong>第三段：筛选。</strong> 这是最容易被低估的一段。生成出来的分子动辄成千上万，必须用一系列过滤器快速淘汰。典型的多级筛选是：语法/价键检查 → 基本理化性质范围（分子量、logP、氢键供受体数）→ 可合成性评分 → 毒性预测 → 目标性质预测打分 → 多样性去重。每一级都在淘汰，每一级都可能误杀。</p>
-<p><strong>第四段：验证。</strong> 这是最容易被跳过的一段。经过筛选的候选分子，必须回到实验或高精度计算中验证。<strong>生成模型只负责”提议”，化学家负责”否决”。</strong></p>
-<p><strong>失败模式逐段列出</strong>，这是本节最有价值的部分：</p>
+<p><strong>第一段：表示。</strong> 分子先要变成机器可处理的形式，可选方案有四类：SMILES 字符串（紧凑、通用，但不保证语法封闭）、SELFIES（任意字符串都对应合法分子[12]）、分子图（与第 6 章直接衔接，保留拓扑结构）、三维构象（包含几何信息，但生成成本高）。表示的选择决定后续所有环节的上限：用 SMILES 要承担解析失败的成本，用图要承担生成复杂度的成本。</p>
+<p><strong>第二段：生成。</strong> 这是模型发挥作用的地方。可选路线包括：VAE（连续隐空间，适合做性质优化[11]）、自回归模型（逐字符或逐原子生成，适合长序列）、扩散模型（在图或三维结构上去噪）、强化学习导向的生成（把”满足目标性质”写进奖励函数）。不同路线的差别不在”能不能生成”，而在”能不能朝指定方向生成”。</p>
+<p><strong>第三段：筛选。</strong> 这是最容易被低估的一段——生成出来的分子动辄成千上万，必须用一系列过滤器快速淘汰。典型的多级筛选为：语法/价键检查 → 基本理化性质范围（分子量、logP、氢键供受体数）→ 可合成性评分 → 毒性预测 → 目标性质预测打分 → 多样性去重。每一级都在淘汰，也都可能误杀。</p>
+<p><strong>第四段：验证。</strong> 这是最容易被跳过的一段——筛选后的候选分子必须回到实验或高精度计算中验证。<strong>生成模型只负责”提议”，化学家负责”否决”。</strong></p>
+<p><strong>失败模式逐段列出</strong>：</p>
 <p><em>表示层失败</em>：SMILES 生成出无法解析的字符串；图生成出价键不匹配的分子；三维构象生成出原子重叠的结构。</p>
 <p><em>生成层失败</em>：模型只学会训练集的少数骨架（模式坍塌）；生成分布偏离目标（例如总是生成过大的分子）；条件控制失效（指定 logP 区间，生成结果却集中在区间外）。</p>
 <p><em>筛选层失败</em>：打分模型本身不可信。这是最隐蔽的失败——用一个在 500 个样本上训练的模型去筛选 10 万个候选，等于用一把没校准的尺子量东西。更糟的是，生成模型会主动寻找打分模型的漏洞，产生”分数很高但实际无用”的分子，这一现象称为<strong>对抗性优化（adversarial optimization）</strong>。</p>
 <p><em>验证层失败</em>：合成不出来、稳定性差、在真实体系中失效。前三个失败都可以在计算机上发现，只有这一个必须回到实验。</p>
-<p><strong>练习 7-13</strong> 为”高选择性锂离子荧光探针”列出你的筛选指标清单（至少 5 项），并按”淘汰成本从低到高”排序。思考：如果把最贵的筛选放在第一步，会发生什么？</p>
-<p><strong>导入小结</strong> 四段式：表示、生成、筛选、验证。段落之间任何一处松动，整个流程的输出就不可信。警惕”生成即发现”的叙事——生成只是把候选空间缩小了，发现仍然要靠验证。</p>
+<p><strong>练习 7-10</strong> 为”高选择性锂离子荧光探针”列出你的筛选指标清单（至少 5 项），并按”淘汰成本从低到高”排序。思考：如果把最贵的筛选放在第一步，会发生什么？</p>
+<p><strong>小结</strong> 四段式：表示、生成、筛选、验证，任何一段松动，输出都不可信。生成只是缩小了候选空间，发现仍要靠验证。</p>
 </section>
-<section id="光谱数据增强扩充训练集" class="level3">
-<h3>7.5.2 光谱数据增强扩充训练集</h3>
+<section id="光谱数据增强与小样本扩充" class="level3">
+<h3>7.5.2 光谱数据增强与小样本扩充</h3>
 <blockquote>
 <p>师：除了让模型生成新样本，还有没有更朴素的办法？</p>
-<p>生：把现有的谱”抖一抖”算吗？加点噪声什么的。</p>
+<p>生：把现有的谱“抖一抖”算吗？加点噪声什么的。</p>
 <p>师：算，这正是<strong>物理增强</strong>。它和让模型生成的<strong>生成增强</strong>各有适用面，混用会出问题。</p>
 <p>生：那增强强度设多大合适？</p>
-<p>师：这是最容易出错的地方——不是越大越好，而要从仪器重复性实验里标定。本节把两种增强、以及强度怎么定讲清楚。</p>
+<p>师：这是最容易出错的地方——不是越大越好，而要从仪器重复性实验里标定。本节把两种增强、强度怎么定讲清，再延伸到小样本扩充的配比与低浓度边界。</p>
 </blockquote>
-<p><strong>物理增强</strong>，指依据仪器的实际变异规律，对谱图施加可控的扰动。常见手段包括：</p>
+<p><strong>物理增强</strong>指依据仪器的实际变异规律，对谱图施加可控扰动，常见手段包括：</p>
 <p><em>加噪声</em>：按仪器重复测量的噪声水平加入高斯或泊松噪声。</p>
 <p><em>基线漂移</em>：叠加低频曲线，模拟荧光背景或光源波动。</p>
 <p><em>峰位微移</em>：整体或局部平移若干波数，模拟仪器校准偏差与样品环境差异。</p>
 <p><em>峰宽变化</em>：对峰做轻微展宽或收窄，模拟分辨率波动与基质导致的峰形变化。</p>
 <p><em>乘性散射校正</em>：整体缩放强度，模拟样品表面粗糙度、装样量差异。</p>
 <p><em>强度缩放与偏置</em>：模拟激光功率波动、探测器增益变化。</p>
-<p>这些手段的共同点是：<strong>每一个参数都有物理含义，可以从仪器的重复性实验中标定。</strong> 例如，若某台拉曼仪的峰位重复性为 ±2 cm⁻¹、强度相对标准偏差为 5%，那么峰位微移的幅度就应设在 ±2 cm⁻¹、强度缩放应设在 5% 左右，而不是随意取 ±10 cm⁻¹。</p>
-<p><strong>生成增强</strong>，指用 VAE 或扩散模型生成新样本。它的优势是能生成”物理变换覆盖不到”的变异——例如同族化合物之间的结构差异导致的谱形变化；劣势是成本高、不可控、且可能引入系统性偏差。</p>
+<p>这些手段的共同点是：<strong>每个参数都有物理含义，可从仪器重复性实验中标定。</strong> 例如，某台拉曼仪的峰位重复性为 ±2 cm⁻¹、强度相对标准偏差为 5%，峰位微移与强度缩放的幅度就应分别取这两个量，而不宜随意取 ±10 cm⁻¹。</p>
+<p><strong>生成增强</strong>指用 VAE 或扩散模型生成新样本：优势是能生成“物理变换覆盖不到”的变异，例如同族化合物结构差异导致的谱形变化；劣势是成本高、不可控，且可能引入系统性偏差。</p>
 <p>表 7-3 给出两者的对照。</p>
 <p><strong>表 7-3 物理增强与生成增强的对照†</strong></p>
 <table>
@@ -1316,127 +1186,82 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 </tr>
 </tbody>
 </table>
-<p><strong>增强强度的确定</strong>，是本节最容易出错的地方。一个可操作的流程是：</p>
+<p><strong>增强强度的确定</strong>是本节最易出错之处，流程如下：</p>
 <p>第一步，做仪器的重复性实验：同一样品连续测 30 次，统计峰位漂移、强度变异、基线波动。</p>
 <p>第二步，把统计量作为增强参数的先验：峰位扰动幅度取 1 倍标准差，强度缩放取 ±1 倍相对标准差。</p>
-<p>第三步，在验证集上做敏感性分析：把增强强度从 0 倍逐步加到 3 倍，观察下游性能。通常会看到一个先升后降的曲线——升是因为模型见过更多变异，降是因为增强已经超出了真实变异的范围，模型学到的是”假变异”。</p>
-<p>第四步，取曲线峰值对应的强度，不要取更大的值。“增强得越多越好”是一个常见的错误直觉。</p>
-<p><strong>增强的顺序与组合</strong>也需要讲究。合理的顺序是：先做几何变换（峰位、峰宽），再做强度变换（缩放、基线），最后加噪声。原因是几何变换会改变峰的位置，若先加噪声再平移，噪声也会被平移，与真实情况不符。</p>
-<p><strong>mixup 一类插值方法</strong>在谱图上也可用：取两条同类样本按比例线性组合，得到一条新样本。它的直觉是”两类之间是连续的”，对谱图而言这个假设在同类样本内部通常成立，在跨类样本之间则往往不成立——把”苯”和”甲苯”的谱对半混合，得到的不是任何一种物质的谱。因此 mixup 应只在同类样本内部使用。</p>
-<p><strong>示例 7-13</strong> 三组对照（无增强、物理增强、生成增强）用同一分类器与同一划分。3 个种子实测 0.750、0.750、0.806，均值差 5.6 个百分点，而单组三 seed 极差达 33 个百分点（0.583～0.917）——差距被种子波动淹没，结论只能是“测不出差别”，与 7.5.3 一致。逐种子输出见本章本章主线实验 M3 的 <code>--mode strategy</code>。</p>
-<p><strong>练习 7-14</strong> 已知某台近红外光谱仪的重复性为：峰位漂移 ±1.5 nm、吸光度相对标准偏差 3%、基线漂移幅度约为最大吸光度的 2%。请据此设计物理增强的参数，并说明你为什么把某个参数设得比标定值更保守。</p>
-<p><strong>导入小结</strong> 增强的本质是”把已知的变异告诉模型”，不是”制造新信息”。这句话决定了增强的上限：你只能增强你理解的变异。</p>
+<p>第三步，在验证集上做敏感性分析：把增强强度从 0 倍逐步加到 3 倍，观察下游性能，通常会看到先升后降的曲线——升是因为模型见过更多变异，降是因为增强超出真实变异范围，模型学到的是“假变异”。</p>
+<p>第四步，取曲线峰值对应的强度，不要取更大值。“增强得越多越好”是常见的错误直觉。</p>
+<p><strong>增强的顺序与组合</strong>也需要讲究：先做几何变换（峰位、峰宽），再做强度变换（缩放、基线），最后加噪声。原因是几何变换会改变峰的位置，若先加噪声再平移，噪声也会被平移，与真实情况不符。</p>
+<p><strong>mixup 一类插值方法</strong>在谱图上也可用：取两条同类样本按比例线性组合，得到一条新样本。其假设是“两类之间连续”，这在同类样本内部通常成立，跨类之间则往往不成立——把“苯”和“甲苯”的谱对半混合，得到的不是任何一种物质的谱。因此 mixup 应只在同类样本内部使用。</p>
+<p><strong>示例 7-10</strong> 三组对照（无增强、物理增强、生成增强）用同一分类器与同一划分。3 个种子实测 0.750、0.750、0.806，均值差 5.6 个百分点，而单组三 seed 极差达 33 个百分点（0.583～0.917）——差距被种子波动淹没，结论只能是“测不出差别”，与 7.5.4 一致。</p>
+<p><strong>练习 7-11</strong> 已知某台近红外光谱仪的重复性为：峰位漂移 ±1.5 nm、吸光度相对标准偏差 3%、基线漂移幅度约为最大吸光度的 2%。请据此设计物理增强的参数，并说明你为什么把某个参数设得比标定值更保守。</p>
+<p><strong>小样本扩充的配比与流程</strong></p>
+<p><strong>配比策略</strong> 真实样本与合成样本的比例，是第一个要定的参数。常见做法有四种。</p>
+<p><em>固定比例</em>：按 1:1、1:3、1:10 等固定比例混合，简单直接，适合作为基线。</p>
+<p><em>课程式</em>：训练初期多用合成样本，让模型先见过足够的变异；后期逐步提高真实样本比重，收敛到真实分布。这一策略的直觉是“先广后精”。</p>
+<p><em>按类分层</em>：样本量特别少的类别多补，已经足够的少补或不补。多数情况下这是最合理的做法，因为稀缺往往是“类间不均衡”而非“整体不足”。</p>
+<p><em>按难度加权</em>：用小型验证集评估每条合成样本对损失的贡献，保留“有信息量”的，丢弃“冗余”的。实现较复杂，但对高噪声场景效果明显。</p>
+<p><strong>防泄漏红线</strong> <strong>合成样本绝不能进入测试集。</strong> 测试集必须全部由真实样本构成，且与训练集在样本层面严格分离。违反这一条，所得性能提升就是虚假的——模型实际上是在“用自己造的数据考自己”。</p>
+<p>如果真实样本本身来自同一批次、同一次实验，连训练集与测试集的划分都会产生乐观偏差。此时应当按<strong>批次</strong>或<strong>样本来源</strong>划分，而不是随机划分。第 4 章已讨论过这一点，在合成数据场景下更为重要。</p>
+<p><strong>分布偏移的量化</strong> 合成样本与真实样本的分布差异，可以用最大均值差异（maximum mean discrepancy, MMD）或 Wasserstein 距离来度量[19]。这些指标不直接回答“能不能用”，但能给出“偏得有多远”。建议在扩充前后各算一次：若加入合成样本后混合分布的 MMD 显著上升，说明分布被拉偏，需调整生成模型或降低配比。</p>
+<p><strong>何时无效</strong> 有三种情况，生成再多也无用。</p>
+<p>其一，真实样本覆盖不足。如果 40 条谱只覆盖了 2 个品种，而实际有 5 个品种，生成模型只会在那 2 个品种的分布内打转。它无法创造训练集中从未出现过的模式——这是 VAE 与扩散模型的共同局限。</p>
+<p>其二，稀缺的是“标签”而不是“样本”。有大量无标签谱图而缺少标注时，正确做法是半监督学习或主动学习，而不是生成新样本。</p>
+<p>其三，稀缺的是“物理条件”而不是“数据量”。例如某种极端 pH 下的谱图，实验室根本无法测量，生成模型也无法凭空推断——它没有见过任何条件下的数据。</p>
+<p><strong>示例 7-11†</strong> 四组配比（仅真实、1:1、1:3、1:9）统一下游分类器、五折交叉验证，测试集始终是真实留出集。5 个种子实测：0.683±0.111、0.717±0.067、0.683±0.082、0.817±0.170；1:9 均值最高但标准差已超组间差距，按 7.5.4 口径只能叫“测不出提升”。</p>
+<p><strong>练习 7-12</strong> 设计一个能<strong>证伪</strong>“合成数据有用”的实验。要求：如果合成数据实际无用，你的实验能显示出来。提示：关键在于测试集的构成，以及你是否设置了“仅用合成数据训练”的对照组——如果仅用合成数据训练也能得到好成绩，说明测试集被污染了。</p>
+<p><strong>低浓度微量样本的扩增边界</strong></p>
+<p><strong>低浓度区的三个特殊性。</strong></p>
+<p><em>信噪比主导</em>。信号强度与噪声同量级，特征峰时隐时现；同一样品测多次，得到的谱可能像来自不同样品。</p>
+<p><em>峰位不确定度大</em>。弱峰位置估计误差远大于强峰，峰顶被噪声淹没，寻峰算法只能在噪声中猜测。</p>
+<p><em>空白与样品的界限模糊</em>。浓度接近检出限时，“有”与“没有”的判定依赖于统计假设，而非确定的事实。</p>
+<p><strong>扩增的可行边界</strong> 判断能不能扩，先看仪器给出的检出限（limit of detection, LOD）与定量限（limit of quantification, LOQ）：这两个值代表“仪器能可靠区分信号与噪声”的边界。LOD 以下的区域，数据本身不携带可靠信息，扩增只会放大噪声。</p>
+<p>因此，<strong>扩增应当只在与实测数据相同的浓度区间内进行</strong>，不能外推到更低浓度。有些研究试图用生成模型“生成更低浓度的谱”，这在物理上不成立：模型没见过该浓度下的真实信号形态，生成的只是“把已有谱按比例缩小”，而真实低浓度谱并非简单缩小——噪声不随浓度等比缩放。</p>
+<p><strong>“扩增不产生信息”的形式化说明</strong> 从信息论看，一批数据的互信息由真实测量过程决定。确定性变换（如缩放、平移）不增加信息；模型生成新样本，最多把已有分布中的信息“重新表达”一遍，不能创造新的独立观测。这意味着：<strong>如果少量真实谱不足以支撑一个判断，由它们生成的更多谱同样不足以支撑。</strong></p>
+<p>这个结论有一个重要的例外：稀缺的若只是“表达形式”而非“信息”，扩增就有用。例如，一批谱覆盖了足够的化学多样性，但每条谱只测一次，未体现测量噪声的变异；此时通过合理的噪声增强（而非生成全新样本），可让模型对这种变异保持稳健。这是扩增唯一正当的信息来源——<strong>真实测量中的重复变异</strong>。</p>
+<p><strong>可行的替代路径</strong> 低浓度扩增不可行时，有四条路：</p>
+<p><em>增加重复测量</em>。同一批样品多测几次，得到的是真正的独立观测，信息量真实增加。这是最笨也最可靠的办法。</p>
+<p><em>改进富集与分离</em>。把目标物富集到可检测浓度，比在数据上做文章有效得多。固相萃取、衍生化、表面增强基底，都是这个思路。</p>
+<p><em>迁移学习</em>。用高浓度样本训练模型，再用少量低浓度样本微调：前者提供“什么是这个物质的谱”的知识，后者只需教会模型“噪声长什么样”。</p>
+<p><em>半监督学习</em>。大量无标签的低浓度谱图本身携带分布信息，可以用自监督或伪标签方法利用起来，不必生成新样本。</p>
+<p><strong>练习 7-13</strong> 给定某方法的 LOD 为 0.05 mg/L、LOQ 为 0.15 mg/L，现有样本浓度分布为 0.2–2.0 mg/L，共 60 条。请写一份判断说明，回答：能否扩增到 0.05–0.2 mg/L 区间？扩增到多少条合适？如果不能，你建议采取什么替代方案？</p>
+<p><strong>小结</strong> 增强的本质是“把已知的变异告诉模型”，不是“制造新信息”，其上限由此决定：只能增强自己理解的变异。扩充环节要把住配比与防泄漏两条线，牢记“扩什么、扩多少、怎么验”三问，其中“怎么验”最关键也最容易被跳过；而接近检出限时还有一条硬边界——<strong>低浓度扩增的天花板是仪器，不是模型。</strong></p>
 </section>
-<section id="生成样本真实性校验方法" class="level3">
-<h3>7.5.3 生成样本真实性校验方法</h3>
+<section id="缺失标准谱图与复杂基质干扰样本模拟生成" class="level3">
+<h3>7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</h3>
 <blockquote>
-<p>师：一份 500 条的合成谱数据集摆在面前，你怎么在半小时内判断它能不能用？</p>
-<p>生：看几条图，大致像那么回事就行了吧。</p>
-<p>师：那太草率。合成数据最容易”看起来像、用起来假”。</p>
-<p>生：那有什么可操作的判法？</p>
-<p>师：本节给一个<strong>三查法</strong>——化学有效性、分布相似性、下游增益，是全章的评估中枢，也是唯一要求你必须掌握到”能独立执行”程度的方法。</p>
+<p>师：有些标准品买不到——管控物质、定制合成中间体、稳定性极差配好就得用完的化合物。没有标准谱，定性筛查怎么办？</p>
+<p>生：只能靠谱库里“最像的那个”凑合了。</p>
+<p>师：而“最像”往往错得很自信。这时生成模型能不能补上这个缺口？</p>
+<p>生：能直接生成一条标准谱替代吗？</p>
+<p>师：能补一部分，但必须严格限定用途——什么条件下能生成、什么场合绝对不能用、生成后怎么标注入库；当样品处在复杂基质中时，还要看哪些干扰能仿真、哪些不能。本节把这些边界一次讲清。</p>
 </blockquote>
-<blockquote>
-<p>三查的可执行版本见主线实验 M3（在主线实验 M3 中逐格运行（参数 <code>--mode check</code>））；它把”化学有效性”里能算的部分（负强度、异常尖峰、峰位偏离）做成了代码，分布与下游两项用 MMD 与随机森林实现。</p>
-</blockquote>
-<p><strong>一查：化学有效性。</strong> 这一查回答”这条数据在化学上说不说得通”。</p>
-<p>对分子，检查三件事：能否被 RDKit 解析（语法有效性）；价键、芳香性、电荷是否合理（结构有效性）；分子量、元素组成是否落在合理范围。</p>
-<p>对谱图，检查四件事：峰位是否与已知官能团的特征频率自洽（例如羰基应在 1650–1750 cm⁻¹ 有强吸收）；同位素分布是否符合天然丰度；峰强比是否违反基本规律（例如某峰的强度不应超过其母峰）；是否出现负强度或异常尖锐的单点峰（常见的生成伪影）。</p>
-<p>这一查的价值在于<strong>它能抓住大部分低级错误</strong>。前文提到的 SCARF 工作指出，传统的分箱式神经网络预测质谱时，约有 5% 的峰在物理上是不可能出现的——碎片所含原子数超过了母体分子式[3]。这个数字很有说服力：连专门做谱图预测的模型都会有 5% 的物理错误，通用的生成模型只会更多。</p>
-<p><strong>二查：分布相似性。</strong> 这一查回答”合成数据和真实数据是不是同一族”。</p>
-<p>常用的量化指标有三个：<strong>最大均值差异（MMD）</strong>，衡量两个分布在再生核希尔伯特空间中的距离[13]；<strong>Wasserstein 距离</strong>，衡量把一堆概率质量搬到另一堆的最小代价；<strong>KS 检验</strong>，逐维比较两个分布的累积分布函数。三者各有适用面：MMD 对整体差异敏感，Wasserstein 有明确的几何意义，KS 适合逐特征检查。</p>
-<p>定性检查同样重要：把真实样本与合成样本一起做 t-SNE 或 UMAP 降维[20][21]，观察是否可分。<strong>如果两类样本在降维图上一眼就能分开，说明系统性偏差尚未消除，无论量化指标多好看都不能用。</strong> 反过来，如果完全混在一起，也要警惕——可能是合成样本过于”安全”，只学到了分布的中心，丢掉了边缘。</p>
-<p><strong>三查：下游增益。</strong> 这一查回答”加了合成数据，任务有没有真的变好”。</p>
-<p>这一步的设计有两个必须遵守的规则。第一，<strong>测试集必须全部是真实样本</strong>，且与训练集严格分离。第二，<strong>必须设置”仅用真实数据”的对照组</strong>，并且用相同的模型、相同的超参搜索预算、相同的随机种子集合。</p>
-<p>如果合成数据真的有用，应当看到：混合训练在独立测试集上的性能稳定优于对照组，且这一优势在不同随机种子下都成立。如果只在某一个种子上成立，那多半是噪声。</p>
-<p>还有一个隐蔽的陷阱需要特别提醒：<strong>不要用合成数据做验证集</strong>。有些研究会把合成数据分成训练与验证两部分，然后在合成验证集上挑选超参数——这样选出的超参数是为”合成分布”优化的，迁移到真实数据上会失效。验证集也必须是真实的。</p>
-<p><strong>补充一查：物理可行性。</strong> 严格说这是第一查的延伸，但由于它最容易被忽略，值得单列。检查内容包括：能量守恒（生成的谱不能凭空多出能量）、电荷守恒（质谱中碎片电荷之和不应超过母离子）、检出限约束（生成的峰强度不能低于仪器噪声底，否则这条谱在现实中根本测不出来）。</p>
-<p><strong>三查的判定规则</strong>可以总结为一张表：</p>
-<p><strong>表 7-4 合成数据三查判定表†</strong></p>
-<table>
-
-<thead>
-<tr>
-<th>检查项</th>
-<th>通过标准</th>
-<th>不通过时的处置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>化学有效性</td>
-<td>解析成功率 &gt; 95%，无物理不可能峰</td>
-<td>回到生成模型，加入化学约束</td>
-</tr>
-<tr>
-<td>分布相似性</td>
-<td>降维图上不可分，MMD 与真实数据内部差异同量级</td>
-<td>调整生成模型或降低合成比例</td>
-</tr>
-<tr>
-<td>下游增益</td>
-<td>独立真实测试集上稳定提升，多种子成立</td>
-<td>放弃使用，或改用物理增强</td>
-</tr>
-<tr>
-<td>物理可行性</td>
-<td>无违反守恒与检出限的样本</td>
-<td>逐条剔除，并检查生成模型的训练数据</td>
-</tr>
-</tbody>
-</table>
-<p>四项全过，可用；任一项不过，标注为”部分可用”并限定用途；两项以上不过，不可用。</p>
-<p><strong>示例 7-14</strong> 校验报告要有数据集信息、四项检查证据、总体判定、限定用途与缺陷清单。例：500 条谱，12 条违反峰强比规律、MMD 0.0031 与批间 0.0028 同量级、下游提升 2.1 个百分点、3 条弱峰低于噪声底，判“部分可用”；M3 的 <code>--mode check</code> 样本四项全过、准确率 0.750→1.000，但同源偏差是乐观来源。见本章本章主线实验 M3。</p>
-<p><strong>练习 7-15</strong> 用三查法审一份给定的合成数据集，写出三条不通过的理由。如果三条都通过，请再写出一条”虽然没有不通过，但仍需警惕”的风险。</p>
-<p><strong>本节小结</strong> 三查缺一不可。一句必须记住的话：<strong>通不过三查的合成数据，进了训练集就是污染。</strong></p>
-<p>从课程思政的角度看，这一节也是本章最重要的落点。合成数据本身没有对错，把它标清楚、用对地方，是技术；把它混进实测数据里发表，是学术不端。7.6.3 还会回到这个问题。</p>
-<hr />
-</section>
-</section>
-<section id="生成式-ai-在分析化学中的应用" class="level2">
-<h2>7.6 生成式 AI 在分析化学中的应用</h2>
-<p>前五节建立的是能力，这一节讨论的是边界。三个场景，各自暴露一类”生成模型做不到的事”。</p>
-<p>三节呈递进关系：<strong>缺数据（7.6.1）→ 有干扰（7.6.2）→ 近极限（7.6.3）</strong>。越往后，物理约束越强，生成模型的腾挪空间越小。</p>
-<section id="缺失标准谱图模拟补全" class="level3">
-<h3>7.6.1 缺失标准谱图模拟补全</h3>
-<blockquote>
-<p>师：谱库检索有个尴尬的现实——目标物不在库里，检索结果会是什么？</p>
-<p>生：给出最像的那个吧。</p>
-<p>师：而算法不会告诉你”其实一个都不像”。这就是缺失补全要面对的问题。</p>
-<p>生：那缺失都一样吗，都重新生成一条？</p>
-<p>师：不一样。库里没有、测量条件不符、库里质量差，三种缺失的处理方式各不相同——有的外推、有的做条件迁移、有的先修复。本节把三种情形和补全流程讲清。</p>
-</blockquote>
-<p>缺失有三种情形，处理方式不同。<strong>其一，库里根本没有这个物质</strong>——只能用同族样本外推。<strong>其二，库里有，但测量条件不符</strong>——例如库里的谱是在 KBr 压片上测的红外，而你的样品在水溶液中，此时应当做条件迁移而非重新生成。<strong>其三，库里有，但质量差</strong>——信噪比低、基线歪、峰位未校准，此时应当先修复再入库，而不是重新生成。</p>
-<p>补全的流程可以概括为五步：</p>
-<p>第一步，界定同族范围。找出结构上最接近的若干化合物，确认它们的实测谱覆盖了目标物的主要结构特征。</p>
-<p>第二步，条件生成。把分子指纹或结构图作为条件，生成候选谱。建议一次生成多条，观察它们之间的一致性——如果同一个条件下生成的谱彼此差异很大，说明模型对该区域不自信。</p>
-<p>第三步，三查。按 7.5.3 的流程逐项检查。此时”化学有效性”这一查尤其重要，因为外推最容易在峰位上出错。</p>
-<p>第四步，入库标注。按 7.4.3 的字段规范记录，可信度分级。</p>
-<p>第五步，检索时如何使用。这是最容易被忽略的一步。低可信度的条目在检索结果中应当<strong>只作提示，不作判定</strong>——可以显示”库中有一条生成的候选谱，相似度较高，仅供参考”，但不能让系统自动给出”检出一某某物质”的结论。</p>
-<p><strong>可信度三级的判定依据</strong>，可以这样把握：</p>
-<p><em>高</em>：同族实测样本 ≥ 8 条，结构差异仅限取代基，三查全部通过，且在已知物质的留出测试中验证过检索有效性。</p>
-<p><em>中</em>：同族样本 3–8 条，或三查中分布相似性偏弱，或未做留出验证。</p>
-<p><em>低</em>：同族样本 &lt; 3 条，或仅靠结构规则外推，未经任何验证。</p>
-<p>外推型补全最可能失败的环节是<strong>峰位外推</strong>：目标物若带有训练集中从未出现的官能团，模型学不到该基团的特征峰。例如代谢引入羟基后，应在 3200–3600 cm⁻¹ 区间专查是否出现合理宽峰——缺失该峰的谱，即使其余检查通过，也不能按高可信度入库。</p>
-<p><strong>练习 7-16</strong> 为”某抗生素的降解产物”设计补全方案，指出你认为最可能失败的一步，并设计一个能验证该失败是否发生的检查方法。</p>
-<p><strong>导入小结</strong> 补全的目的是”缩小搜索空间”，不是”给出结论”。这条界线一旦模糊，生成谱就会变成”看起来很科学的猜测”。</p>
-</section>
-<section id="复杂基质干扰样本模拟生成" class="level3">
-<h3>7.6.2 复杂基质干扰样本模拟生成</h3>
-<blockquote>
-<p>师：同一个物质，在纯水里和在土壤提取液里，谱能一样吗？</p>
-<p>生：应该不一样吧，但差在哪说不上来。</p>
-<p>师：差的正是<strong>基质效应</strong>。它看似简单，实则触及生成模型的能力边界。</p>
-<p>生：那哪些基质干扰能仿真、哪些不能？</p>
-<p>师：这取决于它的物理化学来源——叠加型的、线性的好仿，乘性的、非线性的难仿。本节把五种来源和可仿真程度讲清。</p>
-</blockquote>
+<p><strong>生成谱替代标准品的边界</strong></p>
+<p><strong>适用条件</strong> 三条同时满足时可考虑生成：其一，同族已有足够样本，目标物在结构上属于该族；其二，谱图特征可由同族样本合理外推，例如主要骨架相同、仅取代基不同；其三，用途是<strong>定性筛查的方法开发</strong>，而非定量校准或法定检测。</p>
+<p><strong>不适用条件</strong> 以下情形不应使用生成谱替代标准品：全新骨架、同族样本不足；基质特殊，谱在真实基质中可能显著变形；需要计量溯源，如出具检测报告、参与能力验证；以及任何涉及定量校准曲线的场合。</p>
+<p><strong>为什么定量绝对不能用</strong> 定量依赖“浓度—响应”的确定关系，它由仪器、进样方式与基质效应共同决定，只能由实测标准品建立。生成谱只学到“这类谱的统计特征”，对绝对强度没有任何可靠约束。用生成谱做定量校准，等于用猜测替代测量。</p>
+<p><strong>入库标注规范</strong> 生成谱入库必须可追溯、可区分，每条记录至少包含八个字段：物质名称与标识符、谱图来源（实测/生成/文献）、生成模型与版本号、训练数据范围、生成日期、校验结论、可信度等级、允许用途。这一规范并非形式主义：几年后有人调用时，必须能判断这条谱能否支撑自己的结论。</p>
+<p><strong>可信度分级</strong> 分三档：高——同族样本充足、三查全部通过、下游检索验证有效；中——同族样本较少，或三查有一项偏弱，仅可作提示；低——仅结构外推、未经验证，不得用于自动判定。</p>
+<p><strong>示例 7-12</strong> 一张“合成谱入库卡片”要写清：物质名、分子式、分子量、来源“生成（非实测）”、模型版本条件一维扩散 v1.2、训练数据同族 6 种化合物共 132 条实测谱、生成日期、校验结论、可信度与允许用途。实例中峰位偏差 &lt; 6 cm⁻¹ 却峰强比有系统偏差、t-SNE 与真实谱可分（不通过），故可信度“中”、仅供谱库初筛，不得定量或出报告。卡片字段设计见本节前述规范。</p>
+<p><strong>练习 7-14</strong> 给出三个场景，判断“能否用生成谱替代标准品”并说明理由：（1）某抗生素的降解产物，同族已有 8 个化合物的实测谱，需要建立筛查方法；（2）某新型精神活性物质，无同族数据，需要做定量检测；（3）某标准品已过期，急需完成一批样品的定性确认。</p>
+<p><strong>缺失标准谱图的补全流程</strong></p>
+<p>谱库里“没有这个物质”时常被笼统地当成一种缺失，实际处理要分三种情形。<strong>其一，库里根本没有这个物质</strong>——只能用同族样本外推。<strong>其二，库里有但测量条件不符</strong>——例如库里的谱是 KBr 压片测的红外，而样品在水溶液中，应当做条件迁移而非重新生成。<strong>其三，库里有但质量差</strong>——信噪比低、基线歪、峰位未校准，应当先修复再入库，而不是重新生成。</p>
+<p>补全流程可概括为五步：</p>
+<p>第一步，界定同族范围：找出结构上最接近的若干化合物，确认其实测谱覆盖目标物的主要结构特征。</p>
+<p>第二步，条件生成。把分子指纹或结构图作为条件，生成候选谱。建议一次生成多条并观察一致性：同一条件下生成的谱彼此差异很大，说明模型对该区域不自信。</p>
+<p>第三步，三查。按 7.5.4 的流程逐项检查，其中“化学有效性”尤其重要，因为外推最容易在峰位上出错。</p>
+<p>第四步，入库标注。按前述八字段规范记录，并按三档评定可信度：同族实测样本不少于 8 条、结构差异仅限取代基、三查全过者判高；同族 3–8 条或分布相似性偏弱者判中；同族少于 3 条、或仅靠结构规则外推未经任何验证者判低。</p>
+<p>第五步，检索时如何使用。这是最容易被忽略的一步：低可信度条目在检索结果中应当<strong>只作提示，不作判定</strong>——可以显示“库中有一条生成的候选谱，相似度较高，仅供参考”，但不能由系统自动给出“检出一某某物质”的结论。</p>
+<p>外推型补全最可能失败的环节是<strong>峰位外推</strong>：目标物若含训练集从未出现的官能团，模型学不到它的特征峰。例如代谢引入羟基后，应在 3200–3600 cm⁻¹ 区间专查是否出现合理宽峰；缺失该峰的谱即使其余检查通过，也不能按高可信度入库。</p>
+<p><strong>练习 7-15</strong> 为“某抗生素的降解产物”设计补全方案，指出你认为最可能失败的一步，并设计一个能验证该失败是否发生的检查方法。</p>
+<p><strong>复杂基质干扰样本的模拟</strong></p>
 <p><strong>基质效应的五个来源：</strong></p>
 <p><em>背景荧光</em>：土壤有机质、生物样品中的蛋白与辅酶在激光激发下产生宽背景，叠加在拉曼谱上。这是叠加型干扰，最容易仿真。</p>
-<p><em>离子抑制</em>：在电喷雾质谱中，基质中的其他组分竞争电荷，导致目标物离子化效率下降。这是乘性干扰，且与浓度非线性相关。</p>
+<p><em>离子抑制</em>：电喷雾质谱中，基质其他组分竞争电荷，使目标物离子化效率下降。这是乘性干扰，且与浓度非线性相关。</p>
 <p><em>共流出</em>：色谱中基质组分与目标物保留时间接近，一同进入检测器，产生叠加峰。</p>
 <p><em>散射与折射率变化</em>：样品浑浊度、颗粒度改变光路，导致整体强度变化与基线倾斜。</p>
 <p><em>pH 与溶剂效应</em>：改变分子构象与质子化状态，导致峰位移动与峰形变化。</p>
-<p><strong>哪些可仿真，哪些难仿真。</strong> 一张粗略的分级表：</p>
+<p><strong>哪些可仿真，哪些难仿真</strong>，粗略分级如下：</p>
 <table>
 <thead>
 <tr>
@@ -1483,39 +1308,77 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 </tr>
 </tbody>
 </table>
-<p>原则很清楚：<strong>叠加型的、线性的、形态简单的干扰可以仿真；乘性的、非线性的、依赖未知组分的干扰难以仿真。</strong></p>
-<p><strong>生成式模型与机理模型如何配合</strong> 一个实用的思路是”机理给骨架，生成补细节”：先用简化的物理模型生成基质背景的基本形态（例如用指数衰减曲线模拟荧光背景、用多项式模拟基线漂移），再用生成模型学习”真实基质谱相对于这个骨架的残差”。这样做的好处是，生成模型只需要学一个较小的修正量，不必从零学起，分布偏移的风险大大降低。</p>
-<p><strong>最大的陷阱：模拟得越像，越可能骗过自己。</strong> 如果用一个生成模型去模拟基质干扰，再用这个生成模型造出的数据去训练分类器，最后用同样的生成数据去测试——结果一定很好，但毫无意义。这就是 7.5.3 强调”测试集必须是真实样本”的原因。</p>
-<p>更进一步的风险是：生成模型学到的”基质效应”，可能只是训练集中某几个批次的偶然特征，而不是真正的物理规律。用这样的数据训练出的模型，换一个批次的真实样品就会失效。</p>
-<p><strong>示例 7-15</strong> “干净谱 + 基质背景 = 模拟基质谱”四步：先测真实基质空白得背景谱，再按不同比例叠加成半合成样本（叠加比例有物理含义），再用生成模型学半合成→真实基质样的残差映射（真实加标样不必多），最后三查——其中分布相似性最易不通过，因为真实基质样本批次差异大。流程见 7.6.2 节正文。</p>
-<p><strong>练习 7-17</strong> 列出五种基质干扰，判断各自的可仿真程度并说明理由。然后回答：如果要模拟”未知组分的协同效应”，你会怎么做？如果做不到，你会如何向合作者解释这个局限？</p>
-<p><strong>导入小结</strong> 能仿真的是”看起来像”，不能仿真的是”机理对”。在基质干扰这个问题上，这两者的差距可能就是”方法能用”与”方法不能用”的差距。</p>
+<p>原则是：<strong>叠加型的、线性的、形态简单的干扰可以仿真；乘性的、非线性的、依赖未知组分的干扰难以仿真。</strong></p>
+<p><strong>生成式模型与机理模型如何配合</strong> 实用的思路是“机理给骨架，生成补细节”：先用简化的物理模型生成基质背景的基本形态（用指数衰减曲线模拟荧光背景、多项式模拟基线漂移），再用生成模型学习“真实基质谱相对于这个骨架的残差”。生成模型因此只需学一个较小的修正量，不必从零学起，分布偏移风险大大降低。</p>
+<p><strong>最大的陷阱：模拟得越像，越可能骗过自己。</strong> 用生成模型模拟基质干扰、再以它造出的数据训练分类器、最后用同样的生成数据测试，结果一定很好，却毫无意义。这正是 7.5.4 强调“测试集必须是真实样本”的原因。</p>
+<p>更进一步，生成模型学到的“基质效应”可能只是某几个批次的偶然特征，并非真正的物理规律；用这样的数据训练，换一个批次的真实样品就会失效。</p>
+<p><strong>示例 7-13</strong> “干净谱 + 基质背景 = 模拟基质谱”四步：先测真实基质空白得背景谱，再按不同比例叠加成半合成样本（叠加比例有物理含义），再用生成模型学半合成→真实基质样的残差映射（真实加标样不必多），最后三查——其中分布相似性最易不通过，因为真实基质样本批次差异大。流程见本节前述。</p>
+<p><strong>练习 7-16</strong> 列出五种基质干扰，判断各自的可仿真程度并说明理由。然后回答：如果要模拟“未知组分的协同效应”，你会怎么做？如果做不到，你会如何向合作者解释这个局限？</p>
+<p><strong>小结</strong> 补全与模拟的共同目的都是“缩小搜索空间”，而不是“给出结论”：能定性筛查不等于能定量校准，这是本章最重要的一条红线；能仿真的是“看起来像”，不能仿真的是“机理对”，这两者的差距往往就是“方法能用”与“方法不能用”的差距。无论补全还是模拟，生成结果都必须标清来源、评定可信度后方可入库。</p>
 </section>
-<section id="低浓度微量样本数据扩增" class="level3">
-<h3>7.6.3 低浓度微量样本数据扩增</h3>
+<section id="生成样本真实性校验方法" class="level3">
+<h3>7.5.4 生成样本真实性校验方法</h3>
 <blockquote>
-<p>师：接近检出限时，谱里大部分是噪声。把这个区间的样本大量扩充，模型学到的是信号还是噪声？</p>
-<p>生：样本多了，总归能学点东西吧。</p>
-<p>师：未必——这是本章最后一个问题，也是最难回答的一个。</p>
-<p>生：那低浓度数据到底能不能扩？</p>
-<p>师：先看仪器给出的检出限和定量限这两个锚点，再谈可行边界。本节把它讲透，并给出扩增之外更可靠的替代路径。</p>
+<p>师：一份 500 条的合成谱数据集摆在面前，你怎么在半小时内判断它能不能用？</p>
+<p>生：看几条图，大致像那么回事就行了吧。</p>
+<p>师：那太草率。合成数据最容易”看起来像、用起来假”。</p>
+<p>生：那有什么可操作的判法？</p>
+<p>师：本节给一个<strong>三查法</strong>——化学有效性、分布相似性、下游增益，是全章的评估中枢，也是唯一要求你必须掌握到”能独立执行”程度的方法。</p>
 </blockquote>
-<p><strong>低浓度区的三个特殊性。</strong></p>
-<p><em>信噪比主导</em>。信号强度与噪声同量级，特征峰时隐时现。同一个样品测多次，得到的谱可能看起来像来自不同样品。</p>
-<p><em>峰位不确定度大</em>。弱峰的位置估计误差远大于强峰，因为峰顶被噪声淹没，寻峰算法只能在噪声中猜测。</p>
-<p><em>空白与样品的界限模糊</em>。浓度接近检出限时，“有”与”没有”的判定依赖于统计假设，而非确定的事实。</p>
-<p><strong>扩增的可行边界</strong> 判断能不能扩，先看一个锚点：仪器给出的检出限（limit of detection, LOD）与定量限（limit of quantification, LOQ）。这两个值代表了”仪器能可靠区分信号与噪声”的边界。在 LOD 以下的区域，数据本身不携带可靠信息，扩增只会放大噪声。</p>
-<p>因此，<strong>扩增应当只在与实测数据相同的浓度区间内进行</strong>，不能外推到更低浓度。有些研究试图用生成模型”生成更低浓度的谱”，这在物理上是不成立的：模型没有见过该浓度下的真实信号形态，它生成的只是”把已有谱按比例缩小”，而真实的低浓度谱并不是简单缩小——噪声不随浓度等比缩放。</p>
-<p><strong>“扩增不产生信息”的形式化说明</strong> 从信息论的角度看，一批数据的互信息由真实测量过程决定。对数据做确定性变换（如缩放、平移），不增加信息；用模型生成新样本，最多只能把已有分布中的信息”重新表达”一遍，不能创造新的独立观测。这意味着：<strong>如果少量真实谱不足以支撑一个判断，那么由它们生成的更多谱同样不足以支撑。</strong></p>
-<p>这个结论听上去悲观，但它有一个重要的例外：当稀缺的不是”信息”而是”表达形式”时，扩增是有用的。例如，一批谱覆盖了足够的化学多样性，但每条谱只测了一次，没有体现测量噪声的变异；此时通过合理的噪声增强（而非生成全新样本），可以让模型学会对这种变异保持稳健。这是扩增唯一正当的信息来源——<strong>真实测量中的重复变异</strong>。</p>
-<p><strong>可行的替代路径</strong> 当低浓度扩增不可行时，有四条路可以走：</p>
-<p><em>增加重复测量</em>。同一批样品多测几次，得到的是真正的独立观测，信息量真实增加。这是最笨也最可靠的办法。</p>
-<p><em>改进富集与分离</em>。把目标物富集到可检测浓度，比在数据上做文章有效得多。固相萃取、衍生化、表面增强基底，都是这个思路。</p>
-<p><em>迁移学习</em>。用高浓度样本训练一个模型，再用少量低浓度样本微调。高浓度样本提供了”什么是这个物质的谱”的知识，低浓度样本只需要教会模型”噪声长什么样”。</p>
-<p><em>半监督学习</em>。大量无标签的低浓度谱图本身携带分布信息，可以用自监督或伪标签方法利用起来，不必生成新样本。</p>
-<p><strong>练习 7-18</strong> 给定某方法的 LOD 为 0.05 mg/L、LOQ 为 0.15 mg/L，现有样本浓度分布为 0.2–2.0 mg/L，共 60 条。请写一份判断说明，回答：能否扩增到 0.05–0.2 mg/L 区间？扩增到多少条合适？如果不能，你建议采取什么替代方案？</p>
-<p><strong>本节小结</strong> 低浓度扩增的天花板是仪器，不是模型。</p>
-<p>本章的收口句可以这样表述：<strong>生成式 AI 能扩展我们”已有知识的表现形式”，但不能替我们”测量未知”。</strong> 这句话既是技术判断，也是科研伦理的底线——当我们用合成数据填补空白时，必须始终清楚哪些是测出来的，哪些是算出来的。</p>
+<blockquote>
+<p>三查的可执行版本见主线实验 M3（逐格运行，参数 <code>--mode check</code>）；它把”化学有效性”里能算的部分（负强度、异常尖峰、峰位偏离）做成了代码，分布与下游两项用 MMD 与随机森林实现。</p>
+</blockquote>
+<p><strong>一查：化学有效性。</strong> 回答”这条数据在化学上说不说得通”。</p>
+<p>对分子，检查三件事：能否被 RDKit 解析（语法有效性）；价键、芳香性、电荷是否合理（结构有效性）；分子量、元素组成是否落在合理范围。</p>
+<p>对谱图，检查四件事：峰位是否与已知官能团的特征频率自洽（例如羰基应在 1650–1750 cm⁻¹ 有强吸收）；同位素分布是否符合天然丰度；峰强比是否违反基本规律（例如某峰的强度不应超过其母峰）；是否出现负强度或异常尖锐的单点峰（常见的生成伪影）。</p>
+<p>这一查的价值在于<strong>它能抓住大部分低级错误</strong>。前文提到的 SCARF 工作指出，传统的分箱式神经网络预测质谱时，约有 5% 的峰在物理上是不可能出现的——碎片所含原子数超过了母体分子式[3]。这个数字很有说服力：连专门做谱图预测的模型都有 5% 的物理错误，通用生成模型只会更多。</p>
+<p><strong>二查：分布相似性。</strong> 回答”合成数据和真实数据是不是同一族”。</p>
+<p>常用的量化指标有三个：<strong>最大均值差异（MMD）</strong>，衡量两个分布在再生核希尔伯特空间中的距离[19]；<strong>Wasserstein 距离</strong>，衡量搬运概率质量的最小代价；<strong>KS 检验</strong>，逐维比较累积分布函数。三者各有适用面：MMD 对整体差异敏感，Wasserstein 有明确的几何意义，KS 适合逐特征检查。</p>
+<p>定性检查同样重要：把真实样本与合成样本一起做 t-SNE 或 UMAP 降维[20][21]，看是否可分。<strong>两类样本在降维图上一眼能分开，说明系统性偏差尚未消除，不论量化指标多好看都不能用。</strong> 反过来，完全混在一起也要警惕——可能是合成样本过于”安全”，只学到分布中心而丢掉边缘。</p>
+<p><strong>三查：下游增益。</strong> 回答”加了合成数据，任务有没有真的变好”。</p>
+<p>这一步有两个必须遵守的规则。第一，<strong>测试集必须全部是真实样本</strong>，且与训练集严格分离。第二，<strong>必须设置”仅用真实数据”的对照组</strong>，且用相同的模型、超参搜索预算与随机种子集合。</p>
+<p>如果合成数据真的有用，混合训练在独立测试集上的性能应稳定优于对照组，且优势在不同随机种子下都成立；只在某一个种子上成立，多半是噪声。</p>
+<p>还有一个隐蔽陷阱：<strong>不要用合成数据做验证集</strong>。有些研究会把合成数据分成训练与验证两部分，然后在合成验证集上挑选超参数——这样选出的超参数是为”合成分布”优化的，迁移到真实数据上会失效。验证集也必须是真实的。</p>
+<p><strong>补充一查：物理可行性。</strong> 严格说这是第一查的延伸，但最容易被忽略，故单列。检查内容包括：能量守恒（生成的谱不能凭空多出能量）、电荷守恒（碎片电荷之和不应超过母离子）、检出限约束（生成峰强度不能低于仪器噪声底，否则这条谱现实中根本测不出）。</p>
+<p><strong>三查的判定规则</strong>汇总如下：</p>
+<p><strong>表 7-4 合成数据三查判定表†</strong></p>
+<table>
+
+<thead>
+<tr>
+<th>检查项</th>
+<th>通过标准</th>
+<th>不通过时的处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>化学有效性</td>
+<td>解析成功率 &gt; 95%，无物理不可能峰</td>
+<td>回到生成模型，加入化学约束</td>
+</tr>
+<tr>
+<td>分布相似性</td>
+<td>降维图上不可分，MMD 与真实数据内部差异同量级</td>
+<td>调整生成模型或降低合成比例</td>
+</tr>
+<tr>
+<td>下游增益</td>
+<td>独立真实测试集上稳定提升，多种子成立</td>
+<td>放弃使用，或改用物理增强</td>
+</tr>
+<tr>
+<td>物理可行性</td>
+<td>无违反守恒与检出限的样本</td>
+<td>逐条剔除，并检查生成模型的训练数据</td>
+</tr>
+</tbody>
+</table>
+<p>四项全过，可用；任一项不过，标注为”部分可用”并限定用途；两项以上不过，不可用。</p>
+<p><strong>示例 7-14</strong> 校验报告要有数据集信息、四项检查证据、总体判定、限定用途与缺陷清单。例：500 条谱，12 条违反峰强比规律、MMD 0.0031 与批间 0.0028 同量级、下游提升 2.1 个百分点、3 条弱峰低于噪声底，判“部分可用”；M3 的 <code>--mode check</code> 样本四项全过、准确率 0.750→1.000，但同源偏差是乐观来源。</p>
+<p><strong>练习 7-17</strong> 用三查法审一份给定的合成数据集，写出三条不通过的理由。如果三条都通过，请再写出一条”虽然没有不通过，但仍需警惕”的风险。</p>
+<p><strong>本节小结</strong> 三查缺一不可。一句必须记住的话：<strong>通不过三查的合成数据，进了训练集就是污染。</strong></p>
+<p>从课程思政的角度看，这一节也是本章最重要的落点：合成数据本身没有对错，把它标清楚、用对地方是技术，混进实测数据里发表是学术不端。7.5.2 还会回到这个问题。</p>
 <hr />
 </section>
 </section>
@@ -1527,7 +1390,8 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p>在应用层面，生成模型可用于分子生成、谱图模拟、数据增强、去噪修复与缺失补全。分子生成需要”表示—生成—筛选—验证”四段式流程，任何一段松动都会导致输出不可信；数据增强需要在物理增强与生成增强之间选择，增强强度应由仪器重复性实验标定而非拍脑袋；缺失谱图补全必须标注来源与可信度，低可信度条目只能作提示。</p>
 <p>在评估层面，本章给出三查法：化学有效性、分布相似性、下游增益，并补充物理可行性检查。四项全过方为可用；任一项不过须限定用途。最关键的一条规则是：<strong>测试集必须全部由真实样本构成。</strong></p>
 <p>在素养层面，本章划出了三条红线：合成数据不得进入测试集，不得用于定量校准，不得冒充实测数据。 这三条既是技术要求，也是科研诚信的底线。</p>
-<p><strong>本章有 3 节（7.5.1、7.6.1、7.6.3）采用案例完全外移</strong>：配套 notebook 与逐节映射见《附录/代码与 notebook 清单》， 对应动手题为习题第三组 7-15 与第四组 7-16，本节的理论判据要用这些实验自行核对。</p>
+<p>本章的收口句可以这样表述：<strong>生成式 AI 能扩展我们“已有知识的表现形式”，但不能替我们“测量未知”。</strong> 这句话既是技术判断，也是科研伦理底线——用合成数据填补空白时，必须始终清楚哪些是测出来的、哪些是算出来的。</p>
+<p><strong>本章有 3 处案例采用完全外移（7.5.1，以及并入 7.5.2、7.5.3 的原缺失补全与低浓度两节内容）</strong>：配套 notebook 与逐节映射见《附录/代码与 notebook 清单》， 对应动手题为习题第三组 7-15 与第四组 7-16，本节的理论判据要用这些实验自行核对。</p>
 <hr />
 </section>
 <section id="习题与思考" class="level2">
@@ -1541,7 +1405,7 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 </section>
 <section id="二计算与推导" class="level3">
 <h3>二、计算与推导</h3>
-<p><strong>7-5</strong> 用示例 7-6 的数字回答：（1）默认配置下 SNR 由 5.48 升到 73.84，是原来的几倍？峰高保留率 1.04 说明降噪对峰高有无损失？（2）训练噪声取 0.05（与测试一致）时 SNR 只有 57.1，取 0.20 时达 95.2；若把在 0.20 上训练的模型用于 0.05 的测试数据，你预期结果如何？（3）由（2）说明「训练噪声应与测试噪声匹配」这条直觉在什么条件下失效，并指出评价降噪模型时还必须固定哪个变量。</p>
+<p><strong>7-5</strong> 用示例 7-5 的数字回答：（1）默认配置下 SNR 由 5.48 升到 73.84，是原来的几倍？峰高保留率 1.04 说明降噪对峰高有无损失？（2）训练噪声取 0.05（与测试一致）时 SNR 只有 57.1，取 0.20 时达 95.2；若把在 0.20 上训练的模型用于 0.05 的测试数据，你预期结果如何？（3）由（2）说明「训练噪声应与测试噪声匹配」这条直觉在什么条件下失效，并指出评价降噪模型时还必须固定哪个变量。</p>
 </section>
 <section id="三实验设计" class="level3">
 <h3>三、实验设计</h3>
@@ -1551,14 +1415,14 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p><strong>7-9</strong> 运行主线实验 M1，把训练噪声水平分别设为 0.02、0.05、0.10，比较降噪后的 SNR 与峰高保留率，画出两者的权衡曲线，并解释曲线的形状。</p>
 <p><strong>7-10</strong> 运行主线实验 M2，把 <span class="math inline">\(\beta\)</span> 设为 0.1、1、5，观察隐空间分布与重构质量的变化。用三张图说明你的结论。</p>
 <p><strong>7-11</strong> 运行主线实验 M3，完成四组配比对照。回答：在你的数据上，合成样本比例与下游准确率是什么关系？这个关系在不同随机种子下稳定吗？</p>
-<p><strong>7-15</strong> 运行 <code>7_5_1_molecule_pipeline</code> 的 <code>stage_generate</code> 格，把可合成性评分的保留数从 2000 改为 500 与 5000， 记录每一级的淘汰数与最终进入合成测试的候选数；再运行 <code>7_4_diffusion_1d</code> 的 <code>Diffusion1D</code> 格， 把条件同族样本数从 8 条改成 2 条与 12 条，记录生成谱之间的离散程度。结合 7.5.1、7.6.1 的判据回答： 哪一级筛选的误杀最可能让真正可合成的分子被漏掉？同族样本不足时，为什么”生成更多候选” 补不回可信度？</p>
+<p><strong>7-15</strong> 运行 <code>7_5_1_molecule_pipeline</code> 的 <code>stage_generate</code> 格，把可合成性评分的保留数从 2000 改为 500 与 5000， 记录每一级的淘汰数与最终进入合成测试的候选数；再运行 <code>7_4_diffusion_1d</code> 的 <code>Diffusion1D</code> 格， 把条件同族样本数从 8 条改成 2 条与 12 条，记录生成谱之间的离散程度。结合 7.5.1、7.5.3 的判据回答： 哪一级筛选的误杀最可能让真正可合成的分子被漏掉？同族样本不足时，为什么”生成更多候选” 补不回可信度？</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
 <p><strong>7-12</strong> 某研究使用扩散模型生成了 2000 条拉曼谱，与 200 条真实谱混合训练分类器，并在”真实谱 + 生成谱”的混合测试集上报告准确率提升了 12%。请指出这项研究在实验设计上的至少三处问题，并给出改进建议。</p>
 <p><strong>7-13</strong> 某研究生为了凑够样本量，把生成的谱图与实测谱图混在一起投稿，未做任何标注。请从科研诚信角度分析这一行为的性质，并说明如果他是你的同学，你会如何劝他。</p>
 <p><strong>7-14</strong> 有人认为“既然生成模型能造数据，那么实验测量就不再重要了”。请从信息论与物理测量的角度反驳这一观点，至少给出三条理由。</p>
-<p><strong>7-16</strong> 运行主线实验 M3 的低浓度档，把重复测量次数从 30 次改为 3 次与 60 次， 比较增强样本的噪声结构与真实重复测量的差异。结合 7.6.3 的信息边界回答： 为什么”扩增不产生信息”仍有例外？在 LOD 以下外推时，这个例外为什么不成立？</p>
+<p><strong>7-16</strong> 运行主线实验 M3 的低浓度档，把重复测量次数从 30 次改为 3 次与 60 次， 比较增强样本的噪声结构与真实重复测量的差异。结合 7.5.2 的信息边界回答： 为什么”扩增不产生信息”仍有例外？在 LOD 以下外推时，这个例外为什么不成立？</p>
 <hr />
 </section>
 </section>
@@ -1576,13 +1440,13 @@ x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon, \qquad 
 <p>[10] Higgins, I., et al., beta-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework. International Conference on Learning Representations, 2017.</p>
 <p>[11] Gómez-Bombarelli, R., et al., Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules. ACS Central Science, 2018. 4(2): p. 268–276.</p>
 <p>[12] Krenn, M., et al., Self-Referencing Embedded Strings (SELFIES): A 100% Robust Molecular String Representation. Machine Learning: Science and Technology, 2020. 1(4): p. 045024.</p>
-<p>[13] Gretton, A., et al., A Kernel Two-Sample Test. Journal of Machine Learning Research, 2012. 13: p. 723–773.</p>
-<p>[14] Ho, J., A. Jain and P. Abbeel, Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems, 2020. 33: p. 6840–6851.</p>
-<p>[15] Sohl-Dickstein, J., et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 2256–2265.</p>
-<p>[16] Song, Y., et al., Score-Based Generative Modeling through Stochastic Differential Equations. International Conference on Learning Representations, 2021.</p>
-<p>[17] Ho, C.-S., et al., Rapid Identification of Pathogenic Bacteria Using Raman Spectroscopy and Deep Learning. Nature Communications, 2019. 10(1): p. 4927.</p>
-<p>[18] Chen, X., et al., A Research on Applying the Diffusion Model Algorithm for Infrared and Raman Spectroscopy Data Augmentation to Improve the Accuracy of Diseases. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 2026. 351: p. 127466.</p>
-<p>[19] Yao, H., et al., DiffRaman: A Conditional Latent Denoising Diffusion Probabilistic Model for Enhancing Bacterial Identification via Raman Spectra Generation under Limited Data. Analytica Chimica Acta, 2025. （卷期页码待核实）</p>
+<p>[13] Ho, J., A. Jain and P. Abbeel, Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems, 2020. 33: p. 6840–6851.</p>
+<p>[14] Sohl-Dickstein, J., et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Proceedings of the 32nd International Conference on Machine Learning, 2015: p. 2256–2265.</p>
+<p>[15] Song, Y., et al., Score-Based Generative Modeling through Stochastic Differential Equations. International Conference on Learning Representations, 2021.</p>
+<p>[16] Ho, C.-S., et al., Rapid Identification of Pathogenic Bacteria Using Raman Spectroscopy and Deep Learning. Nature Communications, 2019. 10(1): p. 4927.</p>
+<p>[17] Chen, X., et al., A Research on Applying the Diffusion Model Algorithm for Infrared and Raman Spectroscopy Data Augmentation to Improve the Accuracy of Diseases. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 2026. 351: p. 127466.</p>
+<p>[18] Yao, H., et al., DiffRaman: A Conditional Latent Denoising Diffusion Probabilistic Model for Enhancing Bacterial Identification via Raman Spectra Generation under Limited Data. Analytica Chimica Acta, 2025. （卷期页码待核实）</p>
+<p>[19] Gretton, A., et al., A Kernel Two-Sample Test. Journal of Machine Learning Research, 2012. 13: p. 723–773.</p>
 <p>[20] van der Maaten, L. and G. Hinton, Visualizing Data using t-SNE. Journal of Machine Learning Research, 2008. 9: p. 2579–2605.</p>
 <p>[21] McInnes, L., J. Healy and J. Melville, UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv preprint arXiv:1802.03426, 2018.</p>
 </section>

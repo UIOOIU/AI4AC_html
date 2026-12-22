@@ -151,13 +151,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch02.html#rdkitnumpy-化学专用库基础操作">2.1.2 RDKit、NumPy 化学专用库基础操作</a></li>
 <li class="nav-sub"><a href="ch02.html#化学数据读取存储基础脚本编写">2.1.3 化学数据读取、存储基础脚本编写</a></li>
 <li><a href="ch02.html#ai-辅助编程氛围编程-vibe-coding工具介绍">2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</a></li>
-<li class="nav-sub"><a href="ch02.html#trae分子建模代码一键生成功能">2.2.1 Trae：分子建模代码一键生成功能</a></li>
-<li class="nav-sub"><a href="ch02.html#cursor本地化学项目工程搭建">2.2.2 Cursor：本地化学项目工程搭建</a></li>
-<li class="nav-sub"><a href="ch02.html#codex色谱质谱数据处理代码优化">2.2.3 Codex：色谱质谱数据处理代码优化</a></li>
+<li class="nav-sub"><a href="ch02.html#ai-辅助编程工具与工作流traecursorcodex">2.2.1 AI 辅助编程工具与工作流（Trae、Cursor、Codex）</a></li>
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
-<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧">2.3.2 谱图解析、建模专属提问技巧</a></li>
-<li class="nav-sub"><a href="ch02.html#多轮对话优化-ai-输出代码质量">2.3.3 多轮对话优化 AI 输出代码质量</a></li>
+<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
 <li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
@@ -181,14 +178,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch03.html#光谱-色谱-质谱仪器原始数据格式">3.1.1 光谱 / 色谱 / 质谱仪器原始数据格式</a></li>
 <li class="nav-sub"><a href="ch03.html#公开化学数据集获取渠道与筛选">3.1.3 公开化学数据集获取渠道与筛选</a></li>
 <li><a href="ch03.html#数据清洗">3.2 数据清洗</a></li>
-<li class="nav-sub"><a href="ch03.html#处理缺失值空值">3.2.1 处理缺失值（空值）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理重复值冗余">3.2.2 处理重复值（冗余）</a></li>
-<li class="nav-sub"><a href="ch03.html#统一格式与规范一致性">3.2.4 统一格式与规范（一致性）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理无关数据降噪">3.2.6 处理无关数据（降噪）</a></li>
+<li class="nav-sub"><a href="ch03.html#缺失值与重复值处理">3.2.1 缺失值与重复值处理</a></li>
+<li class="nav-sub"><a href="ch03.html#异常值格式一致性与逻辑合理性处理">3.2.2 异常值、格式一致性与逻辑合理性处理</a></li>
+<li class="nav-sub"><a href="ch03.html#无关数据剔除与降噪">3.2.3 无关数据剔除与降噪</a></li>
 <li><a href="ch03.html#特征工程">3.3 特征工程</a></li>
-<li class="nav-sub"><a href="ch03.html#特征构建">3.3.1 特征构建</a></li>
-<li class="nav-sub"><a href="ch03.html#特征编码">3.3.2 特征编码</a></li>
-<li class="nav-sub"><a href="ch03.html#特征选择">3.3.4 特征选择</a></li>
+<li class="nav-sub"><a href="ch03.html#特征构建与编码">3.3.1 特征构建与编码</a></li>
+<li class="nav-sub"><a href="ch03.html#特征变换">3.3.2 特征变换</a></li>
+<li class="nav-sub"><a href="ch03.html#特征选择与特征提取">3.3.3 特征选择与特征提取</a></li>
 <li><a href="ch03.html#本章小结">本章小结</a></li>
 <li><a href="ch03.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch03.html#一概念辨析">一、概念辨析</a></li>
@@ -211,21 +207,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch04.html#集成学习baggingboosting-与-stacking">4.2.5 集成学习：Bagging、Boosting 与 Stacking</a></li>
 <li class="nav-sub"><a href="ch04.html#k-近邻">4.2.6 K 近邻</a></li>
 <li><a href="ch04.html#模型训练超参数调整与优化策略">4.3 模型训练：超参数调整与优化策略</a></li>
-<li class="nav-sub"><a href="ch04.html#网格搜索与随机搜索">4.3.1 网格搜索与随机搜索</a></li>
-<li class="nav-sub"><a href="ch04.html#贝叶斯优化">4.3.2 贝叶斯优化</a></li>
-<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.3 光谱模型的最优参数组合：预处理 × 成分数</a></li>
+<li class="nav-sub"><a href="ch04.html#超参数搜索网格搜索随机搜索与贝叶斯优化">4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</a></li>
+<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.2 光谱模型的最优参数组合：预处理 × 成分数</a></li>
 <li><a href="ch04.html#模型评估">4.4 模型评估</a></li>
 <li class="nav-sub"><a href="ch04.html#回归指标r2rmselod-与-loq">4.4.1 回归指标：\(R^2\)、RMSE、LOD 与 LOQ</a></li>
 <li class="nav-sub"><a href="ch04.html#分类指标混淆矩阵精确率召回率与-f1">4.4.2 分类指标：混淆矩阵、精确率、召回率与 F1</a></li>
 <li><a href="ch04.html#无监督学习">4.5 无监督学习</a></li>
-<li class="nav-sub"><a href="ch04.html#无监督学习概述">4.5.1 无监督学习概述</a></li>
-<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.2 K-均值聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.3 层次聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.4 主成分分析</a></li>
+<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.1 K-均值聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.2 层次聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.3 主成分分析</a></li>
 <li><a href="ch04.html#交叉验证与模型选择">4.6 交叉验证与模型选择</a></li>
-<li class="nav-sub"><a href="ch04.html#k-折交叉验证">4.6.1 K 折交叉验证</a></li>
-<li class="nav-sub"><a href="ch04.html#留一法">4.6.2 留一法</a></li>
-<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.3 多模型择优</a></li>
+<li class="nav-sub"><a href="ch04.html#k-折交叉验证与留一法">4.6.1 K 折交叉验证与留一法</a></li>
+<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.2 多模型择优</a></li>
 <li><a href="ch04.html#实战近红外光谱定量分析完整流程">4.7 实战：近红外光谱定量分析完整流程</a></li>
 <li class="nav-sub"><a href="ch04.html#光谱预处理与选择">4.7.1 光谱预处理与选择</a></li>
 <li class="nav-sub"><a href="ch04.html#建模pls-回归与随机森林对照">4.7.2 建模：PLS 回归与随机森林对照</a></li>
@@ -246,20 +239,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#基础神经网络化学预测搭建">5.1.3 基础神经网络化学预测搭建</a></li>
 <li><a href="ch05.html#激活函数与损失函数">5.2 激活函数与损失函数</a></li>
 <li class="nav-sub"><a href="ch05.html#主流激活函数优缺点对比">5.2.1 主流激活函数优缺点对比</a></li>
-<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型">5.2.2 回归 / 分类任务损失函数选型</a></li>
-<li class="nav-sub"><a href="ch05.html#光谱建模损失函数优化方案">5.2.3 光谱建模损失函数优化方案</a></li>
+<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型与光谱建模优化">5.2.2 回归 / 分类任务损失函数选型与光谱建模优化</a></li>
 <li><a href="ch05.html#梯度下降与反向传播">5.3 梯度下降与反向传播</a></li>
-<li class="nav-sub"><a href="ch05.html#梯度下降参数更新数学逻辑">5.3.1 梯度下降参数更新数学逻辑</a></li>
-<li class="nav-sub"><a href="ch05.html#反向传播误差传递计算流程">5.3.2 反向传播误差传递计算流程</a></li>
-<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.3 学习率调整加速模型收敛</a></li>
+<li class="nav-sub"><a href="ch05.html#梯度下降参数更新与反向传播误差传递">5.3.1 梯度下降参数更新与反向传播误差传递</a></li>
+<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.2 学习率调整加速模型收敛</a></li>
 <li><a href="ch05.html#实战用神经网络预测光谱浓度">5.4 实战：用神经网络预测光谱浓度</a></li>
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
 <li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
-<li class="nav-sub"><a href="ch05.html#一维卷积核提取光谱特征原理">5.5.1 一维卷积核提取光谱特征原理</a></li>
-<li class="nav-sub"><a href="ch05.html#池化层压缩谱图冗余信息">5.5.2 池化层压缩谱图冗余信息</a></li>
-<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习优势">5.5.3 CNN 相比传统机器学习优势</a></li>
+<li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
+<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
 <li class="nav-sub"><a href="ch05.html#循环神经网络时序数据适配逻辑">5.6.1 循环神经网络时序数据适配逻辑</a></li>
 <li class="nav-sub"><a href="ch05.html#lstm-解决长序列梯度消失问题">5.6.2 LSTM 解决长序列梯度消失问题</a></li>
@@ -286,8 +276,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch06.html#学习目标">学习目标</a></li>
 <li><a href="ch06.html#图模型概述">6.1 图模型概述</a></li>
 <li class="nav-sub"><a href="ch06.html#分子图结构与图数据定义">6.1.1 分子图结构与图数据定义</a></li>
-<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务优势">6.1.2 图神经网络适配化学任务优势</a></li>
-<li class="nav-sub"><a href="ch06.html#分子建模图模型整体工作流程">6.1.3 分子建模图模型整体工作流程</a></li>
+<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务的优势与整体工作流程">6.1.2 图神经网络适配化学任务的优势与整体工作流程</a></li>
 <li><a href="ch06.html#图模型分类">6.2 图模型分类</a></li>
 <li class="nav-sub"><a href="ch06.html#图卷积网络">6.2.1 图卷积网络</a></li>
 <li class="nav-sub"><a href="ch06.html#gcn-节点特征聚合传递规则">（1）GCN 节点特征聚合传递规则</a></li>
@@ -302,13 +291,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch06.html#分子能量谱峰正向预测">（2）分子能量、谱峰正向预测</a></li>
 <li class="nav-sub"><a href="ch06.html#mpnn-批量分子数据集训练">（3）MPNN 批量分子数据集训练</a></li>
 <li><a href="ch06.html#预训练的图模型">6.3 预训练的图模型</a></li>
-<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑">6.3.1 大规模分子库预训练逻辑</a></li>
+<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑与小样本任务优势">6.3.1 大规模分子库预训练逻辑与小样本任务优势</a></li>
 <li class="nav-sub"><a href="ch06.html#预训练模型迁移学习微调方案">6.3.2 预训练模型迁移学习微调方案</a></li>
-<li class="nav-sub"><a href="ch06.html#小样本分子任务预训练优势">6.3.3 小样本分子任务预训练优势</a></li>
 <li><a href="ch06.html#图模型应用">6.4 图模型应用</a></li>
 <li class="nav-sub"><a href="ch06.html#分子光谱信号正向预测">6.4.1 分子光谱信号正向预测</a></li>
-<li class="nav-sub"><a href="ch06.html#药物分子构效关系分析">6.4.2 药物分子构效关系分析</a></li>
-<li class="nav-sub"><a href="ch06.html#未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
+<li class="nav-sub"><a href="ch06.html#药物分子构效关系与未知分子理化性质批量预测">6.4.2 药物分子构效关系与未知分子理化性质批量预测</a></li>
 <li><a href="ch06.html#本章小结">本章小结</a></li>
 <li><a href="ch06.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch06.html#一概念辨析">一、概念辨析</a></li>
@@ -322,7 +309,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#生成式模型概述">7.1 生成式模型概述</a></li>
 <li class="nav-sub"><a href="ch07.html#判别式与生成式模型核心区别">7.1.1 判别式与生成式模型核心区别</a></li>
 <li class="nav-sub"><a href="ch07.html#生成模型在化学领域核心用途">7.1.2 生成模型在化学领域核心用途</a></li>
-<li class="nav-sub"><a href="ch07.html#生成模型训练稳定化技巧">7.1.3 生成模型训练稳定化技巧</a></li>
 <li><a href="ch07.html#自编码器">7.2 自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#编码器压缩谱图特征原理">7.2.1 编码器压缩谱图特征原理</a></li>
 <li class="nav-sub"><a href="ch07.html#解码器重构原始光谱信号">7.2.2 解码器重构原始光谱信号</a></li>
@@ -330,19 +316,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#变分自编码器">7.3 变分自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#vae-隐变量分布建模逻辑">7.3.1 VAE 隐变量分布建模逻辑</a></li>
 <li class="nav-sub"><a href="ch07.html#新分子新谱图样本生成">7.3.2 新分子、新谱图样本生成</a></li>
-<li class="nav-sub"><a href="ch07.html#小样本数据集扩充方案">7.3.3 小样本数据集扩充方案</a></li>
 <li><a href="ch07.html#扩散模型">7.4 扩散模型</a></li>
 <li class="nav-sub"><a href="ch07.html#扩散加噪去噪完整流程">7.4.1 扩散加噪、去噪完整流程</a></li>
 <li class="nav-sub"><a href="ch07.html#高保真模拟质谱拉曼谱图">7.4.2 高保真模拟质谱、拉曼谱图</a></li>
-<li class="nav-sub"><a href="ch07.html#稀缺标准样本自动生成">7.4.3 稀缺标准样本自动生成</a></li>
-<li><a href="ch07.html#生成式-ai从分子生成到数据增强">7.5 生成式 AI：从分子生成到数据增强</a></li>
+<li><a href="ch07.html#生成式-ai从分子生成到分析化学应用">7.5 生成式 AI：从分子生成到分析化学应用</a></li>
 <li class="nav-sub"><a href="ch07.html#全新结构分子自动生成框架">7.5.1 全新结构分子自动生成框架</a></li>
-<li class="nav-sub"><a href="ch07.html#光谱数据增强扩充训练集">7.5.2 光谱数据增强扩充训练集</a></li>
-<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.3 生成样本真实性校验方法</a></li>
-<li><a href="ch07.html#生成式-ai-在分析化学中的应用">7.6 生成式 AI 在分析化学中的应用</a></li>
-<li class="nav-sub"><a href="ch07.html#缺失标准谱图模拟补全">7.6.1 缺失标准谱图模拟补全</a></li>
-<li class="nav-sub"><a href="ch07.html#复杂基质干扰样本模拟生成">7.6.2 复杂基质干扰样本模拟生成</a></li>
-<li class="nav-sub"><a href="ch07.html#低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
+<li class="nav-sub"><a href="ch07.html#光谱数据增强与小样本扩充">7.5.2 光谱数据增强与小样本扩充</a></li>
+<li class="nav-sub"><a href="ch07.html#缺失标准谱图与复杂基质干扰样本模拟生成">7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</a></li>
+<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.4 生成样本真实性校验方法</a></li>
 <li><a href="ch07.html#本章小结">本章小结</a></li>
 <li><a href="ch07.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch07.html#一概念辨析">一、概念辨析</a></li>
@@ -365,7 +346,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#化学文献批量结构化信息抽取">8.3.1 化学文献批量结构化信息抽取</a></li>
 <li class="nav-sub"><a href="ch08.html#实验条件谱图参数自动提取">8.3.2 实验条件、谱图参数自动提取</a></li>
 <li class="nav-sub"><a href="ch08.html#文献知识构建化学知识库">8.3.3 文献知识构建化学知识库</a></li>
-<li><a href="ch08.html#llm-与化学">8.4 LLM 与化学</a></li>
+<li><a href="ch08.html#llm-辅助的分析化学任务">8.4 LLM 辅助的分析化学任务</a></li>
 <li class="nav-sub"><a href="ch08.html#概述">8.4.1 概述</a></li>
 <li class="nav-sub"><a href="ch08.html#化学专业知识库微调方法">（1）化学专业知识库微调方法</a></li>
 <li class="nav-sub"><a href="ch08.html#分子谱图自然语言转换">（2）分子、谱图自然语言转换</a></li>
@@ -378,45 +359,38 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#分析实验方案自动规划撰写">（1）分析实验方案自动规划撰写</a></li>
 <li class="nav-sub"><a href="ch08.html#光谱色谱建模代码一键生成">（2）光谱、色谱建模代码一键生成</a></li>
 <li class="nav-sub"><a href="ch08.html#实验参数优化智能建议输出">（3）实验参数优化智能建议输出</a></li>
-<li><a href="ch08.html#llm-辅助的分析化学任务">8.5 LLM 辅助的分析化学任务</a></li>
-<li class="nav-sub"><a href="ch08.html#实验报告自动整理生成">8.5.1 实验报告自动整理生成</a></li>
+<li class="nav-sub"><a href="ch08.html#实验报告生成与标准规范智能检索">8.4.4 实验报告生成与标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#报告字段的三类分工">（1）报告字段的三类分工</a></li>
 <li class="nav-sub"><a href="ch08.html#覆盖率口径78-是怎么算出来的">（2）覆盖率口径：7/8 是怎么算出来的</a></li>
 <li class="nav-sub"><a href="ch08.html#三种生成粒度全文段落字段">（3）三种生成粒度：全文、段落、字段</a></li>
-<li class="nav-sub"><a href="ch08.html#分析方法标准规范智能检索">8.5.2 分析方法标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#同一个问题四种问法">（1）同一个问题，四种问法</a></li>
 <li class="nav-sub"><a href="ch08.html#两类未命中与一次静默降级">（2）两类未命中与一次静默降级</a></li>
 <li class="nav-sub"><a href="ch08.html#召回手段与引用格式">（3）召回手段与引用格式</a></li>
-<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.5.3 仪器故障诊断文字问答系统</a></li>
+<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.4.5 仪器故障诊断文字问答系统</a></li>
 <li class="nav-sub"><a href="ch08.html#三种策略的成绩">（1）三种策略的成绩</a></li>
 <li class="nav-sub"><a href="ch08.html#四种错要分清">（2）四种“错”要分清</a></li>
 <li class="nav-sub"><a href="ch08.html#多步规划与它的边界">（3）多步规划与它的边界</a></li>
-<li><a href="ch08.html#生成式-ai-的局限与伦理">8.6 生成式 AI 的局限与伦理</a></li>
-<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避">8.6.1 LLM 化学预测幻觉问题规避</a></li>
+<li><a href="ch08.html#生成式-ai-的局限与伦理">8.5 生成式 AI 的局限与伦理</a></li>
+<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避与实验结果人工核验">8.5.1 LLM 化学预测幻觉问题规避与实验结果人工核验</a></li>
 <li class="nav-sub"><a href="ch08.html#幻觉不是一种错是五种">（1）幻觉不是一种错，是五种</a></li>
 <li class="nav-sub"><a href="ch08.html#判分器是幻觉的共犯">（2）判分器是幻觉的共犯</a></li>
 <li class="nav-sub"><a href="ch08.html#五层防线">（3）五层防线</a></li>
-<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.6.2 生成分子安全风险评估规范</a></li>
-<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
-<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
-<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
-<li class="nav-sub"><a href="ch08.html#ai-实验结果人工核验准则">8.6.3 AI 实验结果人工核验准则</a></li>
 <li class="nav-sub"><a href="ch08.html#四层核验">（1）四层核验</a></li>
 <li class="nav-sub"><a href="ch08.html#三类不能自动化的判断">（2）三类不能自动化的判断</a></li>
 <li class="nav-sub"><a href="ch08.html#四条核验准则">（3）四条核验准则</a></li>
-<li><a href="ch08.html#工具智能体mcp技能与提示词工程">8.7 工具：智能体、MCP、技能与提示词工程</a></li>
-<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.7.1 化学专用 AI 智能体搭建流程</a></li>
+<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.5.2 生成分子安全风险评估规范</a></li>
+<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
+<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
+<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
+<li><a href="ch08.html#工具智能体mcp-与技能">8.6 工具：智能体、MCP 与技能</a></li>
+<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.6.1 化学专用 AI 智能体搭建流程</a></li>
 <li class="nav-sub"><a href="ch08.html#五个部件">（1）五个部件</a></li>
 <li class="nav-sub"><a href="ch08.html#四种典型失败">（2）四种典型失败</a></li>
 <li class="nav-sub"><a href="ch08.html#一个化学专用到底专用在哪">（3）一个“化学专用”到底专用在哪</a></li>
-<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.7.2 工具调用实现自动化分析流程</a></li>
+<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.6.2 工具调用实现自动化分析流程</a></li>
 <li class="nav-sub"><a href="ch08.html#六条设计规范">（1）六条设计规范</a></li>
 <li class="nav-sub"><a href="ch08.html#工具调用的三条流水线规则">（2）工具调用的三条流水线规则</a></li>
 <li class="nav-sub"><a href="ch08.html#两种封装形式协议与技能">（3）两种封装形式：协议与技能</a></li>
-<li class="nav-sub"><a href="ch08.html#结构化专业提示词优化技巧">8.7.3 结构化专业提示词优化技巧</a></li>
-<li class="nav-sub"><a href="ch08.html#四种输出格式的实测">（1）四种输出格式的实测</a></li>
-<li class="nav-sub"><a href="ch08.html#五要素模板">（2）五要素模板</a></li>
-<li class="nav-sub"><a href="ch08.html#为什么等模型变强不是策略">（3）为什么“等模型变强”不是策略</a></li>
 <li><a href="ch08.html#本章小结">本章小结</a></li>
 <li><a href="ch08.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch08.html#一概念辨析">一、概念辨析</a></li>
@@ -442,12 +416,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch09.html#从注意力到跨模态对齐">（1）从注意力到跨模态对齐</a></li>
 <li class="nav-sub"><a href="ch09.html#一次诚实的失败与三项消融">（2）一次诚实的失败与三项消融</a></li>
 <li><a href="ch09.html#伪样本构建技术">9.3 伪样本构建技术</a></li>
-<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本原理">9.3.1 跨模态混合生成伪样本原理</a></li>
+<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本与模态不均衡扩充">9.3.1 跨模态混合生成伪样本与模态不均衡扩充</a></li>
 <li class="nav-sub"><a href="ch09.html#混合公式与跨模态的特殊性">（1）混合公式与跨模态的特殊性</a></li>
-<li class="nav-sub"><a href="ch09.html#模态数据不均衡扩充方案">9.3.2 模态数据不均衡扩充方案</a></li>
-<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（1）两类不均衡要分开</a></li>
-<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（2）相关系数为什么会骗人</a></li>
-<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.3 伪样本有效性定量验证方法</a></li>
+<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（2）两类不均衡要分开</a></li>
+<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（3）相关系数为什么会骗人</a></li>
+<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.2 伪样本有效性定量验证方法</a></li>
 <li class="nav-sub"><a href="ch09.html#查一真值一致性">（1）查一：真值一致性</a></li>
 <li class="nav-sub"><a href="ch09.html#查二分布保真度">（2）查二：分布保真度</a></li>
 <li class="nav-sub"><a href="ch09.html#查三下游效用">（3）查三：下游效用</a></li>
@@ -468,29 +441,22 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch10.html#学习目标">学习目标</a></li>
 <li><a href="ch10.html#光谱分析技术概述">10.1 光谱分析技术概述</a></li>
 <li class="nav-sub"><a href="ch10.html#光谱分析的基本原理与分类">10.1.1 光谱分析的基本原理与分类</a></li>
-<li class="nav-sub"><a href="ch10.html#紫外-可见吸收光谱">10.1.2 紫外-可见吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#红外吸收光谱">10.1.3 红外吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼光谱与表面增强拉曼光谱">10.1.4 拉曼光谱与表面增强拉曼光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#荧光光谱">10.1.5 荧光光谱</a></li>
+<li class="nav-sub"><a href="ch10.html#常见光谱类型与数据特征紫外-可见红外拉曼与-sers荧光">10.1.2 常见光谱类型与数据特征（紫外-可见、红外、拉曼与 SERS、荧光）</a></li>
 <li><a href="ch10.html#光谱数据预处理与特征提取">10.2 光谱数据预处理与特征提取</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念与质量评估">10.2.1 光谱数据的基本概念与质量评估</a></li>
-<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法">10.2.2 噪声来源与降噪方法</a></li>
+<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念质量评估与解释基础">10.2.1 光谱数据的基本概念、质量评估与解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法传统方法与深度学习">10.2.2 噪声来源与降噪方法（传统方法与深度学习）</a></li>
 <li class="nav-sub"><a href="ch10.html#基线校正与光谱预处理流程">10.2.3 基线校正与光谱预处理流程</a></li>
-<li class="nav-sub"><a href="ch10.html#基于深度学习的降噪">10.2.4 基于深度学习的降噪</a></li>
-<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.5 特征提取方法</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据解释基础">10.2.6 光谱数据解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.4 特征提取方法</a></li>
 <li><a href="ch10.html#ai-在红外光谱分析中的应用">10.3 AI 在红外光谱分析中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#细菌抗生素敏感性检测">10.3.1 细菌抗生素敏感性检测</a></li>
 <li class="nav-sub"><a href="ch10.html#疾病早期诊断血清红外光谱">10.3.2 疾病早期诊断（血清红外光谱）</a></li>
 <li class="nav-sub"><a href="ch10.html#环境微塑料的识别与分类">10.3.3 环境微塑料的识别与分类</a></li>
 <li class="nav-sub"><a href="ch10.html#红外光谱数据库与谱库检索">10.3.4 红外光谱数据库与谱库检索</a></li>
 <li><a href="ch10.html#ai-在拉曼与表面增强拉曼光谱分析中的应用">10.4 AI 在拉曼与表面增强拉曼光谱分析中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计">10.4.1 SERS 基底与报告分子的智能设计</a></li>
-<li class="nav-sub"><a href="ch10.html#ai-指导基底与报告分子的合成">10.4.2 AI 指导基底与报告分子的合成</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.3 拉曼仪器与光谱预处理的智能化</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.4 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#常用的机器学习与深度学习方法">10.4.5 常用的机器学习与深度学习方法</a></li>
-<li class="nav-sub"><a href="ch10.html#数据增强迁移学习与-sers-数据库">10.4.6 数据增强、迁移学习与 SERS 数据库</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计与合成">10.4.1 SERS 基底与报告分子的智能设计与合成</a></li>
+<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.2 拉曼仪器与光谱预处理的智能化</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.3 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
+<li class="nav-sub"><a href="ch10.html#常用方法数据增强迁移学习与-sers-数据库">10.4.4 常用方法、数据增强、迁移学习与 SERS 数据库</a></li>
 <li><a href="ch10.html#ai-在紫外-可见光谱与比色传感中的应用">10.5 AI 在紫外-可见光谱与比色传感中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#紫外-可见光谱的机器学习预测">10.5.1 紫外-可见光谱的机器学习预测</a></li>
 <li class="nav-sub"><a href="ch10.html#比色传感与数字图像分析">10.5.2 比色传感与数字图像分析</a></li>
@@ -500,8 +466,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch10.html#发光材料合成与荧光分析">10.6.1 发光材料合成与荧光分析</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光传感器阵列与深度学习">10.6.2 荧光传感器阵列与深度学习</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光成像与去噪">10.6.3 荧光成像与去噪</a></li>
-<li class="nav-sub"><a href="ch10.html#电化学发光分析">10.6.4 电化学发光分析</a></li>
-<li class="nav-sub"><a href="ch10.html#化学发光分析">10.6.5 化学发光分析</a></li>
+<li class="nav-sub"><a href="ch10.html#化学发光与电化学发光分析">10.6.4 化学发光与电化学发光分析</a></li>
 <li><a href="ch10.html#本章小结">本章小结</a></li>
 <li><a href="ch10.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch10.html#一概念辨析">一、概念辨析</a></li>
@@ -514,21 +479,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch11.html#学习目标">学习目标</a></li>
 <li><a href="ch11.html#色谱分析基础与-ai-应用">11.1 色谱分析基础与 AI 应用</a></li>
 <li class="nav-sub"><a href="ch11.html#色谱分离与检测基础">11.1.1 色谱分离与检测基础</a></li>
-<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模">11.1.2 定量结构-保留关系（QSRR）建模</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱保留时间预测与分离优化">11.1.3 色谱保留时间预测与分离优化</a></li>
-<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.4 全二维色谱的图像分析与重对齐</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.5 色谱-质谱联用在挥发组学中的应用</a></li>
+<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模保留时间预测与分离优化">11.1.2 定量结构-保留关系（QSRR）建模、保留时间预测与分离优化</a></li>
+<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.3 全二维色谱的图像分析与重对齐</a></li>
+<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.4 色谱-质谱联用在挥发组学中的应用</a></li>
 <li><a href="ch11.html#质谱分析基础">11.2 质谱分析基础</a></li>
-<li class="nav-sub"><a href="ch11.html#电离源与质量分析器">11.2.1 电离源与质量分析器</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱分辨率与质量准确度">11.2.2 质谱分辨率与质量准确度</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.3 质谱数据处理与峰检测</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱仪器基础电离源质量分析器与分辨率">11.2.1 质谱仪器基础：电离源、质量分析器与分辨率</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.2 质谱数据处理与峰检测</a></li>
 <li><a href="ch11.html#质谱鉴定与谱库检索">11.3 质谱鉴定与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#谱图匹配与谱库检索">11.3.1 谱图匹配与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#maldi-tof-细菌分型">11.3.2 MALDI-TOF 细菌分型</a></li>
 <li class="nav-sub"><a href="ch11.html#相似度判定与小样本统计评估">11.3.3 相似度判定与小样本统计评估</a></li>
-<li class="nav-sub"><a href="ch11.html#常用机器学习方法与高维数据可视化">11.4.1 常用机器学习方法与高维数据可视化</a></li>
-<li class="nav-sub"><a href="ch11.html#特征选择与分类">11.4.2 特征选择与分类</a></li>
-<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.3 代谢组学数据分析平台</a></li>
+<li class="nav-sub"><a href="ch11.html#常用机器学习方法特征选择与高维数据可视化">11.4.1 常用机器学习方法、特征选择与高维数据可视化</a></li>
+<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.2 代谢组学数据分析平台</a></li>
 <li class="nav-sub"><a href="ch11.html#lc-ms-与蛋白质组数据结构">11.5.1 LC-MS 与蛋白质组数据结构</a></li>
 <li class="nav-sub"><a href="ch11.html#深度学习预测谱图库与翻译后修饰预测">11.5.2 深度学习预测谱图库与翻译后修饰预测</a></li>
 <li class="nav-sub"><a href="ch11.html#代谢物注释与谱图预测">11.5.3 代谢物注释与谱图预测</a></li>
@@ -541,25 +503,21 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li class="nav-chapter"><a href="ch12.html">第 12 章 AI 在核磁共振波谱学中的应用</a><ul>
 <li><a href="ch12.html#学习目标">学习目标</a></li>
-<li><a href="ch12.html#概述">12.1 概述</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁信号基础与传统解析难点">12.1.1 核磁信号基础与传统解析难点</a></li>
-<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.2 AI赋能核磁分析核心优势</a></li>
-<li><a href="ch12.html#核磁共振谱">12.2 核磁共振谱</a></li>
-<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.2.1 化学位移、耦合规律与重叠峰分离</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.2 核磁原始数据预处理流程</a></li>
-<li><a href="ch12.html#分子结构与波谱构效关系">12.3 分子结构与波谱构效关系</a></li>
-<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.3.1 定量结构—波谱关系（QSSR）</a></li>
-<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.3.2 构象平均对位移的影响</a></li>
-<li class="nav-sub"><a href="ch12.html#候选结构排序dp4-式后验">12.3.3 候选结构排序：DP4 式后验</a></li>
-<li><a href="ch12.html#正向预测由结构给出谱图">12.4 正向预测：由结构给出谱图</a></li>
-<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
-<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.2 数据规模与模拟—实验偏移</a></li>
-<li><a href="ch12.html#逆向预测由谱图反推结构">12.5 逆向预测：由谱图反推结构</a></li>
-<li class="nav-sub"><a href="ch12.html#候选池噪声与打分函数">12.5.1 候选池、噪声与打分函数</a></li>
-<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.2 天然产物的候选漏斗与二维约束</a></li>
-<li><a href="ch12.html#ai-在谱学信息解析中的应用">12.6 AI 在谱学信息解析中的应用</a></li>
-<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.6.1 HSQC 峰拾取与三组分混合物拆分</a></li>
-<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.2 一键结构推导：端到端流程</a></li>
+<li><a href="ch12.html#核磁共振基础与数据预处理">12.1 核磁共振基础与数据预处理</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁信号基础传统解析难点与-ai-赋能优势">12.1.1 核磁信号基础、传统解析难点与 AI 赋能优势</a></li>
+<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.1.2 化学位移、耦合规律与重叠峰分离</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.1.3 核磁原始数据预处理流程</a></li>
+<li><a href="ch12.html#分子结构与波谱构效关系">12.2 分子结构与波谱构效关系</a></li>
+<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.2.1 定量结构—波谱关系（QSSR）</a></li>
+<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.2.2 构象平均对位移的影响</a></li>
+<li><a href="ch12.html#正向预测由结构给出谱图">12.3 正向预测：由结构给出谱图</a></li>
+<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.3.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
+<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.3.2 数据规模与模拟—实验偏移</a></li>
+<li><a href="ch12.html#逆向预测由谱图反推结构">12.4 逆向预测：由谱图反推结构</a></li>
+<li class="nav-sub"><a href="ch12.html#候选池噪声打分函数与-dp4-式后验">12.4.1 候选池、噪声、打分函数与 DP4 式后验</a></li>
+<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.4.2 天然产物的候选漏斗与二维约束</a></li>
+<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.4.3 HSQC 峰拾取与三组分混合物拆分</a></li>
+<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.4.4 一键结构推导：端到端流程</a></li>
 <li><a href="ch12.html#本章小结">本章小结</a></li>
 <li><a href="ch12.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch12.html#一概念辨析">一、概念辨析</a></li>
@@ -576,29 +534,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch13.html#成像实验数据采集干扰来源">13.1.3 成像实验数据采集干扰来源</a></li>
 <li><a href="ch13.html#ai-在化学成像元素分子细胞活体中的应用">13.2 AI 在化学成像（元素、分子、细胞、活体）中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#元素分布成像噪声去除与可视化">13.2.1 元素分布成像噪声去除与可视化</a></li>
-<li class="nav-sub"><a href="ch13.html#单细胞分子成像区域智能分割">13.2.2 单细胞分子成像区域智能分割</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞与活体成像信号特征及单细胞分子成像区域智能分割">13.2.2 细胞与活体成像信号特征及单细胞分子成像区域智能分割</a></li>
 <li class="nav-sub"><a href="ch13.html#活体动态成像信号追踪算法">13.2.3 活体动态成像信号追踪算法</a></li>
+<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.2.4 激发编码多光谱成像与 AI 解混</a></li>
+<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.2.5 解混的实测对照、负结果与边界</a></li>
 <li><a href="ch13.html#ai-在单分子单细胞单颗粒测量中的应用">13.3 AI 在单分子、单细胞、单颗粒测量中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#微弱单分子信号增强识别">13.3.1 微弱单分子信号增强识别</a></li>
 <li class="nav-sub"><a href="ch13.html#单细胞图谱自动分类计数">13.3.2 单细胞图谱自动分类计数</a></li>
 <li class="nav-sub"><a href="ch13.html#纳米颗粒成像特征智能提取">13.3.3 纳米颗粒成像特征智能提取</a></li>
-<li><a href="ch13.html#ai-在细胞或动物成像中的应用">13.4 AI 在细胞或动物成像中的应用</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞成像与活体成像的信号特征">13.4.1 细胞成像与活体成像的信号特征</a></li>
-<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.4.2 激发编码多光谱成像与 AI 解混</a></li>
-<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.4.3 解混的实测对照、负结果与边界</a></li>
-<li><a href="ch13.html#ai-在多模态多尺度成像及动态成像与数据解析中的应用">13.5 AI 在多模态多尺度成像及动态成像与数据解析中的应用</a></li>
+<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.4 实战：U-Net 用于细胞图像分割</a></li>
+<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.4.1 化学荧光成像数据集标注制作</a></li>
+<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.4.2 U-Net 网络训练图像分割模型</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.4.3 细胞区域定量参数自动统计</a></li>
+<li><a href="ch13.html#多模态多尺度成像融合与动态解析">13.5 多模态多尺度成像融合与动态解析</a></li>
 <li class="nav-sub"><a href="ch13.html#宏观-微观多尺度成像配准融合">13.5.1 宏观-微观多尺度成像配准融合</a></li>
 <li class="nav-sub"><a href="ch13.html#时序动态成像变化趋势追踪">13.5.2 时序动态成像变化趋势追踪</a></li>
-<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位分析">13.5.3 多成像模态联合物质定位分析</a></li>
-<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.6 实战：U-Net 用于细胞图像分割</a></li>
-<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.6.1 化学荧光成像数据集标注制作</a></li>
-<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.6.2 U-Net 网络训练图像分割模型</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.6.3 细胞区域定量参数自动统计</a></li>
-<li><a href="ch13.html#多模态成像融合">13.7 多模态成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.7.1 SERS 与质谱成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐">13.7.2 质谱成像与荧光成像像素对齐</a></li>
-<li class="nav-sub"><a href="ch13.html#跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
-<li class="nav-sub"><a href="ch13.html#生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
+<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.5.3 SERS 与质谱成像融合</a></li>
+<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐及跨成像特征融合">13.5.4 质谱成像与荧光成像像素对齐及跨成像特征融合</a></li>
+<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位与生物组织多组分空间定位">13.5.5 多成像模态联合物质定位与生物组织多组分空间定位</a></li>
 <li><a href="ch13.html#本章小结">本章小结</a></li>
 <li><a href="ch13.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch13.html#一概念辨析">一、概念辨析</a></li>
@@ -610,33 +563,26 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-chapter"><a href="ch14.html">第 14 章 AI 在生物与化学传感器中的应用</a><ul>
 <li><a href="ch14.html#学习目标">学习目标</a></li>
 <li><a href="ch14.html#传感器概述与分类">14.1 传感器概述与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#传感器与化学传感器基本概念">14.1.1 传感器与化学传感器基本概念</a></li>
-<li class="nav-sub"><a href="ch14.html#化学传感器的分类">14.1.2 化学传感器的分类</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成与优点">14.1.3 生物传感器的原理、组成与优点</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的分类">14.1.4 生物传感器的分类</a></li>
+<li class="nav-sub"><a href="ch14.html#传感器与化学传感器的基本概念及分类">14.1.1 传感器与化学传感器的基本概念及分类</a></li>
+<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成优点与分类">14.1.2 生物传感器的原理、组成、优点与分类</a></li>
 <li><a href="ch14.html#电化学传感器原理与性能指标">14.2 电化学传感器原理与性能指标</a></li>
-<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类">14.2.1 电化学传感器的工作原理与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#电位型电流型与电导型传感器">14.2.2 电位型、电流型与电导型传感器</a></li>
-<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.3 灵敏度、选择性与响应时间</a></li>
+<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类电位型电流型电导型">14.2.1 电化学传感器的工作原理与分类（电位型、电流型、电导型）</a></li>
+<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.2 灵敏度、选择性与响应时间</a></li>
 <li><a href="ch14.html#ai-与生化传感结合的方法基础">14.3 AI 与生化传感结合的方法基础</a></li>
 <li class="nav-sub"><a href="ch14.html#生化传感与人工智能结合的发展历程">14.3.1 生化传感与人工智能结合的发展历程</a></li>
-<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色降噪定性定量">14.3.2 AI 在传感器数据处理中的角色（降噪、定性、定量）</a></li>
-<li class="nav-sub"><a href="ch14.html#常用的-ai-算法">14.3.3 常用的 AI 算法</a></li>
-<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.4 数据治理与 FAIR 原则</a></li>
+<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色与常用算法">14.3.2 AI 在传感器数据处理中的角色与常用算法</a></li>
+<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.3 数据治理与 FAIR 原则</a></li>
 <li><a href="ch14.html#ai-在生物传感器中的应用">14.4 AI 在生物传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#即时检测poct">14.4.1 即时检测（POCT）</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子">14.4.2 可穿戴与柔性生物电子</a></li>
+<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子及医疗检测">14.4.2 可穿戴与柔性生物电子及医疗检测</a></li>
 <li class="nav-sub"><a href="ch14.html#食品检测">14.4.3 食品检测</a></li>
 <li class="nav-sub"><a href="ch14.html#基于智能手机的检测">14.4.4 基于智能手机的检测</a></li>
 <li><a href="ch14.html#ai-在电化学传感器中的应用">14.5 AI 在电化学传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#诊断辅助与电位电流传感">14.5.1 诊断辅助与电位、电流传感</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与医疗检测">14.5.2 可穿戴与医疗检测</a></li>
-<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.3 气体传感与材料制备</a></li>
-<li class="nav-sub"><a href="ch14.html#小数据集算法与智能制备">14.5.4 小数据集算法与智能制备</a></li>
-<li><a href="ch14.html#其它新型的多模型结合与传感">14.6 其它新型的多模型结合与传感</a></li>
-<li class="nav-sub"><a href="ch14.html#集成学习与多模型融合">14.6.1 集成学习与多模型融合</a></li>
-<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.2 可解释 AI 与白盒决策</a></li>
-<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.3 机器学习辅助传感器与材料设计</a></li>
+<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.2 气体传感与材料制备</a></li>
+<li><a href="ch14.html#可解释-ai-与智能传感设计">14.6 可解释 AI 与智能传感设计</a></li>
+<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.1 可解释 AI 与白盒决策</a></li>
+<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.2 机器学习辅助传感器与材料设计</a></li>
 <li><a href="ch14.html#本章小结">本章小结</a></li>
 <li><a href="ch14.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch14.html#一概念辨析">一、概念辨析</a></li>
@@ -662,7 +608,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch15.html#疾病诊断与即时检测">15.4.1 疾病诊断与即时检测</a></li>
 <li class="nav-sub"><a href="ch15.html#药物筛选高通量系统">15.4.2 药物筛选高通量系统</a></li>
 <li class="nav-sub"><a href="ch15.html#深度学习评估红细胞变形能力完整案例">15.4.3 深度学习评估红细胞变形能力（完整案例）</a></li>
-<li><a href="ch15.html#展望">15.5 展望</a></li>
 <li><a href="ch15.html#本章小结">本章小结</a></li>
 <li><a href="ch15.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch15.html#一概念辨析">一、概念辨析</a></li>
@@ -678,22 +623,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#仪器硬件嵌入式-ai-芯片部署">16.1.1 仪器硬件嵌入式 AI 芯片部署</a></li>
 <li class="nav-sub"><a href="ch16.html#量化为什么通常不毁掉线性模型">（1）量化为什么通常不毁掉线性模型</a></li>
 <li class="nav-sub"><a href="ch16.html#延迟到底由什么决定">（2）延迟到底由什么决定</a></li>
-<li class="nav-sub"><a href="ch16.html#仪器实时采集数据在线建模">16.1.2 仪器实时采集数据在线建模</a></li>
-<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.3 软硬件一体化智能分析终端</a></li>
+<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.2 软硬件一体化智能分析终端</a></li>
 <li class="nav-sub"><a href="ch16.html#五阶段流水线与两种实现">（1）五阶段流水线与两种实现</a></li>
 <li class="nav-sub"><a href="ch16.html#一体化到底一体了什么">（2）「一体化」到底一体了什么</a></li>
 <li><a href="ch16.html#ai-赋能化学测量数据获取">16.2 AI 赋能化学测量数据获取</a></li>
-<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数">16.2.1 AI 自动优化仪器采集参数</a></li>
+<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数与自适应扫描">16.2.1 AI 自动优化仪器采集参数与自适应扫描</a></li>
 <li class="nav-sub"><a href="ch16.html#先把响应面算出来">（1）先把响应面算出来</a></li>
 <li class="nav-sub"><a href="ch16.html#搜索算法值不值那点建模开销">（2）搜索算法值不值那点建模开销</a></li>
-<li class="nav-sub"><a href="ch16.html#自适应扫描减少测量耗时">16.2.2 自适应扫描减少测量耗时</a></li>
-<li class="nav-sub"><a href="ch16.html#两种选点方式">（1）两种选点方式</a></li>
-<li class="nav-sub"><a href="ch16.html#工作点怎么选">（2）工作点怎么选</a></li>
-<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.3 微弱信号 AI 增强提升检出限</a></li>
+<li class="nav-sub"><a href="ch16.html#两种选点方式">（3）两种选点方式</a></li>
+<li class="nav-sub"><a href="ch16.html#工作点怎么选">（4）工作点怎么选</a></li>
+<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.2 微弱信号 AI 增强提升检出限</a></li>
 <li class="nav-sub"><a href="ch16.html#分子分母一起看">（1）分子分母一起看</a></li>
 <li class="nav-sub"><a href="ch16.html#峰位漂移又一个被推翻的直觉">（2）峰位漂移：又一个被推翻的直觉</a></li>
 <li><a href="ch16.html#从离线到在线智能分析系统">16.3 从离线到在线：智能分析系统</a></li>
-<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线">16.3.1 在线实时监测数据处理流水线</a></li>
+<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线与在线建模">16.3.1 在线实时监测数据处理流水线与在线建模</a></li>
 <li class="nav-sub"><a href="ch16.html#工业流程连续智能检测架构">16.3.2 工业流程连续智能检测架构</a></li>
 <li class="nav-sub"><a href="ch16.html#一条没有生效的确认规则">（1）一条没有生效的确认规则</a></li>
 <li class="nav-sub"><a href="ch16.html#按工艺要求选架构">（2）按工艺要求选架构</a></li>
@@ -701,11 +644,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#四种检测器">（1）四种检测器</a></li>
 <li class="nav-sub"><a href="ch16.html#报警疲劳与检测责任">（2）报警疲劳与检测责任</a></li>
 <li><a href="ch16.html#化学测量智能数据库与平台">16.4 化学测量智能数据库与平台</a></li>
-<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储架构">16.4.1 标准化仪器数据云端存储架构</a></li>
+<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储与多实验室共享安全">16.4.1 标准化仪器数据云端存储与多实验室共享安全</a></li>
 <li class="nav-sub"><a href="ch16.html#最小元数据字段">（1）最小元数据字段</a></li>
 <li class="nav-sub"><a href="ch16.html#能打开为什么不等于能复算">（2）「能打开」为什么不等于「能复算」</a></li>
+<li class="nav-sub"><a href="ch16.html#多实验室共享的粒度与安全">（3）多实验室共享的粒度与安全</a></li>
 <li class="nav-sub"><a href="ch16.html#数据库-ai-检索建模一体化平台">16.4.2 数据库 AI 检索、建模一体化平台</a></li>
-<li class="nav-sub"><a href="ch16.html#多实验室数据共享安全方案">16.4.3 多实验室数据共享安全方案</a></li>
 <li><a href="ch16.html#本章小结">本章小结</a></li>
 <li><a href="ch16.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch16.html#一概念辨析">一、概念辨析</a></li>
@@ -727,15 +670,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#几条必须写进正文的边界">（1）几条必须写进正文的边界</a></li>
 <li class="nav-sub"><a href="ch17.html#国内工作的落点">（2）国内工作的落点</a></li>
 <li><a href="ch17.html#自驱动实验室的核心架构dmta-l-闭环">17.2 自驱动实验室的核心架构（DMTA-L 闭环）</a></li>
-<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑">17.2.1 DMTA-L 数据—建模—测试闭环逻辑</a></li>
+<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑与实验反馈迭代优化">17.2.1 DMTA-L 数据—建模—测试闭环逻辑与实验反馈迭代优化</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环省下的到底是什么">（1）闭环省下的到底是什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么三类缺陷要分开看">（2）为什么三类缺陷要分开看</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环系统-ai-决策模块功能">17.2.2 闭环系统 AI 决策模块功能</a></li>
 <li class="nav-sub"><a href="ch17.html#决策模块不负责加快实验">（1）决策模块不负责加快实验</a></li>
-<li class="nav-sub"><a href="ch17.html#实验反馈迭代优化完整流程">17.2.3 实验反馈迭代优化完整流程</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么本节值得单独占一节">（1）为什么本节值得单独占一节</a></li>
 <li><a href="ch17.html#低成本自驱动实验室解决方案">17.3 低成本自驱动实验室解决方案</a></li>
 <li class="nav-sub"><a href="ch17.html#小型自动化仪器低成本改造">17.3.1 小型自动化仪器低成本改造</a></li>
-<li class="nav-sub"><a href="ch17.html#负-regret-不是好消息是评价口径坏了">（1）负 regret 不是好消息，是评价口径坏了</a></li>
+<li class="nav-sub"><a href="ch17.html#负-regret-是评价口径出了错">（1）负 regret 是评价口径出了错</a></li>
 <li class="nav-sub"><a href="ch17.html#成本结论的适用边界">（2）成本结论的适用边界</a></li>
 <li class="nav-sub"><a href="ch17.html#开源机器人控制代码框架">17.3.2 开源机器人控制代码框架</a></li>
 <li class="nav-sub"><a href="ch17.html#为什么开源不等于可复算">（1）为什么「开源」不等于「可复算」</a></li>
@@ -745,12 +687,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#从实验操作转向数据建模专家">17.4.1 从实验操作转向数据建模专家</a></li>
 <li class="nav-sub"><a href="ch17.html#转移的是时间不是责任">（1）转移的是时间，不是责任</a></li>
 <li class="nav-sub"><a href="ch17.html#占比之外的绝对值与设定边界">（2）占比之外的绝对值与设定边界</a></li>
-<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发方向">17.4.2 AI 工具、自动化系统研发方向</a></li>
-<li class="nav-sub"><a href="ch17.html#一个必须照实写的负结果">（1）一个必须照实写的负结果</a></li>
+<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发与交叉学科复合型人才能力要求">17.4.2 AI 工具、自动化系统研发与交叉学科复合型人才能力要求</a></li>
+<li class="nav-sub"><a href="ch17.html#一个应当保留的负结果">（1）一个应当保留的负结果</a></li>
 <li class="nav-sub"><a href="ch17.html#瓶颈由实测决定不由叙述顺序决定">（2）瓶颈由实测决定，不由叙述顺序决定</a></li>
-<li class="nav-sub"><a href="ch17.html#交叉学科复合型人才能力要求">17.4.3 交叉学科复合型人才能力要求</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（1）为什么「最少组合」等于全部六项</a></li>
-<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（2）矩阵能算什么，不能算什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（3）为什么「最少组合」等于全部六项</a></li>
+<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（4）矩阵能算什么，不能算什么</a></li>
 <li><a href="ch17.html#全书项目设计一个自驱动分析系统">17.5 全书项目：设计一个自驱动分析系统</a></li>
 <li class="nav-sub"><a href="ch17.html#目标检测任务与硬件选型规划">17.5.1 目标检测任务与硬件选型规划</a></li>
 <li class="nav-sub"><a href="ch17.html#验收线要先写要能判">（1）验收线要先写、要能判</a></li>
@@ -786,7 +727,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <ul>
 <li><strong>本文件是全书结构的唯一真值</strong>（2026-12-08 用户定）：部分 / 章 / 二级节 / 三级节的编号、顺序与标题一律以此为准；<strong>结构若有变动，先改本文件，再同步各章 md、学伴锚点与教学代码</strong>。任何外部文件都不得反向覆盖本文件。</li>
 <li>历史溯源（<strong>不作依据、不再对齐</strong>）：2026-11-13 曾由 <code>E:/CH/书/书终版(带3级标题) 0828.docx</code> 导出大纲。该 Word 源件自此<strong>作废</strong>，其旧标题、旧编号、带英文后缀的章名均不再维护，也不再作为交稿对齐对象。</li>
-<li>规模：4 个部分 / 17 章 / 96 个二级节 / 311 个完整编号三级节 / 63 个四级简写条目</li>
+<li>规模：4 个部分 / 17 章 / 89 个二级节 / 257 个完整编号三级节 / 60 个四级简写条目（2026-12-19 第 2 章 2.2、2.3 并节后由 311 减为 308，第 3 章 3.2、3.3 并节后减为 303，第 4 章 4.3、4.6 并节并删 4.5.1 后减为 300，第 5 章 5.2、5.3、5.5 并节后减为 297，第 6 章 6.1、6.3、6.4 并节后减为 294，第 7 章 7.1、7.3、7.4、7.5、7.6 并节后减为 289，第 8 章 8.5、8.6、8.7 并节后减为 286，第 9 章 9.3.1、9.3.2 并节后减为 285，第 10 章 10.1、10.2、10.4、10.6 并节后减为 277，第 11 章 11.1、11.2、11.4 并节后减为 274，第 12 章 6 个二级节重组为 4 个后减为 272，第 13 章 13.2、13.4、13.6、13.7 并节后减为 269，第 14 章 14.1、14.2、14.3、14.5、14.6 并节并删 14.6.1 后减为 262，第 15 章取消空二级节 15.5 后三级节仍 262，第 16 章 16.1、16.2、16.4 并节并把原 16.1.2 移入 16.3.1 后减为 259，第 17 章 17.2、17.4 并节后减为 257）</li>
 </ul>
 <blockquote>
 <p><strong>编号体例说明</strong>：<strong>三级节已于 2026-12-08 全书统一为 <code>4.2.1</code> 这类完整编号</strong>：原第 1、2、3、5、7、9、16、17 章二级节下直接写 <code>1. 2. 3.</code> 的<strong>章内简写</strong>条目共 139 条，已逐条换算为 <code>N.M.K</code>，编号与标题均以各章正文 <code>### N.M.K 标题</code> 为真值（其中 5 条标题顺带与正文对齐，见下）。第 4、6、8 章二级节下的四级条目仍为 <code>1. 2. 3.</code> 章内简写（共 63 条），正文无对应层级，按原样保留。</p>
@@ -839,9 +780,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p><strong>顺带修正的两处结构漏项</strong>（原目录与正文条数不等，现均以正文为准）：</p>
 <ul>
 <li>第 11 章 11.5：目录原为 4 条，正文已并节为 3 条——原 11.5.2「深度学习预测谱图库」与原 11.5.3「磷酸化与糖基化修饰的预测」并为一节「11.5.2 深度学习预测谱图库与翻译后修饰预测」，原 11.5.4 顺延为 11.5.3。</li>
-<li>第 14 章 14.6：目录该二级节下三级节全部缺失，已补 14.6.1 集成学习与多模型融合、14.6.2 可解释 AI 与白盒决策、14.6.3 机器学习辅助传感器与材料设计。</li>
+<li>第 14 章 14.6：现为 14.6.1 可解释 AI 与白盒决策、14.6.2 机器学习辅助传感器与材料设计（2026-12-20 并节，删原 14.6.1 集成学习与多模型融合，与第 4 章 4.2.5 重复）。</li>
 </ul>
-<p>至此 <strong>17 章三级节条数与正文完全一致（311 条）</strong>。仅余 4 处标题写法差异，均系目录保留纯文本大纲形态、正文使用排版形态所致，不视为漂移：4.4.1（<code>R²</code> 对 <code>$R^2$</code>）、12.1.2（<code>AI 赋能</code> 对 <code>AI赋能</code>）、14.5.2 与 15.1.2（目录带括注、正文为简写标题）。</p>
+<p>至此 <strong>17 章三级节条数与正文完全一致（2026-12-19 第 2 章、第 3 章并节后为 303 条，第 4 章并节并删 4.5.1 后为 300 条，第 5 章 5.2、5.3、5.5 并节后为 297 条，第 6 章 6.1、6.3、6.4 并节后为 294 条，第 7 章并节后为 289 条，第 8 章并节后为 286 条，第 9 章并节后为 285 条，第 10 章并节后为 277 条，第 11 章并节后为 274 条，第 12 章 6 个二级节重组为 4 个后为 272 条，第 13 章并节后为 269 条，第 14 章并节并删 14.6.1 后为 262 条）</strong>。仅余 3 处标题写法差异，均系目录保留纯文本大纲形态、正文使用排版形态所致，不视为漂移：4.4.1（<code>R²</code> 对 <code>$R^2$</code>）、12.1.2（<code>AI 赋能</code> 对 <code>AI赋能</code>）、15.1.2（目录带括注、正文为简写标题）。</p>
 </blockquote>
 <section id="第一部分基础篇" class="level2">
 <h2>第一部分：基础篇</h2>
@@ -914,15 +855,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</strong></p>
 <ul>
-<li>2.2.1 Trae：分子建模代码一键生成功能</li>
-<li>2.2.2 Cursor：本地化学项目工程搭建</li>
-<li>2.2.3 Codex：色谱质谱数据处理代码优化</li>
+<li>2.2.1 AI 辅助编程工具与工作流（Trae、Cursor、Codex）</li>
 </ul></li>
 <li><p><strong>2.3 Prompt 工程：如何向 AI 提问</strong></p>
 <ul>
 <li>2.3.1 化学任务结构化提示词模板</li>
-<li>2.3.2 谱图解析、建模专属提问技巧</li>
-<li>2.3.3 多轮对话优化 AI 输出代码质量</li>
+<li>2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</li>
 </ul></li>
 <li><p><strong>2.4 化学信息的 “机器可读” 语言与分子表示</strong></p>
 <ul>
@@ -952,20 +890,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>3.2 数据清洗</strong></p>
 <ul>
-<li>3.2.1 处理缺失值（空值）</li>
-<li>3.2.2 处理重复值（冗余）</li>
-<li>3.2.3 处理异常值（离群点）</li>
-<li>3.2.4 统一格式与规范（一致性）</li>
-<li>3.2.5 纠正逻辑错误（合理性）</li>
-<li>3.2.6 处理无关数据（降噪）</li>
+<li>3.2.1 缺失值与重复值处理</li>
+<li>3.2.2 异常值、格式一致性与逻辑合理性处理</li>
+<li>3.2.3 无关数据剔除与降噪</li>
 </ul></li>
 <li><p><strong>3.3 特征工程</strong></p>
 <ul>
-<li>3.3.1 特征构建</li>
-<li>3.3.2 特征编码</li>
-<li>3.3.3 特征变换</li>
-<li>3.3.4 特征选择</li>
-<li>3.3.5 特征提取</li>
+<li>3.3.1 特征构建与编码</li>
+<li>3.3.2 特征变换</li>
+<li>3.3.3 特征选择与特征提取</li>
 </ul></li>
 </ul>
 </section>
@@ -1088,9 +1021,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>4.3 模型训练：超参数调整与优化策略</strong></p>
 <ul>
-<li>4.3.1 网格搜索与随机搜索</li>
-<li>4.3.2 贝叶斯优化</li>
-<li>4.3.3 光谱模型的最优参数组合：预处理 × 成分数</li>
+<li>4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</li>
+<li>4.3.2 光谱模型的最优参数组合：预处理 × 成分数</li>
 </ul></li>
 <li><p><strong>4.4 模型评估</strong></p>
 <ul>
@@ -1121,19 +1053,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>4.5 无监督学习</strong></p>
 <ul>
-<li>4.5.1 无监督学习概述
-<ul>
-<li><ol type="1">
-<li>无监督算法挖掘未知样本规律</li>
-</ol></li>
-<li><ol start="2" type="1">
-<li>无监督预处理辅助有监督建模</li>
-</ol></li>
-<li><ol start="3" type="1">
-<li>未知混合物自动分组分析</li>
-</ol></li>
-</ul></li>
-<li>4.5.2 K-均值聚类
+<li>4.5.1 K-均值聚类
 <ul>
 <li><ol type="1">
 <li>K 值最优手肘法、轮廓系数选取</li>
@@ -1145,7 +1065,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>大批量质谱样本聚类实操</li>
 </ol></li>
 </ul></li>
-<li>4.5.3 层次聚类
+<li>4.5.2 层次聚类
 <ul>
 <li><ol type="1">
 <li>样本距离计算与聚类树构建</li>
@@ -1157,7 +1077,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>分子结构相似度分层聚类</li>
 </ol></li>
 </ul></li>
-<li>4.5.4 主成分分析
+<li>4.5.3 主成分分析
 <ul>
 <li><ol type="1">
 <li>PCA 特征贡献率筛选有效维度</li>
@@ -1172,9 +1092,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>4.6 交叉验证与模型选择</strong></p>
 <ul>
-<li>4.6.1 K 折交叉验证</li>
-<li>4.6.2 留一法</li>
-<li>4.6.3 多模型择优</li>
+<li>4.6.1 K 折交叉验证与留一法</li>
+<li>4.6.2 多模型择优</li>
 </ul></li>
 <li><p><strong>4.7 实战：近红外光谱定量分析完整流程</strong></p>
 <ul>
@@ -1196,14 +1115,12 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>5.2 激活函数与损失函数</strong></p>
 <ul>
 <li>5.2.1 主流激活函数优缺点对比</li>
-<li>5.2.2 回归 / 分类任务损失函数选型</li>
-<li>5.2.3 光谱建模损失函数优化方案</li>
+<li>5.2.2 回归 / 分类任务损失函数选型与光谱建模优化</li>
 </ul></li>
 <li><p><strong>5.3 梯度下降与反向传播</strong></p>
 <ul>
-<li>5.3.1 梯度下降参数更新数学逻辑</li>
-<li>5.3.2 反向传播误差传递计算流程</li>
-<li>5.3.3 学习率调整加速模型收敛</li>
+<li>5.3.1 梯度下降参数更新与反向传播误差传递</li>
+<li>5.3.2 学习率调整加速模型收敛</li>
 </ul></li>
 <li><p><strong>5.4 实战：用神经网络预测光谱浓度</strong></p>
 <ul>
@@ -1213,9 +1130,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>5.5 卷积神经网络（CNN）：谱图的 “局部特征探测器”</strong></p>
 <ul>
-<li>5.5.1 一维卷积核提取光谱特征原理</li>
-<li>5.5.2 池化层压缩谱图冗余信息</li>
-<li>5.5.3 CNN 相比传统机器学习优势</li>
+<li>5.5.1 一维卷积与池化提取光谱局部特征</li>
+<li>5.5.2 CNN 相比传统机器学习的优势与适用边界</li>
 </ul></li>
 <li><p><strong>5.6 RNN 与 LSTM</strong></p>
 <ul>
@@ -1243,8 +1159,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>6.1 图模型概述</strong></p>
 <ul>
 <li>6.1.1 分子图结构与图数据定义</li>
-<li>6.1.2 图神经网络适配化学任务优势</li>
-<li>6.1.3 分子建模图模型整体工作流程</li>
+<li>6.1.2 图神经网络适配化学任务的优势与整体工作流程</li>
 </ul></li>
 <li><p><strong>6.2 图模型分类</strong></p>
 <ul>
@@ -1287,15 +1202,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>6.3 预训练的图模型</strong></p>
 <ul>
-<li>6.3.1 大规模分子库预训练逻辑</li>
+<li>6.3.1 大规模分子库预训练逻辑与小样本任务优势</li>
 <li>6.3.2 预训练模型迁移学习微调方案</li>
-<li>6.3.3 小样本分子任务预训练优势</li>
 </ul></li>
 <li><p><strong>6.4 图模型应用</strong></p>
 <ul>
 <li>6.4.1 分子光谱信号正向预测</li>
-<li>6.4.2 药物分子构效关系分析</li>
-<li>6.4.3 未知分子理化性质批量预测</li>
+<li>6.4.2 药物分子构效关系与未知分子理化性质批量预测</li>
 </ul></li>
 </ul>
 </section>
@@ -1306,7 +1219,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <ul>
 <li>7.1.1 判别式与生成式模型核心区别</li>
 <li>7.1.2 生成模型在化学领域核心用途</li>
-<li>7.1.3 生成模型训练稳定化技巧</li>
 </ul></li>
 <li><p><strong>7.2 自编码器</strong></p>
 <ul>
@@ -1318,25 +1230,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <ul>
 <li>7.3.1 VAE 隐变量分布建模逻辑</li>
 <li>7.3.2 新分子、新谱图样本生成</li>
-<li>7.3.3 小样本数据集扩充方案</li>
 </ul></li>
 <li><p><strong>7.4 扩散模型</strong></p>
 <ul>
 <li>7.4.1 扩散加噪、去噪完整流程</li>
 <li>7.4.2 高保真模拟质谱、拉曼谱图</li>
-<li>7.4.3 稀缺标准样本自动生成</li>
 </ul></li>
-<li><p><strong>7.5 生成式 AI：从分子生成到数据增强</strong></p>
+<li><p><strong>7.5 生成式 AI：从分子生成到分析化学应用</strong></p>
 <ul>
 <li>7.5.1 全新结构分子自动生成框架</li>
-<li>7.5.2 光谱数据增强扩充训练集</li>
-<li>7.5.3 生成样本真实性校验方法</li>
-</ul></li>
-<li><p><strong>7.6 生成式 AI 在分析化学中的应用</strong></p>
-<ul>
-<li>7.6.1 缺失标准谱图模拟补全</li>
-<li>7.6.2 复杂基质干扰样本模拟生成</li>
-<li>7.6.3 低浓度微量样本数据扩增</li>
+<li>7.5.2 光谱数据增强与小样本扩充</li>
+<li>7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</li>
+<li>7.5.4 生成样本真实性校验方法</li>
 </ul></li>
 </ul>
 </section>
@@ -1361,7 +1266,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>8.3.2 实验条件、谱图参数自动提取</li>
 <li>8.3.3 文献知识构建化学知识库</li>
 </ul></li>
-<li><p><strong>8.4 LLM 与化学</strong></p>
+<li><p><strong>8.4 LLM 辅助的分析化学任务</strong></p>
 <ul>
 <li>8.4.1 概述
 <ul>
@@ -1399,24 +1304,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>实验参数优化智能建议输出</li>
 </ol></li>
 </ul></li>
+<li>8.4.4 实验报告生成与标准规范智能检索</li>
+<li>8.4.5 仪器故障诊断文字问答系统</li>
 </ul></li>
-<li><p><strong>8.5 LLM 辅助的分析化学任务</strong></p>
+<li><p><strong>8.5 生成式 AI 的局限与伦理</strong></p>
 <ul>
-<li>8.5.1 实验报告自动整理生成</li>
-<li>8.5.2 分析方法标准规范智能检索</li>
-<li>8.5.3 仪器故障诊断文字问答系统</li>
+<li>8.5.1 LLM 化学预测幻觉问题规避与实验结果人工核验</li>
+<li>8.5.2 生成分子安全风险评估规范</li>
 </ul></li>
-<li><p><strong>8.6 生成式 AI 的局限与伦理</strong></p>
+<li><p><strong>8.6 工具：智能体、MCP 与技能</strong></p>
 <ul>
-<li>8.6.1 LLM 化学预测幻觉问题规避</li>
-<li>8.6.2 生成分子安全风险评估规范</li>
-<li>8.6.3 AI 实验结果人工核验准则</li>
-</ul></li>
-<li><p><strong>8.7 工具：智能体、MCP、技能与提示词工程</strong></p>
-<ul>
-<li>8.7.1 化学专用 AI 智能体搭建流程</li>
-<li>8.7.2 工具调用实现自动化分析流程</li>
-<li>8.7.3 结构化专业提示词优化技巧</li>
+<li>8.6.1 化学专用 AI 智能体搭建流程</li>
+<li>8.6.2 工具调用实现自动化分析流程</li>
 </ul></li>
 </ul>
 </section>
@@ -1437,9 +1336,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>9.3 伪样本构建技术</strong></p>
 <ul>
-<li>9.3.1 跨模态混合生成伪样本原理</li>
-<li>9.3.2 模态数据不均衡扩充方案</li>
-<li>9.3.3 伪样本有效性定量验证方法</li>
+<li>9.3.1 跨模态混合生成伪样本与模态不均衡扩充</li>
+<li>9.3.2 伪样本有效性定量验证方法</li>
 </ul></li>
 <li><p><strong>9.4 应用案例</strong></p>
 <ul>
@@ -1458,19 +1356,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>10.1 光谱分析技术概述</strong></p>
 <ul>
 <li>10.1.1 光谱分析的基本原理与分类</li>
-<li>10.1.2 紫外-可见吸收光谱</li>
-<li>10.1.3 红外吸收光谱</li>
-<li>10.1.4 拉曼光谱与表面增强拉曼光谱</li>
-<li>10.1.5 荧光光谱</li>
+<li>10.1.2 常见光谱类型与数据特征（紫外-可见、红外、拉曼与 SERS、荧光）</li>
 </ul></li>
 <li><p><strong>10.2 光谱数据预处理与特征提取</strong></p>
 <ul>
-<li>10.2.1 光谱数据的基本概念与质量评估</li>
-<li>10.2.2 噪声来源与降噪方法</li>
+<li>10.2.1 光谱数据的基本概念、质量评估与解释基础</li>
+<li>10.2.2 噪声来源与降噪方法（传统方法与深度学习）</li>
 <li>10.2.3 基线校正与光谱预处理流程</li>
-<li>10.2.4 基于深度学习的降噪</li>
-<li>10.2.5 特征提取方法</li>
-<li>10.2.6 光谱数据解释基础</li>
+<li>10.2.4 特征提取方法</li>
 </ul></li>
 <li><p><strong>10.3 AI 在红外光谱分析中的应用</strong></p>
 <ul>
@@ -1481,12 +1374,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>10.4 AI 在拉曼与表面增强拉曼光谱分析中的应用</strong></p>
 <ul>
-<li>10.4.1 SERS 基底与报告分子的智能设计</li>
-<li>10.4.2 AI 指导基底与报告分子的合成</li>
-<li>10.4.3 拉曼仪器与光谱预处理的智能化</li>
-<li>10.4.4 SERS 在食品安全、法医、医学与微生物检测中的应用</li>
-<li>10.4.5 常用的机器学习与深度学习方法</li>
-<li>10.4.6 数据增强、迁移学习与 SERS 数据库</li>
+<li>10.4.1 SERS 基底与报告分子的智能设计与合成</li>
+<li>10.4.2 拉曼仪器与光谱预处理的智能化</li>
+<li>10.4.3 SERS 在食品安全、法医、医学与微生物检测中的应用</li>
+<li>10.4.4 常用方法、数据增强、迁移学习与 SERS 数据库</li>
 </ul></li>
 <li><p><strong>10.5 AI 在紫外-可见光谱与比色传感中的应用</strong></p>
 <ul>
@@ -1500,8 +1391,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>10.6.1 发光材料合成与荧光分析</li>
 <li>10.6.2 荧光传感器阵列与深度学习</li>
 <li>10.6.3 荧光成像与去噪</li>
-<li>10.6.4 电化学发光分析</li>
-<li>10.6.5 化学发光分析</li>
+<li>10.6.4 化学发光与电化学发光分析</li>
 </ul></li>
 </ul>
 </section>
@@ -1511,16 +1401,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>11.1 色谱分析基础与 AI 应用</strong></p>
 <ul>
 <li>11.1.1 色谱分离与检测基础</li>
-<li>11.1.2 定量结构-保留关系（QSRR）建模</li>
-<li>11.1.3 色谱保留时间预测与分离优化</li>
-<li>11.1.4 全二维色谱的图像分析与重对齐</li>
-<li>11.1.5 色谱-质谱联用在挥发组学中的应用</li>
+<li>11.1.2 定量结构-保留关系（QSRR）建模、保留时间预测与分离优化</li>
+<li>11.1.3 全二维色谱的图像分析与重对齐</li>
+<li>11.1.4 色谱-质谱联用在挥发组学中的应用</li>
 </ul></li>
 <li><p><strong>11.2 质谱分析基础</strong></p>
 <ul>
-<li>11.2.1 电离源与质量分析器</li>
-<li>11.2.2 质谱分辨率与质量准确度</li>
-<li>11.2.3 质谱数据处理与峰检测</li>
+<li>11.2.1 质谱仪器基础：电离源、质量分析器与分辨率</li>
+<li>11.2.2 质谱数据处理与峰检测</li>
 </ul></li>
 <li><p><strong>11.3 质谱鉴定与谱库检索</strong></p>
 <ul>
@@ -1530,9 +1418,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>11.4 机器学习在质谱分析中的应用</strong></p>
 <ul>
-<li>11.4.1 常用机器学习方法与高维数据可视化</li>
-<li>11.4.2 特征选择与分类</li>
-<li>11.4.3 代谢组学数据分析平台</li>
+<li>11.4.1 常用机器学习方法、特征选择与高维数据可视化</li>
+<li>11.4.2 代谢组学数据分析平台</li>
 </ul></li>
 <li><p><strong>11.5 深度学习与蛋白质组学、代谢组学</strong></p>
 <ul>
@@ -1545,36 +1432,28 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="第-12-章-ai-在核磁共振波谱学中的应用" class="level3">
 <h3>第 12 章 AI 在核磁共振波谱学中的应用</h3>
 <ul>
-<li><p><strong>12.1 概述</strong></p>
+<li><p><strong>12.1 核磁共振基础与数据预处理</strong></p>
 <ul>
-<li>12.1.1 核磁信号基础与传统解析难点</li>
-<li>12.1.2 AI 赋能核磁分析核心优势</li>
+<li>12.1.1 核磁信号基础、传统解析难点与 AI 赋能优势</li>
+<li>12.1.2 化学位移、耦合规律与重叠峰分离</li>
+<li>12.1.3 核磁原始数据预处理流程</li>
 </ul></li>
-<li><p><strong>12.2 核磁共振谱</strong></p>
+<li><p><strong>12.2 分子结构与波谱构效关系</strong></p>
 <ul>
-<li>12.2.1 化学位移、耦合规律与重叠峰分离</li>
-<li>12.2.2 核磁原始数据预处理流程</li>
+<li>12.2.1 定量结构—波谱关系（QSSR）</li>
+<li>12.2.2 构象平均对位移的影响</li>
 </ul></li>
-<li><p><strong>12.3 分子结构与波谱构效关系</strong></p>
+<li><p><strong>12.3 正向预测：由结构给出谱图</strong></p>
 <ul>
-<li>12.3.1 定量结构—波谱关系（QSSR）</li>
-<li>12.3.2 构象平均对位移的影响</li>
-<li>12.3.3 候选结构排序：DP4 式后验</li>
+<li>12.3.1 从分子图到 ¹³C 位移表：描述符与消息传递</li>
+<li>12.3.2 数据规模与模拟—实验偏移</li>
 </ul></li>
-<li><p><strong>12.4 正向预测：由结构给出谱图</strong></p>
+<li><p><strong>12.4 逆向预测：由谱图反推结构</strong></p>
 <ul>
-<li>12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</li>
-<li>12.4.2 数据规模与模拟—实验偏移</li>
-</ul></li>
-<li><p><strong>12.5 逆向预测：由谱图反推结构</strong></p>
-<ul>
-<li>12.5.1 候选池、噪声与打分函数</li>
-<li>12.5.2 天然产物的候选漏斗与二维约束</li>
-</ul></li>
-<li><p><strong>12.6 AI 在谱学信息解析中的应用</strong></p>
-<ul>
-<li>12.6.1 HSQC 峰拾取与三组分混合物拆分</li>
-<li>12.6.2 一键结构推导：端到端流程</li>
+<li>12.4.1 候选池、噪声、打分函数与 DP4 式后验</li>
+<li>12.4.2 天然产物的候选漏斗与二维约束</li>
+<li>12.4.3 HSQC 峰拾取与三组分混合物拆分</li>
+<li>12.4.4 一键结构推导：端到端流程</li>
 </ul></li>
 </ul>
 </section>
@@ -1590,8 +1469,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>13.2 AI 在化学成像（元素、分子、细胞、活体）中的应用</strong></p>
 <ul>
 <li>13.2.1 元素分布成像噪声去除与可视化</li>
-<li>13.2.2 单细胞分子成像区域智能分割</li>
+<li>13.2.2 细胞与活体成像信号特征及单细胞分子成像区域智能分割</li>
 <li>13.2.3 活体动态成像信号追踪算法</li>
+<li>13.2.4 激发编码多光谱成像与 AI 解混</li>
+<li>13.2.5 解混的实测对照、负结果与边界</li>
 </ul></li>
 <li><p><strong>13.3 AI 在单分子、单细胞、单颗粒测量中的应用</strong></p>
 <ul>
@@ -1599,30 +1480,19 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>13.3.2 单细胞图谱自动分类计数</li>
 <li>13.3.3 纳米颗粒成像特征智能提取</li>
 </ul></li>
-<li><p><strong>13.4 AI 在细胞或动物成像中的应用</strong></p>
+<li><p><strong>13.4 实战：U-Net 用于细胞图像分割</strong></p>
 <ul>
-<li>13.4.1 细胞成像与活体成像的信号特征</li>
-<li>13.4.2 激发编码多光谱成像与 AI 解混</li>
-<li>13.4.3 解混的实测对照、负结果与边界</li>
+<li>13.4.1 化学荧光成像数据集标注制作</li>
+<li>13.4.2 U-Net 网络训练图像分割模型</li>
+<li>13.4.3 细胞区域定量参数自动统计</li>
 </ul></li>
-<li><p><strong>13.5 AI 在多模态多尺度成像及动态成像与数据解析中的应用</strong></p>
+<li><p><strong>13.5 多模态多尺度成像融合与动态解析</strong></p>
 <ul>
 <li>13.5.1 宏观-微观多尺度成像配准融合</li>
 <li>13.5.2 时序动态成像变化趋势追踪</li>
-<li>13.5.3 多成像模态联合物质定位分析</li>
-</ul></li>
-<li><p><strong>13.6 实战：U-Net 用于细胞图像分割</strong></p>
-<ul>
-<li>13.6.1 化学荧光成像数据集标注制作</li>
-<li>13.6.2 U-Net 网络训练图像分割模型</li>
-<li>13.6.3 细胞区域定量参数自动统计</li>
-</ul></li>
-<li><p><strong>13.7 多模态成像融合</strong></p>
-<ul>
-<li>13.7.1 SERS 与质谱成像融合</li>
-<li>13.7.2 质谱成像与荧光成像像素对齐</li>
-<li>13.7.3 跨成像特征融合深度学习架构</li>
-<li>13.7.4 生物组织多组分精准空间定位</li>
+<li>13.5.3 SERS 与质谱成像融合</li>
+<li>13.5.4 质谱成像与荧光成像像素对齐及跨成像特征融合</li>
+<li>13.5.5 多成像模态联合物质定位与生物组织多组分空间定位</li>
 </ul></li>
 </ul>
 </section>
@@ -1631,43 +1501,36 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <ul>
 <li><p><strong>14.1 传感器概述与分类</strong></p>
 <ul>
-<li>14.1.1 传感器与化学传感器基本概念</li>
-<li>14.1.2 化学传感器的分类</li>
-<li>14.1.3 生物传感器的原理、组成与优点</li>
-<li>14.1.4 生物传感器的分类</li>
+<li>14.1.1 传感器与化学传感器的基本概念及分类</li>
+<li>14.1.2 生物传感器的原理、组成、优点与分类</li>
 </ul></li>
 <li><p><strong>14.2 电化学传感器原理与性能指标</strong></p>
 <ul>
-<li>14.2.1 电化学传感器的工作原理与分类</li>
-<li>14.2.2 电位型、电流型与电导型传感器</li>
-<li>14.2.3 灵敏度、选择性与响应时间</li>
+<li>14.2.1 电化学传感器的工作原理与分类（电位型、电流型、电导型）</li>
+<li>14.2.2 灵敏度、选择性与响应时间</li>
 </ul></li>
 <li><p><strong>14.3 AI 与生化传感结合的方法基础</strong></p>
 <ul>
 <li>14.3.1 生化传感与人工智能结合的发展历程</li>
-<li>14.3.2 AI 在传感器数据处理中的角色（降噪、定性、定量）</li>
-<li>14.3.3 常用的 AI 算法</li>
-<li>14.3.4 数据治理与 FAIR 原则</li>
+<li>14.3.2 AI 在传感器数据处理中的角色与常用算法</li>
+<li>14.3.3 数据治理与 FAIR 原则</li>
 </ul></li>
 <li><p><strong>14.4 AI 在生物传感器中的应用</strong></p>
 <ul>
 <li>14.4.1 即时检测（POCT）</li>
-<li>14.4.2 可穿戴与柔性生物电子</li>
+<li>14.4.2 可穿戴与柔性生物电子及医疗检测</li>
 <li>14.4.3 食品检测</li>
 <li>14.4.4 基于智能手机的检测</li>
 </ul></li>
 <li><p><strong>14.5 AI 在电化学传感器中的应用</strong></p>
 <ul>
 <li>14.5.1 诊断辅助与电位、电流传感</li>
-<li>14.5.2 可穿戴与医疗检测（可穿戴生物传感器与其他物理指标的融合，如心电图、血氧仪等）</li>
-<li>14.5.3 气体传感与材料制备</li>
-<li>14.5.4 小数据集算法与智能制备</li>
+<li>14.5.2 气体传感与材料制备</li>
 </ul></li>
-<li><p><strong>14.6 其它新型的多模型结合与传感</strong></p>
+<li><p><strong>14.6 可解释 AI 与智能传感设计</strong></p>
 <ul>
-<li>14.6.1 集成学习与多模型融合</li>
-<li>14.6.2 可解释 AI 与白盒决策</li>
-<li>14.6.3 机器学习辅助传感器与材料设计</li>
+<li>14.6.1 可解释 AI 与白盒决策</li>
+<li>14.6.2 机器学习辅助传感器与材料设计</li>
 </ul></li>
 </ul>
 </section>
@@ -1697,7 +1560,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li>15.4.2 药物筛选高通量系统</li>
 <li>15.4.3 深度学习评估红细胞变形能力（完整案例）</li>
 </ul></li>
-<li><p><strong>15.5 展望</strong></p></li>
 </ul>
 </section>
 </section>
@@ -1709,26 +1571,23 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>16.1 AI 与仪器设备的深度融合</strong></p>
 <ul>
 <li>16.1.1 仪器硬件嵌入式 AI 芯片部署</li>
-<li>16.1.2 仪器实时采集数据在线建模</li>
-<li>16.1.3 软硬件一体化智能分析终端</li>
+<li>16.1.2 软硬件一体化智能分析终端</li>
 </ul></li>
 <li><p><strong>16.2 AI 赋能化学测量数据获取</strong></p>
 <ul>
-<li>16.2.1 AI 自动优化仪器采集参数</li>
-<li>16.2.2 自适应扫描减少测量耗时</li>
-<li>16.2.3 微弱信号 AI 增强提升检出限</li>
+<li>16.2.1 AI 自动优化仪器采集参数与自适应扫描</li>
+<li>16.2.2 微弱信号 AI 增强提升检出限</li>
 </ul></li>
 <li><p><strong>16.3 从离线到在线：智能分析系统</strong></p>
 <ul>
-<li>16.3.1 在线实时监测数据处理流水线</li>
+<li>16.3.1 在线实时监测数据处理流水线与在线建模</li>
 <li>16.3.2 工业流程连续智能检测架构</li>
 <li>16.3.3 异常数据实时预警模型搭建</li>
 </ul></li>
 <li><p><strong>16.4 化学测量智能数据库与平台</strong></p>
 <ul>
-<li>16.4.1 标准化仪器数据云端存储架构</li>
+<li>16.4.1 标准化仪器数据云端存储与多实验室共享安全</li>
 <li>16.4.2 数据库 AI 检索、建模一体化平台</li>
-<li>16.4.3 多实验室数据共享安全方案</li>
 </ul></li>
 </ul>
 </section>
@@ -1743,9 +1602,8 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li><p><strong>17.2 自驱动实验室的核心架构（DMTA-L 闭环）</strong></p>
 <ul>
-<li>17.2.1 DMTA-L 数据—建模—测试闭环逻辑</li>
+<li>17.2.1 DMTA-L 数据—建模—测试闭环逻辑与实验反馈迭代优化</li>
 <li>17.2.2 闭环系统 AI 决策模块功能</li>
-<li>17.2.3 实验反馈迭代优化完整流程</li>
 </ul></li>
 <li><p><strong>17.3 低成本自驱动实验室解决方案</strong></p>
 <ul>
@@ -1756,8 +1614,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><p><strong>17.4 未来展望：AI 时代分析化学家的新角色</strong></p>
 <ul>
 <li>17.4.1 从实验操作转向数据建模专家</li>
-<li>17.4.2 AI 工具、自动化系统研发方向</li>
-<li>17.4.3 交叉学科复合型人才能力要求</li>
+<li>17.4.2 AI 工具、自动化系统研发与交叉学科复合型人才能力要求</li>
 </ul></li>
 <li><p><strong>17.5 全书项目：设计一个自驱动分析系统</strong></p>
 <ul>

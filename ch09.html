@@ -151,13 +151,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch02.html#rdkitnumpy-化学专用库基础操作">2.1.2 RDKit、NumPy 化学专用库基础操作</a></li>
 <li class="nav-sub"><a href="ch02.html#化学数据读取存储基础脚本编写">2.1.3 化学数据读取、存储基础脚本编写</a></li>
 <li><a href="ch02.html#ai-辅助编程氛围编程-vibe-coding工具介绍">2.2 AI 辅助编程（氛围编程 vibe-coding）工具介绍</a></li>
-<li class="nav-sub"><a href="ch02.html#trae分子建模代码一键生成功能">2.2.1 Trae：分子建模代码一键生成功能</a></li>
-<li class="nav-sub"><a href="ch02.html#cursor本地化学项目工程搭建">2.2.2 Cursor：本地化学项目工程搭建</a></li>
-<li class="nav-sub"><a href="ch02.html#codex色谱质谱数据处理代码优化">2.2.3 Codex：色谱质谱数据处理代码优化</a></li>
+<li class="nav-sub"><a href="ch02.html#ai-辅助编程工具与工作流traecursorcodex">2.2.1 AI 辅助编程工具与工作流（Trae、Cursor、Codex）</a></li>
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
-<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧">2.3.2 谱图解析、建模专属提问技巧</a></li>
-<li class="nav-sub"><a href="ch02.html#多轮对话优化-ai-输出代码质量">2.3.3 多轮对话优化 AI 输出代码质量</a></li>
+<li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
 <li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
@@ -181,14 +178,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch03.html#光谱-色谱-质谱仪器原始数据格式">3.1.1 光谱 / 色谱 / 质谱仪器原始数据格式</a></li>
 <li class="nav-sub"><a href="ch03.html#公开化学数据集获取渠道与筛选">3.1.3 公开化学数据集获取渠道与筛选</a></li>
 <li><a href="ch03.html#数据清洗">3.2 数据清洗</a></li>
-<li class="nav-sub"><a href="ch03.html#处理缺失值空值">3.2.1 处理缺失值（空值）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理重复值冗余">3.2.2 处理重复值（冗余）</a></li>
-<li class="nav-sub"><a href="ch03.html#统一格式与规范一致性">3.2.4 统一格式与规范（一致性）</a></li>
-<li class="nav-sub"><a href="ch03.html#处理无关数据降噪">3.2.6 处理无关数据（降噪）</a></li>
+<li class="nav-sub"><a href="ch03.html#缺失值与重复值处理">3.2.1 缺失值与重复值处理</a></li>
+<li class="nav-sub"><a href="ch03.html#异常值格式一致性与逻辑合理性处理">3.2.2 异常值、格式一致性与逻辑合理性处理</a></li>
+<li class="nav-sub"><a href="ch03.html#无关数据剔除与降噪">3.2.3 无关数据剔除与降噪</a></li>
 <li><a href="ch03.html#特征工程">3.3 特征工程</a></li>
-<li class="nav-sub"><a href="ch03.html#特征构建">3.3.1 特征构建</a></li>
-<li class="nav-sub"><a href="ch03.html#特征编码">3.3.2 特征编码</a></li>
-<li class="nav-sub"><a href="ch03.html#特征选择">3.3.4 特征选择</a></li>
+<li class="nav-sub"><a href="ch03.html#特征构建与编码">3.3.1 特征构建与编码</a></li>
+<li class="nav-sub"><a href="ch03.html#特征变换">3.3.2 特征变换</a></li>
+<li class="nav-sub"><a href="ch03.html#特征选择与特征提取">3.3.3 特征选择与特征提取</a></li>
 <li><a href="ch03.html#本章小结">本章小结</a></li>
 <li><a href="ch03.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch03.html#一概念辨析">一、概念辨析</a></li>
@@ -211,21 +207,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch04.html#集成学习baggingboosting-与-stacking">4.2.5 集成学习：Bagging、Boosting 与 Stacking</a></li>
 <li class="nav-sub"><a href="ch04.html#k-近邻">4.2.6 K 近邻</a></li>
 <li><a href="ch04.html#模型训练超参数调整与优化策略">4.3 模型训练：超参数调整与优化策略</a></li>
-<li class="nav-sub"><a href="ch04.html#网格搜索与随机搜索">4.3.1 网格搜索与随机搜索</a></li>
-<li class="nav-sub"><a href="ch04.html#贝叶斯优化">4.3.2 贝叶斯优化</a></li>
-<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.3 光谱模型的最优参数组合：预处理 × 成分数</a></li>
+<li class="nav-sub"><a href="ch04.html#超参数搜索网格搜索随机搜索与贝叶斯优化">4.3.1 超参数搜索：网格搜索、随机搜索与贝叶斯优化</a></li>
+<li class="nav-sub"><a href="ch04.html#光谱模型的最优参数组合预处理-成分数">4.3.2 光谱模型的最优参数组合：预处理 × 成分数</a></li>
 <li><a href="ch04.html#模型评估">4.4 模型评估</a></li>
 <li class="nav-sub"><a href="ch04.html#回归指标r2rmselod-与-loq">4.4.1 回归指标：\(R^2\)、RMSE、LOD 与 LOQ</a></li>
 <li class="nav-sub"><a href="ch04.html#分类指标混淆矩阵精确率召回率与-f1">4.4.2 分类指标：混淆矩阵、精确率、召回率与 F1</a></li>
 <li><a href="ch04.html#无监督学习">4.5 无监督学习</a></li>
-<li class="nav-sub"><a href="ch04.html#无监督学习概述">4.5.1 无监督学习概述</a></li>
-<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.2 K-均值聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.3 层次聚类</a></li>
-<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.4 主成分分析</a></li>
+<li class="nav-sub"><a href="ch04.html#k-均值聚类">4.5.1 K-均值聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#层次聚类">4.5.2 层次聚类</a></li>
+<li class="nav-sub"><a href="ch04.html#主成分分析">4.5.3 主成分分析</a></li>
 <li><a href="ch04.html#交叉验证与模型选择">4.6 交叉验证与模型选择</a></li>
-<li class="nav-sub"><a href="ch04.html#k-折交叉验证">4.6.1 K 折交叉验证</a></li>
-<li class="nav-sub"><a href="ch04.html#留一法">4.6.2 留一法</a></li>
-<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.3 多模型择优</a></li>
+<li class="nav-sub"><a href="ch04.html#k-折交叉验证与留一法">4.6.1 K 折交叉验证与留一法</a></li>
+<li class="nav-sub"><a href="ch04.html#多模型择优">4.6.2 多模型择优</a></li>
 <li><a href="ch04.html#实战近红外光谱定量分析完整流程">4.7 实战：近红外光谱定量分析完整流程</a></li>
 <li class="nav-sub"><a href="ch04.html#光谱预处理与选择">4.7.1 光谱预处理与选择</a></li>
 <li class="nav-sub"><a href="ch04.html#建模pls-回归与随机森林对照">4.7.2 建模：PLS 回归与随机森林对照</a></li>
@@ -246,20 +239,17 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#基础神经网络化学预测搭建">5.1.3 基础神经网络化学预测搭建</a></li>
 <li><a href="ch05.html#激活函数与损失函数">5.2 激活函数与损失函数</a></li>
 <li class="nav-sub"><a href="ch05.html#主流激活函数优缺点对比">5.2.1 主流激活函数优缺点对比</a></li>
-<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型">5.2.2 回归 / 分类任务损失函数选型</a></li>
-<li class="nav-sub"><a href="ch05.html#光谱建模损失函数优化方案">5.2.3 光谱建模损失函数优化方案</a></li>
+<li class="nav-sub"><a href="ch05.html#回归-分类任务损失函数选型与光谱建模优化">5.2.2 回归 / 分类任务损失函数选型与光谱建模优化</a></li>
 <li><a href="ch05.html#梯度下降与反向传播">5.3 梯度下降与反向传播</a></li>
-<li class="nav-sub"><a href="ch05.html#梯度下降参数更新数学逻辑">5.3.1 梯度下降参数更新数学逻辑</a></li>
-<li class="nav-sub"><a href="ch05.html#反向传播误差传递计算流程">5.3.2 反向传播误差传递计算流程</a></li>
-<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.3 学习率调整加速模型收敛</a></li>
+<li class="nav-sub"><a href="ch05.html#梯度下降参数更新与反向传播误差传递">5.3.1 梯度下降参数更新与反向传播误差传递</a></li>
+<li class="nav-sub"><a href="ch05.html#学习率调整加速模型收敛">5.3.2 学习率调整加速模型收敛</a></li>
 <li><a href="ch05.html#实战用神经网络预测光谱浓度">5.4 实战：用神经网络预测光谱浓度</a></li>
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
 <li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
-<li class="nav-sub"><a href="ch05.html#一维卷积核提取光谱特征原理">5.5.1 一维卷积核提取光谱特征原理</a></li>
-<li class="nav-sub"><a href="ch05.html#池化层压缩谱图冗余信息">5.5.2 池化层压缩谱图冗余信息</a></li>
-<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习优势">5.5.3 CNN 相比传统机器学习优势</a></li>
+<li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
+<li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
 <li class="nav-sub"><a href="ch05.html#循环神经网络时序数据适配逻辑">5.6.1 循环神经网络时序数据适配逻辑</a></li>
 <li class="nav-sub"><a href="ch05.html#lstm-解决长序列梯度消失问题">5.6.2 LSTM 解决长序列梯度消失问题</a></li>
@@ -286,8 +276,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch06.html#学习目标">学习目标</a></li>
 <li><a href="ch06.html#图模型概述">6.1 图模型概述</a></li>
 <li class="nav-sub"><a href="ch06.html#分子图结构与图数据定义">6.1.1 分子图结构与图数据定义</a></li>
-<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务优势">6.1.2 图神经网络适配化学任务优势</a></li>
-<li class="nav-sub"><a href="ch06.html#分子建模图模型整体工作流程">6.1.3 分子建模图模型整体工作流程</a></li>
+<li class="nav-sub"><a href="ch06.html#图神经网络适配化学任务的优势与整体工作流程">6.1.2 图神经网络适配化学任务的优势与整体工作流程</a></li>
 <li><a href="ch06.html#图模型分类">6.2 图模型分类</a></li>
 <li class="nav-sub"><a href="ch06.html#图卷积网络">6.2.1 图卷积网络</a></li>
 <li class="nav-sub"><a href="ch06.html#gcn-节点特征聚合传递规则">（1）GCN 节点特征聚合传递规则</a></li>
@@ -302,13 +291,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch06.html#分子能量谱峰正向预测">（2）分子能量、谱峰正向预测</a></li>
 <li class="nav-sub"><a href="ch06.html#mpnn-批量分子数据集训练">（3）MPNN 批量分子数据集训练</a></li>
 <li><a href="ch06.html#预训练的图模型">6.3 预训练的图模型</a></li>
-<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑">6.3.1 大规模分子库预训练逻辑</a></li>
+<li class="nav-sub"><a href="ch06.html#大规模分子库预训练逻辑与小样本任务优势">6.3.1 大规模分子库预训练逻辑与小样本任务优势</a></li>
 <li class="nav-sub"><a href="ch06.html#预训练模型迁移学习微调方案">6.3.2 预训练模型迁移学习微调方案</a></li>
-<li class="nav-sub"><a href="ch06.html#小样本分子任务预训练优势">6.3.3 小样本分子任务预训练优势</a></li>
 <li><a href="ch06.html#图模型应用">6.4 图模型应用</a></li>
 <li class="nav-sub"><a href="ch06.html#分子光谱信号正向预测">6.4.1 分子光谱信号正向预测</a></li>
-<li class="nav-sub"><a href="ch06.html#药物分子构效关系分析">6.4.2 药物分子构效关系分析</a></li>
-<li class="nav-sub"><a href="ch06.html#未知分子理化性质批量预测">6.4.3 未知分子理化性质批量预测</a></li>
+<li class="nav-sub"><a href="ch06.html#药物分子构效关系与未知分子理化性质批量预测">6.4.2 药物分子构效关系与未知分子理化性质批量预测</a></li>
 <li><a href="ch06.html#本章小结">本章小结</a></li>
 <li><a href="ch06.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch06.html#一概念辨析">一、概念辨析</a></li>
@@ -322,7 +309,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#生成式模型概述">7.1 生成式模型概述</a></li>
 <li class="nav-sub"><a href="ch07.html#判别式与生成式模型核心区别">7.1.1 判别式与生成式模型核心区别</a></li>
 <li class="nav-sub"><a href="ch07.html#生成模型在化学领域核心用途">7.1.2 生成模型在化学领域核心用途</a></li>
-<li class="nav-sub"><a href="ch07.html#生成模型训练稳定化技巧">7.1.3 生成模型训练稳定化技巧</a></li>
 <li><a href="ch07.html#自编码器">7.2 自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#编码器压缩谱图特征原理">7.2.1 编码器压缩谱图特征原理</a></li>
 <li class="nav-sub"><a href="ch07.html#解码器重构原始光谱信号">7.2.2 解码器重构原始光谱信号</a></li>
@@ -330,19 +316,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch07.html#变分自编码器">7.3 变分自编码器</a></li>
 <li class="nav-sub"><a href="ch07.html#vae-隐变量分布建模逻辑">7.3.1 VAE 隐变量分布建模逻辑</a></li>
 <li class="nav-sub"><a href="ch07.html#新分子新谱图样本生成">7.3.2 新分子、新谱图样本生成</a></li>
-<li class="nav-sub"><a href="ch07.html#小样本数据集扩充方案">7.3.3 小样本数据集扩充方案</a></li>
 <li><a href="ch07.html#扩散模型">7.4 扩散模型</a></li>
 <li class="nav-sub"><a href="ch07.html#扩散加噪去噪完整流程">7.4.1 扩散加噪、去噪完整流程</a></li>
 <li class="nav-sub"><a href="ch07.html#高保真模拟质谱拉曼谱图">7.4.2 高保真模拟质谱、拉曼谱图</a></li>
-<li class="nav-sub"><a href="ch07.html#稀缺标准样本自动生成">7.4.3 稀缺标准样本自动生成</a></li>
-<li><a href="ch07.html#生成式-ai从分子生成到数据增强">7.5 生成式 AI：从分子生成到数据增强</a></li>
+<li><a href="ch07.html#生成式-ai从分子生成到分析化学应用">7.5 生成式 AI：从分子生成到分析化学应用</a></li>
 <li class="nav-sub"><a href="ch07.html#全新结构分子自动生成框架">7.5.1 全新结构分子自动生成框架</a></li>
-<li class="nav-sub"><a href="ch07.html#光谱数据增强扩充训练集">7.5.2 光谱数据增强扩充训练集</a></li>
-<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.3 生成样本真实性校验方法</a></li>
-<li><a href="ch07.html#生成式-ai-在分析化学中的应用">7.6 生成式 AI 在分析化学中的应用</a></li>
-<li class="nav-sub"><a href="ch07.html#缺失标准谱图模拟补全">7.6.1 缺失标准谱图模拟补全</a></li>
-<li class="nav-sub"><a href="ch07.html#复杂基质干扰样本模拟生成">7.6.2 复杂基质干扰样本模拟生成</a></li>
-<li class="nav-sub"><a href="ch07.html#低浓度微量样本数据扩增">7.6.3 低浓度微量样本数据扩增</a></li>
+<li class="nav-sub"><a href="ch07.html#光谱数据增强与小样本扩充">7.5.2 光谱数据增强与小样本扩充</a></li>
+<li class="nav-sub"><a href="ch07.html#缺失标准谱图与复杂基质干扰样本模拟生成">7.5.3 缺失标准谱图与复杂基质干扰样本模拟生成</a></li>
+<li class="nav-sub"><a href="ch07.html#生成样本真实性校验方法">7.5.4 生成样本真实性校验方法</a></li>
 <li><a href="ch07.html#本章小结">本章小结</a></li>
 <li><a href="ch07.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch07.html#一概念辨析">一、概念辨析</a></li>
@@ -365,7 +346,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#化学文献批量结构化信息抽取">8.3.1 化学文献批量结构化信息抽取</a></li>
 <li class="nav-sub"><a href="ch08.html#实验条件谱图参数自动提取">8.3.2 实验条件、谱图参数自动提取</a></li>
 <li class="nav-sub"><a href="ch08.html#文献知识构建化学知识库">8.3.3 文献知识构建化学知识库</a></li>
-<li><a href="ch08.html#llm-与化学">8.4 LLM 与化学</a></li>
+<li><a href="ch08.html#llm-辅助的分析化学任务">8.4 LLM 辅助的分析化学任务</a></li>
 <li class="nav-sub"><a href="ch08.html#概述">8.4.1 概述</a></li>
 <li class="nav-sub"><a href="ch08.html#化学专业知识库微调方法">（1）化学专业知识库微调方法</a></li>
 <li class="nav-sub"><a href="ch08.html#分子谱图自然语言转换">（2）分子、谱图自然语言转换</a></li>
@@ -378,45 +359,38 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch08.html#分析实验方案自动规划撰写">（1）分析实验方案自动规划撰写</a></li>
 <li class="nav-sub"><a href="ch08.html#光谱色谱建模代码一键生成">（2）光谱、色谱建模代码一键生成</a></li>
 <li class="nav-sub"><a href="ch08.html#实验参数优化智能建议输出">（3）实验参数优化智能建议输出</a></li>
-<li><a href="ch08.html#llm-辅助的分析化学任务">8.5 LLM 辅助的分析化学任务</a></li>
-<li class="nav-sub"><a href="ch08.html#实验报告自动整理生成">8.5.1 实验报告自动整理生成</a></li>
+<li class="nav-sub"><a href="ch08.html#实验报告生成与标准规范智能检索">8.4.4 实验报告生成与标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#报告字段的三类分工">（1）报告字段的三类分工</a></li>
 <li class="nav-sub"><a href="ch08.html#覆盖率口径78-是怎么算出来的">（2）覆盖率口径：7/8 是怎么算出来的</a></li>
 <li class="nav-sub"><a href="ch08.html#三种生成粒度全文段落字段">（3）三种生成粒度：全文、段落、字段</a></li>
-<li class="nav-sub"><a href="ch08.html#分析方法标准规范智能检索">8.5.2 分析方法标准规范智能检索</a></li>
 <li class="nav-sub"><a href="ch08.html#同一个问题四种问法">（1）同一个问题，四种问法</a></li>
 <li class="nav-sub"><a href="ch08.html#两类未命中与一次静默降级">（2）两类未命中与一次静默降级</a></li>
 <li class="nav-sub"><a href="ch08.html#召回手段与引用格式">（3）召回手段与引用格式</a></li>
-<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.5.3 仪器故障诊断文字问答系统</a></li>
+<li class="nav-sub"><a href="ch08.html#仪器故障诊断文字问答系统">8.4.5 仪器故障诊断文字问答系统</a></li>
 <li class="nav-sub"><a href="ch08.html#三种策略的成绩">（1）三种策略的成绩</a></li>
 <li class="nav-sub"><a href="ch08.html#四种错要分清">（2）四种“错”要分清</a></li>
 <li class="nav-sub"><a href="ch08.html#多步规划与它的边界">（3）多步规划与它的边界</a></li>
-<li><a href="ch08.html#生成式-ai-的局限与伦理">8.6 生成式 AI 的局限与伦理</a></li>
-<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避">8.6.1 LLM 化学预测幻觉问题规避</a></li>
+<li><a href="ch08.html#生成式-ai-的局限与伦理">8.5 生成式 AI 的局限与伦理</a></li>
+<li class="nav-sub"><a href="ch08.html#llm-化学预测幻觉问题规避与实验结果人工核验">8.5.1 LLM 化学预测幻觉问题规避与实验结果人工核验</a></li>
 <li class="nav-sub"><a href="ch08.html#幻觉不是一种错是五种">（1）幻觉不是一种错，是五种</a></li>
 <li class="nav-sub"><a href="ch08.html#判分器是幻觉的共犯">（2）判分器是幻觉的共犯</a></li>
 <li class="nav-sub"><a href="ch08.html#五层防线">（3）五层防线</a></li>
-<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.6.2 生成分子安全风险评估规范</a></li>
-<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
-<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
-<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
-<li class="nav-sub"><a href="ch08.html#ai-实验结果人工核验准则">8.6.3 AI 实验结果人工核验准则</a></li>
 <li class="nav-sub"><a href="ch08.html#四层核验">（1）四层核验</a></li>
 <li class="nav-sub"><a href="ch08.html#三类不能自动化的判断">（2）三类不能自动化的判断</a></li>
 <li class="nav-sub"><a href="ch08.html#四条核验准则">（3）四条核验准则</a></li>
-<li><a href="ch08.html#工具智能体mcp技能与提示词工程">8.7 工具：智能体、MCP、技能与提示词工程</a></li>
-<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.7.1 化学专用 AI 智能体搭建流程</a></li>
+<li class="nav-sub"><a href="ch08.html#生成分子安全风险评估规范">8.5.2 生成分子安全风险评估规范</a></li>
+<li class="nav-sub"><a href="ch08.html#三个口径三张名单">（1）三个口径，三张名单</a></li>
+<li class="nav-sub"><a href="ch08.html#阈值是人为选的">（2）阈值是人为选的</a></li>
+<li class="nav-sub"><a href="ch08.html#规范里该写什么">（3）规范里该写什么</a></li>
+<li><a href="ch08.html#工具智能体mcp-与技能">8.6 工具：智能体、MCP 与技能</a></li>
+<li class="nav-sub"><a href="ch08.html#化学专用-ai-智能体搭建流程">8.6.1 化学专用 AI 智能体搭建流程</a></li>
 <li class="nav-sub"><a href="ch08.html#五个部件">（1）五个部件</a></li>
 <li class="nav-sub"><a href="ch08.html#四种典型失败">（2）四种典型失败</a></li>
 <li class="nav-sub"><a href="ch08.html#一个化学专用到底专用在哪">（3）一个“化学专用”到底专用在哪</a></li>
-<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.7.2 工具调用实现自动化分析流程</a></li>
+<li class="nav-sub"><a href="ch08.html#工具调用实现自动化分析流程">8.6.2 工具调用实现自动化分析流程</a></li>
 <li class="nav-sub"><a href="ch08.html#六条设计规范">（1）六条设计规范</a></li>
 <li class="nav-sub"><a href="ch08.html#工具调用的三条流水线规则">（2）工具调用的三条流水线规则</a></li>
 <li class="nav-sub"><a href="ch08.html#两种封装形式协议与技能">（3）两种封装形式：协议与技能</a></li>
-<li class="nav-sub"><a href="ch08.html#结构化专业提示词优化技巧">8.7.3 结构化专业提示词优化技巧</a></li>
-<li class="nav-sub"><a href="ch08.html#四种输出格式的实测">（1）四种输出格式的实测</a></li>
-<li class="nav-sub"><a href="ch08.html#五要素模板">（2）五要素模板</a></li>
-<li class="nav-sub"><a href="ch08.html#为什么等模型变强不是策略">（3）为什么“等模型变强”不是策略</a></li>
 <li><a href="ch08.html#本章小结">本章小结</a></li>
 <li><a href="ch08.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch08.html#一概念辨析">一、概念辨析</a></li>
@@ -442,12 +416,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch09.html#从注意力到跨模态对齐">（1）从注意力到跨模态对齐</a></li>
 <li class="nav-sub"><a href="ch09.html#一次诚实的失败与三项消融">（2）一次诚实的失败与三项消融</a></li>
 <li><a href="ch09.html#伪样本构建技术">9.3 伪样本构建技术</a></li>
-<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本原理">9.3.1 跨模态混合生成伪样本原理</a></li>
+<li class="nav-sub"><a href="ch09.html#跨模态混合生成伪样本与模态不均衡扩充">9.3.1 跨模态混合生成伪样本与模态不均衡扩充</a></li>
 <li class="nav-sub"><a href="ch09.html#混合公式与跨模态的特殊性">（1）混合公式与跨模态的特殊性</a></li>
-<li class="nav-sub"><a href="ch09.html#模态数据不均衡扩充方案">9.3.2 模态数据不均衡扩充方案</a></li>
-<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（1）两类不均衡要分开</a></li>
-<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（2）相关系数为什么会骗人</a></li>
-<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.3 伪样本有效性定量验证方法</a></li>
+<li class="nav-sub"><a href="ch09.html#两类不均衡要分开">（2）两类不均衡要分开</a></li>
+<li class="nav-sub"><a href="ch09.html#相关系数为什么会骗人">（3）相关系数为什么会骗人</a></li>
+<li class="nav-sub"><a href="ch09.html#伪样本有效性定量验证方法">9.3.2 伪样本有效性定量验证方法</a></li>
 <li class="nav-sub"><a href="ch09.html#查一真值一致性">（1）查一：真值一致性</a></li>
 <li class="nav-sub"><a href="ch09.html#查二分布保真度">（2）查二：分布保真度</a></li>
 <li class="nav-sub"><a href="ch09.html#查三下游效用">（3）查三：下游效用</a></li>
@@ -468,29 +441,22 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch10.html#学习目标">学习目标</a></li>
 <li><a href="ch10.html#光谱分析技术概述">10.1 光谱分析技术概述</a></li>
 <li class="nav-sub"><a href="ch10.html#光谱分析的基本原理与分类">10.1.1 光谱分析的基本原理与分类</a></li>
-<li class="nav-sub"><a href="ch10.html#紫外-可见吸收光谱">10.1.2 紫外-可见吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#红外吸收光谱">10.1.3 红外吸收光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼光谱与表面增强拉曼光谱">10.1.4 拉曼光谱与表面增强拉曼光谱</a></li>
-<li class="nav-sub"><a href="ch10.html#荧光光谱">10.1.5 荧光光谱</a></li>
+<li class="nav-sub"><a href="ch10.html#常见光谱类型与数据特征紫外-可见红外拉曼与-sers荧光">10.1.2 常见光谱类型与数据特征（紫外-可见、红外、拉曼与 SERS、荧光）</a></li>
 <li><a href="ch10.html#光谱数据预处理与特征提取">10.2 光谱数据预处理与特征提取</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念与质量评估">10.2.1 光谱数据的基本概念与质量评估</a></li>
-<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法">10.2.2 噪声来源与降噪方法</a></li>
+<li class="nav-sub"><a href="ch10.html#光谱数据的基本概念质量评估与解释基础">10.2.1 光谱数据的基本概念、质量评估与解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#噪声来源与降噪方法传统方法与深度学习">10.2.2 噪声来源与降噪方法（传统方法与深度学习）</a></li>
 <li class="nav-sub"><a href="ch10.html#基线校正与光谱预处理流程">10.2.3 基线校正与光谱预处理流程</a></li>
-<li class="nav-sub"><a href="ch10.html#基于深度学习的降噪">10.2.4 基于深度学习的降噪</a></li>
-<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.5 特征提取方法</a></li>
-<li class="nav-sub"><a href="ch10.html#光谱数据解释基础">10.2.6 光谱数据解释基础</a></li>
+<li class="nav-sub"><a href="ch10.html#特征提取方法">10.2.4 特征提取方法</a></li>
 <li><a href="ch10.html#ai-在红外光谱分析中的应用">10.3 AI 在红外光谱分析中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#细菌抗生素敏感性检测">10.3.1 细菌抗生素敏感性检测</a></li>
 <li class="nav-sub"><a href="ch10.html#疾病早期诊断血清红外光谱">10.3.2 疾病早期诊断（血清红外光谱）</a></li>
 <li class="nav-sub"><a href="ch10.html#环境微塑料的识别与分类">10.3.3 环境微塑料的识别与分类</a></li>
 <li class="nav-sub"><a href="ch10.html#红外光谱数据库与谱库检索">10.3.4 红外光谱数据库与谱库检索</a></li>
 <li><a href="ch10.html#ai-在拉曼与表面增强拉曼光谱分析中的应用">10.4 AI 在拉曼与表面增强拉曼光谱分析中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计">10.4.1 SERS 基底与报告分子的智能设计</a></li>
-<li class="nav-sub"><a href="ch10.html#ai-指导基底与报告分子的合成">10.4.2 AI 指导基底与报告分子的合成</a></li>
-<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.3 拉曼仪器与光谱预处理的智能化</a></li>
-<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.4 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
-<li class="nav-sub"><a href="ch10.html#常用的机器学习与深度学习方法">10.4.5 常用的机器学习与深度学习方法</a></li>
-<li class="nav-sub"><a href="ch10.html#数据增强迁移学习与-sers-数据库">10.4.6 数据增强、迁移学习与 SERS 数据库</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-基底与报告分子的智能设计与合成">10.4.1 SERS 基底与报告分子的智能设计与合成</a></li>
+<li class="nav-sub"><a href="ch10.html#拉曼仪器与光谱预处理的智能化">10.4.2 拉曼仪器与光谱预处理的智能化</a></li>
+<li class="nav-sub"><a href="ch10.html#sers-在食品安全法医医学与微生物检测中的应用">10.4.3 SERS 在食品安全、法医、医学与微生物检测中的应用</a></li>
+<li class="nav-sub"><a href="ch10.html#常用方法数据增强迁移学习与-sers-数据库">10.4.4 常用方法、数据增强、迁移学习与 SERS 数据库</a></li>
 <li><a href="ch10.html#ai-在紫外-可见光谱与比色传感中的应用">10.5 AI 在紫外-可见光谱与比色传感中的应用</a></li>
 <li class="nav-sub"><a href="ch10.html#紫外-可见光谱的机器学习预测">10.5.1 紫外-可见光谱的机器学习预测</a></li>
 <li class="nav-sub"><a href="ch10.html#比色传感与数字图像分析">10.5.2 比色传感与数字图像分析</a></li>
@@ -500,8 +466,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch10.html#发光材料合成与荧光分析">10.6.1 发光材料合成与荧光分析</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光传感器阵列与深度学习">10.6.2 荧光传感器阵列与深度学习</a></li>
 <li class="nav-sub"><a href="ch10.html#荧光成像与去噪">10.6.3 荧光成像与去噪</a></li>
-<li class="nav-sub"><a href="ch10.html#电化学发光分析">10.6.4 电化学发光分析</a></li>
-<li class="nav-sub"><a href="ch10.html#化学发光分析">10.6.5 化学发光分析</a></li>
+<li class="nav-sub"><a href="ch10.html#化学发光与电化学发光分析">10.6.4 化学发光与电化学发光分析</a></li>
 <li><a href="ch10.html#本章小结">本章小结</a></li>
 <li><a href="ch10.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch10.html#一概念辨析">一、概念辨析</a></li>
@@ -514,21 +479,18 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch11.html#学习目标">学习目标</a></li>
 <li><a href="ch11.html#色谱分析基础与-ai-应用">11.1 色谱分析基础与 AI 应用</a></li>
 <li class="nav-sub"><a href="ch11.html#色谱分离与检测基础">11.1.1 色谱分离与检测基础</a></li>
-<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模">11.1.2 定量结构-保留关系（QSRR）建模</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱保留时间预测与分离优化">11.1.3 色谱保留时间预测与分离优化</a></li>
-<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.4 全二维色谱的图像分析与重对齐</a></li>
-<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.5 色谱-质谱联用在挥发组学中的应用</a></li>
+<li class="nav-sub"><a href="ch11.html#定量结构-保留关系qsrr建模保留时间预测与分离优化">11.1.2 定量结构-保留关系（QSRR）建模、保留时间预测与分离优化</a></li>
+<li class="nav-sub"><a href="ch11.html#全二维色谱的图像分析与重对齐">11.1.3 全二维色谱的图像分析与重对齐</a></li>
+<li class="nav-sub"><a href="ch11.html#色谱-质谱联用在挥发组学中的应用">11.1.4 色谱-质谱联用在挥发组学中的应用</a></li>
 <li><a href="ch11.html#质谱分析基础">11.2 质谱分析基础</a></li>
-<li class="nav-sub"><a href="ch11.html#电离源与质量分析器">11.2.1 电离源与质量分析器</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱分辨率与质量准确度">11.2.2 质谱分辨率与质量准确度</a></li>
-<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.3 质谱数据处理与峰检测</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱仪器基础电离源质量分析器与分辨率">11.2.1 质谱仪器基础：电离源、质量分析器与分辨率</a></li>
+<li class="nav-sub"><a href="ch11.html#质谱数据处理与峰检测">11.2.2 质谱数据处理与峰检测</a></li>
 <li><a href="ch11.html#质谱鉴定与谱库检索">11.3 质谱鉴定与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#谱图匹配与谱库检索">11.3.1 谱图匹配与谱库检索</a></li>
 <li class="nav-sub"><a href="ch11.html#maldi-tof-细菌分型">11.3.2 MALDI-TOF 细菌分型</a></li>
 <li class="nav-sub"><a href="ch11.html#相似度判定与小样本统计评估">11.3.3 相似度判定与小样本统计评估</a></li>
-<li class="nav-sub"><a href="ch11.html#常用机器学习方法与高维数据可视化">11.4.1 常用机器学习方法与高维数据可视化</a></li>
-<li class="nav-sub"><a href="ch11.html#特征选择与分类">11.4.2 特征选择与分类</a></li>
-<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.3 代谢组学数据分析平台</a></li>
+<li class="nav-sub"><a href="ch11.html#常用机器学习方法特征选择与高维数据可视化">11.4.1 常用机器学习方法、特征选择与高维数据可视化</a></li>
+<li class="nav-sub"><a href="ch11.html#代谢组学数据分析平台">11.4.2 代谢组学数据分析平台</a></li>
 <li class="nav-sub"><a href="ch11.html#lc-ms-与蛋白质组数据结构">11.5.1 LC-MS 与蛋白质组数据结构</a></li>
 <li class="nav-sub"><a href="ch11.html#深度学习预测谱图库与翻译后修饰预测">11.5.2 深度学习预测谱图库与翻译后修饰预测</a></li>
 <li class="nav-sub"><a href="ch11.html#代谢物注释与谱图预测">11.5.3 代谢物注释与谱图预测</a></li>
@@ -541,25 +503,21 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 </ul></li>
 <li class="nav-chapter"><a href="ch12.html">第 12 章 AI 在核磁共振波谱学中的应用</a><ul>
 <li><a href="ch12.html#学习目标">学习目标</a></li>
-<li><a href="ch12.html#概述">12.1 概述</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁信号基础与传统解析难点">12.1.1 核磁信号基础与传统解析难点</a></li>
-<li class="nav-sub"><a href="ch12.html#ai赋能核磁分析核心优势">12.1.2 AI赋能核磁分析核心优势</a></li>
-<li><a href="ch12.html#核磁共振谱">12.2 核磁共振谱</a></li>
-<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.2.1 化学位移、耦合规律与重叠峰分离</a></li>
-<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.2.2 核磁原始数据预处理流程</a></li>
-<li><a href="ch12.html#分子结构与波谱构效关系">12.3 分子结构与波谱构效关系</a></li>
-<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.3.1 定量结构—波谱关系（QSSR）</a></li>
-<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.3.2 构象平均对位移的影响</a></li>
-<li class="nav-sub"><a href="ch12.html#候选结构排序dp4-式后验">12.3.3 候选结构排序：DP4 式后验</a></li>
-<li><a href="ch12.html#正向预测由结构给出谱图">12.4 正向预测：由结构给出谱图</a></li>
-<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.4.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
-<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.4.2 数据规模与模拟—实验偏移</a></li>
-<li><a href="ch12.html#逆向预测由谱图反推结构">12.5 逆向预测：由谱图反推结构</a></li>
-<li class="nav-sub"><a href="ch12.html#候选池噪声与打分函数">12.5.1 候选池、噪声与打分函数</a></li>
-<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.5.2 天然产物的候选漏斗与二维约束</a></li>
-<li><a href="ch12.html#ai-在谱学信息解析中的应用">12.6 AI 在谱学信息解析中的应用</a></li>
-<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.6.1 HSQC 峰拾取与三组分混合物拆分</a></li>
-<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.6.2 一键结构推导：端到端流程</a></li>
+<li><a href="ch12.html#核磁共振基础与数据预处理">12.1 核磁共振基础与数据预处理</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁信号基础传统解析难点与-ai-赋能优势">12.1.1 核磁信号基础、传统解析难点与 AI 赋能优势</a></li>
+<li class="nav-sub"><a href="ch12.html#化学位移耦合规律与重叠峰分离">12.1.2 化学位移、耦合规律与重叠峰分离</a></li>
+<li class="nav-sub"><a href="ch12.html#核磁原始数据预处理流程">12.1.3 核磁原始数据预处理流程</a></li>
+<li><a href="ch12.html#分子结构与波谱构效关系">12.2 分子结构与波谱构效关系</a></li>
+<li class="nav-sub"><a href="ch12.html#定量结构波谱关系qssr">12.2.1 定量结构—波谱关系（QSSR）</a></li>
+<li class="nav-sub"><a href="ch12.html#构象平均对位移的影响">12.2.2 构象平均对位移的影响</a></li>
+<li><a href="ch12.html#正向预测由结构给出谱图">12.3 正向预测：由结构给出谱图</a></li>
+<li class="nav-sub"><a href="ch12.html#从分子图到-¹³c-位移表描述符与消息传递">12.3.1 从分子图到 ¹³C 位移表：描述符与消息传递</a></li>
+<li class="nav-sub"><a href="ch12.html#数据规模与模拟实验偏移">12.3.2 数据规模与模拟—实验偏移</a></li>
+<li><a href="ch12.html#逆向预测由谱图反推结构">12.4 逆向预测：由谱图反推结构</a></li>
+<li class="nav-sub"><a href="ch12.html#候选池噪声打分函数与-dp4-式后验">12.4.1 候选池、噪声、打分函数与 DP4 式后验</a></li>
+<li class="nav-sub"><a href="ch12.html#天然产物的候选漏斗与二维约束">12.4.2 天然产物的候选漏斗与二维约束</a></li>
+<li class="nav-sub"><a href="ch12.html#hsqc-峰拾取与三组分混合物拆分">12.4.3 HSQC 峰拾取与三组分混合物拆分</a></li>
+<li class="nav-sub"><a href="ch12.html#一键结构推导端到端流程">12.4.4 一键结构推导：端到端流程</a></li>
 <li><a href="ch12.html#本章小结">本章小结</a></li>
 <li><a href="ch12.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch12.html#一概念辨析">一、概念辨析</a></li>
@@ -576,29 +534,24 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch13.html#成像实验数据采集干扰来源">13.1.3 成像实验数据采集干扰来源</a></li>
 <li><a href="ch13.html#ai-在化学成像元素分子细胞活体中的应用">13.2 AI 在化学成像（元素、分子、细胞、活体）中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#元素分布成像噪声去除与可视化">13.2.1 元素分布成像噪声去除与可视化</a></li>
-<li class="nav-sub"><a href="ch13.html#单细胞分子成像区域智能分割">13.2.2 单细胞分子成像区域智能分割</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞与活体成像信号特征及单细胞分子成像区域智能分割">13.2.2 细胞与活体成像信号特征及单细胞分子成像区域智能分割</a></li>
 <li class="nav-sub"><a href="ch13.html#活体动态成像信号追踪算法">13.2.3 活体动态成像信号追踪算法</a></li>
+<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.2.4 激发编码多光谱成像与 AI 解混</a></li>
+<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.2.5 解混的实测对照、负结果与边界</a></li>
 <li><a href="ch13.html#ai-在单分子单细胞单颗粒测量中的应用">13.3 AI 在单分子、单细胞、单颗粒测量中的应用</a></li>
 <li class="nav-sub"><a href="ch13.html#微弱单分子信号增强识别">13.3.1 微弱单分子信号增强识别</a></li>
 <li class="nav-sub"><a href="ch13.html#单细胞图谱自动分类计数">13.3.2 单细胞图谱自动分类计数</a></li>
 <li class="nav-sub"><a href="ch13.html#纳米颗粒成像特征智能提取">13.3.3 纳米颗粒成像特征智能提取</a></li>
-<li><a href="ch13.html#ai-在细胞或动物成像中的应用">13.4 AI 在细胞或动物成像中的应用</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞成像与活体成像的信号特征">13.4.1 细胞成像与活体成像的信号特征</a></li>
-<li class="nav-sub"><a href="ch13.html#激发编码多光谱成像与-ai-解混">13.4.2 激发编码多光谱成像与 AI 解混</a></li>
-<li class="nav-sub"><a href="ch13.html#解混的实测对照负结果与边界">13.4.3 解混的实测对照、负结果与边界</a></li>
-<li><a href="ch13.html#ai-在多模态多尺度成像及动态成像与数据解析中的应用">13.5 AI 在多模态多尺度成像及动态成像与数据解析中的应用</a></li>
+<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.4 实战：U-Net 用于细胞图像分割</a></li>
+<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.4.1 化学荧光成像数据集标注制作</a></li>
+<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.4.2 U-Net 网络训练图像分割模型</a></li>
+<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.4.3 细胞区域定量参数自动统计</a></li>
+<li><a href="ch13.html#多模态多尺度成像融合与动态解析">13.5 多模态多尺度成像融合与动态解析</a></li>
 <li class="nav-sub"><a href="ch13.html#宏观-微观多尺度成像配准融合">13.5.1 宏观-微观多尺度成像配准融合</a></li>
 <li class="nav-sub"><a href="ch13.html#时序动态成像变化趋势追踪">13.5.2 时序动态成像变化趋势追踪</a></li>
-<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位分析">13.5.3 多成像模态联合物质定位分析</a></li>
-<li><a href="ch13.html#实战u-net-用于细胞图像分割">13.6 实战：U-Net 用于细胞图像分割</a></li>
-<li class="nav-sub"><a href="ch13.html#化学荧光成像数据集标注制作">13.6.1 化学荧光成像数据集标注制作</a></li>
-<li class="nav-sub"><a href="ch13.html#u-net-网络训练图像分割模型">13.6.2 U-Net 网络训练图像分割模型</a></li>
-<li class="nav-sub"><a href="ch13.html#细胞区域定量参数自动统计">13.6.3 细胞区域定量参数自动统计</a></li>
-<li><a href="ch13.html#多模态成像融合">13.7 多模态成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.7.1 SERS 与质谱成像融合</a></li>
-<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐">13.7.2 质谱成像与荧光成像像素对齐</a></li>
-<li class="nav-sub"><a href="ch13.html#跨成像特征融合深度学习架构">13.7.3 跨成像特征融合深度学习架构</a></li>
-<li class="nav-sub"><a href="ch13.html#生物组织多组分精准空间定位">13.7.4 生物组织多组分精准空间定位</a></li>
+<li class="nav-sub"><a href="ch13.html#sers-与质谱成像融合">13.5.3 SERS 与质谱成像融合</a></li>
+<li class="nav-sub"><a href="ch13.html#质谱成像与荧光成像像素对齐及跨成像特征融合">13.5.4 质谱成像与荧光成像像素对齐及跨成像特征融合</a></li>
+<li class="nav-sub"><a href="ch13.html#多成像模态联合物质定位与生物组织多组分空间定位">13.5.5 多成像模态联合物质定位与生物组织多组分空间定位</a></li>
 <li><a href="ch13.html#本章小结">本章小结</a></li>
 <li><a href="ch13.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch13.html#一概念辨析">一、概念辨析</a></li>
@@ -610,33 +563,26 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-chapter"><a href="ch14.html">第 14 章 AI 在生物与化学传感器中的应用</a><ul>
 <li><a href="ch14.html#学习目标">学习目标</a></li>
 <li><a href="ch14.html#传感器概述与分类">14.1 传感器概述与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#传感器与化学传感器基本概念">14.1.1 传感器与化学传感器基本概念</a></li>
-<li class="nav-sub"><a href="ch14.html#化学传感器的分类">14.1.2 化学传感器的分类</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成与优点">14.1.3 生物传感器的原理、组成与优点</a></li>
-<li class="nav-sub"><a href="ch14.html#生物传感器的分类">14.1.4 生物传感器的分类</a></li>
+<li class="nav-sub"><a href="ch14.html#传感器与化学传感器的基本概念及分类">14.1.1 传感器与化学传感器的基本概念及分类</a></li>
+<li class="nav-sub"><a href="ch14.html#生物传感器的原理组成优点与分类">14.1.2 生物传感器的原理、组成、优点与分类</a></li>
 <li><a href="ch14.html#电化学传感器原理与性能指标">14.2 电化学传感器原理与性能指标</a></li>
-<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类">14.2.1 电化学传感器的工作原理与分类</a></li>
-<li class="nav-sub"><a href="ch14.html#电位型电流型与电导型传感器">14.2.2 电位型、电流型与电导型传感器</a></li>
-<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.3 灵敏度、选择性与响应时间</a></li>
+<li class="nav-sub"><a href="ch14.html#电化学传感器的工作原理与分类电位型电流型电导型">14.2.1 电化学传感器的工作原理与分类（电位型、电流型、电导型）</a></li>
+<li class="nav-sub"><a href="ch14.html#灵敏度选择性与响应时间">14.2.2 灵敏度、选择性与响应时间</a></li>
 <li><a href="ch14.html#ai-与生化传感结合的方法基础">14.3 AI 与生化传感结合的方法基础</a></li>
 <li class="nav-sub"><a href="ch14.html#生化传感与人工智能结合的发展历程">14.3.1 生化传感与人工智能结合的发展历程</a></li>
-<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色降噪定性定量">14.3.2 AI 在传感器数据处理中的角色（降噪、定性、定量）</a></li>
-<li class="nav-sub"><a href="ch14.html#常用的-ai-算法">14.3.3 常用的 AI 算法</a></li>
-<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.4 数据治理与 FAIR 原则</a></li>
+<li class="nav-sub"><a href="ch14.html#ai-在传感器数据处理中的角色与常用算法">14.3.2 AI 在传感器数据处理中的角色与常用算法</a></li>
+<li class="nav-sub"><a href="ch14.html#数据治理与-fair-原则">14.3.3 数据治理与 FAIR 原则</a></li>
 <li><a href="ch14.html#ai-在生物传感器中的应用">14.4 AI 在生物传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#即时检测poct">14.4.1 即时检测（POCT）</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子">14.4.2 可穿戴与柔性生物电子</a></li>
+<li class="nav-sub"><a href="ch14.html#可穿戴与柔性生物电子及医疗检测">14.4.2 可穿戴与柔性生物电子及医疗检测</a></li>
 <li class="nav-sub"><a href="ch14.html#食品检测">14.4.3 食品检测</a></li>
 <li class="nav-sub"><a href="ch14.html#基于智能手机的检测">14.4.4 基于智能手机的检测</a></li>
 <li><a href="ch14.html#ai-在电化学传感器中的应用">14.5 AI 在电化学传感器中的应用</a></li>
 <li class="nav-sub"><a href="ch14.html#诊断辅助与电位电流传感">14.5.1 诊断辅助与电位、电流传感</a></li>
-<li class="nav-sub"><a href="ch14.html#可穿戴与医疗检测">14.5.2 可穿戴与医疗检测</a></li>
-<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.3 气体传感与材料制备</a></li>
-<li class="nav-sub"><a href="ch14.html#小数据集算法与智能制备">14.5.4 小数据集算法与智能制备</a></li>
-<li><a href="ch14.html#其它新型的多模型结合与传感">14.6 其它新型的多模型结合与传感</a></li>
-<li class="nav-sub"><a href="ch14.html#集成学习与多模型融合">14.6.1 集成学习与多模型融合</a></li>
-<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.2 可解释 AI 与白盒决策</a></li>
-<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.3 机器学习辅助传感器与材料设计</a></li>
+<li class="nav-sub"><a href="ch14.html#气体传感与材料制备">14.5.2 气体传感与材料制备</a></li>
+<li><a href="ch14.html#可解释-ai-与智能传感设计">14.6 可解释 AI 与智能传感设计</a></li>
+<li class="nav-sub"><a href="ch14.html#可解释-ai-与白盒决策">14.6.1 可解释 AI 与白盒决策</a></li>
+<li class="nav-sub"><a href="ch14.html#机器学习辅助传感器与材料设计">14.6.2 机器学习辅助传感器与材料设计</a></li>
 <li><a href="ch14.html#本章小结">本章小结</a></li>
 <li><a href="ch14.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch14.html#一概念辨析">一、概念辨析</a></li>
@@ -662,7 +608,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch15.html#疾病诊断与即时检测">15.4.1 疾病诊断与即时检测</a></li>
 <li class="nav-sub"><a href="ch15.html#药物筛选高通量系统">15.4.2 药物筛选高通量系统</a></li>
 <li class="nav-sub"><a href="ch15.html#深度学习评估红细胞变形能力完整案例">15.4.3 深度学习评估红细胞变形能力（完整案例）</a></li>
-<li><a href="ch15.html#展望">15.5 展望</a></li>
 <li><a href="ch15.html#本章小结">本章小结</a></li>
 <li><a href="ch15.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch15.html#一概念辨析">一、概念辨析</a></li>
@@ -678,22 +623,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#仪器硬件嵌入式-ai-芯片部署">16.1.1 仪器硬件嵌入式 AI 芯片部署</a></li>
 <li class="nav-sub"><a href="ch16.html#量化为什么通常不毁掉线性模型">（1）量化为什么通常不毁掉线性模型</a></li>
 <li class="nav-sub"><a href="ch16.html#延迟到底由什么决定">（2）延迟到底由什么决定</a></li>
-<li class="nav-sub"><a href="ch16.html#仪器实时采集数据在线建模">16.1.2 仪器实时采集数据在线建模</a></li>
-<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.3 软硬件一体化智能分析终端</a></li>
+<li class="nav-sub"><a href="ch16.html#软硬件一体化智能分析终端">16.1.2 软硬件一体化智能分析终端</a></li>
 <li class="nav-sub"><a href="ch16.html#五阶段流水线与两种实现">（1）五阶段流水线与两种实现</a></li>
 <li class="nav-sub"><a href="ch16.html#一体化到底一体了什么">（2）「一体化」到底一体了什么</a></li>
 <li><a href="ch16.html#ai-赋能化学测量数据获取">16.2 AI 赋能化学测量数据获取</a></li>
-<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数">16.2.1 AI 自动优化仪器采集参数</a></li>
+<li class="nav-sub"><a href="ch16.html#ai-自动优化仪器采集参数与自适应扫描">16.2.1 AI 自动优化仪器采集参数与自适应扫描</a></li>
 <li class="nav-sub"><a href="ch16.html#先把响应面算出来">（1）先把响应面算出来</a></li>
 <li class="nav-sub"><a href="ch16.html#搜索算法值不值那点建模开销">（2）搜索算法值不值那点建模开销</a></li>
-<li class="nav-sub"><a href="ch16.html#自适应扫描减少测量耗时">16.2.2 自适应扫描减少测量耗时</a></li>
-<li class="nav-sub"><a href="ch16.html#两种选点方式">（1）两种选点方式</a></li>
-<li class="nav-sub"><a href="ch16.html#工作点怎么选">（2）工作点怎么选</a></li>
-<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.3 微弱信号 AI 增强提升检出限</a></li>
+<li class="nav-sub"><a href="ch16.html#两种选点方式">（3）两种选点方式</a></li>
+<li class="nav-sub"><a href="ch16.html#工作点怎么选">（4）工作点怎么选</a></li>
+<li class="nav-sub"><a href="ch16.html#微弱信号-ai-增强提升检出限">16.2.2 微弱信号 AI 增强提升检出限</a></li>
 <li class="nav-sub"><a href="ch16.html#分子分母一起看">（1）分子分母一起看</a></li>
 <li class="nav-sub"><a href="ch16.html#峰位漂移又一个被推翻的直觉">（2）峰位漂移：又一个被推翻的直觉</a></li>
 <li><a href="ch16.html#从离线到在线智能分析系统">16.3 从离线到在线：智能分析系统</a></li>
-<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线">16.3.1 在线实时监测数据处理流水线</a></li>
+<li class="nav-sub"><a href="ch16.html#在线实时监测数据处理流水线与在线建模">16.3.1 在线实时监测数据处理流水线与在线建模</a></li>
 <li class="nav-sub"><a href="ch16.html#工业流程连续智能检测架构">16.3.2 工业流程连续智能检测架构</a></li>
 <li class="nav-sub"><a href="ch16.html#一条没有生效的确认规则">（1）一条没有生效的确认规则</a></li>
 <li class="nav-sub"><a href="ch16.html#按工艺要求选架构">（2）按工艺要求选架构</a></li>
@@ -701,11 +644,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch16.html#四种检测器">（1）四种检测器</a></li>
 <li class="nav-sub"><a href="ch16.html#报警疲劳与检测责任">（2）报警疲劳与检测责任</a></li>
 <li><a href="ch16.html#化学测量智能数据库与平台">16.4 化学测量智能数据库与平台</a></li>
-<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储架构">16.4.1 标准化仪器数据云端存储架构</a></li>
+<li class="nav-sub"><a href="ch16.html#标准化仪器数据云端存储与多实验室共享安全">16.4.1 标准化仪器数据云端存储与多实验室共享安全</a></li>
 <li class="nav-sub"><a href="ch16.html#最小元数据字段">（1）最小元数据字段</a></li>
 <li class="nav-sub"><a href="ch16.html#能打开为什么不等于能复算">（2）「能打开」为什么不等于「能复算」</a></li>
+<li class="nav-sub"><a href="ch16.html#多实验室共享的粒度与安全">（3）多实验室共享的粒度与安全</a></li>
 <li class="nav-sub"><a href="ch16.html#数据库-ai-检索建模一体化平台">16.4.2 数据库 AI 检索、建模一体化平台</a></li>
-<li class="nav-sub"><a href="ch16.html#多实验室数据共享安全方案">16.4.3 多实验室数据共享安全方案</a></li>
 <li><a href="ch16.html#本章小结">本章小结</a></li>
 <li><a href="ch16.html#习题与思考">习题与思考</a></li>
 <li class="nav-sub"><a href="ch16.html#一概念辨析">一、概念辨析</a></li>
@@ -727,15 +670,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#几条必须写进正文的边界">（1）几条必须写进正文的边界</a></li>
 <li class="nav-sub"><a href="ch17.html#国内工作的落点">（2）国内工作的落点</a></li>
 <li><a href="ch17.html#自驱动实验室的核心架构dmta-l-闭环">17.2 自驱动实验室的核心架构（DMTA-L 闭环）</a></li>
-<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑">17.2.1 DMTA-L 数据—建模—测试闭环逻辑</a></li>
+<li class="nav-sub"><a href="ch17.html#dmta-l-数据建模测试闭环逻辑与实验反馈迭代优化">17.2.1 DMTA-L 数据—建模—测试闭环逻辑与实验反馈迭代优化</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环省下的到底是什么">（1）闭环省下的到底是什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么三类缺陷要分开看">（2）为什么三类缺陷要分开看</a></li>
 <li class="nav-sub"><a href="ch17.html#闭环系统-ai-决策模块功能">17.2.2 闭环系统 AI 决策模块功能</a></li>
 <li class="nav-sub"><a href="ch17.html#决策模块不负责加快实验">（1）决策模块不负责加快实验</a></li>
-<li class="nav-sub"><a href="ch17.html#实验反馈迭代优化完整流程">17.2.3 实验反馈迭代优化完整流程</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么本节值得单独占一节">（1）为什么本节值得单独占一节</a></li>
 <li><a href="ch17.html#低成本自驱动实验室解决方案">17.3 低成本自驱动实验室解决方案</a></li>
 <li class="nav-sub"><a href="ch17.html#小型自动化仪器低成本改造">17.3.1 小型自动化仪器低成本改造</a></li>
-<li class="nav-sub"><a href="ch17.html#负-regret-不是好消息是评价口径坏了">（1）负 regret 不是好消息，是评价口径坏了</a></li>
+<li class="nav-sub"><a href="ch17.html#负-regret-是评价口径出了错">（1）负 regret 是评价口径出了错</a></li>
 <li class="nav-sub"><a href="ch17.html#成本结论的适用边界">（2）成本结论的适用边界</a></li>
 <li class="nav-sub"><a href="ch17.html#开源机器人控制代码框架">17.3.2 开源机器人控制代码框架</a></li>
 <li class="nav-sub"><a href="ch17.html#为什么开源不等于可复算">（1）为什么「开源」不等于「可复算」</a></li>
@@ -745,12 +687,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#从实验操作转向数据建模专家">17.4.1 从实验操作转向数据建模专家</a></li>
 <li class="nav-sub"><a href="ch17.html#转移的是时间不是责任">（1）转移的是时间，不是责任</a></li>
 <li class="nav-sub"><a href="ch17.html#占比之外的绝对值与设定边界">（2）占比之外的绝对值与设定边界</a></li>
-<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发方向">17.4.2 AI 工具、自动化系统研发方向</a></li>
-<li class="nav-sub"><a href="ch17.html#一个必须照实写的负结果">（1）一个必须照实写的负结果</a></li>
+<li class="nav-sub"><a href="ch17.html#ai-工具自动化系统研发与交叉学科复合型人才能力要求">17.4.2 AI 工具、自动化系统研发与交叉学科复合型人才能力要求</a></li>
+<li class="nav-sub"><a href="ch17.html#一个应当保留的负结果">（1）一个应当保留的负结果</a></li>
 <li class="nav-sub"><a href="ch17.html#瓶颈由实测决定不由叙述顺序决定">（2）瓶颈由实测决定，不由叙述顺序决定</a></li>
-<li class="nav-sub"><a href="ch17.html#交叉学科复合型人才能力要求">17.4.3 交叉学科复合型人才能力要求</a></li>
-<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（1）为什么「最少组合」等于全部六项</a></li>
-<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（2）矩阵能算什么，不能算什么</a></li>
+<li class="nav-sub"><a href="ch17.html#为什么最少组合等于全部六项">（3）为什么「最少组合」等于全部六项</a></li>
+<li class="nav-sub"><a href="ch17.html#矩阵能算什么不能算什么">（4）矩阵能算什么，不能算什么</a></li>
 <li><a href="ch17.html#全书项目设计一个自驱动分析系统">17.5 全书项目：设计一个自驱动分析系统</a></li>
 <li class="nav-sub"><a href="ch17.html#目标检测任务与硬件选型规划">17.5.1 目标检测任务与硬件选型规划</a></li>
 <li class="nav-sub"><a href="ch17.html#验收线要先写要能判">（1）验收线要先写、要能判</a></li>
@@ -806,10 +747,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <p>生：……说不太清了。</p>
 <p>师：这两个问题指向的，正是本节要建立的判据：模态不是按文件个数数出来的。</p>
 </blockquote>
-<p><strong>讲解</strong> 模态（modality）不是按文件个数数出来的，而是指<strong>由同一种观测机制产生、具有同一种数据形态与语义的一路信号</strong>。多模态机器学习领域常用的综述把多模态性归纳为若干挑战：表示、翻译、对齐、融合与协同学习[1]；分析化学的数据融合综述则按融合发生的层次，沿用低层（数据级）、中层（特征级）、高层（决策级）数据融合的划分[2]。两种划分并不冲突：前者问“两路信号之间要解决什么关系”，后者问“在哪一步把它们合起来”。</p>
+<p>模态（modality）指<strong>由同一种观测机制产生、具有同一种数据形态与语义的一路信号</strong>，判据是观测机制而非文件个数。多模态机器学习综述把多模态性归纳为若干挑战：表示、翻译、对齐、融合与协同学习[1]；分析化学的数据融合综述则按融合发生的层次，沿用低层（数据级）、中层（特征级）、高层（决策级）的划分[2]。两者不冲突：前者问“两路信号之间要解决什么关系”，后者问“在哪一步把它们合起来”。</p>
 <p>具体到仪器信号，判断两路数据能不能直接相加，要看四个维度的异质性。</p>
-<p>第一，<strong>物理量纲</strong>。吸光度、离子计数、像素灰度、电导响应不是同一物理量，数值大小没有可比性；直接拼成一个向量，等于默认 1 个吸光度单位和 1 个离子计数等价。第二，<strong>采样率与维度</strong>。本章构造的光谱是 160 个等间隔波数点，质谱是 120 个 m/z 分箱，图像是 8×8 的二维网格；不仅长度不同，连“相邻”的含义都不同——光谱相邻点是相邻波数，图像相邻点还可能跨行。第三，<strong>稀疏性</strong>。连续谱几乎每一点都有非零读数，而质谱绝大多数分箱为零，峰只占少数位置。第四，<strong>配准关系</strong>。同一批样品的谱与图是否一一对应、是否同一时刻采集，决定了能不能按行拼；样品编号对不上，融合就无从谈起。</p>
-<p>为使这些讨论可计算，本章构造一套<strong>已知生成规则</strong>的教学数据。每一样品有两个二值隐因子 a、b：光谱的示踪峰位置只由 a 决定（780 或 1080 cm⁻¹），质谱的特征碎片峰只由 b 决定（m/z 145 或 285），标签取 y = a XOR b。于是“某一路信号到底告诉了我们什么”可以逐项对账。仓库 <code>ch09/common.py</code> 中的规格常量与峰形函数是：</p>
+<p>第一，<strong>物理量纲</strong>。吸光度、离子计数、像素灰度、电导响应不是同一物理量，数值没有可比性；直接拼成一个向量，等于默认 1 个吸光度单位与 1 个离子计数等价。第二，<strong>采样率与维度</strong>。本章的光谱是 160 个等间隔波数点，质谱是 120 个 m/z 分箱，图像是 8×8 网格；不仅长度不同，连“相邻”的含义也不同——光谱相邻点是相邻波数，图像相邻点还可能跨行。第三，<strong>稀疏性</strong>。连续谱几乎每一点都有非零读数，质谱绝大多数分箱为零，峰只占少数位置。第四，<strong>配准关系</strong>。谱与图是否一一对应、是否同一时刻采集，决定能否按行拼；样品编号对不上，融合无从谈起。</p>
+<p>为使讨论可计算，本章构造一套<strong>已知生成规则</strong>的教学数据。每一样品有两个二值隐因子 a、b：光谱示踪峰位置只由 a 决定（780 或 1080 cm⁻¹），质谱特征碎片峰只由 b 决定（m/z 145 或 285），标签取 y = a XOR b，于是“某一路信号到底告诉了我们什么”可以逐项对账。仓库 <code>ch09/common.py</code> 中的规格常量与峰形函数是：</p>
 <pre class="python"><code>N_SPEC = 160
 N_MS = 120
 WAVENUMBER = np.linspace(400.0, 1800.0, N_SPEC)
@@ -851,7 +792,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 </tr>
 </tbody>
 </table>
-<p>竖着读表 9-1，最刺眼的是零值比例这一列：光谱是逐点连续读数，600×160 个位置里几乎没有精确零；质谱有 68.14% 的分箱是零，信号只集中在少数峰位。横着读，两列特征数 160 与 120 不相同，值域一个是可负的连续量、一个是非负计数，正是前述四种异质性里的第二、第三项。这组对照说明：<strong>所谓“把两个模态拼起来”，第一步不是拼接，而是先承认它们根本不是同一种东西。</strong></p>
+<p>竖着读表 9-1，零值比例一列把两者分开：光谱是逐点连续读数，几乎没有精确零；质谱约七成分箱为零，信号只集中在少数峰位。横着读，两列特征数不同，值域一个是可负的连续量、一个是非负计数，正对应前述四种异质性里的第二、第三项。这组对照说明：<strong>所谓“把两个模态拼起来”，第一步是承认它们根本不是同一种东西。</strong></p>
 <p><strong>表 9-2 已知生成规则的真值表（每组 150 条）</strong></p>
 <table>
 <thead>
@@ -889,8 +830,8 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 </tr>
 </tbody>
 </table>
-<p>竖读表 9-2，两类各 300 条、四组各 150 条，类别是严格平衡的，所以后面任何“比随机猜测好”的结论都不能归因于类别不平衡。横读更关键：固定 a = 0 时，b 从 0 变到 1，y 从 0 翻到 1；固定 b 也一样。换句话说，<strong>只知道 a 或只知道 b，对 y 一点信息都没有</strong>——这句话下一节会用实验验证。</p>
-<p>脚本还做了一个交叉检验：光谱按 a 分组的最大平均差异在 778.6 cm⁻¹（0.910），质谱按 b 分组在 285.7 m/z（0.984）；反过来，光谱按 b 分组的最大差异只有 0.024，质谱按 a 分组只有 0.009，都已落到噪声量级。这确认了“各管一个因子”的构造没有被随机噪声破坏。</p>
+<p>竖读表 9-2，四组等量、两类各半，类别严格平衡，所以后面任何“比随机猜测好”的结论都不能归因于类别不平衡。横读更关键：固定 a = 0 时 b 由 0 变到 1，y 由 0 翻到 1；固定 b 亦然。<strong>只知道 a 或只知道 b，对 y 一点信息都没有</strong>——下一节用实验验证。</p>
+<p>脚本另做交叉检验：光谱按 a 分组、质谱按 b 分组，最大平均差异分别落在 778.6 cm⁻¹（0.910）与 285.7 m/z（0.984）；反过来光谱按 b、质谱按 a 分组，最大差异只有 0.024 与 0.009，均落到噪声量级。这确认“各管一个因子”的构造未被随机噪声破坏。</p>
 <figure>
 <img src="插图/第09章/图9-1%20两个模态各自只携带一个隐因子.png" alt="图9-1 两个模态各自只携带一个隐因子" />
 <figcaption aria-hidden="true">图9-1 两个模态各自只携带一个隐因子</figcaption>
@@ -898,7 +839,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p><strong>图 9-1 两个模态各自只携带一个隐因子</strong> 左面板 (a) 横轴为波数（cm⁻¹，400～1800），纵轴为分组平均强度（任意单位）：蓝线 a=0 在约 780 cm⁻¹ 有示踪峰，橙线 a=1 在约 1080 cm⁻¹ 有示踪峰，两条线共用约 1000 与 1450 cm⁻¹ 的两个公共峰。右面板 (b) 横轴为 m/z（50～600），纵轴同为平均强度：蓝线 b=0 在约 145 有特征碎片峰，橙线 b=1 在约 285 有特征碎片峰，两者共用约 90、220、420 三个峰。两面板共同说明：每个模态的信息都真实存在，但每个模态只回答了两个问题中的一个。</p>
 <p><strong>示例 9-1†</strong> 红外（1700 点）、LC–MS 峰表（不定长）、照片（1024×1024）融合前登记四维：量纲（吸光度/离子计数/像素灰度，记单位）、采样与维度（一维等间隔/稀疏键值对/二维网格）、稀疏性（峰表多数 m/z 为零，逐列标准化放大低方差列）、配准（编号到文件的映射与采集时间，须一一对应）。四项齐备才谈得上拼接，配准不清不能融合。</p>
 <p><strong>课堂练习 9-1</strong> 如果把 8×8 图像逐行拉平成 64 维，再与 160 维光谱拼成 224 维向量，这一操作解决了表 9-1 中的哪一列问题、又没有解决哪一列？若两路数据的样品编号有一半对不上，应该先做融合还是先做别的事？</p>
-<p><strong>本节小结</strong> 模态按观测机制与数据形态划分，不按文件个数划分。判断能否拼接要看量纲、采样与维度、稀疏性、配准四项；本章用已知真值的 a、b 双因子把两个模态彻底拆开，为后面每一节的“能不能算出来”提供了标尺。一句要记住的话：<strong>先说清每一路信号测的是哪个因子，再谈融合。</strong></p>
+<p><strong>本节小结</strong> 模态按观测机制与数据形态划分，不按文件个数划分；能否拼接要看量纲、采样与维度、稀疏性、配准四项。本章用已知真值的 a、b 双因子把两个模态彻底拆开，为后面每一节提供标尺。回到本节开头的问题：<strong>先说清每一路信号测的是哪个因子，再谈融合。</strong></p>
 </section>
 <section id="单模态模型存在的局限性" class="level3">
 <h3>9.1.2 单模态模型存在的局限性</h3>
@@ -909,9 +850,9 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p>生：难道只有 0.5 上下？</p>
 <p>师：对。根源是把”能测到信号”和”能确定标签”混为一谈。本节用一个结构性上限把这件事讲死。</p>
 </blockquote>
-<p><strong>讲解</strong> 猜错的根源是把“能测到信号”和“能确定标签”混为一谈。表 9-2 已经写明：给定 a，b 仍有两种可能，y 随之取 0 或 1，且各占一半。因此任何只以光谱为输入的函数，无论多复杂，其贝叶斯最优准确率就是 0.5。这不是模型容量不够，也不是训练没调好，而是<strong>输入里没有足够的信息</strong>。同理，只看质谱也只能得到 0.5。这类结构性上限在早期的多模态深度学习研究里就被明确指出：仅靠单模态特征学习，无法补出另一模态才提供判别信息的那部分[3]。</p>
-<p>配套实验在同一分层划分（seed=42）、同一训练集统计量下，用三种复杂度差异很大的模型验证这件事，结果在配套实验中给出。</p>
-<p>三种模型由同一个入口函数切换，保证差别只在模型本身：</p>
+<p>猜错的根源是把“能测到信号”和“能确定标签”混为一谈。表 9-2 已写明：给定 a，b 仍有两种可能，y 随之取 0 或 1 且各占一半。因此任何只以光谱为输入的函数，无论多复杂，贝叶斯最优准确率都是 0.5；只看质谱同理。这不是模型容量不够，也不是训练没调好，而是<strong>输入里没有足够的信息</strong>。这类结构性上限在早期的多模态深度学习研究中已有明确表述：仅靠单模态特征学习，无法补出另一模态才提供的判别信息[3]。</p>
+<p>同一分层划分（seed=42）、同一训练集统计量下，三种复杂度差异很大的模型验证这一点，结果见配套实验。</p>
+<p>三种模型由同一入口函数切换，差别只在模型本身：</p>
 <pre class="python"><code>def fit_score(Xtr, ytr, Xte, yte, kind: str, seed: int = 0) -&gt; float:
     if kind == &quot;LR&quot;:
         clf = LogisticRegression(max_iter=2000)
@@ -922,7 +863,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
         clf.fit(Xtr, ytr)
         return C.accuracy(yte, clf.predict(Xte))
     return C.train_mlp(Xtr, ytr, Xte, yte, epochs=80, seed=seed)[&quot;test_acc&quot;]</code></pre>
-<p>为了证明“信息确实在，只是组合不在”，脚本又加做了一个<strong>隐因子探针</strong>：把标签从 y 换成该模态自己承载的因子 a 或 b，其余设置不变（配套实验中的探针循环）。两个探针的测试准确率都是 1.0000。这一步至关重要：它排除了“峰太弱、噪声太大、模型读不出信号”这一整类解释。剩下的唯一解释是，<strong>两路信息必须进入同一个非线性函数才能确定 y</strong>。任何一个模态单独下结论，都只能猜。</p>
+<p>为证明“信息确实在，只是组合不在”，脚本又加做<strong>隐因子探针</strong>：把标签从 y 换成该模态自己承载的 a 或 b，其余设置不变（配套实验中的探针循环），两个探针的测试准确率都是 1.0000。这一步排除了“峰太弱、噪声太大、模型读不出信号”这一整类解释，剩下的唯一解释是，<strong>两路信息必须进入同一个非线性函数才能确定 y</strong>；任何一个模态单独下结论，都只能猜。</p>
 <figure>
 <img src="插图/第09章/图9-2%20单模态模型停在随机水平.png" alt="图9-2 单模态模型停在随机水平" />
 <figcaption aria-hidden="true">图9-2 单模态模型停在随机水平</figcaption>
@@ -930,7 +871,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p><strong>图 9-2 单模态模型停在随机水平</strong> 六根柱分别对应单模态的六种组合，纵轴为测试准确率（0～1.05），前三根蓝色为光谱、后三根橙色为质谱，柱上标注 0.533、0.500、0.500、0.507、0.447、0.593；红色虚线为 0.50 的随机猜测基线。六根柱都贴着虚线，其中质谱+随机森林的 0.447 还略低于基线——这正是有限样本波动，不构成“比随机还差”的方法学结论。</p>
 <p><strong>示例 9-2†</strong> 驳回“MLP 0.5933 说明学到规律、加深即可突破”：表 9-2 上限 0.5，其差在 150 条测试集上属抽样波动（随机森林 0.4467，波动反向）；三种容量差异极大的模型都在 0.5 附近，不支持容量不足；探针 1.0000 说明该模态信息已测全，加深造不出 b 之外的信息。正解是引入另一模态在融合层交互。</p>
 <p><strong>课堂练习 9-2</strong> 若把任务改成 y = a（标签只依赖光谱因子），只给光谱的逻辑回归探针会是多少？只给质谱呢？这一改动会让 9.1.3 的融合增益变成什么？先写出预测，再用 9.1 节配套 notebook 的 single 分支核对。</p>
-<p><strong>本节小结</strong> 单模态的局限有两类，必须分开诊断：一类是<strong>信号没测到</strong>（预处理、噪声、容量问题，可以靠改进模型解决），另一类是<strong>标签依赖该模态之外的信息</strong>（结构性上限，只能靠融合解决）。隐因子探针是区分二者的最小实验。本节的 0.4467～0.5933 与 1.0000 放在一起，才构成完整证据。</p>
+<p><strong>本节小结</strong> 单模态的局限分两类，须分开诊断：<strong>信号没测到</strong>（预处理、噪声、容量问题，可靠改进模型解决），与<strong>标签依赖该模态之外的信息</strong>（结构性上限，只能靠融合解决）；隐因子探针是区分二者的最小实验。回到本节开头：0.4467～0.5933 与 1.0000 放在一起，才构成完整证据。</p>
 </section>
 <section id="多模态融合建模核心价值" class="level3">
 <h3>9.1.3 多模态融合建模核心价值</h3>
@@ -941,8 +882,8 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p>生：……那好像就不值了。</p>
 <p>师：对。这个问题把讨论从”能不能”推到”值不值”。本节要回答：什么时候融合是必需的，什么时候只是白花钱。</p>
 </blockquote>
-<p><strong>讲解</strong> 融合的核心价值只有一句话：<strong>让两个模态的信息进入同一个非线性函数</strong>。当标签需要跨模态交互才能确定时（本章的 XOR 任务），这一步是必需的；当标签只依赖其中一个模态时（本章的 single 对照任务），这一步只是增加参数、预处理与仪器成本。分析化学里关于高层数据融合的研究也提醒，融合带来的性能提升并不是无条件的，与基模型质量、信息冗余程度及融合规则都有关[4]。</p>
-<p>配套实验用同一个脚本跑两个任务，两个任务共用划分、标准化方式与 80 epoch 训练预算：</p>
+<p>融合的核心价值只有一句话：<strong>让两个模态的信息进入同一个非线性函数</strong>。标签需跨模态交互才能确定时（本章的 XOR 任务），这一步是必需的；标签只依赖其中一个模态时（本章的 single 对照任务），它只是增加参数、预处理与仪器成本。分析化学关于高层数据融合的研究也提醒，融合的性能提升并非无条件，与基模型质量、信息冗余程度及融合规则有关[4]。</p>
+<p>配套实验用一个脚本跑两个任务，二者共用划分、标准化方式与 80 epoch 训练预算：</p>
 <pre class="python"><code>def run_task(task: str) -&gt; dict[str, float]:
     d = C.make_dataset(task=task)
     y = d[&quot;y&quot;]
@@ -968,7 +909,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p><strong>图 9-3 融合价值取决于标签是否需要跨模态交互</strong> 左右两个面板纵轴均为测试准确率（0～1.1），各有红色虚线标出 0.50 随机基线。左面板 (a) 为 y = a XOR b：single best 柱 0.593、early fusion 柱 0.980，蓝绿两柱差距明显；右面板 (b) 为 y = a 对照：两柱都是 1.000，完全等高。图上的对比说明，融合的价值来自“补上另一半信息”，而不是来自“模型更复杂”。</p>
 <p><strong>示例 9-3</strong> 为能单独定量的近红外方法加质谱，立项前答三问：一，单模态误差是否已逼近方法重复性限差，若是则融合无空间（冗余对照任务的结果）；二，是否有近红外观测不到而质谱可观测的变异来源（如共流出杂质定性信息），决定标签是否互补；三，新增模态的配准、缺失率与漂移成本会不会抵消增益。三问都要用预实验的固定划分对照回答，不能靠文献平均提升幅度推断。口径见 9.1.3 节。</p>
 <p><strong>课堂练习 9-3</strong> 冗余对照任务里，融合模型参数更多却没有掉点。能否据此说“融合至少无害”？请从训练成本、测试时模态缺失、以及 9.2.2 即将给出的缺失实验三个角度各写一条反例。</p>
-<p><strong>本节小结</strong> 融合提供的是一种特定的能力：把分散在多路信号里的因子放进同一个非线性决策函数。它需要满足“标签互补”这个前提才产生价值；在冗余任务上，增益为零，成本为正。本节所有结论都限于本章的 600 条模拟样品、80 epoch 与固定划分，不构成对融合方法的一般性评价。</p>
+<p><strong>本节小结</strong> 回到本节开头：融合提供的是把分散在多路信号里的因子放进同一个非线性决策函数的能力，只有满足“标签互补”才产生价值，冗余任务上增益为零、成本为正。本节结论限于本章的 600 条模拟样品、80 epoch 与固定划分，不构成对融合方法的一般性评价。</p>
 <hr />
 </section>
 </section>
@@ -986,13 +927,13 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 </blockquote>
 <section id="三种层次的信息通路" class="level4">
 <h4>（1）三种层次的信息通路</h4>
-<p><strong>早期融合（early fusion）</strong>，又称数据级或低层融合[2]：在原始特征层就把两路信号拼成一个向量，后续网络从第一层起就能看到跨模态的组合。它的表达力最强，但要求两路数据严格配准、并且在同一尺度上。</p>
-<p><strong>中期融合（intermediate fusion）</strong>，对应特征级或中层融合[2]：每路先由自己的编码器压成一个隐向量，再在隐空间合并后接分类头。它容许两个模态有各自的预处理与维度，是深度学习里最常见的做法。</p>
-<p><strong>晚期融合（late fusion）</strong>，对应决策级或高层融合[2][4]：每路独立训练出一套预测，再用平均、投票或门控把结论合起来。工程上最省事——某一路仪器坏了可以只换那一路的模型，也便于分期建设——但它的数学形式受限。设两路给出的类别概率为 <span class="math inline">\(p_s(\mathbf{x}_s)\)</span> 与 <span class="math inline">\(p_m(\mathbf{x}_m)\)</span>，等权平均得到 <span class="math inline">\(p=\tfrac12 p_s+\tfrac12 p_m\)</span>，这是两个各自只依赖单模态的函数的<strong>和</strong>。而本章的 <span class="math inline">\(y=a\oplus b\)</span> 无法写成 <span class="math inline">\(f(a)+g(b)\)</span> 的形式：若可以，则固定 a 时 <span class="math inline">\(y\)</span> 随 b 的变化量必须与 a 无关，但真值表 9-2 里 a=0 时 y 从 0 变 1、a=1 时 y 从 1 变 0，变化量反号，矛盾。所以晚期融合在本章任务上<strong>理论上就做不到</strong>，与训练轮数、网络宽度都无关。</p>
+<p><strong>早期融合（early fusion）</strong>，又称数据级或低层融合[2]：在原始特征层把两路信号拼成一个向量，后续网络从第一层起就能看到跨模态组合。表达力最强，但要求两路严格配准、且处于同一尺度。</p>
+<p><strong>中期融合（intermediate fusion）</strong>，对应特征级或中层融合[2]：每路先由自己的编码器压成隐向量，再在隐空间合并后接分类头。它容许两个模态各有预处理与维度，是深度学习里最常见的做法。</p>
+<p><strong>晚期融合（late fusion）</strong>，对应决策级或高层融合[2][4]：每路独立训练出一套预测，再用平均、投票或门控把结论合起来。工程上最省事——某一路仪器坏了只换那一路模型，也便于分期建设——但数学形式受限。设两路给出的类别概率为 <span class="math inline">\(p_s(\mathbf{x}_s)\)</span> 与 <span class="math inline">\(p_m(\mathbf{x}_m)\)</span>，等权平均得 <span class="math inline">\(p=\tfrac12 p_s+\tfrac12 p_m\)</span>，这是两个各自只依赖单模态的函数的<strong>和</strong>。而本章的 <span class="math inline">\(y=a\oplus b\)</span> 无法写成 <span class="math inline">\(f(a)+g(b)\)</span>：若可以，固定 a 时 <span class="math inline">\(y\)</span> 随 b 的变化量必须与 a 无关；但真值表 9-2 里 a=0 时 y 由 0 变 1、a=1 时由 1 变 0，变化量反号，矛盾。所以晚期融合在本章任务上<strong>理论上就做不到</strong>，与训练轮数、网络宽度无关。</p>
 </section>
 <section id="同源对照实验" class="level4">
 <h4>（2）同源对照实验</h4>
-<p>配套实验把三者放在同一划分（seed=42）、同一训练集统计量、同一 80 epoch / Adam / lr=0.01、3 个随机种子 0/1/2 下比较。中期融合的编码器实现为：</p>
+<p>配套实验把三者放在同一划分（seed=42）、同一训练集统计量、同一 80 epoch / Adam / lr=0.01、随机种子 0/1/2 下比较。中期融合的编码器实现为：</p>
 <pre class="python"><code>class MidFusion(nn.Module):
     &quot;&quot;&quot;中期融合：两个编码器各出一个隐向量，再在隐空间拼接。&quot;&quot;&quot;
 
@@ -1014,7 +955,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p><strong>图 9-4 融合层次决定能否表达跨模态交互</strong> 三根柱自左至右为 early（特征拼接）、mid（隐向量拼接）、late（概率平均），纵轴为 3 个种子的测试准确率均值 ± 标准差（0～1.15），柱顶分别标注 0.989、0.987、0.593 并带误差棒；紫色虚线为 0.50 随机基线，横穿第三根柱的中部。前两根柱贴近 1.0、第三根只略高于虚线，正是三种融合层次结果的图形化。</p>
 <p><strong>示例 9-4†</strong> 两路分期采购、加装时不重训已有模型，应优先晚期融合：两路可独立训练、独立升级，加装时只需再定融合规则。代价是晚期融合那一行——若判别需跨模态交互（本章 XOR，或“谱峰与碎片峰须同时出现才算阳性”），概率平均表达不了，停在随机水平附近。折中是保留两路编码器、只重训轻量融合头，即中期融合的工程变体，已非纯粹晚期融合。</p>
 <p><strong>课堂练习 9-4</strong> 把晚期融合的等权平均改成“用验证集学一个加权系数 w”，即 <span class="math inline">\(p=w p_s+(1-w)p_m\)</span>，能否表达 XOR？若再改成把两个概率向量拼接后接两层 MLP 呢？请分别说明理由，并指出后者实质上属于哪一层次。</p>
-<p><strong>本节小结</strong> 三种层次的差别在于两路信息何时第一次相遇：早期在输入层、中期在隐空间、晚期在决策之后。只要规则需要交互，前两者可行而后者不可行；这一结论由可加性直接推出，并被 3 种子实验确认。参数量不是决定因素。选择时还要把工程约束（分期建设、故障隔离）一并计入。</p>
+<p><strong>本节小结</strong> 回到本节开头：三种层次的差别在于两路信息何时第一次相遇，早期在输入层、中期在隐空间、晚期在决策之后；只要规则需要交互，前两者可行、后者不可行，此结论由可加性直接推出并被 3 种子实验确认，与参数量无关。选择时还须计入工程约束（分期建设、故障隔离）。</p>
 </section>
 </section>
 <section id="光谱-质谱双模态特征拼接方法" class="level3">
@@ -1028,9 +969,9 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 </blockquote>
 <section id="拼接前的三件事" class="level4">
 <h4>（1）拼接前的三件事</h4>
-<p><strong>量纲</strong> 训练集统计量在配套实验中打印。</p>
-<p><strong>维度不均衡</strong> 逐列标准化之后每列方差都变成 1，于是整块的方差和就正比于列数，等于隐式地告诉模型“采样点更多的模态更重要”。块缩放的做法是每块再除以 <span class="math inline">\(\sqrt{d}\)</span>（<span class="math inline">\(d\)</span> 为该块维数），使两块的方差贡献相等。</p>
-<p><strong>标准化统计量只能来自训练集</strong>，<code>ch09/common.py</code> 的实现还特意给标准差过小的列留了下限，避免把质谱里的稀疏零列放大成噪声：</p>
+<p><strong>量纲</strong> 光谱强度与质谱强度的单位不同、数值尺度相差很大，均值与标准差常常不在同一量级；直接拼接会让尺度大的一路主导距离计算与梯度，所以要先按训练集统计量把每一列标准化到可比尺度，训练集统计量在配套实验中打印。</p>
+<p><strong>维度不均衡</strong> 逐列标准化后每列方差都是 1，整块的方差和便正比于列数，等于隐式告诉模型“采样点更多的模态更重要”。块缩放的做法是每块再除以 <span class="math inline">\(\sqrt{d}\)</span>（<span class="math inline">\(d\)</span> 为该块维数），使两块方差贡献相等。</p>
+<p><strong>标准化统计量只能来自训练集</strong>，<code>ch09/common.py</code> 还给标准差过小的列留了下限，避免把质谱的稀疏零列放大成噪声：</p>
 <pre class="python"><code>def standardize(train: np.ndarray, *others: np.ndarray,
                 floor: float = 1e-6) -&gt; tuple[np.ndarray, ...]:
     &quot;&quot;&quot;只用训练集统计量做标准化；标准差过小的列不放大噪声。&quot;&quot;&quot;
@@ -1045,7 +986,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 </section>
 <section id="拼接不提供缺失鲁棒性" class="level4">
 <h4>（2）拼接不提供缺失鲁棒性</h4>
-<p>现场最常发生的事是某台仪器没出数。脚本在模型仍用完整数据训练的前提下，于测试时把一整个模态块置零，结果在配套实验中给出。</p>
+<p>现场最常发生的事是某台仪器没出数。脚本仍用完整数据训练模型，只在测试时把一整个模态块置零，结果见配套实验。</p>
 <figure>
 <img src="插图/第09章/图9-5%20拼接前处理与模态缺失.png" alt="图9-5 拼接前处理与模态缺失" />
 <figcaption aria-hidden="true">图9-5 拼接前处理与模态缺失</figcaption>
@@ -1053,7 +994,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p><strong>图 9-5 拼接前处理与模态缺失</strong> 左面板 (a) 纵轴为测试准确率（0～1.1），三根柱 raw / standardized / + block scaling 分别为 1.000、0.980、1.000，红、蓝、绿三色。右面板 (b) 纵轴相同，三根柱 both / no spectrum / no MS 分别为 0.980、0.487、0.567，紫色虚线标出 0.50 随机基线；后两根柱都在虚线附近。两面板合起来说明：调好预处理能把完整输入做到满分，但换不来对缺失的鲁棒性。</p>
 <p><strong>示例 9-5†</strong> 2048 位 ECFP4 与 12 个描述符拼接未缩放，模型只依赖指纹。诊断：按逐列方差和打印结果，确认指纹（0/1，方差和约 2048 量级）与描述符量级失衡；再做只给描述符的探针，排除“描述符没用”。改进一：两块各自标准化后除以 <span class="math inline">\(\sqrt{d}\)</span> 再拼接；改进二：改中期融合由编码器自学权重。仍须在同一划分对照。</p>
 <p><strong>课堂练习 9-5</strong> 测试时置零发生在标准化后的空间，等价于把缺失块填成训练集均值。若改为在<strong>原始</strong>空间置零再标准化（即填成明显偏离均值的常数值），你预期准确率更高还是更低？写出理由，并说明这与 9.4.3 的“传感器卡死”实验有什么联系。</p>
-<p><strong>本节小结</strong> 拼接要处理量纲、维度不均衡与缺失三件事；统计量只能来自训练集，块缩放按 <span class="math inline">\(\sqrt{d}\)</span> 拉平方差贡献。本章实测中原始拼接与块缩放同为 1.0000，逐列标准化为 0.9800，说明前处理必须做对照而不是照抄流程。最后，拼接本身不提供缺失鲁棒性——这是它最容易被忽略的代价。</p>
+<p><strong>本节小结</strong> 回到本节开头：拼接要处理量纲、维度不均衡与缺失三件事，统计量只能来自训练集，块缩放按 <span class="math inline">\(\sqrt{d}\)</span> 拉平方差贡献。本章实测原始拼接与块缩放同为 1.0000、逐列标准化为 0.9800，可见前处理须做对照而非照抄流程；拼接本身也不提供缺失鲁棒性。</p>
 </section>
 </section>
 <section id="注意力机制跨模态特征对齐" class="level3">
@@ -1072,11 +1013,11 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V,\qquad
 \alpha_{ij}=\frac{\exp(q_i\cdot k_j/\sqrt{d_k})}{\sum_{j&#39;}\exp(q_i\cdot k_{j&#39;}/\sqrt{d_k})}.
 \]</span></p>
-<p>把光谱切成 8 个 token 作 Query、质谱切成 6 个 token 作 Key/Value，得到的 <span class="math inline">\(8\times6\)</span> 权重矩阵 <span class="math inline">\(\alpha\)</span> 就是“每个光谱片段该看哪个质荷比区间”的软对应。之所以强调“软”，是因为不同模态的采样率与长度都不同，往往不存在一一对应的硬配对；处理未对齐多模态序列的 Multimodal Transformer 正是用跨模态注意力来建立这种软联系[6]，ViLBERT 用协同注意力在图像区域与文本词元之间做类似的事[7]。另一条路线不做显式注意力，而是用对比学习把两路表示拉到同一空间，CLIP 是这一思路的代表[8]；本章只实现前一条，因为它的权重矩阵可以直接画出来看。</p>
+<p>把光谱切成 8 个 token 作 Query、质谱切成 6 个 token 作 Key/Value，得到的 <span class="math inline">\(8\times6\)</span> 权重矩阵 <span class="math inline">\(\alpha\)</span> 就是“每个光谱片段该看哪个质荷比区间”的软对应。强调“软”，是因为不同模态的采样率与长度都不同，往往不存在一一对应的硬配对；处理未对齐多模态序列的 Multimodal Transformer 正是用跨模态注意力建立这种软联系[6]，ViLBERT 用协同注意力在图像区域与文本词元间做类似的事[7]。另一条路线不做显式注意力，改用对比学习把两路表示拉到同一空间，CLIP 是代表[8]；本章只实现前一条，因其权重矩阵可以直接画出来看。</p>
 </section>
 <section id="一次诚实的失败与三项消融" class="level4">
 <h4>（2）一次诚实的失败与三项消融</h4>
-<p>配套实验把光谱 160 点切成 8 个 token（每个 225.0 cm⁻¹）、质谱 120 个分箱切成 6 个 token（每个 91.67 m/z），以光谱作 Query、质谱作 Key/Value。为符合“同训练预算”，所有变体的分类头都与拼接基线一样是「两层 MLP + 64 隐单元」。结果在配套实验中给出。</p>
+<p>配套实验把光谱 160 点切成 8 个 token（每个 225.0 cm⁻¹）、质谱 120 个分箱切成 6 个 token（每个 91.67 m/z），以光谱作 Query、质谱作 Key/Value。为符合“同训练预算”，所有变体的分类头与拼接基线相同，均为「两层 MLP + 64 隐单元」；结果见配套实验。</p>
 <figure>
 <img src="插图/第09章/图9-6%20注意力热图与精度对照.png" alt="图9-6 注意力热图与精度对照" />
 <figcaption aria-hidden="true">图9-6 注意力热图与精度对照</figcaption>
@@ -1084,22 +1025,22 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p><strong>图 9-6 注意力热图与精度对照</strong> 左面板 (a) 为测试集平均交叉注意力热图，横轴 MS token index（0～5）、纵轴 Spectrum token index（0～7），颜色条为注意力权重 0.00～0.25；较亮的格子集中在第 2 列与第 3 列，其余多为中等色，没有出现单一亮格。右面板 (b) 纵轴为测试准确率（0～1.1），四根柱 concat MLP / attn mean / attn keep pos. / attn + residual 分别标注 0.980、0.560、0.827、0.907，紫色虚线为 0.50 基线；绿柱最高、第一根蓝柱次之，两根中间色柱明显更低。</p>
 <p><strong>示例 9-6†</strong> 三条审稿意见：一，权重集中须与均匀基线比（本章 0.1667、实测最大 0.2568，全矩阵 0.09～0.26 仍分散），只秀最亮格子不证显著；二，须报下游指标，本章注意力 0.5600 低于拼接基线 0.9800；三，须消融——均值读出与缺残差都能让权重分布相似而精度崩塌，权重可能只是架构副产物。主张不得超过实验支撑强度。</p>
 <p><strong>课堂练习 9-6</strong> 若把 Query 与 Key 对调（质谱查光谱），<span class="math inline">\(8\times6\)</span> 矩阵会变成 <span class="math inline">\(6\times8\)</span>，对齐结论需要如何改写？如果把 token 数从 8/6 改成 40/30，注意力矩阵的计算量按什么量级增长？请写出 <span class="math inline">\(O(\cdot)\)</span> 并说明为什么长序列要专门的稀疏注意力。</p>
-<p><strong>本节小结</strong> 跨模态注意力用软权重建立不等长序列之间的对应，理论基础是缩放点积注意力[5]。本章在 600 条模拟样品、无预训练、80 epoch 的条件下，交叉注意力 0.5600～0.9067 均低于拼接基线 0.9800；消融把原因定位到 Query 内容缺少直通路径与均值读出抹掉位置。注意力权重是软对齐的证据，不是化学机理的证据。这不构成对注意力机制的一般性否定：在模态内 token 大量冗余、且有大规模预训练支撑的场景里[6][7][8]，它的价值已由那些工作证明。</p>
+<p><strong>本节小结</strong> 回到本节开头：跨模态注意力用软权重建立不等长序列之间的对应，理论基础是缩放点积注意力[5]。本章在 600 条模拟样品、无预训练、80 epoch 下，交叉注意力 0.5600～0.9067 均低于拼接基线 0.9800，消融把原因定位到 Query 内容缺少直通路径与均值读出抹掉位置；注意力权重是软对齐的证据，不构成化学机理的证据，也不否定注意力机制本身——在模态内 token 冗余且有大规模预训练支撑的场景里[6][7][8]，其价值已被证明。</p>
 <hr />
 </section>
 </section>
 </section>
 <section id="伪样本构建技术" class="level2">
 <h2>9.3 伪样本构建技术</h2>
-<p>分析化学里 multimodal 数据的麻烦往往不是“模型不够好”，而是“凑不齐”：某台仪器机时紧张、某类样品本身稀有、某个模态采集会破坏样品。第 7 章讨论过用生成模型造新样本，本章讨论两条更轻量的路线——把已有样本混合，以及把缺失的模态补出来。二者都产出<strong>伪样本（pseudo-sample）</strong>：不是仪器测出来的，却要进训练集。本节的中心问题不是“怎么造”，而是“造出来的东西能不能用”。</p>
-<section id="跨模态混合生成伪样本原理" class="level3">
-<h3>9.3.1 跨模态混合生成伪样本原理</h3>
+<p>分析化学里 multimodal 数据的麻烦往往不是“模型不够好”，而是“凑不齐”：某台仪器机时紧张、某类样品本身稀有、某个模态采集会破坏样品。第 7 章 7.5 节讨论过用生成模型造新样本，本章讨论两条更轻量的路线——把已有样本混合，以及把缺失的模态补出来。二者都产出<strong>伪样本（pseudo-sample）</strong>：不是仪器测出来的，却要进训练集。本节的中心问题不是“怎么造”，而是“造出来的东西能不能用”。</p>
+<section id="跨模态混合生成伪样本与模态不均衡扩充" class="level3">
+<h3>9.3.1 跨模态混合生成伪样本与模态不均衡扩充</h3>
 <blockquote>
 <p>师：小样本场景：训练集只有 60 条（四组各 15 条），测试集仍是 150 条独立真实样品。把两条已有样品按 1:1 混合，能不能当第三条？</p>
 <p>生：能吧，混合样品本来就是真实存在的。</p>
 <p>师：那它的标签该写 0 还是 1？</p>
 <p>生：……各一半？0.5？</p>
-<p>师：标签一旦不干净，后面的伪样本就不只是”数据多”，还会带偏判别边界。本节从混合公式讲起，看跨模态下这件事的特殊性在哪。</p>
+<p>师：标签一旦不干净，后面的伪样本就不只是”数据多”，还会带偏判别边界。本部分从混合公式讲起，看跨模态下这件事的特殊性在哪。</p>
 </blockquote>
 <section id="混合公式与跨模态的特殊性" class="level4">
 <h4>（1）混合公式与跨模态的特殊性</h4>
@@ -1109,8 +1050,8 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 \tilde{y}=\lambda y_i+(1-\lambda)y_j,\qquad
 \lambda\sim\mathrm{Beta}(\alpha,\alpha),
 \]</span></p>
-<p>训练时对软标签 <span class="math inline">\(\tilde y\)</span> 用交叉熵。SMOTE 则是在<strong>同类</strong>少数类样本之间插值以缓解类别不均衡[10]，两者的差别在于配对是否跨类。到了多模态场景，公式要写成对每一路信号用<strong>同一个</strong> <span class="math inline">\(\lambda\)</span>：<span class="math inline">\(\tilde{\mathbf{x}}_s=\lambda\mathbf{x}_s^i+(1-\lambda)\mathbf{x}_s^j\)</span>、<span class="math inline">\(\tilde{\mathbf{x}}_m=\lambda\mathbf{x}_m^i+(1-\lambda)\mathbf{x}_m^j\)</span>。这隐含了一个很强的化学假设：两路信号对同一次物理混合都近似线性可加。吸光度在稀溶液里近似满足朗伯–比尔定律，尚可接受；但质谱存在离子抑制与基质效应，响应并不随浓度线性变化。<strong>跨模态伪样本的第一个风险，是把数学上的线性插值误当成物理上的均匀混合。</strong></p>
-<p>配套实验的训练循环从仓库原样摘录如下，注意软标签不是 one-hot，所以损失要自己写成 <span class="math inline">\(-\sum_c \tilde y_c \log p_c\)</span>：</p>
+<p>训练时对软标签 <span class="math inline">\(\tilde y\)</span> 用交叉熵。SMOTE 则是在<strong>同类</strong>少数类样本之间插值以缓解类别不均衡[10]，两者的差别在于配对是否跨类。到了多模态场景，每一路信号须用<strong>同一个</strong> <span class="math inline">\(\lambda\)</span>：<span class="math inline">\(\tilde{\mathbf{x}}_s=\lambda\mathbf{x}_s^i+(1-\lambda)\mathbf{x}_s^j\)</span>、<span class="math inline">\(\tilde{\mathbf{x}}_m=\lambda\mathbf{x}_m^i+(1-\lambda)\mathbf{x}_m^j\)</span>。这隐含一个很强的化学假设：两路信号对同一次物理混合都近似线性可加。吸光度在稀溶液里近似满足朗伯–比尔定律，尚可接受；但质谱存在离子抑制与基质效应，响应并不随浓度线性变化。<strong>跨模态伪样本的第一个风险，是把数学上的线性插值误当成物理上的均匀混合。</strong></p>
+<p>配套实验的训练循环从仓库原样摘录如下；软标签不是 one-hot，损失须自己写成 <span class="math inline">\(-\sum_c \tilde y_c \log p_c\)</span>：</p>
 <pre class="python"><code>def train_mixup(Xtr, ytr, Xte, yte, use_mixup: bool, seed: int) -&gt; float:
     C.set_seed(seed)
     torch.manual_seed(seed)
@@ -1137,47 +1078,44 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
     with torch.no_grad():
         pred = model(torch.as_tensor(Xte, dtype=torch.float32)).argmax(1).numpy()
     return C.accuracy(yte, pred)</code></pre>
-<p>脚本取父代 i 为 (a=0, b=0, y=0)、父代 j 为 (a=1, b=0, y=1)，λ=0.5：混合谱在 780 cm⁻¹ 处强度 0.418、在 1080 cm⁻¹ 处 0.635，两个示踪峰并存；质谱在 m/z 145 处 0.974、285 处 0.034，只有一个碎片峰；软标签是 0.5。这个样本既不是 0 类也不是 1 类，也不对应任何一组 (a, b)。它有没有用，只能由独立测试集说了算。</p>
+<p>脚本取父代 i 为 (a=0, b=0, y=0)、父代 j 为 (a=1, b=0, y=1)，λ=0.5：混合谱在 780 cm⁻¹ 处强度 0.418、1080 cm⁻¹ 处 0.635，两个示踪峰并存；质谱在 m/z 145 处 0.974、285 处 0.034，只有一个碎片峰；软标签是 0.5。这个样本不属于 0 类或 1 类，也不对应任何一组 (a, b)，有没有用只能由独立测试集判定。</p>
 <figure>
 <img src="插图/第09章/图9-7%20跨模态混合伪样本及其下游效用.png" alt="图9-7 跨模态混合伪样本及其下游效用" />
 <figcaption aria-hidden="true">图9-7 跨模态混合伪样本及其下游效用</figcaption>
 </figure>
 <p><strong>图 9-7 跨模态混合伪样本及其下游效用</strong> 左面板 (a) 横轴为波数（cm⁻¹，400～1800）、纵轴为强度（任意单位，−0.4～1.2），蓝线 parent i 在约 780 有峰、橙线 parent j 在约 1080 有峰，红线 mix (λ=0.5) 在两个峰位各有一个约 0.4～0.45 的峰，三条线在约 1000 与 1450 的公共峰处重合。右面板 (b) 纵轴为 3 种子的测试准确率（0～1.15），两根柱 no augmentation 0.838、mixup 0.676，均带误差棒，紫色虚线为 0.50 基线。红线上的双峰与右图的掉点，是同一件事的两种看法。</p>
-<p><strong>示例 9-7†</strong> mixup 后损失平滑、验证准确率反降，三条不调参诊断：一，检查是否离散规则决定（如“两个峰同时出现才不合格”），若有，插值必产生标签模糊中间态；二，把 λ 固定 0.5 单跑，看掉点是否随 λ 趋近 0.5 加重（9.3.3 查一给定量做法）；三，检查软标签与物理含义——谱可线性叠加，但“合格”一般不线性可加。都非学习率问题。</p>
-<p><strong>课堂练习 9-7</strong> 若把 mixup 的配对限制在<strong>同一类别内部</strong>（即只在同一 y 的两条样品之间插值，标签保持硬标签），你预期 mixup 行的测试准确率会升还是会降？请结合 9.3.3 的三查汇总里“+ 同类内插”一行核对，并解释为什么“标签不再模糊”仍未必带来提升。</p>
-<p><strong>本节小结</strong> 跨模态混合用同一个 λ 对各路信号与标签插值，实现简单，但要求标签对混合比例近似线性、且各路信号物理可加。本章的 XOR 任务两条都不满足，实测 0.8378 → 0.6756。生成伪样本之前先问一句“这个标签在 0.5 处是什么意思”，往往比换一个更强的增强算法更管用。</p>
-</section>
-</section>
-<section id="模态数据不均衡扩充方案" class="level3">
-<h3>9.3.2 模态数据不均衡扩充方案</h3>
+<p><strong>示例 9-7†</strong> mixup 后损失平滑、验证准确率反降，三条不调参诊断：一，检查是否离散规则决定（如“两个峰同时出现才不合格”），若有，插值必产生标签模糊中间态；二，把 λ 固定 0.5 单跑，看掉点是否随 λ 趋近 0.5 加重（9.3.2 查一给定量做法）；三，检查软标签与物理含义——谱可线性叠加，但“合格”一般不线性可加。都非学习率问题。</p>
+<p><strong>课堂练习 9-7</strong> 若把 mixup 的配对限制在<strong>同一类别内部</strong>（即只在同一 y 的两条样品之间插值，标签保持硬标签），你预期 mixup 行的测试准确率会升还是会降？请结合 9.3.2 的三查汇总里“+ 同类内插”一行核对，并解释为什么“标签不再模糊”仍未必带来提升。</p>
+<p><strong>模态不均衡的补全边界</strong></p>
 <blockquote>
 <p>师：现实里更常见的不是”样本少”，而是”配不齐”：一部分样品两台仪器都测了，另一部分只有光谱。是丢掉不完整的样品，还是想办法把质谱补出来？</p>
 <p>生：肯定补出来啊，数据越多越好。</p>
-<p>师：几乎都这么选。但本节会用一个反例说明这个直觉为什么危险。</p>
+<p>师：几乎都这么选。但本部分会用一个反例说明这个直觉为什么危险。</p>
 <p>生：补出来的数据还能有害？</p>
-<p>师：能——如果补出来的质谱是”假的”，它不增加信息，反而给模型喂了一套自洽的噪声。本节把两类不均衡分开，看哪一种补得、哪一种补不得。</p>
+<p>师：能——如果补出来的质谱是”假的”，它不增加信息，反而给模型喂了一套自洽的噪声。本部分把两类不均衡分开，看哪一种补得、哪一种补不得。</p>
 </blockquote>
+</section>
 <section id="两类不均衡要分开" class="level4">
-<h4>（1）两类不均衡要分开</h4>
-<p><strong>类别不均衡</strong>指某些标签的样本少，经典对策是重采样或在少数类内部插值[10]；<strong>模态不均衡</strong>指某些样品缺少某一路观测，二者机理不同、对策也不同。自训练与伪标签那一类方法[11]提示了另一条思路：用已有模型给缺标签的数据造标签，再回灌训练集。把它迁移到模态缺失上，就是“用成对样本训练一个光谱→质谱的补全器，给缺失样品生成伪质谱”。</p>
-<p>评价任何补全方案时有一条不可让步的纪律：被隐藏的质谱只用于事后核对，绝不参与训练；测试集始终只用两路齐全的真实观测。把补全器写成带岭回归正则的线性映射，目标函数是：</p>
+<h4>（2）两类不均衡要分开</h4>
+<p><strong>类别不均衡</strong>指某些标签的样本少，经典对策是重采样或在少数类内部插值[10]；<strong>模态不均衡</strong>指某些样品缺少某一路观测，二者机理不同、对策也不同。自训练与伪标签那一类方法[11]提示了另一条思路：用已有模型给缺标签的数据造标签，再回灌训练集；迁移到模态缺失上，就是“用成对样本训练一个光谱→质谱补全器，为缺失样品生成伪质谱”。</p>
+<p>评价补全方案有一条不可让步的纪律：被隐藏的质谱只用于事后核对，绝不参与训练；测试集始终只用两路齐全的真实观测。补全器写成带岭回归正则的线性映射，目标函数是：</p>
 <p><span class="math display">\[
 \min_{W}\ \big\|X^{\text{paired}}_{\text{spec}}W-X^{\text{paired}}_{\text{ms}}\big\|_F^2+\alpha\|W\|_F^2,\qquad \alpha=10.
 \]</span></p>
-<p>这里有一条可以独立成立的判据：<strong>更多数据不等于更多信息</strong>。填补出来的质谱不含该样品真实携带的隐因子，却让模型看见一批带系统性偏差的输入；方案“看起来用了更多样本”与“真的带来更多信息”是两件事。因此任何补全方案都必须保留“直接丢弃不完整样品”这一朴素基线作为对照，只有超过它的方案才有讨论价值。</p>
+<p>有一条可独立成立的判据：<strong>更多数据不等于更多信息</strong>。填补出来的质谱不含该样品真实的隐因子，却让模型看见一批带系统性偏差的输入，“看起来用了更多样本”与“真的带来更多信息”是两件事。任何补全方案都要保留“直接丢弃不完整样品”这一朴素基线作对照，只有超过它的方案才值得讨论。</p>
 </section>
 <section id="相关系数为什么会骗人" class="level4">
-<h4>（2）相关系数为什么会骗人</h4>
-<p>整体相关系数很容易骗人：公共强峰权重很大，会把整体 r 抬高，而决定标签的特征碎片区（m/z 145 与 285 附近）可能已经把“哪个峰更高”这一判别线索抹平——两个峰被补成近似等高时尤其如此。因此相关系数必须分区计算，并同时报告峰位均值；整体指标漂亮而关键区域失效，是补全类方法最典型的失败形态。</p>
+<h4>（3）相关系数为什么会骗人</h4>
+<p>整体相关系数很容易骗人：公共强峰权重很大，会把整体 r 抬高，而决定标签的碎片区（m/z 145 与 285 附近）可能已经把“哪个峰更高”这一判别线索抹平——两个峰补成近似等高时尤其如此。因此相关系数必须分区计算，并同时报告峰位均值；整体指标漂亮而关键区域失效，是补全类方法最典型的失败形态。</p>
 <p>由此得出补全器的三条验收要求：一，分区域报告相关系数，尤其标签相关峰区；二，报告下游对照且必须含“直接丢弃不完整样品”基线；三，说明补全器训练成对样本数、是否分布外外推、测试集是否只用真实观测。缺这三条，相关系数只证明“曲线画得像”。</p>
 <p><strong>课堂练习 9-8</strong> 在标准化空间里，零值填补与均值填补分别把缺失块填成了什么值？为什么前者反而可能优于后者？若在训练时随机把一部分完整样品的质谱整块置零（把缺失模式当成一种增强），这与 9.4.3 的门控方案有何本质区别？</p>
-<p><strong>本节小结</strong> 模态不均衡与类别不均衡是两类问题，对策不能照搬。评价补全方案要看<strong>下游对照 + 关键区域指标</strong>，不能只看整体重构误差或整体相关系数：最朴素的“只用成对样本”往往优于看似聪明的伪质谱补全，因为被补出来的信号并不携带该样品真实的判别隐因子。</p>
+<p><strong>本节小结</strong> 两条路线各留一句要记住的话。跨模态混合：用同一个 λ 插值各路信号与标签，形式简单，但要求标签对混合比例近似线性、各路信号物理可加；本章 XOR 任务两条都不满足，实测 0.8378 → 0.6756，生成伪样本前先问“这个标签在 0.5 处是什么意思”，比换更强的增强算法更管用。模态不均衡补全：它与类别不均衡是两类问题，对策不能照搬；评价补全方案要看<strong>下游对照 + 关键区域指标</strong>，不能只看整体重构误差或整体相关系数——最朴素的“只用成对样本”往往优于伪质谱补全，因为补出的信号并不携带该样品的判别隐因子。</p>
 </section>
 </section>
 <section id="伪样本有效性定量验证方法" class="level3">
-<h3>9.3.3 伪样本有效性定量验证方法</h3>
+<h3>9.3.2 伪样本有效性定量验证方法</h3>
 <blockquote>
-<p>师：第 7 章给合成数据立过”三查法”。把问题搬过来：9.3.1 的混合伪样本、9.3.2 的伪质谱，凭什么说它们不合格？</p>
+<p>师：第 7 章给合成数据立过”三查法”。把问题搬过来：9.3.1 的混合伪样本与伪质谱补全，凭什么说它们不合格？</p>
 <p>生：光凭感觉说不合格，总得有个可算的标准吧。</p>
 <p>师：对。本节把三查改造成三个可计算的量：真值一致性、分布保真度、下游效用。</p>
 <p>生：这三个都好算吗？</p>
@@ -1185,18 +1123,18 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 </blockquote>
 <section id="查一真值一致性" class="level4">
 <h4>（1）查一：真值一致性</h4>
-<p>伪样本若还在生成模型的支撑集上，它的两个示踪峰应当能分出主次、两个碎片峰也应当能分出主次，从而反推出唯一的 (a, b)。配套实验用 60 条真实样本标定峰差阈值（光谱 0.2975、质谱 0.4388），再对每档 λ 生成 300 条跨类混合伪样本，统计“至少一个模态分不出主次”的比例：</p>
+<p>伪样本若还在生成模型的支撑集上，光谱的两个示踪峰与质谱的两个碎片峰都应能分出主次，从而反推出唯一的 (a, b)。配套实验用 60 条真实样本标定峰差阈值（光谱 0.2975、质谱 0.4388），再对每档 λ 生成 300 条跨类混合伪样本，统计“至少一个模态分不出主次”的比例：</p>
 <pre class="python"><code>def marker_values(spec: np.ndarray, ms: np.ndarray) -&gt; tuple[np.ndarray, ...]:
     k780 = np.argmin(np.abs(C.WAVENUMBER - 780.0))
     k1080 = np.argmin(np.abs(C.WAVENUMBER - 1080.0))
     k145 = np.argmin(np.abs(C.MZ - 145.0))
     k285 = np.argmin(np.abs(C.MZ - 285.0))
     return spec[..., k780], spec[..., k1080], ms[..., k145], ms[..., k285]</code></pre>
-<p>λ 取 0.1 / 0.3 / 0.5 / 0.7 / 0.9 时，支撑集违反率分别为 0.0033 / 0.6533 / 0.9233 / 0.7100 / 0.0000。两端接近零、λ=0.5 处达到 0.9233，与“五五开的时候两个峰一样高、根本判不出隐因子”完全吻合。这一查不依赖任何模型，只依赖已知生成规则，因此是最硬的一查。</p>
+<p>λ 取 0.1 / 0.3 / 0.5 / 0.7 / 0.9 时，支撑集违反率分别为 0.0033 / 0.6533 / 0.9233 / 0.7100 / 0.0000。两端接近零、λ=0.5 处达到 0.9233，与“两个峰等高时判不出隐因子”吻合。这一查不依赖任何模型，只依赖已知生成规则，是最硬的一查。</p>
 </section>
 <section id="查二分布保真度" class="level4">
 <h4>（2）查二：分布保真度</h4>
-<p>把伪样本与真实样本都投影到标准化后的 280 维拼接空间，比较最近邻距离：真实样本之间的留一最近邻距离中位数 20.6840、95 分位 22.1568；伪样本到真实样本的最近邻距离中位数 14.5906，超过 95 分位的离群率 0.0000。离群率为零，却<strong>不能</strong>据此判定保真——伪样本比真实样本彼此还要更近，说明它们全挤在真实样本之间的插值区域，缺乏真实数据自身的离散度。这是“距离小 = 更像真的”这一类直觉最容易踩的坑；若要在表示空间做分布校验，对比学习提供了一类把“相似/不相似”显式建模的思路[12]，但仍需同时报告多样性指标。</p>
+<p>把伪样本与真实样本都投影到标准化后的 280 维拼接空间，比较最近邻距离：真实样本之间的留一最近邻距离中位数 20.6840、95 分位 22.1568；伪样本到真实样本的最近邻距离中位数 14.5906，超过 95 分位的离群率 0.0000。离群率为零却不能据此判定保真——伪样本彼此比真实样本还近，说明它们全挤在真实样本的插值区域，缺乏真实数据自身的离散度。这是“距离小 = 更像真的”最容易踩的坑；在表示空间做分布校验时，对比学习提供了一类把“相似/不相似”显式建模的思路[12]，但仍需报告多样性指标。</p>
 </section>
 <section id="查三下游效用" class="level4">
 <h4>（3）查三：下游效用</h4>
@@ -1206,16 +1144,16 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <figcaption aria-hidden="true">图9-8 伪样本三查</figcaption>
 </figure>
 <p><strong>图 9-8 伪样本三查</strong> 左面板 (a) 横轴为混合系数 λ（0.1～0.9）、纵轴为支撑集违反率（0～1.0），红色折线呈单峰：两端贴近 0，λ=0.3 约 0.65、λ=0.5 达峰值约 0.92、λ=0.7 约 0.71。中间面板 (b) 横轴为最近邻距离、纵轴为密度：浅橙色 pseudo-real 分布集中在 14～15，蓝色 real-real 分布在 18～22，红色虚线标出真实分布的 95 分位（约 22），伪样本整体位于虚线左侧。右面板 (c) 纵轴为测试准确率（0～1.0），三根柱 real only / + same-class / + cross-class 分别标注 0.880、0.813、0.867，紫色虚线为 0.50 基线，没有一根超过第一根。</p>
-<p><strong>示例 9-8</strong> 2000 条生成谱（FID 低、准确率 +3 个百分点）按三查法验收：查一，对照机理峰位/峰强约束统计违反率，按 λ 扫；查二，除最近邻距离外须报多样性与覆盖率，确认样本未挤在少数真实样本间（14.5906 &lt; 20.6840）；查三，测试集只用真实样本，报真实样本基线、多种子与置信区间，3 个百分点与种子波动比。生成与真实须分栏列示。见 9.3.3 节配套实验。</p>
+<p><strong>示例 9-8</strong> 2000 条生成谱（FID 低、准确率 +3 个百分点）按三查法验收：查一，对照机理峰位/峰强约束统计违反率，按 λ 扫；查二，除最近邻距离外须报多样性与覆盖率，确认样本未挤在少数真实样本间（14.5906 &lt; 20.6840）；查三，测试集只用真实样本，报真实样本基线、多种子与置信区间，3 个百分点与种子波动比。生成与真实须分栏列示。见 9.3.2 节配套实验。</p>
 <p><strong>课堂练习 9-9</strong> 若把查一的阈值 τ 从“真实样本峰差的 5 分位的一半”调大一倍，λ=0.3 与 0.7 两档的违反率会怎样变化？这一改动会不会让三查结论反转？请说明阈值应当如何标定，以及“为了让结论好看而调阈值”属于什么问题。</p>
-<p><strong>本节小结</strong> 三查分别回答“合不合生成规则”“像不像真实分布”“对下游有没有用”，缺一不可。本章这批伪样本三查全不通过，因此教材明确不把它写进任何可用方案。把模拟数据、插值样本或模型补全结果标成实测数据、或只挑有利的一查报告，都会直接损害结果的可复现性——<strong>标注数据出身，是使用伪样本的第一条纪律</strong>。</p>
+<p><strong>本节小结</strong> 三查分别回答“合不合生成规则”“像不像真实分布”“对下游有没有用”，缺一不可。本章这批伪样本三查全不通过，因此不把它写进任何可用方案。把模拟数据、插值样本或模型补全结果标成实测数据、或只挑有利的一查报告，都会直接损害结果的可复现性——<strong>标注数据出身，是使用伪样本的第一条纪律</strong>。</p>
 <hr />
 </section>
 </section>
 </section>
 <section id="应用案例" class="level2">
 <h2>9.4 应用案例</h2>
-<p>前三节的方法都要落到具体系统上。主线实验 M1（9.3.3 与 9.4 共用） 在同一套生成规则上派生出三个案例：光谱 + 成像、质谱 + 核磁、传感器 + 图像。三个案例分别对应本章的三条主线——互补信息、候选排序、故障冗余，并共用图 9-9。</p>
+<p>前三节的方法都要落到具体系统上。主线实验 M1（9.3.2 与 9.4 共用） 在同一套生成规则上派生出三个案例：光谱 + 成像、质谱 + 核磁、传感器 + 图像。三个案例分别对应本章的三条主线——互补信息、候选排序、故障冗余，并共用图 9-9。</p>
 <figure>
 <img src="插图/第09章/图9-9%20第%209%20章三个应用案例.png" alt="图9-9 第 9 章三个应用案例" />
 <figcaption aria-hidden="true">图9-9 第 9 章三个应用案例</figcaption>
@@ -1229,8 +1167,8 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：所以两个得合起来用？</p>
 <p>师：对，光谱给成分、成像给形态与空间分布，二者天然互补。本节把这个互补关系落到一个可算的案例上。</p>
 </blockquote>
-<p><strong>讲解</strong> 光谱给的是<strong>成分</strong>信息，成像给的是<strong>形态与空间分布</strong>信息，二者天然互补。食品基质中微塑料的多模态分析综述就指出，光谱/成像技术能提供颜色、形状等形态信息而检出限受限，质谱方法则以成分定性作为补充[13]；成像质谱与分子影像的多模态整合综述同样讨论了把空间分布与分子信息结合的价值与挑战[14]。这些文献讨论的是真实仪器系统，教材不引用它们的任何具体指标，只借用“形态与成分互补”这一条思路。</p>
-<p>本章把成像抽象成 8×8 灰度图像块，条纹方向只由隐因子 b 决定；光谱仍只由 a 决定，标签还是 y = a XOR b。生成函数在主线实验 M1 中：</p>
+<p>光谱给<strong>成分</strong>、成像给<strong>形态与空间分布</strong>，二者互补。食品基质中微塑料的多模态分析综述指出，光谱/成像技术能提供颜色、形状等形态信息而检出限受限，质谱方法则以成分定性作为补充[13]；成像质谱与分子影像的多模态整合综述同样讨论了把空间分布与分子信息结合的价值与挑战[14]。这些文献讨论的是真实仪器系统，教材不引用其具体指标，只借用“形态与成分互补”这一条思路。</p>
+<p>本章把成像抽象成 8×8 灰度图像块，条纹方向只由隐因子 b 决定；光谱仍只由 a 决定，标签还是 y = a XOR b。生成函数见主线实验 M1：</p>
 <pre class="python"><code>def image_of_b(b: int, rng, noise: float = 0.06) -&gt; np.ndarray:
     yy, xx = np.mgrid[0:8, 0:8]
     base = np.exp(-((xx - 3.5) ** 2 + (yy - 3.5) ** 2) / 8.0)
@@ -1238,9 +1176,9 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
               else np.sin(yy * np.pi / 3) ** 2) * 0.6
     return (base + stripe + rng.normal(0, noise, IMG_SHAPE)).ravel()</code></pre>
 <p><strong>图 9-9 第 9 章三个应用案例</strong> 四面板。(a) 案例 9.4.1，纵轴测试准确率（0～1.1），三根柱 spectrum / imaging / fused 为 0.500、0.540、1.000；(b) 案例 9.4.2，三根柱 NMR only / MS only / joint 为 0.526、0.520、1.000；(c) 案例 9.4.3，五根柱 sensor / image / fused normal / fused 30% stuck / gated 为 1.000、0.887、1.000、0.847、0.973；三个柱状面板均有紫色虚线标出 0.50 基线。(d) 两张 8×8 灰度图像块左右并列，中间以红色竖线分隔，左为 b=0（横向条纹）、右为 b=1（纵向条纹），右侧色标为强度（任意单位，约 0.0～1.4）。四个面板共同说明：互补时融合决定成败，冗余时工程设计决定鲁棒性。</p>
-<p><strong>示例 9-9</strong> 粉体由形貌（显微图像）与成分（近红外）共同决定“合格/不合格”，三项对照：一，分别训练仅图像、仅光谱基线，确认是否随机（两个单模态基线）——某路已近满分则标签不互补；二，同一划分下比较早/中/晚期融合，验证规则是否需交互（9.2.1）；三，统计两路配准率与缺失率，两者常非同视场，配准错误会伪装成“融合无效”。见本章主线实验 M1。</p>
+<p><strong>示例 9-9</strong> 粉体由形貌（显微图像）与成分（近红外）共同决定“合格/不合格”，三项对照：一，分别训练仅图像、仅光谱基线，确认是否随机（两个单模态基线）——某路已近满分则标签不互补；二，同一划分下比较早/中/晚期融合，验证规则是否需交互（9.2.1）；三，统计两路配准率与缺失率，两者常非同视场，配准错误会伪装成“融合无效”。</p>
 <p><strong>课堂练习 9-10</strong> 若把图像块的条纹方向改成也由 a 决定（与光谱同源，不再互补），三个输入的准确率会怎么变？这一改动相当于 9.1.3 里的哪个任务？请结合图 9-9(c) 的冗余案例说明，此时系统工程重点应从“提升精度”转向什么。</p>
-<p><strong>本节小结</strong> 光谱与成像分别提供成分与形态信息，是典型的互补案例：本章两个单模态 0.5000 / 0.5400，拼接后 1.0000。真实系统还要额外处理视场配准、分辨率差异与成像检出限[13][14]，本章 8×8 图像块只保留了“互补”这一条骨架。</p>
+<p><strong>本节小结</strong> 光谱与成像分别提供成分与形态信息：本章两个单模态 0.5000 / 0.5400，拼接后 1.0000。真实系统还要额外处理视场配准、分辨率差异与成像检出限[13][14]，本章 8×8 图像块只保留了“互补”这一条骨架。</p>
 </section>
 <section id="质谱-核磁联合结构解析" class="level3">
 <h3>9.4.2 质谱 + 核磁联合结构解析</h3>
@@ -1251,15 +1189,15 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：那具体怎么合？</p>
 <p>师：本节把”候选结构排序”抽象成一个可算的最小版本，看两路证据在分数层怎么合才合理。</p>
 </blockquote>
-<p><strong>讲解</strong> 计算机辅助结构解析（computer-assisted structure elucidation, CASE）长期依赖 NMR 与 MS 的联合证据；近年关于机器学习辅助天然产物结构注释的综述，系统梳理了基于 MS/MS 与 NMR 两条线的方法、以及把二者与候选生成/排序结合的趋势[15]。这里的任务本质上是<strong>检索与排序</strong>，不是分类：先由分子式与谱学约束生成候选结构，再按各路证据打分排序。</p>
+<p>计算机辅助结构解析（computer-assisted structure elucidation, CASE）长期依赖 NMR 与 MS 的联合证据；近年关于机器学习辅助天然产物结构注释的综述梳理了基于 MS/MS 与 NMR 的方法，以及把二者与候选生成/排序结合的趋势[15]。任务本质上是<strong>检索与排序</strong>：先由分子式与谱学约束生成候选结构，再按各路证据打分排序。</p>
 <p>本章把它抽象成一个可算的最小版本：把 (a, b) 的四种组合当成 4 类候选结构，每类从训练集取若干条求原型 <span class="math inline">\(\boldsymbol\mu_k\)</span>，未知样品按联合最近原型距离排序：</p>
 <p><span class="math display">\[
 \hat k=\arg\min_{k\in\{0,1,2,3\}}\Big(
 \|\mathbf{x}_{\text{NMR}}-\boldsymbol\mu_k^{\text{NMR}}\|_2+
 \|\mathbf{x}_{\text{MS}}-\boldsymbol\mu_k^{\text{MS}}\|_2\Big).
 \]</span></p>
-<p>其中“核磁型”信号由本章的光谱通道充当（携带 a），“质谱”通道携带 b。<strong>必须说清这是教学抽象</strong>：真实 CASE 的候选空间可达成千上万个异构体，还要处理化学位移预测、碎片树、立体化学与谱图重叠[15]，与本章 4 类候选完全不是同一量级；这里保留的只是“两路证据共同缩小候选空间”这一条逻辑。单路证据往往只能把候选缩到一个小集合，只有同时满足两路约束的候选才能被唯一定位。</p>
-<p>分数相加在检索场景可行、在晚期融合却失败，原因是相加的对象不同：检索阶段加的是同一候选 k 的两路距离，求和后仍逐候选打分再取 argmin，交互体现为“该候选须同时满足两条证据”的合取约束，属于中期融合；9.2.1 的晚期概率平均相加的是两个已各自下完结论的类别概率，属决策级可加组合，表达不了交互。<strong>判断融合层次要看信息在哪一步相遇，不能看公式里有没有加号。</strong></p>
+<p>其中“核磁型”信号由本章的光谱通道充当（携带 a），“质谱”通道携带 b。<strong>必须说清这是教学抽象</strong>：真实 CASE 的候选空间可达成千上万个异构体，还要处理化学位移预测、碎片树、立体化学与谱图重叠[15]，与本章 4 类候选不在同一量级；这里保留的只是“两路证据共同缩小候选空间”这一条逻辑。</p>
+<p>分数相加在检索场景可行、在晚期融合却失败，原因是相加的对象不同：检索阶段加的是同一候选 k 的两路距离，求和后仍逐候选打分再取 argmin，交互体现为“该候选须同时满足两条证据”的合取约束，属于中期融合；9.2.1 的晚期概率平均相加的是两个已各自下完结论的类别概率，属决策级组合，表达不了交互。<strong>判断融合层次要看信息在哪一步相遇，不能看公式里有没有加号。</strong></p>
 <p><strong>课堂练习 9-11</strong> 若把联合距离从 <span class="math inline">\(d_{\text{NMR}}+d_{\text{MS}}\)</span> 改成加权 <span class="math inline">\(d_{\text{NMR}}+w\,d_{\text{MS}}\)</span>，并在测试集上扫描 w 取最大值，会犯什么方法学错误？若要公平比较“只用 MS”与“联合”，除了 top-1 还应报告哪些量？</p>
 <p><strong>本节小结</strong> 联合结构解析是把多路证据汇到同一个候选的打分上，属于中期融合；单路证据只能缩小候选集合，联合打分才可能唯一定位。真实 CASE 的难点在候选空间规模与谱学约束的复杂性[15]，教学抽象只能说明“互补证据确实必要”，不能当作结构解析系统的性能指标。</p>
 </section>
@@ -1272,8 +1210,8 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：……各训各的，谁好用谁？</p>
 <p>师：方向对了。关键区别在于：本案例是冗余任务，两路说的是同一件事，不必强求它们进同一个非线性函数。本节讲”门控选择”这条工程路线。</p>
 </blockquote>
-<p><strong>讲解</strong> 关键区别在 9.1.3 已经埋下：本案例是<strong>冗余</strong>任务。传感器响应曲线与图像块都携带同一个隐因子 a（标签 y = a），只是图像噪声明显更大。既然两路说的是同一件事，就不必强求它们进同一个非线性函数；各训一个模型、再按可用性门控选择，既保住精度又保住可维护性。分析化学数据融合综述里，传感器与谱学信号的多路组合本就是常见的低成本冗余设计[2]。</p>
-<p>故障不应被假设为“干净地消失”。把主通道整块置成饱和高位这类分布外输入，才真正考验系统；相比之下整块置零在标准化空间等价于填训练集均值，是一种温和失效，容易在验收时被漏过。门控规则很朴素：传感器正常时用传感器模型，故障时改用图像模型。冗余设计的收益与代价也随之确定：主通道正常时精度可达满值，故障时靠备用通道接手，系统得以不停机；但整体上限由备用通道的单体性能决定。<strong>冗余的代价是备份质量，收益是不停机。</strong></p>
+<p>关键区别在 9.1.3 已经埋下：本案例是<strong>冗余</strong>任务，传感器响应曲线与图像块都携带同一个隐因子 a（标签 y = a），只是图像噪声明显更大。各训一个模型、再按可用性门控选择，既保住精度又保住可维护性。分析化学数据融合综述里，传感器与谱学信号的多路组合本就是常见的低成本冗余设计[2]。</p>
+<p>故障不应被假设为“干净地消失”。把主通道整块置成饱和高位这类分布外输入，才真正考验系统；相比之下整块置零在标准化空间等价于填训练集均值，属温和失效，容易在验收时被漏过。门控规则很直接：传感器正常时用传感器模型，故障时改用图像模型。收益与代价也随之确定：主通道正常时精度达满值，故障时由备用通道接手，系统不停机；但整体上限由备用通道的单体性能决定。<strong>冗余的代价是备份质量，收益是不停机。</strong></p>
 <p>选择晚期融合 + 可用性门控有三条判据：一，标签是否单因子或两路冗余？若是则可行；若判别规则需要跨模态交互（如 9.2.1 的 XOR 或 9.4.2 的候选合取），须改中期融合。二，是否有可靠的可用性信号（心跳、饱和）？没有可靠门控，故障隔离不成立。三，备份通道单独性能是否可接受？备份太弱，门控后的整体性能会被故障率拖垮。三条都过才选晚期。</p>
 <p><strong>课堂练习 9-12</strong> 若把故障模式从“卡死在饱和高位”改回“整块置零”，9.2.2 的模态缺失实验与本章案例 9.4.3 的门控对照会分别发生什么变化？请解释为什么置零在标准化空间里等于填均值，以及为什么这种“温和失效”反而容易让系统在验收时被漏过。最后回看章首的问题：把几路信号一起用，究竟多得到了什么？</p>
 <p><strong>本节小结</strong> 冗余模态适合晚期融合 + 可用性门控：拼接模型没有“这一路不可信”的概念，门控系统则能以备用通道的性能为上限换取不停机。这也回收了 9.2.1 留下的判断——晚期融合不是“落后方案”，而是有明确适用条件的工程选择。全章的结论因而可以收成一句：<strong>先看信息关系（互补还是冗余），再选融合层次，最后才挑具体模型。</strong></p>
@@ -1285,7 +1223,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>9.2 指出融合层次决定信息何时第一次相遇。早期 0.9889、中期 0.9867、晚期 0.5933（3 种子），断崖来自晚期概率平均的可加性，而不是参数预算（晚期参数最多）。拼接要处理量纲、维度不均衡与缺失；本章实测原始拼接 1.0000、逐列标准化 0.9800、块缩放 1.0000，说明前处理必须做对照。交叉注意力在等容量对照下 0.5600～0.9067 均未超过拼接基线 0.9800，消融定位到 Query 缺直通路径与均值读出抹掉位置；注意力热图是软对齐证据，不是化学机理解释。</p>
 <p>9.3 的结论比方法更重要。跨模态 mixup 在 60 条小样本上把 0.8378 拉到 0.6756；模态不均衡的四种处置里，最朴素的“只用成对样本”0.9133 最优，伪质谱补全 0.5733 最差，因为整体 r=0.6588 被公共峰抬高而碎片区 r 只有 0.2019。三查法从真值一致性、分布保真度、下游效用三个独立角度同时判定本章这批伪样本不可用；其中“伪样本比真实样本彼此更近”恰恰暴露了多样性不足。</p>
 <p>9.4 把三条主线落到系统：互补的光谱+成像靠联合打分唯一定位，冗余的传感器+图像靠门控换取不停机； 前者受互补信息是否齐备约束，后者受备用通道质量约束。</p>
-<p><strong>本章有 3 节（9.3.2、9.4.2、9.4.3）采用案例完全外移</strong>：配套 notebook 与逐节映射见《附录/代码与 notebook 清单》， 对应动手题为习题第三组 9-15 与第四组 9-18，本节的理论判据要用这些实验自行核对。</p>
+<p><strong>本章有 3 处案例采用完全外移（9.3.1 的模态不均衡补全部分、9.4.2、9.4.3）</strong>：配套 notebook 与逐节映射见《附录/代码与 notebook 清单》， 对应动手题为习题第三组 9-15 与第四组 9-18，本节的理论判据要用这些实验自行核对。</p>
 <p><strong>边界条件必须和结论一起记住</strong> 以上全部数字来自 600 条固定种子的教学构造模拟数据、固定分层划分（seed=42）、80 或 120 epoch 的 CPU 训练，以及本章特定的 8 token / 6 token 切分与噪声水平。它们既不是任何真实仪器的实测结果，也不构成对 mixup、交叉注意力、伪样本补全或晚期融合的一般性评价。任何迁移都要重新标定并重新做同源对照。</p>
 </section>
 <section id="习题与思考" class="level2">
@@ -1310,15 +1248,15 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <h3>三、实验设计</h3>
 <p><strong>9-11</strong> 设计一个对照实验，判定某新任务“需要互补融合”还是“单模态已足够”。写清划分、基线、指标与判定阈值。</p>
 <p><strong>9-12</strong> 复现 9.2.3 时，若把注意力模型的分类头换成单层线性层，会同时看到训练准确率 1.0000 与测试准确率 0.5133。请设计两步诊断区分“欠拟合”“过拟合”“容量不对等”。</p>
-<p><strong>9-13</strong> 为 9.3.2 的补全器设计一份验收清单，要求能在“整体相关系数 0.66”这种看起来不错的指标下仍发现判别信息丢失。</p>
+<p><strong>9-13</strong> 为 9.3.1 的补全器设计一份验收清单，要求能在“整体相关系数 0.66”这种看起来不错的指标下仍发现判别信息丢失。</p>
 <p><strong>9-14</strong> 现场系统准备采用可用性门控。请列出至少三种必须纳入验收的故障模式， 并说明为什么“整块置零”不能代表全部故障。</p>
-<p><strong>9-15</strong> 运行 <code>9_3_2_imbalance</code> 的 <code>main</code> 格，把成对样本比例从 0.30 分别改成 0.10 与 0.50， 记录四种处置各自的测试准确率与碎片区（m/z 145、285 附近）相关系数，与正文 9.3.2 的判据对照。 回答：成对比例升高时，“直接丢弃不完整样品”还是不是最优？这一差值说明“更多数据”与“更多信息” 是否等价？</p>
+<p><strong>9-15</strong> 运行 <code>9_3_2_imbalance</code> 的 <code>main</code> 格，把成对样本比例从 0.30 分别改成 0.10 与 0.50， 记录四种处置各自的测试准确率与碎片区（m/z 145、285 附近）相关系数，与正文 9.3.1 的判据对照。 回答：成对比例升高时，“直接丢弃不完整样品”还是不是最优？这一差值说明“更多数据”与“更多信息” 是否等价？</p>
 </section>
 <section id="四综合与思辨" class="level3">
 <h3>四、综合与思辨</h3>
 <p><strong>9-15</strong> 本章多处出现负结果：mixup 掉点、伪质谱补全最差、注意力不如拼接、晚期融合停在随机水平。请说明为什么教材要照实写出这些结果，而不是换一组让方法“看起来有效”的参数。若你在论文里只报告有利结果，会怎样损害后续研究？</p>
 <p><strong>9-16</strong> 本章所有数据都是模拟的，正文每个数字都能由脚本跑出，但章首仍反复声明“不得作为实测值引用”。请讨论：可复现是否等于真实？在什么情况下，一份完全可复现的模拟结果仍会误导读者？结合数据标注、来源溯源与检测责任谈谈你的看法。</p>
-<p><strong>9-17</strong> 有观点认为“多模态是必然趋势，仪器越多、模型越复杂越好”。请结合 9.1.3 的冗余对照任务、9.3.2 的补全反例与 9.4.3 的门控案例，写一段面向实验室采购论证的反驳意见，要求给出可检验的判据而非价值判断。</p>
+<p><strong>9-17</strong> 有观点认为“多模态是必然趋势，仪器越多、模型越复杂越好”。请结合 9.1.3 的冗余对照任务、9.3.1 的补全反例与 9.4.3 的门控案例，写一段面向实验室采购论证的反驳意见，要求给出可检验的判据而非价值判断。</p>
 <p><strong>9-18</strong> 运行本章主线 notebook M1 的 <code>case2</code> 与 <code>case3</code> 格，把 <code>case3</code> 的故障率从 0.30 改为 0.50， 记录候选检索的 top-1 命中率与门控系统的整体准确率各变化多少。结合 9.2.1 的融合层次判据回答： 互补任务与冗余任务为什么不能用同一套融合规则？若把 <code>case2</code> 的两路证据改成同源， 联合距离检索还会不会出现满值？</p>
 </section>
 </section>
