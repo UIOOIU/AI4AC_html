@@ -31,6 +31,8 @@ a:hover { text-decoration:underline; }
 .toc .nav-chapter > ul { display:none; }
 .toc .nav-chapter.open > ul { display:block; }
 .toc .nav-chapter.active > a { color:var(--accent); font-weight:500; }
+.toc .nav-standalone > a { color:var(--text); font-weight:500; }
+.toc .nav-standalone.active > a { color:var(--accent); font-weight:500; }
 .main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
 .topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
 .crumb { color:var(--muted); font-size:13px; flex:1; }
@@ -71,7 +73,8 @@ html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) >
 html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
 html[data-view="book"] .sidebar, html[data-view="book"] .topbar, html[data-view="book"] .pager { font-family:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; }
 html[data-view="book"] .sidebar { background:#f2efe9; color:#3a352c; border-right-color:#d9d2c4; }
-html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a { color:#3a352c; }
+html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a, html[data-view="book"] .toc .nav-standalone > a { color:#3a352c; }
+html[data-view="book"] .toc .nav-chapter.active > a, html[data-view="book"] .toc .nav-standalone.active > a { color:#185fa5; }
 html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
 html[data-view="book"] .content strong { font-weight:600; }
 html[data-view="book"] .content .math, html[data-view="book"] .content mjx-container { color:#1d2430; }
@@ -155,7 +158,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
 <li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
-<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
+<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的“机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
 <li class="nav-sub"><a href="ch02.html#分子图节点与边定义规则和输入神经网络转换代码">2.4.3 分子图节点与边定义规则和输入神经网络转换代码</a></li>
@@ -247,7 +250,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
-<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
+<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的“局部特征探测器”</a></li>
 <li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
 <li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
@@ -710,6 +713,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch17.html#参考文献">参考文献</a></li>
 </ul></li>
+<li class="nav-part">书末资料</li>
+<li class="nav-standalone"><a href="appendix_env.html">附录/运行环境</a></li>
+<li class="nav-standalone"><a href="teaching_ref.html">教学参考</a></li>
 </ul>
 </nav>
 </aside>

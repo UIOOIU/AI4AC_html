@@ -31,6 +31,8 @@ a:hover { text-decoration:underline; }
 .toc .nav-chapter > ul { display:none; }
 .toc .nav-chapter.open > ul { display:block; }
 .toc .nav-chapter.active > a { color:var(--accent); font-weight:500; }
+.toc .nav-standalone > a { color:var(--text); font-weight:500; }
+.toc .nav-standalone.active > a { color:var(--accent); font-weight:500; }
 .main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
 .topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
 .crumb { color:var(--muted); font-size:13px; flex:1; }
@@ -71,7 +73,8 @@ html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) >
 html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
 html[data-view="book"] .sidebar, html[data-view="book"] .topbar, html[data-view="book"] .pager { font-family:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; }
 html[data-view="book"] .sidebar { background:#f2efe9; color:#3a352c; border-right-color:#d9d2c4; }
-html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a { color:#3a352c; }
+html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a, html[data-view="book"] .toc .nav-standalone > a { color:#3a352c; }
+html[data-view="book"] .toc .nav-chapter.active > a, html[data-view="book"] .toc .nav-standalone.active > a { color:#185fa5; }
 html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
 html[data-view="book"] .content strong { font-weight:600; }
 html[data-view="book"] .content .math, html[data-view="book"] .content mjx-container { color:#1d2430; }
@@ -155,7 +158,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
 <li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
-<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
+<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的“机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
 <li class="nav-sub"><a href="ch02.html#分子图节点与边定义规则和输入神经网络转换代码">2.4.3 分子图节点与边定义规则和输入神经网络转换代码</a></li>
@@ -247,7 +250,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
-<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
+<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的“局部特征探测器”</a></li>
 <li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
 <li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
@@ -710,6 +713,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch17.html#参考文献">参考文献</a></li>
 </ul></li>
+<li class="nav-part">书末资料</li>
+<li class="nav-standalone"><a href="appendix_env.html">附录/运行环境</a></li>
+<li class="nav-standalone"><a href="teaching_ref.html">教学参考</a></li>
 </ul>
 </nav>
 </aside>
@@ -945,14 +951,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <h3>1.8.1 分层次学习路线规划建议</h3>
 <p>本书按照<strong>基础篇→核心方法篇→应用篇→前沿篇</strong>的逻辑递进组织全书内容，每一部分都有明确的定位和教学功能。<strong>第一部分基础篇</strong>（第1～2章）旨在帮助读者建立AI与分析化学交叉领域的整体认知，理解交叉学科的基本概念、研究范式和发展历程，并掌握AI辅助编程工具及化学信息的机器可读表示方法。<strong>第二部分核心方法篇</strong>（第3～9章） 系统讲解数据预处理、经典机器学习、深度学习、图神经网络、生成式AI及大语言模型，是全书的方法论核心。<strong>第三部分应用篇（第10～15章）</strong> 涵盖AI在光谱、色谱-质谱、核磁共振、成像分析、生物与化学传感器及微流控芯片中的具体应用，每一章聚焦一类分析技术。<strong>第四部分前沿篇（第16～17章）</strong> 展望智能化学测量与仪器、机器人化学家及自驱动实验室的未来发展方向。</p>
 <p>针对不同读者，本书提供了三条差异化学习路径：</p>
-<p><strong>路径A：</strong>快速入门路线（建议2～3天）。重点阅读第1章（建立认知框架）和第2章（掌握AI辅助编程与分子表示）；第3～4章了解数据预处理和机器学习基础的核心方法；再通过第10章（光谱分析案例）和第12章（核磁共振解析案例）验证学习效果。这条路径适合希望快速了解“AI+分析化学”全貌、不追求完整技术细节的读者。</p>
-<p><strong>路径B：</strong>系统学习路线（建议一学期）。按章节顺序完整学习全书内容（第1～17章），完成所有实战任务和课后习题。这条路径适合将本书作为课程教材的本科生和研究生。</p>
-<p><strong>路径C：</strong>专题学习路线（按需组合）。读者可根据自身研究方向按需选择相关章节组合，例如：</p>
-<p><strong>光谱分析专题：</strong>第3章（数据预处理）→ 第4章（机器学习）→ 第5章（深度学习）→ 第10章（AI在光谱分析中的应用）</p>
-<p><strong>色谱-质谱与组学专题：</strong>第3章（数据预处理）→ 第5章（深度学习）→ 第8章（大语言模型与文献挖掘）→ 第11章（AI在色谱、质谱和组学分析中的应用）</p>
-<p><strong>成像分析专题：</strong>第5章（深度学习）→ 第9章（多模态人工智能模型）→ 第13章（AI在成像分析中的应用）</p>
-<p><strong>微流控与传感器专题：</strong>第4章（机器学习）→ 第5章（深度学习）→ 第14章（AI在生物与化学传感器中的应用）→ 第15章（AI在微流控芯片中的应用）</p>
-<p><strong>前沿技术专题：</strong>第6章（图神经网络）→ 第7章（生成式AI）→ 第8章（大语言模型）→ 第16章（智能化学测量与仪器）→ 第17章（机器人化学家与自驱动实验室）。</p>
+<p><strong>路径A</strong> 快速入门路线（建议2～3天）。重点阅读第1章（建立认知框架）和第2章（掌握AI辅助编程与分子表示）；第3～4章了解数据预处理和机器学习基础的核心方法；再通过第10章（光谱分析案例）和第12章（核磁共振解析案例）验证学习效果。这条路径适合希望快速了解“AI+分析化学”全貌、不追求完整技术细节的读者。</p>
+<p><strong>路径B</strong> 系统学习路线（建议一学期）。按章节顺序完整学习全书内容（第1～17章），完成所有实战任务和课后习题。这条路径适合将本书作为课程教材的本科生和研究生。</p>
+<p><strong>路径C</strong> 专题学习路线（按需组合）。读者可根据自身研究方向按需选择相关章节组合，例如：</p>
+<p><strong>光谱分析专题</strong> 第3章（数据预处理）→ 第4章（机器学习）→ 第5章（深度学习）→ 第10章（AI在光谱分析中的应用）</p>
+<p><strong>色谱-质谱与组学专题</strong> 第3章（数据预处理）→ 第5章（深度学习）→ 第8章（大语言模型与文献挖掘）→ 第11章（AI在色谱、质谱和组学分析中的应用）</p>
+<p><strong>成像分析专题</strong> 第5章（深度学习）→ 第9章（多模态人工智能模型）→ 第13章（AI在成像分析中的应用）</p>
+<p><strong>微流控与传感器专题</strong> 第4章（机器学习）→ 第5章（深度学习）→ 第14章（AI在生物与化学传感器中的应用）→ 第15章（AI在微流控芯片中的应用）</p>
+<p><strong>前沿技术专题</strong> 第6章（图神经网络）→ 第7章（生成式AI）→ 第8章（大语言模型）→ 第16章（智能化学测量与仪器）→ 第17章（机器人化学家与自驱动实验室）。</p>
 <p>这条路径适合已有一定基础的科研工作者，他们可以根据自己的研究需要灵活选择学习内容。每条路径的起点和终点都清晰地标注了对应的章节，方便读者按图索骥，高效学习。</p>
 </section>
 <section id="配套代码与数据集使用方法" class="level3">

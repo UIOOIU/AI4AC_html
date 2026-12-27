@@ -31,6 +31,8 @@ a:hover { text-decoration:underline; }
 .toc .nav-chapter > ul { display:none; }
 .toc .nav-chapter.open > ul { display:block; }
 .toc .nav-chapter.active > a { color:var(--accent); font-weight:500; }
+.toc .nav-standalone > a { color:var(--text); font-weight:500; }
+.toc .nav-standalone.active > a { color:var(--accent); font-weight:500; }
 .main { flex:1; min-width:0; max-width:1100px; margin:0 auto; padding:0 40px 60px; }
 .topbar { display:flex; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:28px; }
 .crumb { color:var(--muted); font-size:13px; flex:1; }
@@ -71,7 +73,8 @@ html[data-view="book"] .content pre, html[data-view="book"] .content :not(pre) >
 html[data-view="book"] .content blockquote { border-left-color:#b9954f; }
 html[data-view="book"] .sidebar, html[data-view="book"] .topbar, html[data-view="book"] .pager { font-family:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif; }
 html[data-view="book"] .sidebar { background:#f2efe9; color:#3a352c; border-right-color:#d9d2c4; }
-html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a { color:#3a352c; }
+html[data-view="book"] .sidebar .brand a, html[data-view="book"] .toc .nav-chapter > a, html[data-view="book"] .toc .nav-standalone > a { color:#3a352c; }
+html[data-view="book"] .toc .nav-chapter.active > a, html[data-view="book"] .toc .nav-standalone.active > a { color:#185fa5; }
 html[data-view="book"] .part, html[data-view="book"] .toc a { color:#5c5548; }
 html[data-view="book"] .content strong { font-weight:600; }
 html[data-view="book"] .content .math, html[data-view="book"] .content mjx-container { color:#1d2430; }
@@ -155,7 +158,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li><a href="ch02.html#prompt-工程如何向-ai-提问">2.3 Prompt 工程：如何向 AI 提问</a></li>
 <li class="nav-sub"><a href="ch02.html#化学任务结构化提示词模板">2.3.1 化学任务结构化提示词模板</a></li>
 <li class="nav-sub"><a href="ch02.html#谱图解析建模专属提问技巧与多轮对话优化">2.3.2 谱图解析、建模专属提问技巧与多轮对话优化</a></li>
-<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的”机器可读”语言与分子表示</a></li>
+<li><a href="ch02.html#化学信息的机器可读语言与分子表示">2.4 化学信息的“机器可读”语言与分子表示</a></li>
 <li class="nav-sub"><a href="ch02.html#smiles-分子编码书写规则与分子结构互转实现">2.4.1 SMILES 分子编码书写规则与分子结构互转实现</a></li>
 <li class="nav-sub"><a href="ch02.html#分子指纹生成原理与ai-优化">2.4.2 分子指纹生成原理与AI 优化</a></li>
 <li class="nav-sub"><a href="ch02.html#分子图节点与边定义规则和输入神经网络转换代码">2.4.3 分子图节点与边定义规则和输入神经网络转换代码</a></li>
@@ -247,7 +250,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch05.html#一维光谱数据集加载归一化">5.4.1 一维光谱数据集加载归一化</a></li>
 <li class="nav-sub"><a href="ch05.html#基础全连接神经网络搭建训练">5.4.2 基础全连接神经网络搭建训练</a></li>
 <li class="nav-sub"><a href="ch05.html#模型预测浓度误差校正分析">5.4.3 模型预测浓度误差校正分析</a></li>
-<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的”局部特征探测器”</a></li>
+<li><a href="ch05.html#卷积神经网络cnn谱图的局部特征探测器">5.5 卷积神经网络（CNN）：谱图的“局部特征探测器”</a></li>
 <li class="nav-sub"><a href="ch05.html#一维卷积与池化提取光谱局部特征">5.5.1 一维卷积与池化提取光谱局部特征</a></li>
 <li class="nav-sub"><a href="ch05.html#cnn-相比传统机器学习的优势与适用边界">5.5.2 CNN 相比传统机器学习的优势与适用边界</a></li>
 <li><a href="ch05.html#rnn-与-lstm">5.6 RNN 与 LSTM</a></li>
@@ -710,6 +713,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <li class="nav-sub"><a href="ch17.html#四综合与思辨">四、综合与思辨</a></li>
 <li><a href="ch17.html#参考文献">参考文献</a></li>
 </ul></li>
+<li class="nav-part">书末资料</li>
+<li class="nav-standalone"><a href="appendix_env.html">附录/运行环境</a></li>
+<li class="nav-standalone"><a href="teaching_ref.html">教学参考</a></li>
 </ul>
 </nav>
 </aside>
@@ -727,10 +733,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <section id="学习目标" class="level2">
 <h2>学习目标</h2>
 <ol type="1">
-<li><p>能说清分析化学中”模态”的判据，用”信息是否互补”判断一个任务需不需要融合，并说明单模态模型在什么条件下存在不可突破的性能上限。</p></li>
+<li><p>能说清分析化学中“模态”的判据，用“信息是否互补”判断一个任务需不需要融合，并说明单模态模型在什么条件下存在不可突破的性能上限。</p></li>
 <li><p>能区分早期、中期、晚期三种融合层次，掌握双模态拼接前必须处理的量纲、维度不均衡、缺失模态三件事，并写出可复现的标准化与拼接流程。</p></li>
 <li><p>理解缩放点积交叉注意力的 Query–Key–Value 结构，能判断注意力输出里 Query 内容有没有直通路径；能构造跨模态混合伪样本并用三查法判定其可用性。</p></li>
-<li><p>树立”模拟数据与伪样本不得冒充实测数据”“不利结果照实报告”的科研诚信底线。</p></li>
+<li><p>树立“模拟数据与伪样本不得冒充实测数据”“不利结果照实报告”的科研诚信底线。</p></li>
 </ol>
 <hr />
 </section>
@@ -848,7 +854,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p>生：峰位都分开了，0.8 以上总该有。</p>
 <p>师：这正是本节要拆掉的直觉。</p>
 <p>生：难道只有 0.5 上下？</p>
-<p>师：对。根源是把”能测到信号”和”能确定标签”混为一谈。本节用一个结构性上限把这件事讲死。</p>
+<p>师：对。根源是把“能测到信号”和“能确定标签”混为一谈。本节用一个结构性上限把这件事讲死。</p>
 </blockquote>
 <p>猜错的根源是把“能测到信号”和“能确定标签”混为一谈。表 9-2 已写明：给定 a，b 仍有两种可能，y 随之取 0 或 1 且各占一半。因此任何只以光谱为输入的函数，无论多复杂，贝叶斯最优准确率都是 0.5；只看质谱同理。这不是模型容量不够，也不是训练没调好，而是<strong>输入里没有足够的信息</strong>。这类结构性上限在早期的多模态深度学习研究中已有明确表述：仅靠单模态特征学习，无法补出另一模态才提供的判别信息[3]。</p>
 <p>同一分层划分（seed=42）、同一训练集统计量下，三种复杂度差异很大的模型验证这一点，结果见配套实验。</p>
@@ -880,7 +886,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p>生：能提准确率，上呗。</p>
 <p>师：换个问法：若某个待测量本来就能由一条谱单独定出，再加一台质谱、多采一路数据、多一套维护成本，值得吗？</p>
 <p>生：……那好像就不值了。</p>
-<p>师：对。这个问题把讨论从”能不能”推到”值不值”。本节要回答：什么时候融合是必需的，什么时候只是白花钱。</p>
+<p>师：对。这个问题把讨论从“能不能”推到“值不值”。本节要回答：什么时候融合是必需的，什么时候只是白花钱。</p>
 </blockquote>
 <p>融合的核心价值只有一句话：<strong>让两个模态的信息进入同一个非线性函数</strong>。标签需跨模态交互才能确定时（本章的 XOR 任务），这一步是必需的；标签只依赖其中一个模态时（本章的 single 对照任务），它只是增加参数、预处理与仪器成本。分析化学关于高层数据融合的研究也提醒，融合的性能提升并非无条件，与基模型质量、信息冗余程度及融合规则有关[4]。</p>
 <p>配套实验用一个脚本跑两个任务，二者共用划分、标准化方式与 80 epoch 训练预算：</p>
@@ -923,7 +929,7 @@ MS_MARKER = {0: 145.0, 1: 285.0}</code></pre>
 <p>生：都是融合，应该差不多吧。</p>
 <p>师：差得可能比你想的大得多——而且有的一条线在本章任务上理论上就做不到。</p>
 <p>生：为什么？</p>
-<p>师：因为融合层次是”信息通路”的选择，不是”实现细节”的选择。本节把早、中、晚三种融合拆开，用同源实验量出它们各自的能耐与死穴。</p>
+<p>师：因为融合层次是“信息通路”的选择，不是“实现细节”的选择。本节把早、中、晚三种融合拆开，用同源实验量出它们各自的能耐与死穴。</p>
 </blockquote>
 <section id="三种层次的信息通路" class="level4">
 <h4>（1）三种层次的信息通路</h4>
@@ -1000,11 +1006,11 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <section id="注意力机制跨模态特征对齐" class="level3">
 <h3>9.2.3 注意力机制跨模态特征对齐</h3>
 <blockquote>
-<p>师：拼接把 280 个位置一视同仁地喂给全连接层。可我们其实知道示踪峰在 780 或 1080 cm⁻¹、碎片峰在 145 或 285 m/z。能不能让模型自己学会”这一段谱该去看哪一段质谱”，而不是硬拼？</p>
+<p>师：拼接把 280 个位置一视同仁地喂给全连接层。可我们其实知道示踪峰在 780 或 1080 cm⁻¹、碎片峰在 145 或 285 m/z。能不能让模型自己学会“这一段谱该去看哪一段质谱”，而不是硬拼？</p>
 <p>生：能做到吗？这不是要把对应关系学出来？</p>
 <p>师：能，这正是跨模态对齐（cross-modal alignment）要解决的问题。</p>
 <p>生：那怎么做？</p>
-<p>师：核心是让一路信号去”查询”另一路信号——注意力机制干的就是这件事。本节把它从概念落到计算。</p>
+<p>师：核心是让一路信号去“查询”另一路信号——注意力机制干的就是这件事。本节把它从概念落到计算。</p>
 </blockquote>
 <section id="从注意力到跨模态对齐" class="level4">
 <h4>（1）从注意力到跨模态对齐</h4>
@@ -1040,7 +1046,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：能吧，混合样品本来就是真实存在的。</p>
 <p>师：那它的标签该写 0 还是 1？</p>
 <p>生：……各一半？0.5？</p>
-<p>师：标签一旦不干净，后面的伪样本就不只是”数据多”，还会带偏判别边界。本部分从混合公式讲起，看跨模态下这件事的特殊性在哪。</p>
+<p>师：标签一旦不干净，后面的伪样本就不只是“数据多”，还会带偏判别边界。本部分从混合公式讲起，看跨模态下这件事的特殊性在哪。</p>
 </blockquote>
 <section id="混合公式与跨模态的特殊性" class="level4">
 <h4>（1）混合公式与跨模态的特殊性</h4>
@@ -1088,11 +1094,11 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p><strong>课堂练习 9-7</strong> 若把 mixup 的配对限制在<strong>同一类别内部</strong>（即只在同一 y 的两条样品之间插值，标签保持硬标签），你预期 mixup 行的测试准确率会升还是会降？请结合 9.3.2 的三查汇总里“+ 同类内插”一行核对，并解释为什么“标签不再模糊”仍未必带来提升。</p>
 <p><strong>模态不均衡的补全边界</strong></p>
 <blockquote>
-<p>师：现实里更常见的不是”样本少”，而是”配不齐”：一部分样品两台仪器都测了，另一部分只有光谱。是丢掉不完整的样品，还是想办法把质谱补出来？</p>
+<p>师：现实里更常见的不是“样本少”，而是“配不齐”：一部分样品两台仪器都测了，另一部分只有光谱。是丢掉不完整的样品，还是想办法把质谱补出来？</p>
 <p>生：肯定补出来啊，数据越多越好。</p>
 <p>师：几乎都这么选。但本部分会用一个反例说明这个直觉为什么危险。</p>
 <p>生：补出来的数据还能有害？</p>
-<p>师：能——如果补出来的质谱是”假的”，它不增加信息，反而给模型喂了一套自洽的噪声。本部分把两类不均衡分开，看哪一种补得、哪一种补不得。</p>
+<p>师：能——如果补出来的质谱是“假的”，它不增加信息，反而给模型喂了一套自洽的噪声。本部分把两类不均衡分开，看哪一种补得、哪一种补不得。</p>
 </blockquote>
 </section>
 <section id="两类不均衡要分开" class="level4">
@@ -1115,7 +1121,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <section id="伪样本有效性定量验证方法" class="level3">
 <h3>9.3.2 伪样本有效性定量验证方法</h3>
 <blockquote>
-<p>师：第 7 章给合成数据立过”三查法”。把问题搬过来：9.3.1 的混合伪样本与伪质谱补全，凭什么说它们不合格？</p>
+<p>师：第 7 章给合成数据立过“三查法”。把问题搬过来：9.3.1 的混合伪样本与伪质谱补全，凭什么说它们不合格？</p>
 <p>生：光凭感觉说不合格，总得有个可算的标准吧。</p>
 <p>师：对。本节把三查改造成三个可计算的量：真值一致性、分布保真度、下游效用。</p>
 <p>生：这三个都好算吗？</p>
@@ -1187,7 +1193,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：……这跟分类不一样，不能简单拼起来吧。</p>
 <p>师：对，任务本质变了：这是检索与排序，不是分类。</p>
 <p>生：那具体怎么合？</p>
-<p>师：本节把”候选结构排序”抽象成一个可算的最小版本，看两路证据在分数层怎么合才合理。</p>
+<p>师：本节把“候选结构排序”抽象成一个可算的最小版本，看两路证据在分数层怎么合才合理。</p>
 </blockquote>
 <p>计算机辅助结构解析（computer-assisted structure elucidation, CASE）长期依赖 NMR 与 MS 的联合证据；近年关于机器学习辅助天然产物结构注释的综述梳理了基于 MS/MS 与 NMR 的方法，以及把二者与候选生成/排序结合的趋势[15]。任务本质上是<strong>检索与排序</strong>：先由分子式与谱学约束生成候选结构，再按各路证据打分排序。</p>
 <p>本章把它抽象成一个可算的最小版本：把 (a, b) 的四种组合当成 4 类候选结构，每类从训练集取若干条求原型 <span class="math inline">\(\boldsymbol\mu_k\)</span>，未知样品按联合最近原型距离排序：</p>
@@ -1208,7 +1214,7 @@ def concat_modalities(x_spec: np.ndarray, x_ms: np.ndarray) -&gt; np.ndarray:
 <p>生：拼接缺一路就崩，那肯定不行了。</p>
 <p>师：那该怎么设计？</p>
 <p>生：……各训各的，谁好用谁？</p>
-<p>师：方向对了。关键区别在于：本案例是冗余任务，两路说的是同一件事，不必强求它们进同一个非线性函数。本节讲”门控选择”这条工程路线。</p>
+<p>师：方向对了。关键区别在于：本案例是冗余任务，两路说的是同一件事，不必强求它们进同一个非线性函数。本节讲“门控选择”这条工程路线。</p>
 </blockquote>
 <p>关键区别在 9.1.3 已经埋下：本案例是<strong>冗余</strong>任务，传感器响应曲线与图像块都携带同一个隐因子 a（标签 y = a），只是图像噪声明显更大。各训一个模型、再按可用性门控选择，既保住精度又保住可维护性。分析化学数据融合综述里，传感器与谱学信号的多路组合本就是常见的低成本冗余设计[2]。</p>
 <p>故障不应被假设为“干净地消失”。把主通道整块置成饱和高位这类分布外输入，才真正考验系统；相比之下整块置零在标准化空间等价于填训练集均值，属温和失效，容易在验收时被漏过。门控规则很直接：传感器正常时用传感器模型，故障时改用图像模型。收益与代价也随之确定：主通道正常时精度达满值，故障时由备用通道接手，系统不停机；但整体上限由备用通道的单体性能决定。<strong>冗余的代价是备份质量，收益是不停机。</strong></p>
